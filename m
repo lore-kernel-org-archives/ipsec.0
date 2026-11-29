@@ -1,61 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.98
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795931864;
-	b=Z+/FVmoKYlKtQFo3UjXnCImjNRd9HwAJnyK1/9I21vESFNxUTYVrD+f0l4lcLh2OQiMB
-	 +xx370LMmg81uNFneFYBth/e50nHgQLztj+0rSbJC/4YKeB0qW0+w96V+r1eDx20N8+MT
-	 upRadBFBlheybIBeQUZI5Hs0BdG88ngBcBU5sHFBk1SUK7hH0IoBor3mKOvi8JHdCHPrn
-	 LA4UHLEvIBycOkLxwnp/UY/qBArwD25gtwl2k6QAzMjXy9fph1GE3TmNbDVfrTNd2f9bA
-	 8VvH8Kc3iQv+Sh/h+LRBEqQwNKcOOjUBRBymvQH5kAt2E4T1uC1oZ1cg0iF4yhtU2BA==
+	t=1795969136;
+	b=HfmXAV36C9vgZCY1uzAwbHFNBuTWpIfbwf2oOLh6dFbdvfmMVL1oT6XVcnfGeJMPx2WV
+	 WXNGTe1tSixGuMS0ZoqEUmcMTdaNE19k0/7HXqCiQdNhfN0Me0JmUPTl7w8esXHKeOJk2
+	 UVuCLpGRfUlJv24JRUhP8hIdWbUyLyfukcxN6Phn2meViH/kY2S5As45SHgxrvXY4xoc2
+	 qWuc9Va5piLEeY53AsANc9UCjV8WFDUOqM8MLnfaqHie6Gr1mKB+sej5XX7sgJc9emIrd
+	 VVTll5aUD8xBUYTwmzDWe4lSTe9pvehzNB6WctMqtXf4YFxtz2ybUhZjJsGnEapCBqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795931864;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=v9b8cGzI1ntiCtO1Hcyll140tPvmbF+VPoWMFHTZMAc=;
-	b=VQlaZCkOH1oK0UPi//2OHW1xaE+yjULMmH4rB62ikonzyhdSCyS0X24VQ8BrQgXcgDlu
-	 o9bOqNqqzs7m25sswjIyVXZKCbtu2s/JJsUcgiRcFGxnjeCQ1KnQUMj9nMIT0V0lBW5ty
-	 LyGO1DZRsJ6YnrCVNneFg+H0Fo1DQXaXS36OOnjA6ilPgQnj5yuNnPKIPM+eJXm81gXll
-	 SHYlYnWhxIml+/fUbaQgb2/628u1VPJB4EGaSqZeOyQqImGmUPbaQcwaeznLD9aiBjhDK
-	 exRocJsSAJGmtvNjZAjCeYosCwmy3Usdz4mu2rnON8JKTKSnBN4tKkHwOj54rBYVeFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795969136;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 X-Relaying-Domain:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=gEKrT5h9VYR5pGbJG96BoP+04UbdElIDp4sdY5/XPBI=;
+	b=S4jSbv49DtKcCq0WlFUXzfTjEQlGiuNIkj+x8DJS/b3ikklesbC9RoHf5g/bO56xaIJX
+	 agNer3O+ZErk3PiAtbxrSbirpImUf4s4Az9Uup86a6vdoFUJCr7qKQQxh1hpIrqvDidUQ
+	 jB/c2bFzSzb5KyqrOi16GCCYW63br4iE7iu8FMYZzzrstGHfMe76PxMwqePI8SP8uR98x
+	 IjlbzihySdOpgx7nT217rHbufo4dWnQE8bWgjbRUhPkDhfKx5n8z2sqXLYZrH0MpIlmPa
+	 YJd7sDdKksC8HBKHazsoKyDQNzbrhlvJmE/Teo9COePxHar1kE0R3xFMqmlJR/TnLng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="oNHgD/R+";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=andrii.net;
+	spf=pass smtp.mailfrom=andrii.net;
+	dkim=pass header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=EcCsxFGn;
+	arc=none smtp.remote-ip=209.85.216.98
+Received: from mail-pj1-f98.google.com (mail-pj1-f98.google.com [209.85.216.98])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66F97606A31C;
-	Sun, 29 Nov 2026 05:57:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68CBE606A323
+	for <ipsec@lists.linux.dev>; Sun, 29 Nov 2026 16:18:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68CBE606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andrii.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andrii.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oNHgD/R+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51E841F00896;
-	Sun, 29 Nov 2026 05:57:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795931864;
-	bh=v9b8cGzI1ntiCtO1Hcyll140tPvmbF+VPoWMFHTZMAc=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=oNHgD/R+MiMpNqZmzGwOynVO2ZqJHdSrQi3aFbZesTls0ciHVeW4Fxd/n9Offmn21
-	 U438h16hXHgCJnlbVjygc9apIUmzVfjpVdbgisAzzclA9dB2OBX/lJUMFL2AZo8pC3
-	 tAsnrSbv4/ROE+BMBNfuQajRxLH/soKAq4TQDVjKJxJ54f71DCa1hoqcJ+8+Q/Kd+a
-	 XFGf0X/DzU+nzGgf1llOHFIKy9s51sePrP2NdBjbl6OSDxdxazPfSFMf0SgFUnhson
-	 p3/wEhN/9saANhL4nEO6mJEUUJQ11OuqLAkrCNE4xCvUhfgM/yC6xJIB3MEU5nQAiD
-	 zCnYvaUWrECPA==
-Subject: Re: [PATCH ipsec] xfrm: policy: avoid an undefined shift when testing
- the auth algorithm
-From: netdev-bot+sashiko@kernel.org
-To: opensource@andrii.net
-Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- horms@kernel.org, willemb@google.com, netdev@vger.kernel.org,
- ipsec@lists.linux.dev, linux-kernel@vger.kernel.org,
- syzkaller@googlegroups.com
-Date: Sun, 29 Nov 2026 05:57:42 +0000
-Message-ID: <179593186284.3146.17226586054560246501@kernel.org>
-In-Reply-To: <928a3d63-eb17-4192-8952-a9a74a89c5f9@mid.andrii.net>
-References: <928a3d63-eb17-4192-8952-a9a74a89c5f9@mid.andrii.net>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=EcCsxFGn
+Received: by mail-pj1-f98.google.com with SMTP id 98e67ed59e1d1-3b41e5a1719so3919667a91.3
+        for <ipsec@lists.linux.dev>; Sun, 29 Nov 2026 08:18:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=andrii.net; s=gmail-2025; t=1795969135; x=1796573935; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=gEKrT5h9VYR5pGbJG96BoP+04UbdElIDp4sdY5/XPBI=;
+        b=EcCsxFGnuaqzPSbUTTicU6gSQ6pEaWcq7KpBus1U/Ep3Y3s9Oxmle3vZ8LGynNH4NK
+         Cq3IYQiAfQQ+Pv7KcDSq0wvcxImzcIRm54YsnhMBZAXw49KgDzAysUUs3zJtOxrzMJpV
+         jXrYQN21I5X4xl6Qg71ykHdrJdzy8L7qcHXI/e813vgUEU/btdHG0HgL4vZPM+Ljrrt2
+         inVDiCOeHCofHjzMzXj09OhsZauNlbwmYvDkLxnz30iWhIzq7XZgIEx5iIc5lhqei3qd
+         g71vdb2u6AG6qFXWDSfGPAO7dPhYCRF2cAf195RFzuQ9+c01VSWx0E3Dyf/X5mgzRvVB
+         Fq8w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795969135; x=1796573935;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=gEKrT5h9VYR5pGbJG96BoP+04UbdElIDp4sdY5/XPBI=;
+        b=cCFnLc72KZl7qwJhC5O9yHc+IeirR1TQNOFoVzMlXEdmCdDgDNyjgnehqAsoBHUPMM
+         vURZ0GiyFLESSLTipVj8Ue+wP+zihTpbY1t+dnG7rJ2NwgmO9Z/vJhxiigEzRdSSiaGp
+         6rHXLcql7dMHVGsk6bvL5cKqK79A3Wf0zTk9Rl1Nv7ZWwP/OSZenX80nixQfnHHhYBdV
+         ddSPV2b9IJLIQoKIJWyvuzYoAIxbvaFbbeNqQ8ROVUu9LYae2ziPEGZIOTtq0vy8SZWb
+         Pl9WcDT8sRNdOv6+YPEtxy9btDgRyzXmDQ15m7NDHzBjKqffTWl+D7p1Z4cuxiB5Lr0W
+         J/8A==
+X-Forwarded-Encrypted: i=1; AL+hErFTNBqj0kpIWGcwQNx7T0x+DOboEiurQJHfpEixcClxRXtu877NO67whSrPIXLm+iQsw0FauA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+G2JMmZUu6jJnM4uTsOSf/SCLKnFSV3H9xgQ6hPeSF5Rds93Qb
+	/1JDv8zhKUVaOyZF7dpphN8BfBcr0Gguv/Q6acrZ94wcvujTPn1wMiOLGGu6He0SgnxsQ3X1KSG
+	IohJ+MZOuYXouL5rJce3D97QGFbTar+TUWwd5rEnIu4LEj5K3eXGP
+X-Gm-Gg: AZFdTZcOkW65yaqeEjpi5oMEDJmet1WY2yXhTLp+LCoCE/g4oVm1BiZDL2jNrYA6Izs
+	UloLVsGvTLct1QkGkugaFLfNPDCgI0NEFFEm7F+oFiqblfVWjfAPLix2cWiZBINrdNdPzoXPnBG
+	9yF02Y/m8s05QrVmtkm7RCazTXpuJdCjOrspA7TWrIs9KdlRK7ZB3dbcIQe89lZMyog0Vj217d8
+	y8Ux2YeCAUdYCAxKdlZkVdj/Oio4Qoln3/wl5sBAqDyOir9DM6oZMkujGjCspPPxy55cWN9y9rm
+	oT6vVLvaGkrLvBNPEv0kuvhsvTYyKwK/uuAZbA8OZG1y84Ndilq1OkSgoEJMQMat0OfiPfBf2Q4
+	Mn3H3sPkQ56IOepULaAhTdZucioI=
+X-Received: by 2002:a17:90b:1e4f:b0:3b5:35eb:5e88 with SMTP id 98e67ed59e1d1-3b535eb5fadmr8790749a91.27.1795969134747;
+        Sun, 29 Nov 2026 08:18:54 -0800 (PST)
+Received: from andrii.ai (mac.hestia.andrii.net. [2602:f337:ed:4865:7374:6961:204d:6163])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b41ae59fa2sm19848386a91.8.2026.11.29.08.18.54
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 29 Nov 2026 08:18:54 -0800 (PST)
+X-Relaying-Domain: andrii.net
+From: Andrii Tereshchenko <opensource@andrii.net>
+To: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>
+Cc: Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Christian Hopps <chopps@labn.net>,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Andrii Tereshchenko <opensource@andrii.net>,
+	stable@vger.kernel.org
+Subject: [PATCH ipsec] xfrm: iptfs: free the first skb on checksum error
+Date: Sun, 29 Nov 2026 09:18:52 -0700
+Message-ID: <3cb0955a-5a30-4c85-b032-c9a829131406@mid.andrii.net>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -65,100 +104,52 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+iptfs_first_skb() returns a skb_checksum_help() error without freeing
+the dequeued skb, and its caller moves on: the skb leaks, with its dst
+and socket reference. Commit 8579d342ea2b ("xfrm: iptfs: add
+fragmenting of larger than MTU user packets") moved this check out of
+iptfs_output_queued() and dropped its kfree_skb().
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Free it and count the error, as the other error paths do.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+The patch was written with an AI coding assistant and reviewed by the
+submitter.
 
-- [Medium] On x86 and arm64, this patch changes which inbound digest_null
-  SAs pass the policy template check, and the commit message does not…
+Fixes: 8579d342ea2b ("xfrm: iptfs: add fragmenting of larger than MTU user packets")
+Cc: stable@vger.kernel.org
+Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
+---
+Found by an AI code review agent. Validated with fault injection:
+failslab failing allocations under skb_checksum_help() while TCP
+sendfile() traffic crosses an IP-TFS tunnel. Tested the same way with
+kmemleak: the skbs leak without this patch (3 boots) and nothing leaks
+with it (2 boots, KASAN, panic_on_warn=1). A selftest doing this is
+available; it needs kmemleak and failslab, so I left it out.
 
---
+ net/xfrm/xfrm_iptfs.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-xfrm: policy: avoid an undefined shift when testing the auth algorithm
+diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
+index 76272b0a18296..24f2f25ec4fdc 100644
+--- a/net/xfrm/xfrm_iptfs.c
++++ b/net/xfrm/xfrm_iptfs.c
+@@ -2132,8 +2132,11 @@ static int iptfs_first_skb(struct sk_buff **skbp, struct xfrm_iptfs_data *xtfs,
+ 	/* The opportunity for HW offload has ended */
+ 	if (skb->ip_summed == CHECKSUM_PARTIAL) {
+ 		err = skb_checksum_help(skb);
+-		if (err)
++		if (err) {
++			XFRM_INC_STATS(xs_net(xtfs->x), LINUX_MIB_XFRMOUTERROR);
++			kfree_skb(skb);
+ 			return err;
++		}
+ 	}
+ 
+ 	/* We've split gso up before queuing */
 
-This commit adds a range check to xfrm_state_ok() before the template's
-32-bit aalgos mask is shifted by x->props.aalgo. With the check,
-digest_null's ID (SADB_X_AALG_NULL, 251) no longer triggers a UBSAN
-shift-out-of-bounds report. An auth algorithm ID that does not fit in the
-mask is now treated as not set.
-
-> diff --git a/net/xfrm/xfrm_policy.c b/net/xfrm/xfrm_policy.c
-> index d2e938d4db9aa..b980d915a24a6 100644
-> --- a/net/xfrm/xfrm_policy.c
-> +++ b/net/xfrm/xfrm_policy.c
-> @@ -3396,7 +3396,9 @@ xfrm_state_ok(const struct xfrm_tmpl *tmpl, const struct xfrm_state *x,
->  		(x->id.spi == tmpl->id.spi || !tmpl->id.spi) &&
->  		(x->props.reqid == tmpl->reqid || !tmpl->reqid) &&
->  		x->props.mode == tmpl->mode &&
-> -		(tmpl->allalgs || (tmpl->aalgos & (1<<x->props.aalgo)) ||
-> +		(tmpl->allalgs ||
-> +		 (x->props.aalgo < BITS_PER_TYPE(tmpl->aalgos) &&
-> +		  (tmpl->aalgos & (1U << x->props.aalgo))) ||
-
-[Severity: Medium]
-On x86 and arm64, does this change which inbound digest_null SAs pass the
-template check?
-
-Take a template installed through XFRM_MSG_NEWPOLICY with aalgos set to
-0xffffffff and a restricted ealgos or calgos. copy_templates() in
-net/xfrm/xfrm_user.c sets allalgs only when all three masks are ~0:
-
-    t->allalgs = !~(t->aalgos & t->ealgos & t->calgos);
-
-In that case allalgs is 0. For AH/ESP/COMP the aalgos clause then decides
-the result.
-
-Before this patch, 1<<251 was a hardware shift. x86 SHL and arm64 LSL take
-the count modulo 32, so the code tested bit 27. That bit is set in ~0, so
-the digest_null SA matched.
-
-With the new guard, x->props.aalgo < BITS_PER_TYPE(tmpl->aalgos) is false.
-The clause is then false even though the template allows every auth
-algorithm. xfrm_policy_ok() finds no matching template, and the inbound
-packets are dropped as XfrmInTmplMismatch:
-
-xfrm_policy_ok() {
-    ...
-	if (xfrm_state_ok(tmpl, sp->xvec[idx], family, if_id))
-		return ++idx;
-    ...
-}
-
-The output path doesn't look at aalgos or allalgs. The same policy would
-still send with the digest_null SA but refuse its inbound packets.
-
-After this change, no aalgos value can admit digest_null unless all three
-masks are ~0. Could tmpl->aalgos == ~0U also be treated as allowing any
-aalgo? That would still avoid the out-of-range shift and would keep the
-"all auth algorithms" meaning.
-
-The commit message says only that an out-of-range ID is treated "as not
-set". The note about this behaviour change sits below the --- line, so it
-won't reach git history:
-
-  Until now the result for ID 251 depended on the CPU: x86 and arm64
-  mask the shift count and test bit 27; 32-bit ARM, PowerPC and s390
-  give 0, which this patch makes the rule everywhere.
-
-The same section also says:
-
-  No functional change is intended beyond the UBSAN report
-
-That doesn't match the x86/arm64 behaviour described above. Since the
-Fixes: tag makes an automatic stable backport likely, could the commit
-message itself state the behaviour change, whichever semantic is chosen?
-
->  		 !(xfrm_id_proto_match(tmpl->id.proto, IPSEC_PROTO_ANY))) &&
->  		!(x->props.mode != XFRM_MODE_TRANSPORT &&
->  		  xfrm_state_addr_cmp(tmpl, x, family)) &&
-
+base-commit: 1213df0bc5993e479706c5eba5830243d778f164
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/928a3d63-eb17-4192-8952-a9a74a89c5f9%40mid.andrii.net
+2.53.0
+
