@@ -1,143 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795878428;
-	b=p+UeAKJRX9WcNTEy6XtesiH6KCceskSKRbZqzoXj2AOrRwUd/eEtZBvyHHD7rMZw5N6p
-	 iKUd60Eb+zksD/FkM1m4ShkXzkzV2VsLYSDTBKEZm07+GmQgX6NTiuC/GlBBJumlzfJ+s
-	 Y3XC4Mj8SoVpbxPa7FmhmXdokC13aoaWrmZf2zTi+XsMfWe5UuyruefX58BIhzM+VWdY3
-	 05kCvkzMXIXIQrDwHPjYlgVxZ2v0CVTnGn/G4d7Mlhm6YJwmybnuKbLmDwEokGBRACIaP
-	 I0D6IF0+v+tybTQgeXP2j3v1tyfRrtCcuw1X8AtqtNu8OYLBXaGugQqUfRhSfDW7rwg==
+	t=1795917652;
+	b=TWdy9839sU/hJFf03LA6R+N8DMSZKuO92C7+P6MV+rhmZKPZQZjua390Oe5Np4B7FDF2
+	 4IMOofmUjlNh6tGqXb+a3Wz30GLPs+BB2hrfqHSwnDH9IvldfNBDL6RtO5SRc9eKgJ529
+	 cpYkHm8bbDoyDdnkbY9k0Kb3NHyX+1puNleEcnPF1UFhw/yjaIg6FAvOp2HRTWpHqQvtD
+	 hr0R2c59zVm0NfrKS2TBzMXgdUrn/qJlyoeJHQaOdrw4xUy22wK6Rqj+sLNk/VdX2eaXl
+	 eMnv+NTdeyJ09vNTxo55qzou9Qe7bkNsjdPcqIAciKJcY+Gq4Ci7yZhwDv14ZQsZDRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795878428;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795917652;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ClVtae2khtb19o1Dql7h8VoV1Wj0/r3koaDJkVoEQdU=;
-	b=Jawp3oD+5Q50XnKhtlg7cvyFQ8CxumQpDo80U7zli4DraKvZj0ncEfN8aGO7HV+h3Imy
-	 465MvRume/cdTv7GF0iyBCGeO9mbyQ2wFyxDKyTphZnmn1saiUuoUwtVAwzjE2h/JXy/X
-	 YsvHtlJN8deX/d2/DcE7qTdIdNJDFVMBWBS+KayOs/dPcmr9lCyDl7/hQqm8rmiP8s0hW
-	 s7jDyhj1w9lXIv+AgAMArt6MBq/G22tbR1ZGdiqLso0TTJAakgXXbaUaJo1bZMAp4j/GD
-	 gxtuJJpAQpxBQTqyLY/uuYOlfVBxg8Sqff7AQn8SmA99VvhD98KmVpZjucYyFGGVKzQ==
+	 X-Relaying-Domain:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=mC4miDRqORXgPltcL2Pm1GxX5KE0Ol1zj7I0GbueoZc=;
+	b=aeWo+x8UpOncCNIO0Bwj4e5OUvFrwq/1RTyVSImo0xSvp7kMtPZNTY5sDVlrK3Zt+Y86
+	 ulpH0zEsgX1N3p4dc9IsV17g+waZggDzuPnZgGuiG1K4eeo/nI3XeMRtrqVVUh2VUm2Oy
+	 pyQ/4/gnPQtv063n40vMGD3K+/aVom2ID/qZ1aQI9wlEotm41Jk8fgIvemAAr06X10uVz
+	 xsvXxiVz6VxZDU/Vu2ipdoTwGuhxw4Rw8zfluM2g37jhhzNhDzsyrLRVs2hhjMToVKnAN
+	 9A3LkZ2hTr/myYUWwfb4NnbuaGqYozJ3gZxkJS9VbwUvELYiQTvlNXLEFeKD44we1Vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=IoEcZh8w;
-	arc=none smtp.remote-ip=209.85.218.47
-Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
+	dmarc=pass header.from=andrii.net;
+	spf=pass smtp.mailfrom=andrii.net;
+	dkim=pass header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=SsHGXUD2;
+	arc=none smtp.remote-ip=209.85.222.227
+Received: from mail-qk1-f227.google.com (mail-qk1-f227.google.com [209.85.222.227])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDD83606A324
-	for <ipsec@lists.linux.dev>; Sat, 28 Nov 2026 15:07:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDD83606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7362D606A324
+	for <ipsec@lists.linux.dev>; Sun, 29 Nov 2026 02:00:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7362D606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andrii.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andrii.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=IoEcZh8w
-Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c5188e4980fso585781566b.2
-        for <ipsec@lists.linux.dev>; Sat, 28 Nov 2026 07:07:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=SsHGXUD2
+Received: by mail-qk1-f227.google.com with SMTP id af79cd13be357-93f269e335eso1081840585a.3
+        for <ipsec@lists.linux.dev>; Sat, 28 Nov 2026 18:00:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1795878426; x=1796483226; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ClVtae2khtb19o1Dql7h8VoV1Wj0/r3koaDJkVoEQdU=;
-        b=IoEcZh8wirwkTL1/RGnk8ZKfPH9r1rz5dcA0+bSHkX4HzwD1Qeb3Mu2mjHMzz3p+ew
-         ZA2nKLDOXqPO97hN8ImmPMPKHIGI7ZmKvfkJtfU55op9cLb7KKfgB+Fhzw1KYZ2nvg2B
-         gN5mNMaySTCKFeKs4v3Pwhv0z0Ena91UkyTdGl3w0iqGINXcVwSspP3Ze92aIklmFZlD
-         c/1jD6LhPghJN/+h50ho5TcvtKjbtXRJSTPDfrpw2wPzJT95sZ3yBqM3ie0g3HHtGRNY
-         qiFTjp1CXt8Sa7gXgRLd1ISRJYEoL+aPqYDZRFxzjvxLHsoumzkNXU/iY+lfe4C/KcMe
-         rRDw==
+        d=andrii.net; s=gmail-2025; t=1795917650; x=1796522450; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mC4miDRqORXgPltcL2Pm1GxX5KE0Ol1zj7I0GbueoZc=;
+        b=SsHGXUD22QmRu8ImdkdiYlcjLhwc1CLlrnx7ivnjT45pDq74fWlvYO7ey5LmdCUOn1
+         1JKq6pEdH4sVkI5LD2dnaEv/uVJUCYSQ5fjFVpzrmsv2hyHOyHK92BQVw38+kg0SeGJ1
+         mEDW1Sst2sMchXHoOr6uWqY/Zz/Whzk5z0kXEcGnVmG9pCihRWNZS+RpYMm0wyPAkSex
+         vEPycZ+Sch/sfBZ5na41w1VdghbGVGy6jcGrsk/Qc+cHkUCmnN+IhTDIIkcGPXvtcFf4
+         6kwp9/HgtivfSnFi4C5O9+N7zWRbITlDU8F0O0oK6cR8cQFgMi1aE5OyBbmUSIQYb5vj
+         BXoA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795878426; x=1796483226;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ClVtae2khtb19o1Dql7h8VoV1Wj0/r3koaDJkVoEQdU=;
-        b=UnmW3082IrGxuRJp7nBIhPuKZb36nkyXPNSJVhsG23mNKO1bEp4W2HVA/ND0UndGOF
-         whFyzG6TE2rJN6FWODXd5dvJ9dDi4TLHBig9lWbd8n+s8bnMnXnlYwaWLCS6wdP7ROg5
-         h8mx0pseTggamuVhBYb9e94iCg2KJ8FauTi3C4JF8R7whvaqF3IAWN/qiFMvXQC33++Y
-         yA1Pixp0CO89MIvU8mdm5LhOFkhSqIWqBrX309PRgsEo7HjQJ7HHrJAfWiARkjEQ+33T
-         NEFW1uvmRrsB45kQve9/nbDefyEixsZCL2lIZ2NwAcFUXintpGKSWFmgGRsY/kyQy42E
-         6iaw==
-X-Forwarded-Encrypted: i=1; AL+hErFedxh5mGB2dzNgqCbFWZUCMADpZ0sTgr7c342cy2xqFRzq6pSeMuq3dTDl718hpdBvdXvdPw==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+55giZA81cmcjDs8O5IMdBsZvh3Fptf6jbsIBOd0KutGjvFQAG
-	vF9kUZva5Bi6fbmBQieVrsb6qyba9mtb3GzlSe3058uDzm9oK4N3iHkSiQhhGC+HrQ==
-X-Gm-Gg: AZFdTZdnDx1iMaRUnsk7oZWH0UBjR2XQ6TnAeR6gyD/sLqsktR+vZHnWMFIUu7sf9Wr
-	KYyHY/bBiX5eRjJyf5Z93cmdElEmjiUcU300PBVfpgM8nlMCp+I9vYmk8DovAz+6wwNNmqsqRPU
-	YrRDRAbq3Ud6nb3c6nWuipPQEG2+l4km9mLpdUqVlco3nxDY/9n4oHUgPIIUn64bWpEr/aqJhSm
-	+QaEmB8reW9zN++/2RzH4+RzT/CiIQ5VuzNO/qkQv59r4eBwZJXGhtdvsOZ9sGA4b7mE3N2BTKj
-	TDk+5/LsjZPA2B+su7fEcDDbYnqnlAv/ly90igPaljo0F7jtwEzt0up/bNLKkqsLolOI8kXAkhu
-	D0gITRaW5pWUeN+ss1qqthw0Kau1xWCeblA51cVSdHh2u409WqZMjZS5J++QIlF5vsT738TOYVd
-	qSHnlQ2JBoMCqRIkATr7bN6seDteTANInrGhu4KrambWFJH7NM70wr7GRJnsKob6sjO5xHuM7Qg
-	sAI6u4D/TjpW8WwNTg1IvG8eN7OVMn6LVGltHNjdkWicoxBw7ICFEx0pC+kWrwWu39/8qQg18qV
-	cshTl0mVVpLPGSDRaCOwj25xUx9PkTgPyXOlRHZgozq8dIlO3fqJaU4Kp4FDef0bWHwn5Cbq1cs
-	jcbDEI/tShIKpEhRpyTzGZllFUZTjfa0uj3gkDFay0j393ESsuX9+JN41WG1S/ZYoBrmicBlNpg
-	R0coDAYYIU8tWnudUIBgT+eC10iXGKFxDRisp0LGm6D+Ym1G7WBoOL0NylJYIrZbgfNKqMyuGbK
-	NlVwlqUzwle1kD+uI4y7d8f36psnFLI9s7mMsbsMxpCNsPQ6mi01ZxvsE+rY1g4f43tjfnuVm8z
-	6tzEnu1Ddow/ow==
-X-Received: by 2002:a17:906:f8d2:b0:c50:bf14:8eb1 with SMTP id a640c23a62f3a-c513a84d84emr1751678766b.14.1795878426093;
-        Sat, 28 Nov 2026 07:07:06 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([185.152.145.248])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ae8ce16sm965372266b.37.2026.11.28.07.07.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 07:07:05 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: pabeni@redhat.com
-Cc: netdev@vger.kernel.org,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	willemb@google.com,
-	horms@kernel.org,
-	andrew+netdev@lunn.ch,
-	dsahern@kernel.org,
-	idosch@nvidia.com,
-	ncardwell@google.com,
-	kuniyu@google.com,
-	steffen.klassert@secunet.com,
-	herbert@gondor.apana.org.au,
-	richardbgobert@gmail.com,
-	ecree.xilinx@gmail.com,
-	andy.moreton@amd.com,
-	alex.austin@amd.com,
-	linux-net-drivers@amd.com,
-	saeedm@nvidia.com,
-	tariqt@nvidia.com,
-	mbloch@nvidia.com,
-	leon@kernel.org,
-	linux-rdma@vger.kernel.org,
-	alexei.starovoitov@gmail.com,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	martin.lau@linux.dev,
-	song@kernel.org,
-	yonghong.song@linux.dev,
-	jolsa@kernel.org,
-	emil@etsalapatis.com,
-	ihor.solodrai@linux.dev,
-	john.fastabend@gmail.com,
-	sdf@fomichev.me,
-	izaiahsun@gmail.com,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	shuah@kernel.org,
-	bpf@vger.kernel.org,
+        d=1e100.net; s=20260707; t=1795917650; x=1796522450;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mC4miDRqORXgPltcL2Pm1GxX5KE0Ol1zj7I0GbueoZc=;
+        b=Gl4whcNXM1a0o21HoAeZk60ISa6FZbWqG8VXUHr0jx7jTUPaeUblCICpie/nM94S05
+         05Agv6AOhweC8+17WTyeb0LLxBwmKZox/DAAFKFvPKHPHZsjXK4FBf4CLc7qc/hCYrLj
+         vVaweoNakBaVwQO0Z2JCp4FkEKj1Mc2Z4zcpMGNVy89tZmsh19OAjDpmM1Jtuuihycll
+         IT/kz2F+loE7Dhyes00Yq5xps+RkrcVUPSor03jjkUcbzKlizS4WNmP4YBI5pFsseyuW
+         9/rNZbPG+u3gy+IYqGulaI+gudjqynOwmFNZVD+XmsZRIG57UZ1/w6bdFmx1xlGXvq/z
+         xGig==
+X-Forwarded-Encrypted: i=1; AL+hErHAr8VE7pprJCaAuoqa4tP2r3+96ZmrgJv+CSW3IFWdVM4Cu2hhotVOoOw0Z82nb2JkA3B8Nw==@lists.linux.dev
+X-Gm-Message-State: APuU4Z9Hi0jPlorgnPgbxN5BtTlZfIqIE//H76Uc4XXbLomTLeyDWAH7
+	Br4pI/lCFG923gyltsP6D/yT5zWFBmlf6DGKWlpQeouxzwbJW5n2FXIPqaDN18HqzrZcqg3D0zp
+	gFoU5D4LO33HsSmrbniDFPZAt/syeJv/Ijc+ldHqnTaywBpzbS1gc
+X-Gm-Gg: AZFdTZcfb+Oq0oRO6Vy32dGpGmr5bcZAhWFLpW9pKrrwWBN3Zqu8QNJt8+nFuiYQrz5
+	DKa894Q64FUcPlTfI7ZjXysozAQBDSKIU/ORSKI32jdI65QF6PKG/c0eyj/mh65OeVGlG3Xeg28
+	IpmHzuo1al3PqiMPlwNsuEjqZrwc2nqr3bi1ua/c1cE9gee/bAEFcJDRGEoG5qh7IrMWk31YKh9
+	jQUK518WfNiiv85DZLE2PgnrPRufHltmix8z+bthtjdg+DRBT/IzNGEWIBlD05bZviCKgT8OOpt
+	cBatbAz7IJodchlb6/OzO85/KjIg38cr1bsnuCNHYdLwro0MY1+w17hR/5ThwMeSQ5DaQun0piW
+	2MqwvvIs/srssjhuheCMx9elC0us=
+X-Received: by 2002:a05:620a:3185:b0:93e:94a4:a97d with SMTP id af79cd13be357-949ba683204mr5328846785a.0.1795917650121;
+        Sat, 28 Nov 2026 18:00:50 -0800 (PST)
+Received: from andrii.ai (mac.hestia.andrii.net. [2602:f337:ed:4865:7374:6961:204d:6163])
+        by smtp-relay.gmail.com with ESMTPS id af79cd13be357-949bb3de1c9sm246959985a.17.2026.11.28.18.00.48
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 28 Nov 2026 18:00:50 -0800 (PST)
+X-Relaying-Domain: andrii.net
+From: Andrii Tereshchenko <opensource@andrii.net>
+To: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>
+Cc: Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+	Simon Horman <horms@kernel.org>,
+	Christian Hopps <chopps@labn.net>,
+	netdev@vger.kernel.org,
 	ipsec@lists.linux.dev,
-	linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v3 2/2] selftests: net: check TCP IP IDs across tunnels after GRO and GSO
-Date: Sat, 28 Nov 2026 16:07:08 +0100
-Message-ID: <20261128150708.2702219-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <e07adc3e-838a-4c46-a56c-eb47bb9e77f4@redhat.com>
-References: <cover.1795284858.git.julius@bairaktaris.de> <2f75527eb49d7d4ffec32a61fd7dd080673dc57f.1795284858.git.julius@bairaktaris.de> <e07adc3e-838a-4c46-a56c-eb47bb9e77f4@redhat.com>
+	linux-kernel@vger.kernel.org,
+	Andrii Tereshchenko <opensource@andrii.net>
+Subject: [PATCH ipsec 0/2] xfrm: iptfs: charge shared fragments to the inner packet's truesize
+Date: Sat, 28 Nov 2026 19:00:42 -0700
+Message-ID: <11df3eb5-b410-41bb-9198-b6c64654d029@mid.andrii.net>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -147,21 +103,31 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 11/26/26 10:51, Paolo Abeni wrote:
-> This test is very unstable:
-> https://netdev.bots.linux.dev/flakes.html?tn-needle=tcp-fixed
+1/2 makes the inner packets that share the outer packet's page fragments
+pay for them in truesize. Without it, any sender whose large packets
+cross the tunnel can trip a WARN in skb_try_coalesce() on the receiver,
+and receive queues hold more than they are charged for. 2/2 adds a
+selftest.
 
-Every failing run reports missing segments; no ID check failed. The
-receiver read a plain AF_PACKET socket with the default receive buffer,
-and packet_rcv() dropped the frames that no longer fit when a burst
-arrived while the receiver was not scheduled. v4 reads a PACKET_RX_RING
-with room for all frames of a case and fails the case if the socket
-drops a frame:
-https://lore.kernel.org/netdev/cover.1795869698.git.julius@bairaktaris.de/
+Andrii Tereshchenko (2):
+  xfrm: iptfs: charge shared fragments to the inner packet's truesize
+  selftests: net: test the truesize of IP-TFS inner packets
 
-pw-bot: cr
+ MAINTAINERS                                   |   1 +
+ net/xfrm/xfrm_iptfs.c                         |   8 +
+ tools/testing/selftests/net/.gitignore        |   1 +
+ tools/testing/selftests/net/Makefile          |   2 +
+ tools/testing/selftests/net/config            |   2 +
+ .../selftests/net/xfrm_iptfs_truesize.c       | 297 ++++++++++++++++++
+ .../selftests/net/xfrm_iptfs_truesize.sh      | 135 ++++++++
+ 7 files changed, 446 insertions(+)
+ create mode 100644 tools/testing/selftests/net/xfrm_iptfs_truesize.c
+ create mode 100755 tools/testing/selftests/net/xfrm_iptfs_truesize.sh
 
-Julius
+
+base-commit: 1213df0bc5993e479706c5eba5830243d778f164
+-- 
+2.53.0
+
