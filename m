@@ -1,81 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.225
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795927819;
-	b=Jk7jO6oycTRZmel9lGykdKgMqueysFm1qbTwu1MQWxOodO2PtbLpTDutL6GtkEaqRtaH
-	 doKl/REfC2auyyFNRhqH1oYq+KhUxA1yk2SRnHmi7OF4pa7QgkQvgaqPO5nTBa9dByL/q
-	 QB7hoTzPE2sPysjn3NPWI0yAm8rafocdGf0dC2x4KLnhmvgsfDnTL5qqm8avDw0sxhnSW
-	 SMFSFVjJ6TtPJCakqP3Bmp4TiREIhv9a+kkws4zs3NOuPXIucNl3UqnbnTPxHD7fd+tXS
-	 y0snCGwUM30Tgyz8ZrorE99vq+gE00ZcPoXm7C+6xbZJYInn6Oy0+TGdvAWJqTk574w==
+	t=1795927820;
+	b=rosqRR7bnUhRQcACGVBVGJmpRDSeoOaukR/0k3sNRUKj2eXc6wP7U8/X3qEOPMyAbQ3o
+	 TiI2AlbxZPUBKm4UvjitpuvdaMAu79bRqA20Yw6/GM1VPq2NARGck9cn9i63z0zzJkDVT
+	 N4Ays7w3+HMJ+TefruO2YD6BWwO/tQK6Y7+5IFashzdeZ915yAKqkj2D18L9OozHTw91k
+	 I25DMr8yzqfPpJJtrPd9ZcV8G+LTfa9KR1Myhql8y+zqxYku3n8sOwOKA+exWwLZXLHEA
+	 Qm4OzYGdGkQmqNGF6G32mSRV4OtZYkI/KpdVy2MYZHVmrVSrX0EvbDY5Zs9HObJvscw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795927819;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795927820;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 X-Relaying-Domain:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=UDbrScjabMRPKv8hTn+uAC7t9rQDN1CdXfFGcahAoNQ=;
-	b=1MTnTxicb8/BUBO9PddwgATevxHbR4+DFsL4rvDwLvkpq3jAFddpljCbT4jIu1Zy5Kmi
-	 DPOhVgjnaZDPko+H9qrZOdYnP88XhjNaTyvX9aiCKmRJWoiB9XqDTeNXaR5HZJaD94BbS
-	 PLaKyTgVmIm5XVbu2bmFmBv+jLlDfKdungEmMa4whkI5OdipMNQjccreUQksUmSjxHs47
-	 Pu7OUDIxU4ZhqQrB1nbO+FnxzppF+fCjCmagC6jF5wdRZ8aHas17HEerBmhuE6A8/7YpC
-	 OBNQBREaOkmhMDz/9i1ih28Ljw6i9mqVeFezU99/luT9fS9ohlpTbefpwM7QSLeNMcw==
+	bh=/I7QzYaCpA385xuTDbtpL/bnc6KWg6F4TZr4h0xzsHs=;
+	b=AOZ4x2bzUyvtZXd6xE7nw/qh6qTGNuAgBEJmql8gpocEG4Nj61aS6TpxNXJzuLuVK4gD
+	 myKTUPwWFcDGdXGx4Jwr+zS8M4zA1WzD9cPmLPLM6lYXTf2qeaXBooDXDrnMwsU+MMJBh
+	 l7IvHIVQTEBzheIrQmtdCpr3CwrWSTFeC4TNM4K0i9lXJwOcDelzKmyBywHhYA656151L
+	 JwCEM3wYqB5Cqa9Mc/0x3r4KAaUzk/F+K3ioKmEvYnYlATyqi+beYYPoyk+Dby9RuTQUv
+	 0VNgQKoufjXjtqz1r4YNe9ZC/EgPkXb0o06gr5rk0BKd+YZP76jN1iCwPuG/UuU2W5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=andrii.net;
 	spf=pass smtp.mailfrom=andrii.net;
-	dkim=pass header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=R5Hv38wo;
-	arc=none smtp.remote-ip=74.125.82.225
-Received: from mail-dy1-f225.google.com (mail-dy1-f225.google.com [74.125.82.225])
+	dkim=pass header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=YuEMPT5i;
+	arc=none smtp.remote-ip=74.125.82.226
+Received: from mail-dy1-f226.google.com (mail-dy1-f226.google.com [74.125.82.226])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E87F606A690
-	for <ipsec@lists.linux.dev>; Sun, 29 Nov 2026 04:50:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E87F606A690
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 157B7606A6AB
+	for <ipsec@lists.linux.dev>; Sun, 29 Nov 2026 04:50:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 157B7606A6AB
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andrii.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andrii.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=R5Hv38wo
-Received: by mail-dy1-f225.google.com with SMTP id 5a478bee46e88-38190551625so17766111eec.1
-        for <ipsec@lists.linux.dev>; Sat, 28 Nov 2026 20:50:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=YuEMPT5i
+Received: by mail-dy1-f226.google.com with SMTP id 5a478bee46e88-3863db981d4so13275242eec.0
+        for <ipsec@lists.linux.dev>; Sat, 28 Nov 2026 20:50:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=andrii.net; s=gmail-2025; t=1795927818; x=1796532618; darn=lists.linux.dev;
+        d=andrii.net; s=gmail-2025; t=1795927819; x=1796532619; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=UDbrScjabMRPKv8hTn+uAC7t9rQDN1CdXfFGcahAoNQ=;
-        b=R5Hv38woB5kWk4fQSIcLVl2ziCryHy/Fd8yvpXWsz/xacf9kXG4fYOtVsoYre375V2
-         uGANaSXsEKU5lCd0DKcZIyzJycdBP0ppztvSbnQu8SsleTSOebfn8gSNGVC1f17gHsvW
-         oySUUDEslHyRFv5l7k+RNadF9LFU0G6ypNxCezJjbuZG0S3IaxZmZe+gZk4810tCeVnB
-         XcewHpADKuiJm5Kx3cyGiN6ubET9y+FzUsGFZx09phl3D++WTJfYFf3ZzwIY3pP5BYE1
-         /AyssWFRcDp3crLqB7nAWwhHJsgQeX1jo/janWwX3KCwXgnGkk2SFCBcEiUwTWE2k0fh
-         YMOQ==
+        bh=/I7QzYaCpA385xuTDbtpL/bnc6KWg6F4TZr4h0xzsHs=;
+        b=YuEMPT5ihUT8XIoq020RgAasQhPTix+EpmMbVwYPU0r76RmEAtbcmJgkLTbVaPposk
+         z1u1GcbljtAAh7fhy4AI+G4noYMco4mmflGzbyRC0D1lc4nIX7lwKAO49Im/tapwcVPN
+         9jHV9OFLFUTpLRtW2e0hYY+qvioMCiM2f3Abt36S5OI5Dsk6IHBOrcMu/JeWUD0YeiJ7
+         homkS0cBsR5dDCU56R8NavZb2oQuGozLov0bzoZeKrWxAkrrXjo6/3DDQ/BKUgMmFH6A
+         +wvImqm0cm2075ixFy0ETxiylrCYKoSL8OtuorVWddZWrRz8V6rMfDV+f2JKpFh2RmyE
+         8O+w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795927818; x=1796532618;
+        d=1e100.net; s=20260707; t=1795927819; x=1796532619;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UDbrScjabMRPKv8hTn+uAC7t9rQDN1CdXfFGcahAoNQ=;
-        b=mYkoDjgzlwXGdBG/5qvjfaII4528+o3E8o33TEfkI44uuWsKWJHHmKXdal1zF0wzO7
-         NV650erV56g2+LP+puI4qfx1L/1BFshosSuoJftKIlUqnpM4g0XoIfdHAf+bEGfQKnUc
-         eojpEeqyPEvucKG+liYs8gECc58gzEzFN8fv3G1O8goGpgfsmErXoD6CUpEbz5KbPpsO
-         TRJjgkWNPX9FGUN3+4IYPQdC4/nit6nspEOgKN6h2ba0XF5d1ZVOYFbysCcwpDTjC2aV
-         jv1mwD51YXg6xbgPPYNtIfldbpfMlJ365nR7h2jXMZMTAxClPEq+fj9/xexlVp3Jgjkl
-         hSZA==
-X-Forwarded-Encrypted: i=1; AL+hErH35Q2Z8uiWMGEj2VKdYbV5AKZh3c+rNnpqPa/VZQOHWfXOVWrFwtytyqioSB+exjzwEkh+9Q==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+iv1sGG2ESUgkZqedevNCxS827uVwhWxFePXwFsspKJtADz1nA
-	CLGy34bHOqwq4D6cb9NBsAnO3jL10/vEm/GBFUdcryR76VVYhVNJ58uCCARVjkVbyEFmZdvV55Y
-	AZdQvvrgVRPbfryKZFsQoL9djKihV7Gj3rdEAszeYmqaeDBvLbzVT
-X-Gm-Gg: AZFdTZepSeso9oXXuq09eCNfo+y2tAlFJ4MwnmZtjjsC8J1r4q0BTePPKXMhIrbXN5k
-	6eHNhb2IwOGoKFOoXlsAgX8eF1PgXE9uUxJ7OQ/JOfgXn1Ep4BWl4wdhKv4gpbMQgp8U+AjGkLf
-	oG8yVNProoz3z+pbGGQIHGH2hUEwERRJsvPwKmwbvbfvV7BDzuDazh6AxfmUzQ6TTcONLUuSEFb
-	05GkQ5NE+QhlstCkX9VCdHrcRi4bxiZjZsE+dS1v3qTbbf8cCHB35VmhdCsmRfuguBtodcurkDk
-	qzATEGRM40mV7BgfiMxzRjndT7ru4hixxFcc93ZR/8goE+Bj9uD8VsW88wOzFr1OY2UwjAANrxP
-	6xyJZpOm8ScuVfpyNoSKxNsOr6Os=
-X-Received: by 2002:a05:7301:6e9a:b0:383:71a:2b14 with SMTP id 5a478bee46e88-3856f14bb69mr27544088eec.10.1795927818168;
-        Sat, 28 Nov 2026 20:50:18 -0800 (PST)
+        bh=/I7QzYaCpA385xuTDbtpL/bnc6KWg6F4TZr4h0xzsHs=;
+        b=dM3GaPxIY3FlmH1of81CXxpKV4+J1OW1CiG0tQvyNnY55M8sTQgPo3hI+/0QwbCyaj
+         qsHIekdMl0f1eNc7cqtX29ABmSfo9L36sGGqWh1XmKDyrbOK6RM3w/fEYpLx/K7OOq+K
+         9zWwG+iL42apoMmXPppz1tat9igZmsKZG2d6/nSp4+6fbFu8AUNG7qJ7aHuw1WNHyxnV
+         rjlgTJetzZJ7Bu/SwAucg0Tlaxt25z7k6YirLJT3sojhIOHofjDpSkwbOqYe+77XzR+F
+         hsW1/Gkojgo6qMJ5u3whFxbXjWdVXJKSlbAqBC7bFn/VYQsxm1E6G3W2R1ZkRSxu6KQ7
+         Y/NA==
+X-Forwarded-Encrypted: i=1; AL+hErFcqjuVMNSHG9onrTMktXPS0wbXuCS1h8ExkfYS3nfTZmYGkNxfaACofytFElEIKp9PvAp8+w==@lists.linux.dev
+X-Gm-Message-State: APuU4Z9Dvbt8KE+oRjX86n/Lttbej9a5xh3BqcobbQQNuTx6oTgzqhmJ
+	oG/HNhJxLHLiD5YzsOBiewxYm2+BLd5X4eApx73BI/9nhdc4LeVzh11bBvnIoOvSWWPXP46/I6X
+	7NOblQJC1H/tq04Vv0uvvpvtEVOk+Jz/zHYe46HJdbpLtvjBgp3tw
+X-Gm-Gg: AZFdTZdYGPBkXkxXDPxLWuRvxTpLbTAWRwUbu56FvMp5wvzYqw50yriTSYuEWR/lO8f
+	d3XvdtlPYzhlzi6bUGGM9UaBC5PhV3yjMyRRB9burIp88HnDiVyJVN+OcCPNw0tnzHXINfb1uZb
+	hySCz5pTEbJmdMj1LHmHID2ygDET3RByMEak7nFu8dRs9hNud2GrwEDZCsfs3M9CHJz6Z1t+L2O
+	izABG5/84LA0o1YGN1U+vrZI1SrySLdspx1od4MWsVy4o9DjxpL3QOhXdjzcy/7I/KntKn4UMlY
+	Joeo2H2jDexSUgXxGkhXTR1SAlGnt/4q8PMFl1G/okstioEGhqZ0iUqRwP8hqeRaMuR1x4JWak9
+	rM04RUZ5PMDktDvUlwIQdMBJQUMY=
+X-Received: by 2002:a05:7300:1c1b:b0:386:9d31:2d18 with SMTP id 5a478bee46e88-3869d313208mr22607965eec.0.1795927819364;
+        Sat, 28 Nov 2026 20:50:19 -0800 (PST)
 Received: from andrii.ai (mac.hestia.andrii.net. [2602:f337:ed:4865:7374:6961:204d:6163])
-        by smtp-relay.gmail.com with ESMTPS id 5a478bee46e88-38566dd1e87sm4856399eec.11.2026.11.28.20.50.17
+        by smtp-relay.gmail.com with ESMTPS id 5a478bee46e88-38566dd1e87sm4856399eec.11.2026.11.28.20.50.18
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 28 Nov 2026 20:50:18 -0800 (PST)
+        Sat, 28 Nov 2026 20:50:19 -0800 (PST)
 X-Relaying-Domain: andrii.net
 From: Andrii Tereshchenko <opensource@andrii.net>
 To: Steffen Klassert <steffen.klassert@secunet.com>,
@@ -91,9 +91,9 @@ Cc: Eric Dumazet <edumazet@kernel.org>,
 	ipsec@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH ipsec 2/3] xfrm: iptfs: count the IP-TFS header in the ESP padding
-Date: Sat, 28 Nov 2026 21:50:10 -0700
-Message-ID: <b29b7bec-1cad-412d-a8ae-403ee82259f9@mid.andrii.net>
+Subject: [PATCH ipsec 3/3] xfrm: iptfs: keep outer packets within pkt_size
+Date: Sat, 28 Nov 2026 21:50:11 -0700
+Message-ID: <d72476bc-56b1-4d0a-8e1b-e21107a51564@mid.andrii.net>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <8cfaaaca-0668-485f-bc87-f9fde6c4b25d@mid.andrii.net>
 References: <8cfaaaca-0668-485f-bc87-f9fde6c4b25d@mid.andrii.net>
@@ -108,17 +108,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-__iptfs_get_inner_mtu() aligns the room left for data to the cipher
-block size without the 4-byte IP-TFS header, which header_len counts but
-which ESP pads together with the data. With AES-CBC suites, ESP then
-pads full outer packets past the MTU by up to 12 bytes: 1512 bytes on a
-1500-byte IPv4 path with HMAC-SHA1-96. Their outer header has DF set,
-so they are dropped, and forwarded traffic that fills outer packets is
-lost; a TCP connection through such an SA moves no data. AEADs such as
-AES-GCM are not affected.
+XFRMA_IPTFS_PKT_SIZE is the size of the outer packet, but
+iptfs_user_init() turns it into a data budget by taking away only
+header_len, not ESP's padding, trailer and ICV. Full outer packets are
+therefore larger than pkt_size, 1020 bytes for 1000 with AES-GCM, and
+on a path that pkt_size was set to fit, for example one that filters
+ICMP, they are dropped without a trace. The budget is also kept when
+the SA is migrated to another family or encapsulation, which changes
+header_len: moving it to IPv6 adds another 20 bytes.
 
-Count the IP-TFS header (x->props.enc_hdr_len) in the aligned region,
-as ESP does.
+Drop payload_mtu, convert pkt_size with __iptfs_get_inner_mtu() each
+time it is used, and refuse a pkt_size that leaves no room for data.
 
 Made with an AI coding assistant, reviewed by the submitter.
 
@@ -128,43 +128,72 @@ Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
 ---
 Found by an AI code review agent.
 Validated in KVM guests on unmodified ipsec master, without kernel
-changes: of 200 datagrams of 1500 bytes that a gateway forwarded into
-an AES-CBC, HMAC-SHA1-96 SA over 1500-byte links, none arrived.
-Tested: with this patch all 200 arrive, and the largest outer packet
-is 1496 bytes.
+changes: with AES-GCM and a pkt_size of 1000, none of 200 forwarded
+datagrams crossed a router whose next link has an MTU of 1000 and
+which sends no ICMP errors, and a pkt_size of 50 was accepted.
+Tested: with this patch all 200 cross and a pkt_size of 50 is refused.
+The migration case was tested with a KUnit case of my own, not posted.
 Not tested: hardware ESP offload, the existing net selftests.
 
- net/xfrm/xfrm_iptfs.c | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ net/xfrm/xfrm_iptfs.c | 21 ++++++++++-----------
+ 1 file changed, 10 insertions(+), 11 deletions(-)
 
 diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
-index c204f41a57f59..bd4d445428d6c 100644
+index bd4d445428d6c..49b761d0a6be1 100644
 --- a/net/xfrm/xfrm_iptfs.c
 +++ b/net/xfrm/xfrm_iptfs.c
-@@ -2501,15 +2501,20 @@ static u32 __iptfs_get_inner_mtu(struct xfrm_state *x, int outer_mtu)
+@@ -133,7 +133,6 @@ struct skb_wseq {
+  * @init_delay_ns: nanoseconds to wait to send initial IPTFS packet.
+  * @iptfs_timer: output timer.
+  * @iptfs_settime: time the output timer was set.
+- * @payload_mtu: max payload size.
+  * @w_seq_set: true after first seq received.
+  * @w_wantseq: waiting for this seq number as next to process (in order).
+  * @w_saved: the saved buf array (reorder window).
+@@ -158,7 +157,6 @@ struct xfrm_iptfs_data {
+ 	u64 init_delay_ns;	    /* nanoseconds */
+ 	struct hrtimer iptfs_timer; /* output timer */
+ 	time64_t iptfs_settime;	    /* time timer was set */
+-	u32 payload_mtu;	    /* max payload size */
  
- 	aead = x->data;
- 	blksize = ALIGN(crypto_aead_blocksize(aead), 4);
--	overhead = x->props.header_len + crypto_aead_authsize(aead);
-+	/* ESP pads the IP-TFS header (enc_hdr_len), the data and its own
-+	 * 2-byte trailer together to blksize, so the IP-TFS header belongs
-+	 * to the aligned payload, not to the overhead.
+ 	/* Tunnel input reordering */
+ 	bool w_seq_set;		  /* true after first seq received */
+@@ -1804,11 +1802,13 @@ static int iptfs_get_cur_pmtu(struct xfrm_state *x, struct xfrm_iptfs_data *xtfs
+ 			      struct sk_buff *skb)
+ {
+ 	struct xfrm_dst *xdst = (struct xfrm_dst *)skb_dst(skb);
+-	u32 payload_mtu = xtfs->payload_mtu;
+ 	u32 pmtu = __iptfs_get_inner_mtu(x, xdst->child_mtu_cached);
+ 
+-	if (payload_mtu && payload_mtu < pmtu)
+-		pmtu = payload_mtu;
++	/* Converted here rather than once, as migration can change
++	 * header_len.
 +	 */
-+	overhead = x->props.header_len - x->props.enc_hdr_len +
-+		   crypto_aead_authsize(aead);
- 	if (outer_mtu <= overhead)
- 		return 0;
++	if (xtfs->cfg.pkt_size)
++		pmtu = min(pmtu, __iptfs_get_inner_mtu(x, xtfs->cfg.pkt_size));
  
- 	payload = (outer_mtu - overhead) & ~(blksize - 1);
--	if (payload <= 2)
-+	if (payload <= x->props.enc_hdr_len + 2)
- 		return 0;
- 
--	return payload - 2;
-+	return payload - x->props.enc_hdr_len - 2;
+ 	return pmtu;
  }
- 
- /**
+@@ -2574,13 +2574,12 @@ static int iptfs_user_init(struct net *net, struct xfrm_state *x,
+ 	}
+ 	if (attrs[XFRMA_IPTFS_PKT_SIZE]) {
+ 		xc->pkt_size = nla_get_u32(attrs[XFRMA_IPTFS_PKT_SIZE]);
+-		if (!xc->pkt_size) {
+-			xtfs->payload_mtu = 0;
+-		} else if (xc->pkt_size > x->props.header_len) {
+-			xtfs->payload_mtu = xc->pkt_size - x->props.header_len;
+-		} else {
++		/* pkt_size is the whole outer packet, ESP padding, trailer
++		 * and ICV included; iptfs_get_cur_pmtu() converts it.
++		 */
++		if (xc->pkt_size && !__iptfs_get_inner_mtu(x, xc->pkt_size)) {
+ 			NL_SET_ERR_MSG(extack,
+-				       "Packet size must be 0 or greater than IPTFS/ESP header length");
++				       "Packet size must be 0 or greater than IPTFS/ESP overhead");
+ 			return -EINVAL;
+ 		}
+ 	}
 -- 
 2.53.0
 
