@@ -1,97 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.5
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796003757;
-	b=aHp0g0PKbwgoe2/EXUkdp1OoltlSUvoawmZyrjViFwwkUHfwnbx/XUNZmqtzwXh9TOxn
-	 O2genxFcb+cA5SegGDIjsmimMF2z88e+Fu8UduQv35y4/bDBdda1pnOS+59MYXJcQtSJB
-	 H5HTXRBnk7O6Dy7PcCgcLXFKMxfCLLK5aDKLCt80KKJjBcZhdRZf+Rk59CO68buWNOZQE
-	 stsAZy+lNFbZ/krBqF3Y3uZVH01bszlc7xIpaLn+2aaWwYnCBmjFs4y+DGz0bVSwi5Gho
-	 urPYEzP4vTzFpMj6hLgJiPPRSa58IWryLgruJZFHn6cy7Pt1HYovpgWu5BVPCSVgMuQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796003757;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=1K6KHKSEWIrSjQfKEWWwLoAgSBppd0PhasGS+Ku7ejY=;
-	b=jYLUGFRZje7VaeJp05iWEjiukC5pQvqK5oPOVc1XnmVqpK795cahUnjC03hXXTeFiAMv
-	 Yf3YRHCBQGXmWtPhNzJF0LdFx056rUwvabwyCNKaKjwTIM9A1HKumSFO2osYmoxg6d7xn
-	 bkws2auEIY4jcDWgdvbB4cFDBrzGsN9P5O1JKX3cyanwRNYLCi2ZHZIp2HeWgnWSg8M6l
-	 OsBF6TXu2JY/96ysc3dHDzBsZU9+H6t0yrbrt9U9D5zNABHuUaNeyIc+gGVziS3RJhJcc
-	 YMpFHNIqofvAB5+9Jz+uPZr6r/BmYKQnpvNHCGgyfItv6TI3zsOm4lu1+aAvpl/SAjA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=t38fzisz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.5
-Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011005.outbound.protection.outlook.com [40.107.208.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.225
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796004336;
+	b=rUUditThAqiLRyD7gciUYBA5hgWkzdH7t4SFIFpveVvLwpCZBQFyTu8381KyKkf+hrxL
+	 mufd7hoZL0znOWpruV+WQYbLopbyV8WnF5m+kmdoPT1mX/55m0WpJQDaMSE/yJKAXbltJ
+	 X4qFRqVwKT90rbHAZnUUwEh0hqq5/EWZNIiB31HIVx3w/GOpbOLkz54mu4AWHUXaSczHr
+	 TTqKruAFALgfpS1ZcZx6i/xPzlOSkHvA6INXSZqEjRHO052bEacip+cHJIT20igNhiTn7
+	 S7ABvMYziqjvR7c4jxbhutsZeJ3yRmPx4TR7ofGI+Z03BLX8SissWDHYOSs3FWhPrVg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796004336;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 X-Relaying-Domain:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=EZUHNOKVxxvyPbVALTYSeXafb3a3H80gYTGVGdoKnEE=;
+	b=3aBPui5KDV+7pXA2Nbpm0DC8dRTFLHTx1b+oFwGGOttzRIREVZVhnQ/aD77LSjlKzkoq
+	 1dnPCydUSYGJE0nnVqxfFH3UrM5yOEdiE2ihKM2YTHGMXdcFFrlAe7EXuYvj1tD8aILRU
+	 aApy54yopd0ukJM5RTJ6jETurPcQFUMp16ujHhKjyMeklj3ypB4qYuzCUHIp0wxOV7Dq3
+	 IyQOuuUhsnZF4WeSgfrr2OoVuXrKN9ogwFI47yZS7Tul1asZpxTmiVhGQLPLFock+Iq5r
+	 klPXy+blhcXZ9JkhM+Vl70dEqkPqV0mWG1+sc4mSJ01k1vnVRdud136ixYOC1kOxy5w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=andrii.net;
+	spf=pass smtp.mailfrom=andrii.net;
+	dkim=pass header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=OmiSLsEs;
+	arc=none smtp.remote-ip=209.85.215.225
+Received: from mail-pg1-f225.google.com (mail-pg1-f225.google.com [209.85.215.225])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F351606A685
-	for <ipsec@lists.linux.dev>; Mon, 30 Nov 2026 01:55:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F351606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7CCD606A31C
+	for <ipsec@lists.linux.dev>; Mon, 30 Nov 2026 02:05:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7CCD606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andrii.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andrii.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=t38fzisz
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=peQyRFQ91ojwlTfVgwMvhwoIKvmbG5CTrl03/nTnZp/YrK69A69jQOqoWV520BdbT58tlasscP0tVvcqzTY8jehWrufxpQTanGdcYZzfDMhdN9Zgu3zBesMVewGsrMGCSE5Ka2PdwKJYO4LY6c0OHu8OmkY4TeN8WHuBrcYVWrKNpYZh4gBRqiqiu8pkprRp4afjUEBU8TjlwzneRred4uEt1SjP9XQ82BeZMFVGi7ZD4Ar3G/ldJ5zmHIQHuLnMbvOauyr5vblt/gv3GIapzNt6hma/YLRlJg1lcyTqchCOIGF6+LpwWbZ7aMm1urQc3k0FAl6WTcAAPyRQr88vdA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=1K6KHKSEWIrSjQfKEWWwLoAgSBppd0PhasGS+Ku7ejY=;
- b=JuDpB1kSGImSAo42MKgBfVBUTkS43hWmZJcnOqxkrXDQK0tcDCcD2Lt2+QY8pSco96uXYcMkoMWBa+5FVwuQdT5pnpWlEL0eI6QNEhWD20275xpiBv1ZYPcSx3aRxEI1FszL7dA0alfWrGu8yf3cLWdK3KLc+zzacw9vLFEbTCOvSj3QswfoWMuq/dgy36IIbTGyozJlDyWqAnoyWUysOXXy6q89LraQY8hwrdlDAP1Kr8vZVkT1D/BVzJdIQ+Efnl947fOGQPLgixs3DIkTvK9S/0OegozoksTZMnPbAKICMYx7MtNXDFAlL8Jvi2KKxEhDGnhBKr2CMO1oxDFEGg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=1K6KHKSEWIrSjQfKEWWwLoAgSBppd0PhasGS+Ku7ejY=;
- b=t38fziszrsPrifnmJGfDB3Ph71IlmG9Xk+N+vz6VIP/eR3JWJOcCFpxqHCvXOiY49zdRIUo9sIdrCUa2jvGUGbalknzPQeOMxcbKABdp/Pe3Qe1je4/pNL/+Xfty79aQ9634zZPby208v1QAS3/hijBCHuAuhTC/3XMKxSY1Ze/s9pyjuRnpGWXoFuz+TLLXTHiZCkQcfHdDVZXh+xcG6xzizdnxUD4azDeUIxMGTWpotzR5kZ0wB5Vss39J2q+Z9IxXHWQf8ADrfsi1EMu9vd0Dbpqnux3iGTy1RRU7G5kTPUBwGkscn0AXGXmsyTJqQ1lEyIKjlwipmV5qxDMXsQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SAVPR12MB999143.namprd12.prod.outlook.com
- (2603:10b6:806:4e5::21) by DS6PR12MB626099.namprd12.prod.outlook.com
- (2603:10b6:8:4c8::13) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 01:55:52 +0000
-Received: from SAVPR12MB999143.namprd12.prod.outlook.com
- ([fe80::219e:6553:2ec0:3761]) by SAVPR12MB999143.namprd12.prod.outlook.com
- ([fe80::219e:6553:2ec0:3761%4]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 01:55:52 +0000
-Message-ID: <4181b9e2-29d6-4bf1-8665-f96d243bd2ec@nvidia.com>
-Date: Mon, 30 Nov 2026 09:55:43 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH ipsec 3/4] xfrm: Wait for an RCU grace period before
- freeing device state
+	dkim=pass (2048-bit key, unprotected) header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=OmiSLsEs
+Received: by mail-pg1-f225.google.com with SMTP id 41be03b00d2f7-cdb9f760337so5228811a12.0
+        for <ipsec@lists.linux.dev>; Sun, 29 Nov 2026 18:05:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=andrii.net; s=gmail-2025; t=1796004335; x=1796609135; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EZUHNOKVxxvyPbVALTYSeXafb3a3H80gYTGVGdoKnEE=;
+        b=OmiSLsEsk1EerufDECcfK+nss4So8mqeTpBlyLYcv8sdC5NxHl7I5En7E/97eH5tdw
+         yErNxOIAPlJp7MQB2fTnB1pKrnXhemp/bMipZWFm9ksTCLOqG7PpnnxY6jAQADRZlacG
+         003V8QGnJgAn7W3fg/5VwuNiNw+wRVcxEHi+xDCd97UpTcmaeX3ze76JvNOqgAZqV3l0
+         z0HqLrbvECwlmmiCxrcK00vs1bItf9i0HHrWlADLJpbwl1CZGYPTBuoBuVAd7S2r1dwb
+         j6GWE6xU/aeZ0f4HVfn7e5VnlKE0pcKhOnaslGr5xXbAO3j82j35GO/ykW/q2PKBT/aR
+         EuWA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796004335; x=1796609135;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=EZUHNOKVxxvyPbVALTYSeXafb3a3H80gYTGVGdoKnEE=;
+        b=Pgwm4X4wQZrgMC5kqVPPxkd754DCvuRTgUs2Uj1GOGRtElQeRAa3EvcT5vYjc/23P4
+         cwYNt7QvUllOCOltsl/tia57hzodIijrJvdtuvgwGY1RxZk4nYyib2v7GK227dx/MSFE
+         lqZ4bDFCsXM052bwYFlAQ28O57qpJlX7f0ro5FdnRBBc9K3ay+M4lRStImVZkg0SpuUr
+         0xLoVud3A+uexz5DKp7CO9NXB9AnwBw1RLsU4/dDZuoKjlbwPC3gdhVoiJxcWJz91+nR
+         GkE/DYmZ5gW4PtwDidGaEgQpfIu0fOH48/yOkM+VWqJH6gkWzLecN/vcqMMsU4nv3zrw
+         i6kQ==
+X-Forwarded-Encrypted: i=1; AL+hErE8ZYvsl7YjxPMrgFShe79rjd9A22QFIu5tjgnSBf4UM5EJYMPy9jC+Kdr7ENgly6z9x5TgDw==@lists.linux.dev
+X-Gm-Message-State: APuU4Z9EhqcuICLehuncOhafnj6r81aJ+AfZd8if7HbRKQ2XRlyc1pSH
+	EX0AxI1X50fgsPljKQ0Me0lqXlgAzHCVBvUqP1wyuamgSgH5YkbY8Euz44KQIO29887tRPMxFtx
+	DFSsChDE2dfRSYjPps7jQDctKBnczm5aEj/+43nzHDjAFuOG4al7u
+X-Gm-Gg: AZFdTZd6aqee0BTcZMv7ueJBtX+KZO3+Pq60SkvfMvEEbsjt88NjF5I3k9AjgoqWDqZ
+	dB87EatH4kS1BiQEtntrwWKUg/N6V87WDhD5HOLUHCI1nhpbfq2dc5vCLmgtq1iTqUTh1HerT/h
+	KpEqNaXwRANXBhCJEoVgSKVUhFfEZtNsh5epY1hpsABt772/vFWdFz0hWLozLsnct6OZV9jzWQR
+	bYvFxynS/x4mlyp/aRbX/Tj+nXG3VSeF3jLKzoZCVrzEnqjrBe7cgyHMDHDhY4t/nPbyQKJUjjh
+	TrXw54RsXPQyv0/atQ+dFf96FzZR4KiK57iM77HHOJ6I/hR7CeV4c5zDggJ2A1I6KEmCk/DUc8B
+	jEmqzGikbBBxBovB3QGktzXLPUTI=
+X-Received: by 2002:a17:90b:554e:b0:3ac:860e:1af9 with SMTP id 98e67ed59e1d1-3b41c981a67mr21876538a91.41.1796004335125;
+        Sun, 29 Nov 2026 18:05:35 -0800 (PST)
+Received: from andrii.ai (mac.hestia.andrii.net. [2602:f337:ed:4865:7374:6961:204d:6163])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b41ac84fd5sm21885316a91.2.2026.11.29.18.05.34
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 29 Nov 2026 18:05:35 -0800 (PST)
+X-Relaying-Domain: andrii.net
+From: Andrii Tereshchenko <opensource@andrii.net>
 To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org, ipsec@lists.linux.dev,
- steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, horms@kernel.org, fw@strlen.de,
- linux-kernel@vger.kernel.org, cjubran@nvidia.com
-References: <20261125013412.1123866-4-jianbol@nvidia.com>
- <179591848241.3135.5652486461526198891@kernel.org>
-Content-Language: en-US
-From: Jianbo Liu <jianbol@nvidia.com>
-In-Reply-To: <179591848241.3135.5652486461526198891@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: SGAP274CA0023.SGPP274.PROD.OUTLOOK.COM (2603:1096:4:b6::35)
- To SAVPR12MB999143.namprd12.prod.outlook.com (2603:10b6:806:4e5::21)
+Cc: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	syzkaller@googlegroups.com
+Subject: Re: [PATCH ipsec] xfrm: policy: avoid an undefined shift when testing the auth algorithm
+Date: Sun, 29 Nov 2026 19:05:35 -0700
+Message-ID: <715d488f-594d-4eac-950a-1aeabdecec1e@mid.andrii.net>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <179593186284.3146.17226586054560246501@kernel.org>
+References: <928a3d63-eb17-4192-8952-a9a74a89c5f9@mid.andrii.net> <179593186284.3146.17226586054560246501@kernel.org>
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -101,240 +106,50 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SAVPR12MB999143:EE_|DS6PR12MB626099:EE_
-X-MS-Office365-Filtering-Correlation-Id: 9330849b-0748-4d5e-58f9-08df4e85105a
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|10067099003|56012099006|261028144727099003|261026140227099003|261026121527099003|261021123027099003|261021121427099003|261022105027099003|261022075727099003|261102123227099003|261009223027099003|18002099003|22082099003|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	btc8dWbCFji1Zt5YDgWg5NoEqhJTW/390lWCDT41QR6Uj8FzFUkpmERQfKdocLF6LMXzZMgZEiFDxvK2SaThx9QW2vBoMreYycJj0pP8kEsFAYs5z7TFaH83H9gYNMWmGaiv5o6oQn2IBgkxQo+k0lXY75wTbQbPXyBdyMemkd5t81dNV4/P1dqUr6c/B77afiAQjh4hoYqsNZZ5vT/iFjsYMZuPHxNzCjycGcxWvYljDCegxQp55UveqIHzOXfTsxa6zInhVET04wFMPKVk98crqsGvW5eHWCzQIxGCOTpKmWMe82jTse+VrzHlGO8qWkFO8f4bZhE3IYeaizLtGtR0GFNO5IF4Rw0xlT3uK+mADsihMnzBhWclVxiPaxLQj8FP1tw3d3jWrbf0zhPlWDiW7TYpYpSeT1XmoSN12ry2FMeaVdUzyra09zRyT0tLRi3ZkaJeJ3Ks6M8m+nzmLU8Y4XD7dLFbMA8y6lNPxCcramdeJbOgBtJGmMNWhQAOO8AhYWJpyCZbhMUEgt5X07Y1HDKrh/1uUhfywinByM5uBd+DuJoHXq0ugJ3vCZGfx62ayFgKo70VVzJ5/XrHuS4AXhGVlEDDwjQnOoRTyZwrUEFkILOjAwyNFbuREv+5N/KReuZx+5GsEHFOv6s39V5mxHnBt+ijE+xS9H8LeDA=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SAVPR12MB999143.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261026121527099003)(261021123027099003)(261021121427099003)(261022105027099003)(261022075727099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?SElKQkN2OGNQc3QrZDFEeFlJeGhiUDBiVXp6ckx2M0xIaDY0bSs3YVFBVTl0?=
- =?utf-8?B?QzZkTHJpVVExTlRDZXltZDRid1Rha1ZJNWluNkJKeU0rNDRhUHRtMjZtV1Fu?=
- =?utf-8?B?UCs4NXQ4R1ZKNVpITnR4cUZxU0tCamt3dXZVYWRPVFUrZ2FlMnA3ZkR4d2lD?=
- =?utf-8?B?MWV2aFdQL1ZaZmlYcm5wY1daTzRlZmxEVHd3Y2wxdkpBa29XV09NZXJYcTA0?=
- =?utf-8?B?TkZldXJyajBTRFpmS3QveUJ4b1pmL1FxOU5UTnIvM1F5ZnhCYzdvVFdjQ0Ft?=
- =?utf-8?B?Yk9VbmtoT0VFdXpRRmp4dUw5cjgxY29Id0xtRWRvaGRHUjF6YTkwRFltck41?=
- =?utf-8?B?WnY4MCtlVFdUbGRlR2lqZGcvYTlkWXI2NG1xcUl3eTJ3Mmw5WWZTc3VUaE9L?=
- =?utf-8?B?dnRuTzA2ZVJHOEIySm00bldWc0F3c0pxeUJiMGVIdkRBeVJLemJrdU9oL3kr?=
- =?utf-8?B?dFdYY2EwZldvdnFGRVErS2M0Zm1UV0h5NlRMZjZoZGp3TmJnU0tNQTBRTW0r?=
- =?utf-8?B?ZVNvcDdvRVQyaEl1T0ZJTFRacXZ6OThvVW5nODJkL0R1YldOY3dQUnJraDhZ?=
- =?utf-8?B?Rkp4NzZOaEhiS3k5SnZXQmY4cDBITVNUNlhhUzVaZFNnSlhwdHVrb3RBei9U?=
- =?utf-8?B?THlRSFUxSTJ5MlRmRlllK2hrRktoWDlIcHgveVhIUzhMQUlkS3BwMmVtL3pn?=
- =?utf-8?B?OVJrRitINzFBRGZHaWRBUUI4QkxCeXViblpGNHdQOEJIU1ZGT09qTy9XWjZz?=
- =?utf-8?B?SFljVk1OR0VQcXlkN0Z5MjNoaWFsQ1NXNTh5U3pscytId29NSEpoWmhzeVJx?=
- =?utf-8?B?NnB0cnRMRTVBNVFOUUxHbXJZWTdUc1hvY2V4YlBKNk16dnhxWCtyMUJyM1V2?=
- =?utf-8?B?b0oxV0g5d1hYMjVjWlMrZXNkTDlaUmFWZWwyUWNIMmhJMjRCS012ZWxjT2Jo?=
- =?utf-8?B?ZE40aURsRmZ4cEUxOXRBemlNUWRFMWJpdTgrM21kdEF0UmUzbFUxMUhsVm8y?=
- =?utf-8?B?VjdVQnNBeVFINmptc3Y0aDRXTVhjbGlLeGNMVmhBUEVnaFNaRjF0d0V3a09C?=
- =?utf-8?B?cUhCWUxLbUVqdmMwS3dSM2s4VVd4VGFxWXZPZ1JLR1UvUndVNy92eFFzaVY0?=
- =?utf-8?B?eGlNSCtMOEZHbm5BOVV0RndvNlF0K1pKZzk4VjloUW1ub0o1ZFQwOU5mWE41?=
- =?utf-8?B?TUVhSFloQnZTREFza0NTSkVxYWYzSUxxWC82aGFySlY0OG9VN3FTa1l2TGph?=
- =?utf-8?B?NGY1M25JaE5hNXJhRWpMcENpMWxjOGlZc2RMenRWOUZpV05HQ09COU81QVVC?=
- =?utf-8?B?R3o0NjFmRW5hQjJCcjNKa2lxYzErNFFheXM3cUVyaENpVzRTNndsKzRsV1pJ?=
- =?utf-8?B?QzBOL0FGZldFS3plT3dZaEdoVENqT0U2SEduZjgrVjU5a21mcUZmUlZLZlNu?=
- =?utf-8?B?MGt6Mzg1ZU1yL1hjeEM5OHlZTGhaMk10M3VuWWlVaGJwcmJrc21wcEVmZHZ0?=
- =?utf-8?B?UlRTN0EraGc3UUVaVXUzTmx4d0tiR0pUaExzR0FHTFBnb0JXRHFibDlDUEM2?=
- =?utf-8?B?ckRLZGNqWnNXaGVmTU1DMnJYVzNHZ0pFWWliNDdUNlkvQ28zZ1B5czcwNEZW?=
- =?utf-8?B?STlzOElpY3p4ckg5Nzh6b0Fkb0dsdG44RHJLOXJva0psZVVSeFRtZGxkZDI0?=
- =?utf-8?B?R0U1UWJTZ1N2OHBjL3hSM3hUS0cySWU1S2tQTk9sVU5iL21UYWhvSVhqRWpp?=
- =?utf-8?B?b1VIckFjZ3ZjeDdjSExWTjVRSUU2UGg3TmdUYy9VeUcyVkVQcFp1cnNHc0Rt?=
- =?utf-8?B?K0dmMFlwbHVhcVBjNTBNN0YvYmZWaVJaNE1KeW1kUkk5Y3JsL0haaGt3NmFB?=
- =?utf-8?B?SUNsQnhEUk5IK1IyakRMTGNUT0NoVWpSUkFzeXZIMUV6UVViUllhZXBScG5v?=
- =?utf-8?B?R1FTNm0zdXJWUEJ2QmdFajFYY0htOHowakJ6NzFoTGdLNFFkRUdRbHlnT2k1?=
- =?utf-8?B?QmovaUFiYXVjakhaLzRiekpQRGEycG01WUdva1JJNW44bW1WK0I5TzF4cHpM?=
- =?utf-8?B?dkRsZkRFMXFNNGt3djlydm5EbXlVelNlOEpBZlJZVmRaVGhadE9PSEJ4K2t1?=
- =?utf-8?B?djljdzJvWFhDbVZ6TU8rQ1dDeG81RGpKZjdTakdVOFFBcE9kZ1E3S1A5Q2JN?=
- =?utf-8?B?cllPVENGNDNtUzRUUkNqSGxZZCs1N1ZqelA4Y3o2SEU4UGVzcGxZZ2xxVzhO?=
- =?utf-8?B?UG80NG9wQlg3elRPNnlkUTk5NlFKVDJ0RlhVUVNLVWcwd0swb3dMTDJyS04v?=
- =?utf-8?Q?ronpfP3K1kd5LDR9SJ?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9330849b-0748-4d5e-58f9-08df4e85105a
-X-MS-Exchange-CrossTenant-AuthSource: SAVPR12MB999143.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 01:55:52.4925
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: qsEqb/vNwRIoHaCCrc7sEyR6CgWHdVU5rA4TvTLqclTknqKmTewAmTCFdCi3EPw1xcbbKQcuRZhltv4wp69q7A==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS6PR12MB626099
+Content-Transfer-Encoding: 7bit
 
+Sashiko (netdev AI review) wrote:
+> On x86 and arm64, does this change which inbound digest_null SAs pass the
+> template check?
+[...]
+> Could tmpl->aalgos == ~0U also be treated as allowing any aalgo? That would
+> still avoid the out-of-range shift and would keep the "all auth algorithms"
+> meaning.
 
+Yes, it does, in one case, and "no functional change" below the --- was
+wrong. The test runs only when the template does not allow all
+algorithms (allalgs is 0). For a digest_null SA (SADB_X_AALG_NULL,
+251), the old code tests bit 27 of aalgos on x86, where the compiled
+check is a bt on a 32-bit register (bit number modulo 32, and
+251 = 7 * 32 + 27), and on arm64, where the shift count is also taken
+modulo 32. On 32-bit ARM, PowerPC and s390 the shift gives 0. So on x86
+and arm64 a template installed with XFRM_MSG_NEWPOLICY, or as a socket
+policy, with bit 27 of aalgos set (in practice aalgos = ~0) and a
+restricted ealgos or calgos accepted inbound digest_null SAs, and with
+this patch it refuses them. Templates from iproute2 and PF_KEY have all
+three masks at ~0 (allalgs) and do not reach the shift, before or
+after.
 
-On 11/29/2026 10:14 AM, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 (1) · Medium: 1 · Low: 1
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] The patch removes the synchronous xfrm_dev_state_free() after
->    xfrm_state_delete() in xfrm_dev_state_flush() (net/xfrm/xfrm_state.c,…
-> - [Low] The new synchronize_rcu() in xfrm_dev_state_flush()
->    (net/xfrm/xfrm_state.c:1041) runs with RTNL held.
-> 
-> Pre-existing issues:
-> - [High] This problem wasn't introduced by this patch, but the patch
->    leaves a second caller of the same use-after-free.
-> 
-> --
-> 
-> xfrm: Wait for an RCU grace period before freeing device state
-> 
-> This patch removes the xfrm_dev_state_free() call that ran right after
-> xfrm_state_delete() in xfrm_dev_state_flush(). Device state freeing now
-> depends on the dev GC list collection pass or on the state GC. It also
-> adds a synchronize_rcu() between collecting the states and calling
-> xfrm_dev_state_free(), so that a grace period separates
-> xdo_dev_state_delete() and xdo_dev_state_free().
-> 
->> diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
->> index 8465ae0647427..9883fb3545f8f 100644
->> --- a/net/xfrm/xfrm_state.c
->> +++ b/net/xfrm/xfrm_state.c
->> @@ -1000,7 +1000,6 @@ int xfrm_dev_state_flush(struct net *net, struct net_device *dev, bool task_vali
->>  				spin_unlock_bh(&net->xfrm.xfrm_state_lock);
->>  
->>  				err = xfrm_state_delete(x);
->> -				xfrm_dev_state_free(x);
->>  
->>  				xfrm_audit_state_delete(x, err ? 0 : 1,
->>  							task_valid);
-> 
-> [Severity: Medium]
-> With the synchronous free gone, can a state deleted by the flush end up
-> neither on flush_list nor visible to xfrm_flush_gc()?
-> 
-> The commit message covers two cases. Either the collection pass finds the
-> state with a reference left, or the flush dropped the last reference.
-> What happens when some other holder (an skb secpath, a dst bundle, a
-> netlink handler) drops the last reference after the flush loop's
-> xfrm_state_put() but before the collection pass?
-> 
-> xfrm_state_put()->__xfrm_state_destroy() does:
-> 
->      spin_lock_bh(&xfrm_state_gc_lock);
->      hlist_add_head(&x->gclist, &xfrm_state_gc_list);
->      spin_unlock_bh(&xfrm_state_gc_lock);
->      schedule_work(&xfrm_state_gc_work);
-> 
-> spin_unlock_bh() can run pending softirqs or act as a preemption point
-> before schedule_work() is reached. If the collection pass in
-> xfrm_dev_state_flush() runs during that gap, it sees a zero refcount and
-> skips the state:
-> 
->      if (!refcount_inc_not_zero(&x->refcnt))
->          continue;
-> 
-> flush_list may then be empty, so synchronize_rcu() is skipped.
-> xfrm_flush_gc()->flush_work() also returns at once, because the work is
-> not queued yet.
-> 
-> Would xfrm_dev_state_flush() then return for NETDEV_DOWN or
-> NETDEV_UNREGISTER with xso->dev still set, the netdev reference still
-> held and xdo_dev_state_free() not yet called?
+I would rather not give ~0 a meaning of its own, though:
 
-It is the same window discussed in previous patch. But the state GC 
-frees the device state right after, following its own grace period, and 
-unregister waits for the netdevice reference.
+- aalgos is a mask of algorithm IDs, bit n for ID n, and nothing in the
+  UAPI or the code says ~0 means more than IDs 0 to 31. The one "any
+  algorithm" the code defines is allalgs, set in copy_templates() when
+  all three masks are ~0.
+- digest_null was admitted by an out-of-range shift, so by bit 27,
+  which names no algorithm, and only on some architectures. A template
+  with any other mask that has bit 27 set admitted it too.
+- af_key.c has treated an ID outside the mask as not set since
+  f398035f2dec ("[IPSEC]: Avoid undefined shift operation when testing
+  algorithm ID") in 2007, and 32-bit ARM, PowerPC and s390 have always
+  refused it here. The patch makes x86 and arm64 do the same.
+- digest_null gives no integrity protection. When a template restricts
+  the algorithms, refusing an SA that no bit of the mask names is the
+  safer reading; a policy that wants any algorithm, digest_null
+  included, sets all three masks to ~0.
 
-> 
-> The state GC would free it later, but only after the device is down. On
-> unregister, netdev_wait_allref would wait for it. On mlx5, operations
-> such as mlx5_eswitch_block_ipsec could fail for a while because the SA
-> is still there.
-> 
-> Before this patch, the flush loop freed the states it deleted while it
-> still held a reference. The earlier "xfrm: Serialize device state
-> teardown" patch in this series added the zero-refcount skip, and this
-> patch now applies it to the states the flush deletes.
-> 
-> [ ... ]
-> 
->> @@ -1038,6 +1037,9 @@ int xfrm_dev_state_flush(struct net *net, struct net_device *dev, bool task_vali
->>  	spin_unlock_bh(&xfrm_state_dev_gc_lock);
->>  	mutex_unlock(&xfrm_state_gc_mutex);
->>  
->> +	if (!hlist_empty(&flush_list))
->> +		synchronize_rcu();
->> +
-> 
-> [Severity: High]
-> This is a pre-existing issue, not one introduced by this patch. The
-> commit message says the required ordering is
-> xdo_dev_state_delete() -> synchronize_rcu() -> xdo_dev_state_free(), but
-> the grace period is only added here.
-> 
-> Does bond_ipsec_del_sa_all() in drivers/net/bonding/bond_main.c have the
-> same use-after-free?
+Steffen, if you want the behaviour change in the git history, I'll send
+a v2 with the same code and the note moved above the --- in place of
+"no functional change".
 
-Yes, it calls xdo_dev_state_delete() and xdo_dev_state_free() of the
-old slave back to back. But the issues related to bonding (here and next 
-patch) need the fixes of its own. This series does not touch it.
-
-> 
-> It runs when the active slave changes, via bond_change_active_slave().
-> For each offloaded SA it calls delete and then free back to back on the
-> old slave:
-> 
-> drivers/net/bonding/bond_main.c:bond_ipsec_del_sa_all() {
->      ...
-> 		if (ipsec->xs->km.state != XFRM_STATE_DEAD)
-> 			real_dev->xfrmdev_ops->xdo_dev_state_delete(real_dev,
-> 								    ipsec->xs);
-> 		spin_unlock_bh(&ipsec->xs->lock);
-> 
-> 		if (real_dev->xfrmdev_ops->xdo_dev_state_free)
-> 			real_dev->xfrmdev_ops->xdo_dev_state_free(real_dev,
-> 								  ipsec->xs);
->      ...
-> }
-> 
-> With an mlx5 slave, mlx5e_xfrm_del_state() removes sa_entry with
-> xa_erase_bh(&ipsec->sadb, ...). mlx5e_xfrm_free_state() then calls
-> kfree(sa_entry). At the same time, the RX path on the old slave can be
-> in:
-> 
-> mlx5e_ipsec_offload_handle_rx_skb()
->      rcu_read_lock();
->      sa_entry = xa_load(&ipsec->sadb, sa_handle);
->      ...
->      xfrm_state_hold(sa_entry->x);
->      rcu_read_unlock();
-> 
-> If xa_load() ran before the erase, can xfrm_state_hold(sa_entry->x) read
-> freed memory after the kfree()?
-> 
-> The hardware RX rule is only removed later, inside free_state, by
-> mlx5e_accel_ipsec_fs_del_rule(). Tagged packets can keep arriving during
-> this window. The commit message doesn't mention this path. Should it
-> also get a grace period between delete and free?
-> 
-> [Severity: Low]
-> xfrm_dev_state_flush() is only called from xfrm_dev_down() and
-> xfrm_dev_unregister() in net/xfrm/xfrm_device.c. Both are netdev
-> notifier handlers that run under RTNL. Would synchronize_net() be a
-> better fit here?
-> 
-> synchronize_net() switches to synchronize_rcu_expedited() when
-> rtnl_is_locked(). With synchronize_rcu(), each device with offloaded SAs
-> adds a full normal grace period to RTNL hold time. During batched
-> unregister or netns dismantle, these grace periods run back to back.
-> 
-> In the same call, xfrm_flush_gc() may also wait for
-> xfrm_state_gc_task(), which runs its own synchronize_rcu().
-> 
-> [ ... ]
-> 
-
+Andrii Tereshchenko
