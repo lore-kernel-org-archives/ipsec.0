@@ -1,80 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796106902;
-	b=KDos4l7IBLrMyvuthlg7aj7Sub0/FuzUA5O5TwJHne+dFEfTEkhwkIv/G9FdPpACOLaO
-	 s3YL1y7qSXuY8Q2HIwGivgE2Ga4Tf2iAf7lQTAUJNlLF+QfbcTy+Mi3DtBkNO14KSvEvn
-	 CTxGL3JBH9ry0rjiM1V71sweeCM9/pcvjtlCNQIoGuzAwMVkbhwuao9fl5RVRzpZwStG4
-	 15r2EApiqp657shkZ2FngwzbSUw0M0GX3edNNnCtgR+m85iPlQhTjG8PJETPuCEv/fXZa
-	 1RmSv4jRUXO1fHecFXXPSES1Lj8SJKo0P4JA1lfT24NQZSaHVdv42GlVP6JY/PuUdQg==
+	t=1796108233;
+	b=kKacx8g7tHtlkZjAbHw6gz5Js2rSdTl2JyqRfwUthdZY1RR9wYsHRq2qBgifYvz/MS34
+	 6L5zRtNRgqDwtiVvWWImQk+K7N6OnDJBdwJjc5UXLcP08ePI+brRyCrMAp6Pf7j/3ciPN
+	 NMmqYQRDZXrJydc418snq8WuR6+uWzI+PP4pg1jnnQE/9TM+g+IDaykRC2PHEUKQeNkYm
+	 q5rP6R3KEl4oMNGdfecUb7e+DpMAezvMYtkjLr4A+LZKMrNFpIFvD21ejZpHUUT+tCiOn
+	 wrjm5E0j04n9DJ5q++twpGP4fREvJP9h+lebOzOwVScIASCJlIwXQJ3sW4SMSf15Cuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796106902;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
-	 DKIM-Signature:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy;
-	bh=QDq+ALc/96PAN/wlzFMiyODso/vyAdhmaHNBrJ1AEEI=;
-	b=Uw2ZDmrfwF1ML9e68x3V699y3FetajdZkGI3BjS0hCQ2CFWYttXw4/ZWge28BtChx5kt
-	 B1pfClF84zMxSkbiXz8IInN2W688tpQWkclvyFEpUviiF6S8L5GASUXwYeP8P7QLv4QhO
-	 iGRuJqqgI71F/eRAdJqPCB82h1vsTlKETiOgqxuEmn4mG4a85GLhCjPSrLkdB0G40Lhr6
-	 RnotqRlBUlEoTzXbhR3ncv/qbC6y3eg3e/MXaGYhGTgVeemHwo0GSLBQtfZf2Hh/pvdps
-	 4PzLtNKuFwkNuDs/aNO26k2a3amGe3FAjZdDBuirNjjx86JafvFkoEthKzBPVdxzW5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796108233;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=imiTvhuoVtWKn7D98gByH6KaKJLKK3Vo/Dl7x26y9Kw=;
+	b=2saHxCebhAGqJkwPcC0kF5RuueEoFwDc2sr2fPAfWUhAznLEz5fjD7mk8T0nKLa+MJHP
+	 tq/vRJQPl/GlCH/t3BTuuk8chsB9uLAi87yNVDFNZYxohCrl1VmhFqGmY+7mKMO2YbrOJ
+	 engd1u+S14e0OkvQqo0zMCjZwV9r0pR8I1biOhTZRShm7Y6IENKUhyfnCeeG27M6BwlN4
+	 50qwsJxaeVcdDdfZPn0cSnNvzXB2MRnBrGfgbL+FrhQXHdOXL/0slIL8Bo7HcHI/Il586
+	 AhF0Js4798EptCG0FnfBkwWrq0YpWGGkkibwD9D1Wh8tQWPQEw3FjKMRAnfhODdTywQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=secunet.com;
-	spf=pass smtp.mailfrom=secunet.com;
-	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=c+uwUA7w;
-	arc=none smtp.remote-ip=62.96.220.36
-Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AaB7icLL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F53B606A334
-	for <ipsec@lists.linux.dev>; Tue,  1 Dec 2026 06:35:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F53B606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2216606A31A;
+	Tue,  1 Dec 2026 06:57:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=c+uwUA7w
-Received: from localhost (localhost [127.0.0.1])
-	by mx1.secunet.com (Postfix) with ESMTP id D94D520684;
-	Tue,  1 Dec 2026 07:35:00 +0100 (CET)
-X-Virus-Scanned: by secunet
-Received: from mx1.secunet.com ([127.0.0.1])
- by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
- with ESMTP id L0sHlidqSDrr; Tue,  1 Dec 2026 07:34:59 +0100 (CET)
-Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by mx1.secunet.com (Postfix) with ESMTPS id D61B120590;
-	Tue,  1 Dec 2026 07:34:59 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com D61B120590
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
-	s=202301; t=1796106899;
-	bh=QDq+ALc/96PAN/wlzFMiyODso/vyAdhmaHNBrJ1AEEI=;
-	h=Date:From:To:CC:Subject:References:In-Reply-To:From;
-	b=c+uwUA7wqAxS4Y8H2HnD4abDMPK/CaXICqDGyF/4kr/EYbJ/3m8wur8ffZt9AH3P3
-	 hOY+bsEHnUF+z44vRIxFZdKo9S0i1cA1dM0iysUxC2BQzNJ3iUujsqpOtTXZOxCbpo
-	 Jv6FStWr3WveG0gDegrQ/TJWPjNc3Gjel//3WEFg0N6VBhjz7IotTi0YhwY/+oopGH
-	 xcA0w/+ALgmzLcPOU+3GqlxDJ991wSEW8UoGM83ZZaDkEM0XGtAFEtww6hFXBM99Qx
-	 /5gGieYAgcRKXSaat3XHs0RkTKdYiMzENdnRKihT6GsT2JeEMvBaeO7dMYJiytW7jF
-	 32DqiFdyXHfrg==
-Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Tue, 1 Dec
- 2026 07:34:59 +0100
-Received: (nullmailer pid 779723 invoked by uid 1000);
-	Tue, 01 Dec 2026 06:34:58 -0000
-Date: Tue, 1 Dec 2026 07:34:58 +0100
-From: Steffen Klassert <steffen.klassert@secunet.com>
-To: Jianbo Liu <jianbol@nvidia.com>
-CC: <netdev@vger.kernel.org>, <ipsec@lists.linux.dev>, Herbert Xu
-	<herbert@gondor.apana.org.au>, "David S. Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, Simon Horman <horms@kernel.org>, Leon Romanovsky
-	<leon@kernel.org>, Raed Salem <raeds@nvidia.com>, Saeed Mahameed
-	<saeedm@nvidia.com>, Cen Zhang <zzzccc427@gmail.com>,
-	<linux-kernel@vger.kernel.org>, Carolina Jubran <cjubran@nvidia.com>
-Subject: Re: [PATCH ipsec] xfrm: Serialize offload stats updates with x->lock
-Message-ID: <aw5qktTFvRuukgT_@gauss4>
-References: <20261125020835.1132797-1-jianbol@nvidia.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AaB7icLL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 038681F00893;
+	Tue,  1 Dec 2026 06:57:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796108233;
+	bh=imiTvhuoVtWKn7D98gByH6KaKJLKK3Vo/Dl7x26y9Kw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=AaB7icLLILjpffAFV9f20woO7Gonpzn/ut4lv1DRfeZnqHKqenFtmFVSCSDyu2pwu
+	 mPFgJlV6GFBdE2ABKsIlNRb9E+SvmDStnI1Eqd2wk4HN2J+rhyY0jzGW/dMcgskhi9
+	 /wbx9BtvvR8y1RMTt7GHydRkEIrHTb+H9toh7rVNWm9aJjG/I1kHJRS2nAfv0l++R8
+	 iBmc5rOiuUIL9ASmpV+QowZtnhuj1uNgW1km1LwrKWaA5kJfafvpdnvVfP0/aZBwqc
+	 lClCRrrAVhH+ri5niN73TQGY6nfgIBkiyHSdhAVw9jfj44gH2IR4T7trcQgKbBYKZm
+	 uEvy9y1r+Xpsw==
+Date: Mon, 30 Nov 2026 22:57:11 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Hong In-su <his1415@pribit.com>
+Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+	pabeni@redhat.com, horms@kernel.org, sd@queasysnail.net,
+	andrew+netdev@lunn.ch, csh0052@gmail.com, oss-drivers@corigine.com,
+	linux-crypto@vger.kernel.org, netdev@vger.kernel.org,
+	ipsec@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH ipsec-next v4 0/4] xfrm: add ARIA CBC, CTR and GCM support
+Message-ID: <20261201065711.GC7060@sol>
+References: <20261130062722.7504-1-his1415@pribit.com>
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -84,61 +60,15 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261125020835.1132797-1-jianbol@nvidia.com>
-X-ClientProxiedBy: EXCH-02.secunet.de (10.32.0.172) To EXCH-01.secunet.de
- (10.32.0.171)
+In-Reply-To: <20261130062722.7504-1-his1415@pribit.com>
 
-On Wed, Nov 25, 2026 at 04:08:35AM +0200, Jianbo Liu wrote:
-> xfrm_dev_state_update_stats() calls into the driver, which adds to
-> x->curlft and x->stats what the device counted since the last call.
-> Callers use different locks, so two of them can refresh the same
-> state at once and count the same packets twice, and a dump can copy
-> the counters while another caller updates them.
-> 
-> Serialize all device stats refreshes with x->lock and assert it in
-> xfrm_dev_state_update_stats(). Build the SA message of a netlink
-> dump, get or notification under the same lock.
-> 
-> The SA dump and xfrm_state_update_stats() walk the states under
-> xfrm_state_lock, where x->lock cannot be taken: the lock order is
-> x->lock, then xfrm_state_lock. Add xfrm_state_walk_batch(), which
-> takes references on at most 32 states per xfrm_state_lock hold, and
-> handle each state under x->lock after the list lock is dropped.
-> States rejected by the dump filter count against the 32, so a filter
-> that matches few states cannot keep the list lock held over the whole
-> list. xfrm_state_walk() cannot give this bound: it calls back only
-> for states that pass the filter. Walk markers and states being
-> deleted do not count, so a call always covers 32 states or reaches
-> the end of the list.
-> 
-> Keep the refresh right before each state is copied, so every part of
-> a multi-part dump still has current counters. When a state does not
-> fit into the skb, put the walk marker back in front of it and drop
-> the references, so no state stays referenced between two dump calls.
-> If the state was unlinked meanwhile, skip it and go on.
-> 
-> copy_to_user_state() cannot take x->lock itself: build_expire() calls
-> it with the lock held. Move the refresh out of it and let each caller
-> refresh under x->lock. PF_KEY never refreshed and does not change.
-> 
-> Fixes: c9fa320b00cf ("xfrm: copy_to_user_state fetch offloaded SA packets/bytes statistics")
-> Fixes: f9f221c98fd8 ("xfrm: get global statistics from the offloaded device")
-> Signed-off-by: Jianbo Liu <jianbol@nvidia.com>
-> Reviewed-by: Carolina Jubran <cjubran@nvidia.com>
-> ---
-> Cen Zhang's "[PATCH ipsec v2 1/2] xfrm: protect offload statistics
-> updates from device teardown" [1] adds x->lock around the same two
-> calls in xfrm_state_netlink() and xfrm_notify_sa(), so only one of
-> the two patches can be applied. This patch takes the lock in the SA
-> dump and in xfrm_state_update_stats() as well.
-> 
-> [1] https://lore.kernel.org/netdev/pm-xfrm-core-objects-candidate-0050-v4-3c6b8c5369a802e9be0e-1@gmail.com/
-> 
->  include/net/xfrm.h    | 12 ++++++
->  net/xfrm/xfrm_state.c | 87 +++++++++++++++++++++++++++++++++++++++----
->  net/xfrm/xfrm_user.c  | 45 ++++++++++++++++++++--
->  3 files changed, 133 insertions(+), 11 deletions(-)
+On Mon, Nov 30, 2026 at 06:27:18AM +0000, Hong In-su wrote:
+> This series adds ARIA CBC, CTR and GCM support to XFRM, allowing
+> the existing crypto API implementations to be used for IPsec ESP.
 
-Applied, thanks a lot!
+Does this provide any technical benefit?  AES-CBC, AES-CTR, AES-GCM are
+already available and are much better supported.
+
+- Eric
