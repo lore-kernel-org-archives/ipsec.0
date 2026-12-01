@@ -1,105 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796095339;
-	b=whS4U1Q8eVhDvdM/CTFVzGaL9rawuTW3SGXdq2oM0qm9/z8jUWYbyE45RP3w7VbkF7ah
-	 Ky+xug8PK4GYVW3W1rm80IzODrhDXYu4yH5QFyUfCnkOEhFgdQ2ycmPAK1KCrZCUG8jgK
-	 WIhai9PF5ZIsi2IZJB1jlXQfZmRvV+bstwj7VlZ0OeDc+DFd8X6bIfVCdIyLY9GXlOI+C
-	 dDrfIWn/URugF5Aa/fZu3+0uWbTMI77EeUjEXW0SP7n6fMBpdA7f0qi+IYY0dydrzDp/H
-	 ax+hD79Y3427nEMzUkV/wLr06PUiXBaJWx1X3yOWO47dB/tr8yJBfH1mKC6V82uug9A==
+	t=1796106622;
+	b=TfQELmWTZ1yhK4NyjNYV/+n36Rl47uS3JtltL0UzdFCDcxKsEWV/UMcqNh2UTXoO9FzR
+	 J5F5rjSI0fpF5qNOWbLVjbaamXDb1AzZTraXURh8R8sj1RaikH5EcTQwY4wna9l7BnpRM
+	 mRBKuT9Y2pOqU1UuHBeSHQrmi8p3OdL4kKCOEteSqUff10UYg0Y5RxE9KQfluAdKcW+fH
+	 82QVdEYclMjK2NWdCUarUCC364yLXwAMoRK165rYTkZjL3xlrqpjbQ6WXlsp5eIOrghIH
+	 c/ih8+B+FOexsybuoM7iqQlwZ/SNCWk62NyBidOLGyn7r0D7rzO7CdrVpjIlbO64mDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796095339;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=3E9Y0L8nw2lXstZZ+QPNvubQAIGJ1jZ3vH0rK2KbcSk=;
-	b=rCU9lZeNhLgHeEr4W+YZph5zcQlCCiqHAQpCqRVvRhsVLW/hgGi2RDCgjHpHDb/2kniu
-	 nfJ0nD38x5/2660UQvtX9Enl2MLZiTZK2venBCizQsJ11JO3llrssIgLEhuA3wT0Yyxsw
-	 LNnFq3yMFekhW6NcRCrRxhI0JNaTD1lEK6AZeQh5WhGwofTaixCRsCBCagpCC9rhZumUS
-	 TgH7fhowZDISD+wtcAHnHJ6lSWEyKyJh+l7p6YQqG1W/oQEY/pRK6ggC6ez8IIdUD9Bzw
-	 hMvQC0RPbwH3cAQ0YKMHxD+6k7fMZ24FAJEdcwsW9GWHOghp/qtAaRwvnkO4HA0RFgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796106622;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=HO1JkQbxu5WNe2acbeX6InA+svbK/ujvJB4WP3PzBis=;
+	b=giK3hb9b3XoJvauPW0M/tX2Ic8JhPPxgzFKRjknYjw6QHWhDpXeqWfE9lSok2r/lXgeT
+	 rCaqFiS2bLqFnyIAGTqy3qzE2wmkAzfZfqhIe6+kAulAcDNOUwGEZEGyB+gd6sp11LiMK
+	 /UW8P/nsYz92/5a37i/tkft8v2ePrMdzTVgjDpsLYZP97pSAxZruObbBma6b0JCOUZISp
+	 MQ9Il7VYK+LCCMKycckD+3ngYUSTr83fiXkGkiVCNl0eWVu+CGYWF3Qev6xFO5eCu1vym
+	 w6ED20vLY5UOnXMiG+hOz/F6vPQhtCuG22NRKe2PwnUNDle5LmcGE+EkaE8wa2bO0BA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z+uhfe3Q;
-	arc=none smtp.remote-ip=74.125.224.52
-Received: from mail-yx1-f52.google.com (mail-yx1-f52.google.com [74.125.224.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FIZggVmu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60729606A327
-	for <ipsec@lists.linux.dev>; Tue,  1 Dec 2026 03:22:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60729606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48FDA606A325;
+	Tue,  1 Dec 2026 06:30:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z+uhfe3Q
-Received: by mail-yx1-f52.google.com with SMTP id 956f58d0204a3-67df3b1ca06so12638180d50.2
-        for <ipsec@lists.linux.dev>; Mon, 30 Nov 2026 19:22:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796095338; x=1796700138; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3E9Y0L8nw2lXstZZ+QPNvubQAIGJ1jZ3vH0rK2KbcSk=;
-        b=Z+uhfe3QVt5+PnCJATNCWSp4SlFbSMnRuwyQDVoePYfSF1o3G5CHYHL5SheFwZMAI2
-         UMOJpmiUIolabBVC+xgn0xGReweE8t4cWCNL6D0DyZELzbPA3peIKdGUspHiwqyIwzn9
-         kpXQEOfPG3FNt6Q9I8a8gk+9kRqhUmursHpyAH17OWlBErpNOIkfDTBiCo7R85xA60Oq
-         InU+xvkE/wvm56qdt9W4n0HiUbUwXv15Y/pWlmKZ/Q4gheIb5c+SVv64vZAoJhCcchNB
-         0kvw7W+fGMn/7RI9XIT68IkBdepruHcEli5cUWEn9zevWTjf38DaLs8KowFCx6mkLFaO
-         lryw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796095338; x=1796700138;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3E9Y0L8nw2lXstZZ+QPNvubQAIGJ1jZ3vH0rK2KbcSk=;
-        b=xedYe3hASOwlhetXisESgONtrS9wMMSsZIPxwaqbGbLTSEcRBpQ4jSdk5FuzCBlEna
-         FwwJkXbIPyymMBMOQYI3TbMxr+u/XYTv7zIJ1cK4BBJRNQfEL1jCg7TG3DR5vfSn/Z6I
-         LCDRZMZiOuY/OmxI74YhD/CHaKCZRXQmBhT2tVJ9zIehU+jMbgKATjd77kfL4YoABaSU
-         5tWg2O8mGZ+pQ6nLfft8xNSocj3Cl3nNe3JJqaSKFqaVe53I7PMPXRzTt6iXNYurWun+
-         mgN7vISxQbqaVtRMoXljxTYx08sQZ02upqqxOvcOwWOjnAYn8KaH7sVHXw2OjAqY4SaL
-         MfAA==
-X-Forwarded-Encrypted: i=1; AL+hErHsmGQAbQ1/zlYfuAkJTAr9nQu1SKXNI1WVfr3RH3F5j8+o/tQgOa9xVj4TS8c7LibUGAJSEA==@lists.linux.dev
-X-Gm-Message-State: APuU4Z/nwDFusBVQU0QxPNgCwGhuH1WgbR8wk1kH8pD6A5kzYFUJ9NVA
-	3I26WvZ7TjARfQ/u4LxrqXxONt4hj1owUxIe2LWA0oqacNTJBMpQt2ni
-X-Gm-Gg: AZFdTZez8s5AuNdqhcxESFxKxfkErfhcCrpB4COQ/gDOdwRXwPFUuQTPphMeWWSoTxs
-	JeoSbFcwW5rhZTXQSgGlD/5vRY61RwIN7bK34jYBi8Dv0tFyvwFf0mt0TkSsZzl11Ltfp4zVBRK
-	JA8WReCIjqOkhYlOqnLCafzfd7K+UooQv3Bgbdd7mSOeQUGIdnK1Xtw8rRPcN1bLEGjbSUt4kGU
-	vHWxp8tWP4QfPx3Z2uN58ncX9PQZghKPH3JjKCu07WVBze+O9IvwZMPPJ36R4oAU/n9bqdwKbaF
-	ATzhtzGz2f3iGPVsjYhYicz/n9JQGuZHXUUiL6igelcxAkWIp52cnxWjaMf0vpr2eUgulM6L8XX
-	5gWzL3Cu6vH2OiFMkXSC3+7dWECNaBzeI0KsBFxwb8TpWrb+xVrZqi05T/iDs30NF3ihQciZSbb
-	jXGlOejDWdUHoYQy5OrGonPv8PtKICKSA2mZnLmEwwpHPCv2WGOcUve2FvYoxzY/VuTH+nihGIX
-	TtU7LBADTK1KxZtNGITW++5bhJe8gi/LfYRKzS0pfJiHyjHUIMgk4zT1cCQ0GrNsUW2AjlmZk8b
-	EdKNbiWmRLR/ixDgru1PnNs7eOBWO5Q04rqEQnvDp6FubY4bWai5
-X-Received: by 2002:a05:690e:13cf:b0:67c:17fb:eca8 with SMTP id 956f58d0204a3-67df43d06a2mr16960137d50.32.1796095338374;
-        Mon, 30 Nov 2026 19:22:18 -0800 (PST)
-Received: from VPN-156-19.vpn.usf.edu ([2607:fe50:0:f802::4046])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df30e4407sm16484916d50.0.2026.11.30.19.22.15
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 30 Nov 2026 19:22:18 -0800 (PST)
-From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-To: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S . Miller" <davem@davemloft.net>
-Cc: netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Christian Hopps <chopps@labn.net>,
-	Antony Antony <antony.antony@secunet.com>,
-	Sabrina Dubroca <sd@queasysnail.net>,
-	Shaomin Chen <eeesssooo020@gmail.com>,
-	Roshan Kumar <roshaen09@gmail.com>
-Subject: [PATCH ipsec 4/4] xfrm: iptfs: don't keep the input device of queued packets to fix a UAF
-Date: Mon, 30 Nov 2026 22:22:00 -0500
-Message-ID: <20261201032200.37030-5-juanagusnicco@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261201032200.37030-1-juanagusnicco@gmail.com>
-References: <20261201032200.37030-1-juanagusnicco@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FIZggVmu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BBDE1F000C1;
+	Tue,  1 Dec 2026 06:30:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796106621;
+	bh=HO1JkQbxu5WNe2acbeX6InA+svbK/ujvJB4WP3PzBis=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=FIZggVmut9VklagkKWuGKEJVyN7zCqrKGAxr08F2DqLPZDoX6sTnkDTZH24X8k/3v
+	 ZI1IXuR1VrSE/qRkiChSDNrDFo43zE5gPMKAsGZzfGmd9uqJljW/seA770P34eLDHG
+	 8bw89w5d9jaTQ0j+dJ8m97d5lVQy/hpmb7/nkVZ/b6hgqmemqYY+4glzaNjU8im7I7
+	 JMuIJTm9OiJ89fgMDGho+mJJGAkhwanYwLPP5Ji2Ga8GGJgiRaWGv7yQ0/dUBwQRBQ
+	 ub47HTTekF5MMsNdtsYyMKQ5l/YFu6/dgfg7iUypKpeCGJcy6OUjqkAiHaUYmOR36w
+	 XCXZPYmgAc4GQ==
+Subject: Re: [PATCH ipsec-next v4 1/4] nfp: reject unsupported IPsec
+ encryption algorithms
+From: netdev-bot+sashiko@kernel.org
+To: his1415@pribit.com
+Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ horms@kernel.org, sd@queasysnail.net, andrew+netdev@lunn.ch,
+ csh0052@gmail.com, oss-drivers@corigine.com, linux-crypto@vger.kernel.org,
+ netdev@vger.kernel.org, ipsec@lists.linux.dev, linux-kernel@vger.kernel.org
+Date: Tue, 01 Dec 2026 06:30:20 +0000
+Message-ID: <179610662054.3146.46804203861944222@kernel.org>
+In-Reply-To: <20261130062722.7504-2-his1415@pribit.com>
+References: <20261130062722.7504-2-his1415@pribit.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -109,58 +65,94 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-A forwarded packet reaches iptfs_output_collect() with skb->dev still
-set to the device it was received on, and waits on xtfs->queue without
-a reference on that device. Without the queue, forwarding runs within
-the receive path's RCU read-side section, which keeps the device alive.
-If the device is deleted before iptfs_timer fires, the packet is still
-encrypted and sent, and ip_output() or ip6_output() passes the freed
-device to the POSTROUTING hooks as the input device. A rule that
-matches on the input device then reads the freed net_device, and an
-NFQUEUE verdict takes a reference on it with dev_hold():
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-  BUG: KASAN: slab-use-after-free in nft_meta_get_eval+0x4b4/0x600
-  Read of size 4 at addr ff11000001d120e0 by task swapper/0/0
+Low priority / nit picks for your consideration:
 
-The rules that read the input device are the namespace owner's own, so
-the freed memory is returned to them: "meta iif", "iifname", "iiftype"
-and "iifgroup" hand back its bytes, and "iifkind" dereferences a
-pointer taken from it, which with the memory refilled reads 16 bytes
-from an address of the user's choosing.
+- [Low] The patch makes nfp_net_xfrm_add_state()
+  (drivers/net/ethernet/netronome/nfp/crypto/ipsec.c) handle…
 
-An unprivileged user can trigger this from a user and network
-namespace, by forwarding a packet into an IP-TFS SA and deleting the
-receiving device before the timer fires.
+--
 
-Clear skb->dev when the packet is queued. The outer packet carries
-several inner packets, which may have arrived on different devices, so
-it has no single input device. POSTROUTING rules no longer see an input
-device for IP-TFS packets, as for packets from local sockets, which are
-already sent with a NULL skb->dev.
+nfp: reject unsupported IPsec encryption algorithms
 
-Fixes: 0e4fbf013fa5 ("xfrm: iptfs: add user packet (tunnel ingress) handling")
-Cc: stable@vger.kernel.org
-Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
----
-Reproducer: https://github.com/AgusNicco/iptfs-uafs/blob/main/iptfs_output_dev_uaf.c
+This patch makes nfp_net_xfrm_add_state() reject an SA whose
+props.ealgo is SADB_EALG_NONE when an aead or ealg other than
+ChaCha20-Poly1305 is attached. Before, such an SA fell through to the
+NULL cipher case. The new branch returns -EOPNOTSUPP so the xfrm core
+can fall back to software crypto.
 
- net/xfrm/xfrm_iptfs.c | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/drivers/net/ethernet/netronome/nfp/crypto/ipsec.c b/drivers/net/ethernet/netronome/nfp/crypto/ipsec.c
+> index 960d7513aa8dd..5d861e5c46659 100644
+> --- a/drivers/net/ethernet/netronome/nfp/crypto/ipsec.c
+> +++ b/drivers/net/ethernet/netronome/nfp/crypto/ipsec.c
+> @@ -405,6 +405,11 @@ static int nfp_net_xfrm_add_state(struct net_device *dev,
+>  			cfg->ctrl_word.cipher = NFP_IPSEC_CIPHER_CHACHA20;
+>  			break;
+>  		}
+> +		if (x->aead || x->ealg) {
+> +			NL_SET_ERR_MSG_MOD(extack,
+> +					   "Unsupported encryption algorithm for offload");
+> +			return -EOPNOTSUPP;
+> +		}
 
-diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
-index 320de30ed8bd..0fd3a295d5a7 100644
---- a/net/xfrm/xfrm_iptfs.c
-+++ b/net/xfrm/xfrm_iptfs.c
-@@ -1834,6 +1834,7 @@ static bool iptfs_enqueue(struct xfrm_iptfs_data *xtfs, struct sk_buff *skb)
- 			IP6_ECN_set_ce(skb, ipv6_hdr(skb));
- 	}
- 
-+	skb->dev = NULL;
- 	__skb_queue_tail(&xtfs->queue, skb);
- 	xtfs->queue_size += skb->len;
- 	return true;
+[Severity: Low]
+Should the other sites in nfp_net_xfrm_add_state() that set this same
+extack message also return -EOPNOTSUPP?
+
+Three older sites in the function use the same message but return
+-EINVAL. The first is ChaCha20-Poly1305 on a device that is not
+NFP3800:
+
+    if (nn->pdev->device != PCI_DEVICE_ID_NFP3800) {
+        NL_SET_ERR_MSG_MOD(extack,
+                           "Unsupported encryption algorithm for offload");
+        return -EINVAL;
+    }
+
+The second is 3DES on NFP3800, under case SADB_EALG_3DESCBC:
+
+    if (nn->pdev->device == PCI_DEVICE_ID_NFP3800) {
+        NL_SET_ERR_MSG_MOD(extack, "Unsupported encryption algorithm for offload");
+        return -EINVAL;
+    }
+
+The third is the switch default:
+
+    default:
+        NL_SET_ERR_MSG_MOD(extack, "Unsupported encryption algorithm for offload");
+        return -EINVAL;
+
+For crypto offload, xfrm_dev_state_add() in net/xfrm/xfrm_device.c
+treats these two errnos differently:
+
+    if ((err != -EOPNOTSUPP && !is_packet_offload) || is_packet_offload) {
+        NL_SET_ERR_MSG_WEAK(extack, "Device failed to offload this state");
+        return err;
+    }
+
+On -EOPNOTSUPP the core clears the offload state and the SA is
+installed with software crypto. Any other errno fails the whole
+XFRM_MSG_NEWSA. nfp rejects every offload type except
+XFRM_DEV_OFFLOAD_CRYPTO, so this split always applies.
+
+As a result, algorithms with no SADB ID (such as the ARIA modes, once
+the rest of the series lands) now fall back to software. Other
+unsupported algorithms that do have a SADB ID still fail the SA add with
+the same message. Examples are rfc4309(ccm(aes)), rfc3686(ctr(aes)),
+cbc(camellia), cbc(serpent), cbc(twofish) and cbc(sm4).
+
+Before this patch, all of these sites returned -EINVAL. The commit
+message says "Return -EOPNOTSUPP to allow fallback to software crypto",
+so should the peer sites be changed to -EOPNOTSUPP as well? The other
+option is for the new site to match them.
+
+>  		fallthrough;
+>  	case SADB_EALG_NULL:
+>  		cfg->ctrl_word.cimode = NFP_IPSEC_CIMODE_CBC;
+
 -- 
-2.53.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130062722.7504-1-his1415%40pribit.com
