@@ -1,57 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796145352;
-	b=WjtmvKaAr1a+XjRU7u+L+zI4a4H2nPYL2Rhl2lO+EZHqLlJR7cGwaWsspwDYnUS+9KEW
-	 BTX7DBxzbFW9l9fI0NIYZ21vyjCcxElITKHG18YnDDHSLMqBOsJX/Glwy4f1jg8a4xhMP
-	 FusvhhrQWc2oatig7i8V60up2EP6e5O5R5/5xgmutpuAMEV1PNZJZSpbf83yytizFxJTx
-	 0bxtP8FW+8TtXg1AbF2A0Po0EJbros5u1Q83QjJz4/L2KbXsQT7K8hdHM/rCbObL29IMS
-	 mReiA14cwTMe46+pM/6tl2ckVFYar7xYJjyyLGygT9JTh2jxsBK3zMVJ+kguJNCS9cw==
+	t=1796200492;
+	b=na/zCE7NBfWu4iTEKJ8JvdasHVaEQlGZZcrAB5rANByG8xdLIrkoqJ5Sz5f7teXM+pVK
+	 9Xr/yfEtYcMlMwRTT5Uxqla64gJkVvXoRuQdL9yJrWd40GoaL6BM3xFT/o6OQ+l+a7jx7
+	 SsXCDZad1PBRN44cRaZYmJ8GbkbluhCOb8GAq0AZSUEk0faqMNudZMheS94EQDRnatSWq
+	 Iiaqvk968L4diMoFmetq0a0a1kqFFAUr7d3CsBH8QbKV7euU2SDaFG8A89YB/w4scHvaB
+	 77VcKJfKMl37dcl9N/ADn2dV2xaqjvl9qpVa8sFj1OgiFl1AmTzSB+zHmf7wSndFRhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796145352;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=wmRmcmLZihxYl9HYi1adjYOXGDpNjHZ8nYfAzpZsx2o=;
-	b=0+aWb4DMKla1mhTfPgNEFQ/H3qTUIpKGVQeApSvqeZqae2X0Yc6RSDk9jdv1cuO0u6KE
-	 9Di8kxm0wsCpMNtQ4hsEseU2kUU0A77Fooj0x5+pgI8yb6fenSFI6oupb1tR6NPBz0/Q2
-	 BFurAXeE/fDOKsUcd76b6wgUluboAifUoeE38uusY0pLiEB+/s355/db4YseSXIxxXm9b
-	 c8zFAHaqckQtcV09W8rjTbVHgU6RlQpgURAx+qH3TXeIftFwJKNBbGZNPEJcjEMlaOl8G
-	 wbVOB6Dopgw8EztUig8sYlqHJsersf/rzv/H/IYWdktN7hEIaz61LdXxOBujQCMDflg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796200492;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
+	 DKIM-Signature:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy;
+	bh=9M16EQ9kjqAvbOOqKx53r6eo2KB0KusAk2JVZqXLLxM=;
+	b=mtRXqKF6zIV1rmah+Dwq9iDpGdLFRRvqGBvAlCpjlkqFcuKeZta08dD2iO5V1be/4xLt
+	 StNDAQbRqCCcgnFuCEjFkEQUG19qiKdUXkJmUw5PdXXNky33nTHmCESWyk+agXUvOtlr0
+	 pG/6bvgPUfe2eIQDyD0EW9kenz/6lVH53gPHH5RiVg8rBHwPPTfy89mopJ7W+jjPSSTPG
+	 mlp2xEKc7GY/qThMDWF57II46mBRPS4qFqdT92oFDQc26JSG5n3jlZwtGPDLxvPexz6la
+	 omgUOZ2WE+OwAZWOgT3MuiulNNsWl4Yy43oHQmXKvLMrp7u5OUm4tTTkEkhReaD628g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m11u3NeG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=secunet.com;
+	spf=pass smtp.mailfrom=secunet.com;
+	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b="oe/s9QBe";
+	arc=none smtp.remote-ip=62.96.220.36
+Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BC65606A32E;
-	Tue,  1 Dec 2026 17:15:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F0DE606A322
+	for <ipsec@lists.linux.dev>; Wed,  2 Dec 2026 08:34:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F0DE606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m11u3NeG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AD491F00923;
-	Tue,  1 Dec 2026 17:15:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796145351;
-	bh=wmRmcmLZihxYl9HYi1adjYOXGDpNjHZ8nYfAzpZsx2o=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=m11u3NeGgq9RHAjx6/AEzK7KxcOMgYZ8TzUzhURMhx/8Z7p9445cbC4JfU8HNhPgx
-	 kpo+yxPNIu2ChFoic5g/4aLCgZ7+J8Xc8dbmDa12qCyAjvKRwupawZCzt74QxWzvrK
-	 OAaFnkeYBZrRn7CMGeoKwLPTcCiCup36ADgXe22gJXJw96iozwkk12/qrlBVp35Mc4
-	 E9syeCI6PPaUi4+MWGAvPmoWPCUawLbLl7ET69L/StwAVOYWToFVe6hMu4RLrUm6au
-	 oTQtq5RJD8myxGXx4nlk6Oje/ZA7SrQEVidPqHty48Ov3uf2k6CfrmsX4EhPTysbN0
-	 uLf3I/SsaKX+w==
-Date: Tue, 1 Dec 2026 09:15:49 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Hong In-su <his1415@pribit.com>
-Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-	pabeni@redhat.com, horms@kernel.org, sd@queasysnail.net,
-	andrew+netdev@lunn.ch, csh0052@gmail.com, oss-drivers@corigine.com,
-	linux-crypto@vger.kernel.org, netdev@vger.kernel.org,
-	ipsec@lists.linux.dev, linux-kernel@vger.kernel.org
+	dkim=pass (2048-bit key) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=oe/s9QBe
+Received: from localhost (localhost [127.0.0.1])
+	by mx1.secunet.com (Postfix) with ESMTP id EA8C920841;
+	Wed,  2 Dec 2026 09:34:42 +0100 (CET)
+X-Virus-Scanned: by secunet
+Received: from mx1.secunet.com ([127.0.0.1])
+ by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
+ with ESMTP id aL8p1nbfxjhW; Wed,  2 Dec 2026 09:34:42 +0100 (CET)
+Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by mx1.secunet.com (Postfix) with ESMTPS id C43522085F;
+	Wed,  2 Dec 2026 09:34:41 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com C43522085F
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
+	s=202301; t=1796200481;
+	bh=9M16EQ9kjqAvbOOqKx53r6eo2KB0KusAk2JVZqXLLxM=;
+	h=Date:From:To:CC:Subject:References:In-Reply-To:From;
+	b=oe/s9QBeBmboVyf993KCfz/mZLwoWHo7hGL/5Vy1ehjbqNFYfytgn6BKpnCfcLMCL
+	 lB13yK73iiEfISP2jfSZERr+XSudSnc20fQTvS6RGVmx4DF42qcjxpja1SPhyRQlbF
+	 nXEbJHCPV0V6/Qw95BZZQK4bnvHtDszmsqxIEq1r92NMoWZIXcLrM3ABWrmJwmlTWa
+	 6gfw0wW11aUEdwCm+bjQAfiwjOIQG7NqNKqasLk03nqe4st8e0ksMJcvTI8vFbR1MA
+	 wMqODDld+YRqY+zRpR3YlVeXKIjobhPSsQDqETd/IJAjqmL8O7PKrcGmZTdeSFRQWU
+	 +ezt6vqKpdFdQ==
+Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Wed, 2 Dec
+ 2026 09:34:41 +0100
+Received: (nullmailer pid 2402856 invoked by uid 1000);
+	Wed, 02 Dec 2026 08:34:40 -0000
+Date: Wed, 2 Dec 2026 09:34:40 +0100
+From: Steffen Klassert <steffen.klassert@secunet.com>
+To: Eric Biggers <ebiggers@kernel.org>
+CC: Hong In-su <his1415@pribit.com>, <herbert@gondor.apana.org.au>,
+	<davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
+	<pabeni@redhat.com>, <horms@kernel.org>, <sd@queasysnail.net>,
+	<andrew+netdev@lunn.ch>, <csh0052@gmail.com>, <oss-drivers@corigine.com>,
+	<linux-crypto@vger.kernel.org>, <netdev@vger.kernel.org>,
+	<ipsec@lists.linux.dev>, <linux-kernel@vger.kernel.org>
 Subject: Re: [PATCH ipsec-next v4 0/4] xfrm: add ARIA CBC, CTR and GCM support
-Message-ID: <20261201171549.GA2023@sol>
+Message-ID: <aw_YINcm2NPEPSl4@gauss4>
 References: <20261201065711.GC7060@sol>
  <20261201090916.52414-1-his1415@pribit.com>
+ <20261201171549.GA2023@sol>
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -61,43 +85,45 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset="us-ascii"
 Content-Disposition: inline
-In-Reply-To: <20261201090916.52414-1-his1415@pribit.com>
+In-Reply-To: <20261201171549.GA2023@sol>
+X-ClientProxiedBy: EXCH-02.secunet.de (10.32.0.172) To EXCH-01.secunet.de
+ (10.32.0.171)
 
-On Tue, Dec 01, 2026 at 09:09:16AM +0000, Hong In-su wrote:
-> Hi Eric,
+On Tue, Dec 01, 2026 at 09:15:49AM -0800, Eric Biggers wrote:
+> On Tue, Dec 01, 2026 at 09:09:16AM +0000, Hong In-su wrote:
+> > Hi Eric,
+> > 
+> > I agree that AES has much broader support. I am not claiming
+> > any performance or cryptographic advantage of ARIA over AES.
+> > 
+> > The motivation is to support cryptographic algorithm
+> > requirements in VPN products developed for the Korean market.
+> > 
+> > Similar to Camellia and SM4, which are already supported by
+> > XFRM, ARIA is a nationally standardized block cipher with
+> > existing implementations in the Linux crypto API.
+> > 
+> > The benefit is not to replace AES, but to allow users with
+> > specific algorithm requirements to use the existing ARIA
+> > implementations through XFRM without maintaining local
+> > kernel patches for each kernel version.
+> > 
+> > I believe this is a useful addition for environments where
+> > ARIA support is needed.
 > 
-> I agree that AES has much broader support. I am not claiming
-> any performance or cryptographic advantage of ARIA over AES.
+> Camellia and SM4 are mistakes too and should be phased out too.  Every
+> country does not need their own ciphers.
 > 
-> The motivation is to support cryptographic algorithm
-> requirements in VPN products developed for the Korean market.
+> South Korea (and I have to say South specifically, since North Korea has
+> their own ciphers) is also pushing an entirely different block cipher,
+> LEA.  And SEED is already in the kernel too.  So that's three block
+> ciphers for just one country, so they do not even agree on one.
 > 
-> Similar to Camellia and SM4, which are already supported by
-> XFRM, ARIA is a nationally standardized block cipher with
-> existing implementations in the Linux crypto API.
-> 
-> The benefit is not to replace AES, but to allow users with
-> specific algorithm requirements to use the existing ARIA
-> implementations through XFRM without maintaining local
-> kernel patches for each kernel version.
-> 
-> I believe this is a useful addition for environments where
-> ARIA support is needed.
+> At this point I think we should just say no.  There is a huge
+> maintenance cost to supporting all of these in the crypto layer.
+> (And as Antony pointed out this has no codepoint allocated in IKEv2.)
 
-Camellia and SM4 are mistakes too and should be phased out too.  Every
-country does not need their own ciphers.
-
-South Korea (and I have to say South specifically, since North Korea has
-their own ciphers) is also pushing an entirely different block cipher,
-LEA.  And SEED is already in the kernel too.  So that's three block
-ciphers for just one country, so they do not even agree on one.
-
-At this point I think we should just say no.  There is a huge
-maintenance cost to supporting all of these in the crypto layer.
-(And as Antony pointed out this has no codepoint allocated in IKEv2.)
-
-You should just use AES.
-
-- Eric
+Right, and without IKEv2 codepoints this is pretty useless. I don't
+apply this without the needed codepoints.
