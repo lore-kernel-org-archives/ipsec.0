@@ -1,49 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796293214;
-	b=BdrRTgN/53ExhytiyaE67++cBhcAjS/vIV73GvGLB5OaFAx3B+GasGuBJcPDEDuFBq5e
-	 GlLd3rVCxPJbvHTrP+c8QFLVYW4EVTUz7sI2gnYvHWV0oExjQQSAh+Zz1CRvQYYQuBUVh
-	 Q08xABqUkH6xVFAGk3mFOqS3QoOeukQ0PSyWoe8nnKbQZRj17K0cmGwGf1beG60sejBOM
-	 LxxpID94K8yilR7CfD1nN5+PZg7Vm8h3QBu7oqGYFAmk3SKGwiJ3IMmMa3ZaAkyis+27Z
-	 cNPCGBGKqR/UfxTOSE7nu7SOfhGii9tEFpvE3OSf2Gsv96FQSqD6kgzfaLfw9UWbQEA==
+	t=1796315664;
+	b=5LlWpdTJEpl+p7hFPKZZJzvk54gW4/QpWWY/38HNaYhd/SQ536D0guszB0kvCSyfZKNV
+	 Ipoh2KuxfeJpEJfkCUh3An0+xPdXKC234ln6utIDaMm6M8yeaaVievKuT5YWB776nVOeB
+	 xFpjRNgE1cR4rAUyldTjVONxS2Gxm96CBT4BPRfebdVqWMS0aKrQn/cF+0I1HXStNW2TQ
+	 IkNzW1OouzRjgcr2AKxRo9Kc2d9qMjTKSnLoeJeu2I4xG669Kg+fbpKIImggqknZIk7g8
+	 8uHFM4yqFysKVH6u3EoAbBrBOE4sq58rUEw1Vsff2VDFKiZVMdaFlYN7/dmCSVJttxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796293214;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=I6sZ6g5iI+lJOc65KVdQqaxHPB9zx7QwpH+YFwRbmww=;
-	b=sJPKdm2tLd/FckLMYcxIDdTzm1toyIkxZReVZKrX2PS8XVtWyQnXQHYJxSA3dg3udDvq
-	 Ouk6uW5q5i15IvZjdI4ONeT7MAJUB7Z4CHRVaxpyTWFjKpGRadp6r1pzIO1ylouEWj0h8
-	 b0S5IxbUjuMc7mmXMceDX08681n2VW8sEFpzr1GzNXQ8XZjePaN/9TEr62v9CGdojZVU9
-	 RSxF4uQllvLQOh0hNop6tu4GA+ljzalev2nLoOkQd0HD3KmzB7Q7xMkZePyr7LmFS6E7z
-	 NWeuDTDj3zqqE/ubNR5Jp2eJAqUGyL5uPbm4uu0sXJQycIrbDDWukIUuGYp/icQh3hQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796315664;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=wwAODsDURU+FN90EVQmnVxDxRKNYtI+JlpzShAfxaxQ=;
+	b=FD7EESqcwQETBtm8b3NQGW7U1fiD7d8noC/ncS5q9dKjyYqB6xbG0BkoaQgpH6MQWYHb
+	 chQbIA0tNJN8RmNIHch48faECmS011pX3c659JyLmfbrmqI/jH/t0mKM1SU/IWGynOs+1
+	 7A/4q+fXTiZqetrHZvkxDzs19K6pZW/EsofbyiUNqX6pGAjFsZIkyRlFY+ORy46tJxWyF
+	 YrgNIW1S7mzJneGxWorMgO9i3mnoofLpD151rwa9ECHAhGkqBi6sJANY4S7GIZyFsO6Bb
+	 I5v2Ga1MteuaFCm72yCA72pkwxyOj5S4P7TKbHNo88kXbOTKP9WQ0H7H9QVDdOFpsFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T2SOuL0Z;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UZTGffyx;
+	arc=none smtp.remote-ip=74.125.82.52
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4D9B606A333;
-	Thu,  3 Dec 2026 10:20:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 255B3606A33B
+	for <ipsec@lists.linux.dev>; Thu,  3 Dec 2026 16:34:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 255B3606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T2SOuL0Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B766C1F00896;
-	Thu,  3 Dec 2026 10:20:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796293213;
-	bh=I6sZ6g5iI+lJOc65KVdQqaxHPB9zx7QwpH+YFwRbmww=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=T2SOuL0ZXP7q+ZAoPq0F+D69t+IjunJ/pSFAC4AZNYA/3dVLJuc1zd2FieQq2fyIY
-	 6nmUh2rjDfhecbnHynrkxetHKizldYwiesNyjqNuSYNqNso1bB1+uQ6M7ujCDSM3ZB
-	 a42XmuxIbRvx7ZjRFk1q9dR5rukinwHROd5sYPCNpgObP7zLcdcp01QyP1edYhW19H
-	 FeihcxJ5Q0xFrKKGP9ykfNEpi4pnFvPytyDC2fKtDMMvFmsnwRCTMrgx9SbobHyJOz
-	 L9O8+gCa+iW1k9PLYlw+h9nLfJIqBDov3cwHdX1aYKUd6g+8aJgl78M8yRDPDeU4sV
-	 EeEfbR2tOTflg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AE7883808236;
-	Thu,  3 Dec 2026 10:20:13 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UZTGffyx
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b589050416so8188927c88.0
+        for <ipsec@lists.linux.dev>; Thu, 03 Dec 2026 08:34:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796315663; x=1796920463; darn=lists.linux.dev;
+        h=mime-version:content-transfer-encoding:content-type:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=wwAODsDURU+FN90EVQmnVxDxRKNYtI+JlpzShAfxaxQ=;
+        b=UZTGffyxRkH+rc0CjFBM/V8iHj1/gPGUaXSZFtW4MJmIEvwfUSG8FCJ9guDq/irksn
+         NkX5n2tO0wx1DWBuxQtzAo1gp5wj8R/UsMLt5r4iLoenX9FhjFpWOr8m8w6o22uqPxsA
+         8yxE9nz8zOC3hRMRv8lKQ/73DcvoFblUpO9v6ll7JrDRbZFQGU7dSU5J7LLblCFdtU9U
+         rijeKDwSollJR055eqLNzVzbOBDZho/RIryqmEgvGZpIrQA6hJ8ehdMMDHqfxPDtzCbN
+         LJ4n+uyFT2mH4Jp7T0KCwM/wmBInItwXnaDeXzHxpBZ91F1l96C2B3GBHHScthw97myY
+         Q5UQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796315663; x=1796920463;
+        h=mime-version:content-transfer-encoding:content-type:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wwAODsDURU+FN90EVQmnVxDxRKNYtI+JlpzShAfxaxQ=;
+        b=b6e0+WNbvGODXYv4ETtSJpz0YeKzu8sfVgyw9CgLoJzznrO5nM8rKztjDn4rgJ93JH
+         HUBFD1HyZVAVL9UyfLhXcCjx8s7/1dxv6XZfyaQkJXzm5qa9vcDyTdHbeUfX0/PkmQe0
+         w6DaLlVE6VhHGANX6zhxlvYN8OFh71tWYEgFgGPGWcCTMkwvjykTy9ogx5jeKWlsxD06
+         MYGOiowskJfVTQWQrEK+z1db8OlSsaVEYWYu27stEUGhNu/itP9JruOsAq5UFqncKdCI
+         4fyzHY6XJGunMcFC92NxbGzRdSiiL/2xwnbWTHi2eo9j/iwGoYfRfxR5kUY8XAvhxqUz
+         d6Mg==
+X-Forwarded-Encrypted: i=1; AL+hErF73AqKl051YMhI63ck/PVeR7iFH7yCfOqTkRr0Kyukm9Dt8XWsco9ETMet3z/k+bwYTw8+Xw==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+Ox67UER3mGybv3DAMdoeq29zf4uAhxY/qz1czboAFfi266Mh2
+	hiNAUE2Mv+zmwA3yFiWXqDAY+W7/vil8OxSc2ZtRwhXdW023oBZDFspP
+X-Gm-Gg: AZFdTZcWu6wP+efpOqulBotg70m5UhMZqzz1hITMzcJQKLsdy/mz75za+KBoTH2CrfI
+	P8189o4/g/mPN5S2ToaxJl3bRjNKvLA0p8Ae5q9W4WycscgtNaFXn5ZUQd9FHmM9M8xatYKwi7s
+	q0QaAC/8PAvZyIu3u/cbKURdzUHUpCtXeJEkXtEsWllDPPaHMkK/Qz8uaXC99uYhUIgRYaUgs93
+	SXWduBJA4u/mF91E1BvXCEkiIGI3WqUAT2vhvo3h3xeeGQ5e/Bt3Xtn+P1oiIbe9Fpst/fc8gaA
+	XRqPzSPTmeaFpJ/zsIzmBD9OEuwEqCgnjnAzEHLJcNou0cAp2RulO0km8oCdo5YZRUnslaB/e50
+	Ee0IVVzZ40R/NEj8qLTg5Vjgnng/Pv7ItjslQnOyD0f0SUQJzmDFsibRCi2423xROERAMi4gZwe
+	Pfz4rrmrQlE3rbIwBbmMvdV4y4nnsyCJ20++paz+I50akwPZPjiO1GpHuQk0osniUkHusHODOJc
+	G/PXWMEAUJJRtBZjsUELCKm4Mqu4KdYfOoaOzSOregcsYb0+offGiDyyuP3lo9+HpYD2YgsTJOn
+	1DA49zg75rR5qWiN
+X-Received: by 2002:a05:7022:3a8c:b0:1b5:3490:d715 with SMTP id a92af1059eb24-1b55691e0camr42514959c88.34.1796315663131;
+        Thu, 03 Dec 2026 08:34:23 -0800 (PST)
+Received: from [172.21.0.2] (vldb.skku.ac.kr. [115.145.173.180])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55ff0e4e6sm95469607c88.11.2026.12.03.08.34.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 08:34:22 -0800 (PST)
+Date: Thu, 03 Dec 2026 08:34:22 -0800 (PST)
+From: Kyuwon Cho <kyuwoncho18@gmail.com>
+To: Rustam Mustafin <rmustafin@cloudlinux.com>
+Cc: Steffen Klassert <steffen.klassert@secunet.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
+ Christian Hopps <chopps@labn.net>, netdev@vger.kernel.org,
+ ipsec@lists.linux.dev, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH ipsec] xfrm: iptfs: report the too big error to the
+ frame's own socket
+In-Reply-To: <20261127142550.66326-1-rmustafin@cloudlinux.com>
+References: <20261127142550.66326-1-rmustafin@cloudlinux.com>
+Message-ID: <179607493115.673138.3309220324418518327@gmail.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -53,58 +105,15 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net: xfrm: interface: restore dst_orig on every xfrm
- interface
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179629321224.2506917.17589648947027992280.git-patchwork-notify@kernel.org>
-Date: Thu, 03 Dec 2026 10:20:12 +0000
-References: <CORE-5IQX.v1.r0.20261120050801-1@mojatatu.com>
-In-Reply-To: <CORE-5IQX.v1.r0.20261120050801-1@mojatatu.com>
-To: Jamal Hadi Salim <jhs@mojatatu.com>
-Cc: netdev@vger.kernel.org, steffen.klassert@secunet.com,
- herbert@gondor.apana.org.au, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- daniel@iogearbox.net, john.fastabend@gmail.com, sdf@fomichev.me,
- martin.lau@linux.dev, martin.lau@kernel.org, ast@kernel.org,
- andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, song@kernel.org,
- yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com,
- ihor.solodrai@linux.dev, eyal.birger@gmail.com, ipsec@lists.linux.dev,
- bpf@vger.kernel.org, stable@vger.kernel.org, jiri@resnulli.us,
- victor@mojatatu.com
 
-Hello:
+On Fri, Nov 27, 2026 at 09:25:50PM +0700, Rustam Mustafin wrote:
+> iptfs_is_too_big() calls xfrm_local_error() when its sk argument is set,
+> but xfrm_local_error() reports to skb->sk and dereferences it.
 
-This patch was applied to netdev/net.git (main)
-by Steffen Klassert <steffen.klassert@secunet.com>:
+I hit the same oops independently and sent it to Steffen and Herbert
+privately on 2026-11-18, with a patch that checked skb->sk in
+xfrm_local_error() instead. My reproducer, an unowned skb on an IP-TFS
+SA with dont-frag, oopses in xfrm_local_error() on v7.4-rc5 and runs
+clean with this patch, so please take this one rather than mine.
 
-On Fri, 20 Nov 2026 09:08:56 -0500 you wrote:
-> Found while auditing the xfrm metadata consumers of a steered packet. One
-> of them is an xfrm interface, which restores the original route before the
-> xfrm lookup; the swap warned on the metadata dst still installed in the
-> skb, and only the collect_md arm restored the route at all.
-> 
-> The issue:
-> An xfrm interface takes the if_id and the underlying device either from its
-> configuration or, in collect_md mode, from the xfrm metadata on the skb.
-> When that metadata also carries the route the packet arrived through,
-> xfrmi_xmit2() puts the route back on the skb, because the xfrm lookup takes
-> the address family from it. skb_dst_set() expects the dst slot to be empty
-> for a reference counted dst and warns when it is not, so the route landed
-> over a metadata dst that was still there; a kernel built with
-> CONFIG_DEBUG_NET=y panics on the first packet that takes this path when
-> panic_on_warn is set.
-> 
-> [...]
-
-Here is the summary with links:
-  - [net] net: xfrm: interface: restore dst_orig on every xfrm interface
-    https://git.kernel.org/netdev/net/c/552253ba07f6
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+Tested-by: Kyuwon Cho <kyuwoncho18@gmail.com>
