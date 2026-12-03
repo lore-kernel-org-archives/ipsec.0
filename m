@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796266876;
-	b=xO5pqXle8hk746cHR9IHPQmhn2HfGSCNzhD/Bt2m1M3pF+Tbds1NRZ7GRbUCoea6/MAT
-	 ZIw+pJ5QUqQLyv+BIJwqffTtkp+9ITE59iWTWD1TKie7ceJFltUzDBnv1/Ae0u6vyPkHQ
-	 ibGGA4TVPvt018oDOuDafV+rnEjDxUwcDcsbw5CwdbfJRzImgYrXR+kvuz6p2MGk6rZMZ
-	 eHMSYljvegbw0eU8B8AFXpKhRmG3HJ189Apc6tCWkKUhigYfvGYEQ02Q5JuATT+XtTxI9
-	 RDOK6pchALSqisXYmp4S8gGRJlAWd4lVm+Jr304qrlUCHmNf1X+OX8wVQFAl/gCqWdg==
+	t=1796269260;
+	b=Lo47oHGxpxY9TuUVzHS3wgZMI3kPdYUb4/Cxsu9FzUbWsQx9slpicBSdi+e56WZZ7LxK
+	 SqYPWf7SM8E8kXZolG+/bIvGazc+SY4SenoBVpI5p1wXzFN0NimKmAEmGWf8KX3SVRWOJ
+	 tRg+sEdtthreVPFd/xHXhGjSSVApBqBUc5seseP/4I/pugjDoNwa/nUGKwXh0h5LPqwb5
+	 4Q5i1GmgRA8Soe5NH5/Dp8Slq41TDns+Z6x84NY4jJFSkumSR1ZUtt6KOAbOcLEfjrQh8
+	 sZqUWPHYnFSkHM3ez7BcHgnSqoBkIm22QR9TTNNvsMMN8S9FkmYb7lbbBNFPNniV+Tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796266876;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269260;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xJjAOdHL2EsMv5VMy3FrvPojYHlod/cY0RuCuODe8tM=;
-	b=dD5mRqX5VqKYFvd0NAOHua6gNQ9xa48ZXYfA87RSFzBrG+fHDE0wYWZZeZ4jP+HL9Eh8
-	 JioaMqrELPu2PCDfc6EgtXraEQH/Dh2HSEm+SSzDukbl+J8kzY1H48Qswr9ae8PgM9La0
-	 LsAK7e5HHCadzhSu9+YU/+Qyqp7IPXMlG8aKVeBadJoPePJ3KHVYlGz5vXM77HO2EbsqQ
-	 EfyIu5DdX9OVu2DQDT5OhPthmkB+uiolD3ycjRLlLAbY/7adpwz8lJLav0Qua6JUay94F
-	 d1df48jzQkWOuZxD41jfw1kaCb4wwV5fhGDxPo76GpOsJz8IWu7JKi2o/WQAkl13VtA==
+	bh=A3T4F8DOsHtGwlEudUjknGt/j1TMYS7Zo7e12f8r7KE=;
+	b=FLjnYFyoLuqmwrni1RL9UbQpb5oFEkPzXgHI8InzkLs0cIITnBWOpaKBD1W7w5dQwsE1
+	 tjmfV0/HHc76+kj0DtOWDdUvd2GieGEyZUOIe3LigGM87czJrF9z9UsOCCR/6yMpRPjHx
+	 j74JYKxyaHmAnzmlPmKg8Tj87biQPPskRHE6ROe0Le3iKiGAjWFqfhO7y387jQrYEXIFb
+	 mS3HEz/6mtiOMU+8SYqAhEJERZ9HXh8OzUt/xaJ4yxkAQO4YpL4Ew/ypZYlCxYIiLPKTf
+	 BmDzmqCPWyWZpdY6PyyYyt3WnMoWCyCdM3RDNuMy7Xs+SVk8PeljTFrxVEalxdmUf6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LzfdGEyt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aaveIaCY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FD6D606A322;
-	Thu,  3 Dec 2026 03:01:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82391606A322;
+	Thu,  3 Dec 2026 03:41:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LzfdGEyt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8D1C1F00893;
-	Thu,  3 Dec 2026 03:01:15 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aaveIaCY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CE421F00896;
+	Thu,  3 Dec 2026 03:40:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796266876;
-	bh=xJjAOdHL2EsMv5VMy3FrvPojYHlod/cY0RuCuODe8tM=;
+	s=k20260515; t=1796269260;
+	bh=A3T4F8DOsHtGwlEudUjknGt/j1TMYS7Zo7e12f8r7KE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LzfdGEyt8c7EcfrZroRIkobqW5j02OV/fFxYjuGcqrmIkiXSmkby780pVgdxUi9AZ
-	 Df+icDXKP9S2yN7F24xR+T8qND7orz7+QkjA5/EntHp6NJgc9aRtEaCBWVsSmx6fkp
-	 u1eO3rjHjFXfJu8Pr4SOxRj8Y2NysS55ZarllM10g3BwsAjczoln5CZnoA1l0/q+c7
-	 3tagsBM9cc4LggUQ9q6p7Y4zQMJaMUQjWDrGlsE2Ks0crSCw18on8unHqvM3fEb24r
-	 d7lGcomEHUyKBFasVopA7/KP3J0np4GESLyDwcc6gCIitHWBaF8egcpb4OfjKDO+E+
-	 sTsyHgb2o018w==
-Date: Thu, 3 Dec 2026 03:01:14 +0000
+	b=aaveIaCYEFoqXx0i9juhbzUqLavHzQZhQ/8m4cqerg2Ptb6/oiJ+ZoRiFUoW30vPL
+	 i1cdOYXAM60FLrg/IlfFfybdebxBethKqvKVetmHNYA159TR/G1Vhawn+vqJXZhLaD
+	 JazYH/q9K1mhqT0p/aUeqO6KeXq144YmkoxaoCt5GUXeGzAdH70OYwUyQ7nt5omvQJ
+	 lUtJzAedHpt7arDBNJzd1QYIO+v/yeEPHQZrmzEZKuhVTy609PoAjymLhGQu9WIcDS
+	 5Ff7ifTBya09dJVBaVCDLdaTP5cNU1gpNGOfIeSOwop1TmNqBd9d4BmViWBmRW9psr
+	 CotfnuUeY0jyw==
+Date: Thu, 3 Dec 2026 03:40:57 +0000
 From: Eric Biggers <ebiggers@kernel.org>
 To: Hong In-su <his1415@pribit.com>
 Cc: steffen.klassert@secunet.com, antony@phenome.org,
@@ -50,7 +50,7 @@ Cc: steffen.klassert@secunet.com, antony@phenome.org,
 	linux-crypto@vger.kernel.org, netdev@vger.kernel.org,
 	ipsec@lists.linux.dev, linux-kernel@vger.kernel.org
 Subject: Re: [PATCH ipsec-next v4 0/4] xfrm: add ARIA CBC, CTR and GCM support
-Message-ID: <20261203030114.GF338490@google.com>
+Message-ID: <20261203034057.GG338490@google.com>
 References: <aw_YINcm2NPEPSl4@gauss4>
  <20261203023448.64310-1-his1415@pribit.com>
 X-Mailing-List: ipsec@lists.linux.dev
@@ -67,25 +67,19 @@ Content-Disposition: inline
 In-Reply-To: <20261203023448.64310-1-his1415@pribit.com>
 
 On Thu, Dec 03, 2026 at 02:34:48AM +0000, Hong In-su wrote:
-> This is not to suggest that AES is currently insecure or that
-> ARIA is inherently more secure than AES. Rather, I believe
-> that relying exclusively on a single block cipher may limit
-> our ability to respond to future cryptographic developments.
-> 
-> Preserving cryptographic agility and maintaining viable
-> alternatives, rather than converging on a single block cipher,
-> is consistent with the design goals of IPsec.
+> To verify this, I tested ARIA-CBC ESP tunnel communication
+> with HMAC-SHA256 on Linux 6.8 with the corresponding XFRM
+> algorithm descriptor backported, using only iproute2 commands
+> without an IKE daemon.
 
-IPsec already supports ChaCha20Poly1305 too, and a lot of effort has
-been put into optimizing that for the various Linux architectures
-already.  So it's already quite well covered on that front, and the
-national pride ciphers don't really bring anything new to the table.
+Interestingly, this proposal still depends on SHA-256, which is a NIST
+algorithm.
 
-> Furthermore, ARIA is not a new cipher implementation being
-> introduced into the kernel. It is already supported by the
-> Linux crypto API and has been supported by kTLS since commit
-> 62e56ef57c04 ("net: tls: Add ARIA-GCM algorithm").
+Considering that, there shouldn't be any blocker to choosing AES for the
+cipher.
 
-Yes, that's legacy code that should not have been accepted.
+Though even if it turns out this was an accident and you actually would
+like to avoid NIST algorithms entirely, the kernel is already
+well-covered there too, due to the ChaCha20Poly1305 support.
 
 - Eric
