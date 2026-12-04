@@ -1,89 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.79
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.228
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796361128;
-	b=4/VLWUMhrW8VRbgtw53ya2tVYra7vY0N3Ia/wNG+j41SXwUM6LNODcT7IIDHhwDHIztY
-	 Svq4bdf30Vu9zq2BgGHBN/gGI/lVQNxhR8VJljknmAjbxCjOBIk8DeORE9ubDPkKykZey
-	 szpDe/h7gIxvZyE/6AjMNNouNmyfqaSevWQJikaOvJmUktxO/0DM9nbvsve6VPh1czkNM
-	 Otbl4IebMv2NI2GIQipVqSly1LbtXfRg6B70a4cSUdJP8yywbjwMcfBnadyR0CCsq1vHV
-	 86HMFziHegSP7G6sUBg+kYcVMUGHbIbAau4siGEub9V9mak7GXI4tU3rKsTsY6I1jxA==
+	t=1796399070;
+	b=fFEH08rR58+KxLeIzVhF6Ci0OpyaqSw42vI5VZBDujTzew3cgxVxZL8cPQnXnlUiec/4
+	 buN6NHo2xgrXRuHyojVRlVX5+/HTczObLus4k7m/zpfloxuCHZ/3KSZZpVPgHpN3+4OXQ
+	 7ftNAm5VmHC/hhKAtSB196GJK4p8XBFzxAkYVMGgIVmlmHto3bU60YJsdLcYs6KuaTzNQ
+	 W+FZkfi3eWg9gCQEIiq6zFFGSH/uSgWM2xBk8xW1/SE2Kp3Pws94+T2LvjADjQ2tmECXq
+	 h/MI6Dz+6GnSaHxcuIGaz07qR0Qb3GXAzvAyNZd6kuzO1A5Cb5a8irrZPexVf5eybhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796361128;
-	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
-	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
-	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=rf9ECdqzt/QzRNLO7Fq58UxrDRfXHWPobN3Tp63K10A=;
-	b=mwba2qMteuISsDOQG8PuRsSPEBWP4uag9U+fIPRCf18e19c5QHN7GJVLQuyeDLjvSYCA
-	 JMfFtUKE4/5yYipDeCTbWfTvF9rc9YTYvTlpB04SHnpLSZkCqXvYrcrrD+RlcRrqgI2P0
-	 r8PE2YxI0qNM7QDYc/VOFxq5x9Iepdiw+3gWM86UbsevDKQTKQzbpTFYh4tc6wP+n2uMn
-	 Q5xeS+xHlVbwIdTkWxI8amaG2S2Ov1tJDynygpxQPExZxpsXaYt9kfFv8wJQQ7VRGcGu9
-	 SC+qfi9ZCoGnNHFZiD38pCi+i/rg1AdoqghQkZw0ctG+9PmVlOKwUBBu2btKpKOcC8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796399070;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 X-Relaying-Domain:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=/apo019fc8mnobgEumZI8mgpZQL0lzwqNk+druYUZhc=;
+	b=bBnTqJz1kxvz0Yo0Y7nnNOmkiD6IYlTEmL1qtfzJ6WTjh7c0pHGmDnUjsxbGe/yXT3uN
+	 n5FFEq9abVWG5r3a4JGV5CWtvQ5EzedOiXfJr4oBmbmVbFV9zTYrwwJa6VhwG5R09C/9c
+	 PVNigLGZVSOOFW2kX3Tz2TqgzIDLAe6Dq2igKdArK1nL0MHLwWzxwXzrlEBV8Wcp7xFA9
+	 cqo4cHvbrunikdH5V7ccd0i+YCRGpm3V3Kdw3G30ZYA/FIkr0pIE1rnDRoATOx5geDX9A
+	 oWnUuOfNZKannvbeZbvKDBYhy1QKGhz/Ah/DXF/E/JyVOlvLH7vUPoQNRLr8I4o6c+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=skku.edu;
-	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=yWPGVvg3;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=LPj2ooJS;
-	arc=none smtp.remote-ip=125.209.209.79
-Received: from cvsmtppost106.wmail.worksmobile.com (cvsmtppost106.wmail.worksmobile.com [125.209.209.79])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=andrii.net;
+	spf=pass smtp.mailfrom=andrii.net;
+	dkim=pass header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=T41R3cS+;
+	arc=none smtp.remote-ip=209.85.214.228
+Received: from mail-pl1-f228.google.com (mail-pl1-f228.google.com [209.85.214.228])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEFD7606A32F
-	for <ipsec@lists.linux.dev>; Fri,  4 Dec 2026 05:12:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEFD7606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BAED606A32C
+	for <ipsec@lists.linux.dev>; Fri,  4 Dec 2026 15:44:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BAED606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andrii.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andrii.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=yWPGVvg3;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=LPj2ooJS
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796361126;
-	bh=n+nMiRAKCLCe/lBKX926DLIIWOrjg7iBrgAVdI1wNUI=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=yWPGVvg3A6/F5m6FAChDWP0d5AdhNb8cvxX+Su8ytpwTwWamioJNAmkHvYJbtTO27
-	 nKRdYwfW7o9f66+0hFjWrugvPZyiWI32cVc7HMjYta8u6OyAv2heLfxJ+il93Vi1/8
-	 U2+At2pseq5ROvJ5N0E7rl3hs/oilGjyOsYmuECUyLR3OkMDEgkfHrhRUD5Ljl37B3
-	 BdekixStyOUePf/jPNxj7ecuxrGEBz1UyXsk53/WuEyGgmp5kOazQBEZHC1gHbg0ao
-	 1eNgSP2VzPd+INJw8gxTudq98h6flZOJj1Fw/6nGAtx7gDdUmuV/TP9H62gP2rxATA
-	 UTQvg4IQ9i6kA==
-Received: from kr1-hmac-real-4 ([10.174.201.129])
-  by cvsmtppost106.wmail.worksmobile.com with ESMTP id sRxGUBhPSZubMjMS7wBN4A
-  for <ipsec@lists.linux.dev>;
-  Fri, 04 Dec 2026 05:12:06 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796361126; bh=n+nMiRAKCLCe/lBKX926DLIIWOrjg7iBrgAVdI1wNUI=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=LPj2ooJS4p4i+2LE135VT0Jv3EWISY3Ij8bdRyFp8pQ/b/mVF+sdLdR2oRTcx/qai
-	 nUik7FI8Jw4jV/NWGtCfM5P4voBcve+1Tmq9dusPTGWZj/qqwDTMDH4pMh37ubm5XB
-	 tdIvsHz4P3J8y8XnI+NGD9VXkN+VasFU5p0vvlaG/wr27gOuvyGMMyUFzKE4bdyR+Z
-	 sT4+4hgjf06xo8G19+4+850bl0TpdOwoNe8quf3XYO2vVsa2JOJOvlbLNUc7JuJliB
-	 u/JfEEcDcAV6Z/Lwosv+BpZgU6qTsjGePPX6DHvcCrAZYTfNIyC1X6BvJW/Uy9IcJT
-	 DQVk0yAFWpHDg==
-X-Session-ID: kMVYfMoBQxuuPrBFQ902-g
-X-Works-Send-Opt: wqYXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjAuwjAuraAvqKAU/FokYjHmm
-X-Works-Smtp-Source: YdnZKqMlFqJZ+Hm9Kob/+6E=
-Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp103.wmail.worksmobile.com with ESMTP id kMVYfMoBQxuuPrBFQ902-g
-  for <multiple recipients>
-  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Fri, 04 Dec 2026 05:12:05 -0000
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>
-Cc: "David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
+	dkim=pass (2048-bit key) header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=T41R3cS+
+Received: by mail-pl1-f228.google.com with SMTP id d9443c01a7336-2f04fab527eso11274675ad.0
+        for <ipsec@lists.linux.dev>; Fri, 04 Dec 2026 07:44:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=andrii.net; s=gmail-2025; t=1796399068; x=1797003868; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/apo019fc8mnobgEumZI8mgpZQL0lzwqNk+druYUZhc=;
+        b=T41R3cS+Bb+JTGOibxf4eLu1fRZv8BrX+9W3A2mWLs2Uojtyrwicl6OQbzFun+ZKhM
+         8R1Ud1BdriC4ebw/5A9Rii6m8PwvhaU6zepHWeItwaHlPMpv484Nzr2n+/oqIWIeMhbd
+         9rEhhieVXw1gtHfKJRKYnfj0C0LmGIHzZKjy5QBRYkYHaM6RoR92PKlPJUhEdKitDVDx
+         qspZM9MkpuEzQMKDPlnItzkfJRNE57D7KbHpQy0pJu2vuFMp8YVSL9GTFQIvXrAZ3Ar3
+         Eq44tGJ/qsnmpPigsFg6WqcmaKBdcZS72BTSPQoWUugiQC522D3dhL+BxiseU0nQjQEt
+         XWig==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796399068; x=1797003868;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/apo019fc8mnobgEumZI8mgpZQL0lzwqNk+druYUZhc=;
+        b=CGuHw5QmNLVgp6R8jSIL0QmD5uFG5WG/2PCBMkghB+X8lKMFxPB/QDKQVJYXu4iqmF
+         2og/HV37Tna7T5/JE9thovkvHwvkiVQuPkhC7kfMDK5AwLBuwhM5jeEtuFdqJCIBqQlA
+         /rJH4rs4fVPVLIqHGzY7WneZrVOaXcAmAXuW4MRKDgU3LVdCb0VJelAWdSrZe2Eg5d/e
+         TPyDqn3Y/9WCcRMRJX4/5owzL+P9gOHifEw0hABZRZ5R6+xcBBekIrODX23esA87e0nC
+         pXQDubTtnGOvpyeChojPpLkyUfkajTYKZiGo4J/wfFPolQ3siD+XjEzoioMaaDhjtGo8
+         wfpg==
+X-Forwarded-Encrypted: i=1; AL+hErGGi9qSkd/xTv39MwympdKB5MpBTaqhWhw7t3BgBvO+UhimY8SDbwb+REFVeZ0vhYfc04UvyA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uEYQ0sXm7k8/qVZrpvjtQmGCE6i8Lz4KSJtFbQ/fZ9g211RhtoK
+	fXcWgOBIV523RXIZLnAGskc5P1wh9faYGYWaPj0LNwv4wRKOoc+SJoJzyyO+3F2j/UwkIl28bKx
+	g32ZeHLGWDq6tpVHIjaOx9i16R/FNG5wvV5mKBh42Hkq+V/iwFHxZ
+X-Gm-Gg: AZFdTZdz/bf45M6+6yXFXWkaumjT6XiEbJon9a8cj7QZY1ES/TMEoH8UvvYIB7l98Xn
+	7sPxXemsHqZpkGR+5+uzArDXQbTipcmkYgJ7MKacN3OeEJwbvmdJs0FhFwETvcBn6fM4BheUJWl
+	tBwTwtOd4ucf4tSu5MAmwtguzjV6u/4VRp65CTvJ7C9QmGUJQmBQHYJR20GvUfop3Kln5MP/HA9
+	DHJzGZrzGYhrscV+yU7BWf34jujPRAd4/fJD3ADw/WQ3jI2iKq0cwzs8KmfUyPyXq1Qs2ijFrow
+	2LAPvJxo7IWFGQiunq1Ct7jp3e1bUWijgPU2VSJewWP3TI2kUTrlfzrpsQQRY8ZVMjPQ2ZNaw2j
+	XXXmNUlsAgNtfV8HRGGa0xmr/48E=
+X-Received: by 2002:a17:90b:1dcd:b0:3b4:f457:9e5d with SMTP id 98e67ed59e1d1-3b5e053b573mr2139148a91.9.1796399068255;
+        Fri, 04 Dec 2026 07:44:28 -0800 (PST)
+Received: from andrii.ai (mac.hestia.andrii.net. [2602:f337:ed:4865:7374:6961:204d:6163])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b5e17c0beasm1270382a91.6.2026.12.04.07.44.28
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 04 Dec 2026 07:44:28 -0800 (PST)
+X-Relaying-Domain: andrii.net
+From: Andrii Tereshchenko <opensource@andrii.net>
+To: David Ahern <dsahern@kernel.org>
+Cc: Stephen Hemminger <stephen@networkplumber.org>,
+	Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
 	Christian Hopps <chopps@labn.net>,
+	Sabrina Dubroca <sd@queasysnail.net>,
 	netdev@vger.kernel.org,
 	ipsec@lists.linux.dev
-Subject: [PATCH ipsec] xfrm: iptfs: initialize unset MAC headers on inner skbs
-Date: Fri,  4 Dec 2026 14:12:04 +0900
-Message-ID: <179633878834.538813.3134233076431912228@skku.edu>
+Subject: [PATCH iproute2-next v2] ip: xfrm: add IP-TFS mode and iptfs-opts
+Date: Fri,  4 Dec 2026 07:44:27 -0800
+Message-ID: <b5e4c6c6-66cf-40d2-b62f-08806661ba0b@mid.andrii.net>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -93,49 +98,710 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-iptfs_alloc_skb() leaves the MAC header unset.  When reassembly completes,
-iptfs_complete_inner_skb() sends the inner skb through gro_cells_receive()
-without initializing it.  An AF_PACKET listener then derives a large push
-length from the unset header and trips skb_under_panic():
+The kernel has IP Traffic Flow Security (RFC 9347) since v6.14, but
+ip xfrm cannot create an SA or policy template that uses the mode.
 
-  kernel BUG at net/core/skbuff.c:215!
-  RIP: 0010:skb_panic (net/core/skbuff.c:215)
-  Call Trace:
-   <IRQ>
-   skb_push.cold (net/core/skbuff.c:225 net/core/skbuff.c:2680)
-   packet_rcv (net/packet/af_packet.c:2195)
-   __netif_receive_skb_core.constprop.0
-     (net/core/dev.c:2581 net/core/dev.c:6397)
-   gro_cell_poll (net/core/gro_cells.c:79)
+Add "iptfs" to MODE and an "iptfs-opts" list for states: drop-time
+and reorder-window for inbound SAs; dont-frag, init-delay,
+max-queue-size and pkt-size for outbound ones. Keywords follow the
+LabN tree, so scripts written for it keep working. The list ends at
+the first word that is not an option, as FLAG-LIST does. Times go
+through get_time(), as in tc; a bare number is microseconds.
+packet-size is an alias of pkt-size. Only given options are sent,
+0 included, so the rest keep kernel defaults. Direction checks are
+left to the kernel, whose extack names the offending option. The
+mode word is matched exactly, so "mode i" still means in_trigger.
 
-Reset the MAC header to the start of the inner packet when it is unset.
-Preserve a valid L2 header when the receive path rebuilt one from the outer
-skb.
+ip xfrm state prints the returned attributes as one iptfs-opts
+line that "ip xfrm state add" accepts back.
 
-Fixes: 6c82d2433671 ("xfrm: iptfs: add basic receive packet (tunnel egress) handling")
-Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+A kernel without IP-TFS support may accept such an SA, drop its
+options and then fail its traffic. One with it reports the
+attributes back, so after an add or update ip reads the SA back:
+without IP-TFS attributes it reports the missing support and
+exits 2, leaving the SA installed. An update that meets an SA in
+another mode reports that instead. An SA the read-back does not
+find is left alone, with a warning.
+
+Suggested-by: Stephen Hemminger <stephen@networkplumber.org>
+Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
 ---
-This issue was found by an LLM-guided test generator used in our research prototype.
-A reproducer is available on request.
+An AI coding assistant was used to write this patch; I reviewed and
+tested the result.
 
- net/xfrm/xfrm_iptfs.c | 2 ++
- 1 file changed, 2 insertions(+)
+v2:
+- Parse drop-time and init-delay with get_time() instead of a private
+  copy of it (Stephen Hemminger). They now take what tc takes; the
+  commit message and man page no longer promise decimal only.
+- On a kernel without IP-TFS support, report it and exit 2, but leave
+  the SA alone instead of deleting it (Stephen Hemminger). The
+  read-back GETSA stays; it is the only call after the add.
+- Move the AI note out of the commit message.
+- Exit if an IP-TFS attribute does not fit the request, as for
+  XFRMA_MARK and XFRMA_SA_DIR, instead of sending the request
+  without it.
+- If an update meets an SA in another mode, say so instead of
+  reporting missing kernel support; an update does not change the
+  mode of an installed SA.
+- When the kernel does not find the SA for the read-back, print a
+  warning instead of the kernel error (an SA without an SPI).
+- Man page: list the units TIME takes (the usage text too), say what
+  update does to an SA that allocspi reserved, add dir to the
+  allocspi synopsis, and name iptfs in the policy MODE paragraph.
+- Rebase on current iproute2-next (06b62d17): mechanical, for the
+  upstream rth -> xrth and dir -> sa_dir renames. No other code
+  change; the build is -Wshadow clean, times go through get_time(),
+  a short request exits instead of being sent partial, and an
+  update that meets another mode says so.
 
-diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
-index 76272b0a1829..22f83e25a86e 100644
---- a/net/xfrm/xfrm_iptfs.c
-+++ b/net/xfrm/xfrm_iptfs.c
-@@ -665,6 +665,8 @@ static u32 __iptfs_iplen(u8 *data)
-  */
- static void iptfs_complete_inner_skb(struct xfrm_state *x, struct sk_buff *skb)
- {
-+	if (!skb_mac_header_was_set(skb))
-+		skb_reset_mac_header(skb);
- 	skb_reset_network_header(skb);
+v1: https://lore.kernel.org/netdev/310fdfc1-7a77-48eb-bcc7-2437ff3a653e@mid.andrii.net/
+
+Stephen, thanks for the careful review, and for checking the wire
+format byte for byte.
+
+On Mon, 30 Nov 2026 09:07:49 -0800, Stephen Hemminger wrote:
+> I don't mind use of AI, but you need to review, reword and look at
+> what gets produced. This is sloppy and reimplements needlessly.
+
+Fair. I should have caught the private time parser by reading
+lib/utils.c. It is gone.
+
+> 1. The readback and rollback drop pcpu-num
+
+Adding XFRMA_SA_PCPU would break the read-back rather than key it.
+The kernel refuses that attribute on GETSA and DELSA: since
+83dfce38c49f, xfrm_reject_unused_attr() in net/xfrm/xfrm_user.c
+accepts it only on NEWSA, UPDSA, ALLOCSPI and ACQUIRE. pcpu_num is
+not part of the lookup either: xfrm_user_state_lookup() matches
+daddr, spi, proto, family and mark, and xfrm_state_add() refuses a
+second SA with the same tuple and mark whatever its pcpu_num. That
+is likely also why "ip xfrm state get" and "delete" never took
+pcpu-num. With point 3 there is no DELSA, so a wrong-SA delete
+cannot happen; a comment at the GETSA says why pcpu-num is not sent.
+
+> 2. Don't reimplement get_time()
+
+Done, and the range check is posted as its own iproute2-next
+series [1]; it refuses values such as 4295s instead of wrapping,
+in get_time() and the other parsers, for tc as well [2].
+
+> 3. Design question: should ip delete an SA behind the user's back?
+
+Agreed, and dropped. ip still reads the SA back, reports the missing
+support and exits 2; the SA stays installed. I agree the kernel
+should refuse such an SA, and will send that fix to ipsec separately.
+
+> 4. The attribution line
+
+Since the kernel dropped Assisted-by in October (1e035297ffda) and
+asks for that note outside the changelog, v2 keeps one plain line
+below the ---.
+
+On the smaller notes: repeated options stay last-wins, like mode,
+reqid and dir; add and update call duparg() only for coa, ctx and
+the algorithms.
+
+Tested in QEMU guests on kernels based on ipsec master with
+CONFIG_XFRM_IPTFS=y, two of them debug builds with KASAN and lockdep:
+every option in both directions, add, update, get, delete and flush,
+policy templates with mode iptfs, the printed iptfs-opts line fed back
+to "ip xfrm state add", the time units, the kernel's refusals, and
+traffic between two namespaces through IP-TFS SAs set up with ip alone.
+On a kernel built without IP-TFS support, ip reports it, keeps the SA
+and exits 2, with and without pcpu-num. Builds with gcc and clang add
+no warnings, nor does a gcc -m32 build of lib and ip on iproute2 main.
+
+Not done: no JSON output, as for the rest of ip xfrm.
+
+Andrii Tereshchenko
+
+[1] series cover: https://lore.kernel.org/netdev/3c88d843-f74b-4982-88c6-2bcf648348e6@mid.andrii.net/
+[2] the lib fix: https://lore.kernel.org/netdev/b20b5c19-0152-411e-850a-d96d7b3393a3@mid.andrii.net/
+
+ ip/ipxfrm.c        | 133 +++++++++++++++++++++++++++++++++++++++++++++
+ ip/xfrm.h          |  22 ++++++++
+ ip/xfrm_policy.c   |   2 +-
+ ip/xfrm_state.c    | 112 +++++++++++++++++++++++++++++++++++++-
+ man/man8/ip-xfrm.8 | 133 ++++++++++++++++++++++++++++++++++++++++++++-
+ 5 files changed, 397 insertions(+), 5 deletions(-)
+
+diff --git a/ip/ipxfrm.c b/ip/ipxfrm.c
+index 4a63dc16..02656d58 100644
+--- a/ip/ipxfrm.c
++++ b/ip/ipxfrm.c
+@@ -303,6 +303,9 @@ static void xfrm_id_info_print(xfrm_address_t *saddr, struct xfrm_id *id,
+ 	case XFRM_MODE_BEET:
+ 		fprintf(fp, "beet");
+ 		break;
++	case XFRM_MODE_IPTFS:
++		fprintf(fp, "iptfs");
++		break;
+ 	default:
+ 		fprintf(fp, "%u", mode);
+ 		break;
+@@ -907,6 +910,7 @@ void xfrm_xfrma_print(struct rtattr *tb[], __u16 family, FILE *fp,
+ 		fprintf(fp, "tfcpad %u", tfcpad);
+ 		fprintf(fp, "%s", _SL_);
+ 	}
++	xfrm_iptfs_opts_print(tb, fp, prefix);
+ 	if (tb[XFRMA_SA_DIR]) {
+ 		__u8 sa_dir = rta_getattr_u8(tb[XFRMA_SA_DIR]);
  
- 	/* The packet is going back through gro_cells_receive no need to
+@@ -1214,6 +1218,8 @@ int xfrm_mode_parse(__u8 *mode, int *argcp, char ***argvp)
+ 		*mode = XFRM_MODE_IN_TRIGGER;
+ 	else if (matches(*argv, "beet") == 0)
+ 		*mode = XFRM_MODE_BEET;
++	else if (strcmp(*argv, "iptfs") == 0)
++		*mode = XFRM_MODE_IPTFS;
+ 	else
+ 		invarg("MODE value is invalid", *argv);
+ 
+@@ -1243,6 +1249,133 @@ int xfrm_encap_type_parse(__u16 *type, int *argcp, char ***argvp)
+ 	return 0;
+ }
+ 
++/* IP-TFS times are microseconds, as get_time() returns them. */
++static int xfrm_iptfs_opt_parse(struct xfrm_iptfs_opts *o, int *argcp,
++				char ***argvp)
++{
++	char **argv = *argvp;
++	int argc = *argcp;
++
++	if (strcmp(*argv, "drop-time") == 0) {
++		NEXT_ARG();
++		if (get_time(&o->drop_time, *argv))
++			invarg("value after \"drop-time\" is invalid", *argv);
++		o->set |= XFRM_IPTFS_OPT_DROP_TIME;
++	} else if (strcmp(*argv, "reorder-window") == 0) {
++		NEXT_ARG();
++		if (get_u16(&o->reorder_window, *argv, 0))
++			invarg("value after \"reorder-window\" is invalid", *argv);
++		o->set |= XFRM_IPTFS_OPT_REORDER_WINDOW;
++	} else if (strcmp(*argv, "dont-frag") == 0) {
++		o->set |= XFRM_IPTFS_OPT_DONT_FRAG;
++	} else if (strcmp(*argv, "init-delay") == 0) {
++		NEXT_ARG();
++		if (get_time(&o->init_delay, *argv))
++			invarg("value after \"init-delay\" is invalid", *argv);
++		o->set |= XFRM_IPTFS_OPT_INIT_DELAY;
++	} else if (strcmp(*argv, "max-queue-size") == 0) {
++		NEXT_ARG();
++		if (get_u32(&o->max_qsize, *argv, 0))
++			invarg("value after \"max-queue-size\" is invalid", *argv);
++		o->set |= XFRM_IPTFS_OPT_MAX_QSIZE;
++	} else if (strcmp(*argv, "pkt-size") == 0 ||
++		   strcmp(*argv, "packet-size") == 0) {
++		NEXT_ARG();
++		if (get_u32(&o->pkt_size, *argv, 0))
++			invarg("value after \"pkt-size\"/\"packet-size\" is invalid", *argv);
++		o->set |= XFRM_IPTFS_OPT_PKT_SIZE;
++	} else {
++		return -1;
++	}
++
++	*argcp = argc;
++	*argvp = argv;
++
++	return 0;
++}
++
++/* IPTFS-OPT-LIST: one or more options, ended by the first other word */
++int xfrm_iptfs_opts_parse(struct xfrm_iptfs_opts *o, int *argcp,
++			  char ***argvp)
++{
++	char **argv = *argvp;
++	int argc = *argcp;
++
++	if (xfrm_iptfs_opt_parse(o, &argc, &argv))
++		invarg("IPTFS-OPT value is invalid", *argv);
++
++	while (NEXT_ARG_OK()) {
++		NEXT_ARG();
++		if (xfrm_iptfs_opt_parse(o, &argc, &argv)) {
++			PREV_ARG(); /* back track */
++			break;
++		}
++	}
++
++	*argcp = argc;
++	*argvp = argv;
++
++	return 0;
++}
++
++/* -1 if an attribute does not fit; the message is then partial. */
++int xfrm_iptfs_opts_addattr(struct nlmsghdr *n, int maxlen,
++			    const struct xfrm_iptfs_opts *o)
++{
++	if ((o->set & XFRM_IPTFS_OPT_DROP_TIME) &&
++	    addattr32(n, maxlen, XFRMA_IPTFS_DROP_TIME, o->drop_time))
++		return -1;
++	if ((o->set & XFRM_IPTFS_OPT_REORDER_WINDOW) &&
++	    addattr16(n, maxlen, XFRMA_IPTFS_REORDER_WINDOW,
++		      o->reorder_window))
++		return -1;
++	if ((o->set & XFRM_IPTFS_OPT_DONT_FRAG) &&
++	    addattr(n, maxlen, XFRMA_IPTFS_DONT_FRAG))
++		return -1;
++	if ((o->set & XFRM_IPTFS_OPT_INIT_DELAY) &&
++	    addattr32(n, maxlen, XFRMA_IPTFS_INIT_DELAY, o->init_delay))
++		return -1;
++	if ((o->set & XFRM_IPTFS_OPT_MAX_QSIZE) &&
++	    addattr32(n, maxlen, XFRMA_IPTFS_MAX_QSIZE, o->max_qsize))
++		return -1;
++	if ((o->set & XFRM_IPTFS_OPT_PKT_SIZE) &&
++	    addattr32(n, maxlen, XFRMA_IPTFS_PKT_SIZE, o->pkt_size))
++		return -1;
++
++	return 0;
++}
++
++/* One line that "ip xfrm state add ... iptfs-opts" accepts back. */
++void xfrm_iptfs_opts_print(struct rtattr *tb[], FILE *fp, const char *prefix)
++{
++	if (!tb[XFRMA_IPTFS_DROP_TIME] && !tb[XFRMA_IPTFS_REORDER_WINDOW] &&
++	    !tb[XFRMA_IPTFS_DONT_FRAG] && !tb[XFRMA_IPTFS_INIT_DELAY] &&
++	    !tb[XFRMA_IPTFS_MAX_QSIZE] && !tb[XFRMA_IPTFS_PKT_SIZE])
++		return;
++
++	if (prefix)
++		fputs(prefix, fp);
++	fprintf(fp, "iptfs-opts");
++	if (tb[XFRMA_IPTFS_DROP_TIME])
++		fprintf(fp, " drop-time %u",
++			rta_getattr_u32(tb[XFRMA_IPTFS_DROP_TIME]));
++	if (tb[XFRMA_IPTFS_REORDER_WINDOW])
++		fprintf(fp, " reorder-window %u",
++			rta_getattr_u16(tb[XFRMA_IPTFS_REORDER_WINDOW]));
++	if (tb[XFRMA_IPTFS_DONT_FRAG])
++		fprintf(fp, " dont-frag");
++	if (tb[XFRMA_IPTFS_INIT_DELAY])
++		fprintf(fp, " init-delay %u",
++			rta_getattr_u32(tb[XFRMA_IPTFS_INIT_DELAY]));
++	if (tb[XFRMA_IPTFS_MAX_QSIZE])
++		fprintf(fp, " max-queue-size %u",
++			rta_getattr_u32(tb[XFRMA_IPTFS_MAX_QSIZE]));
++	if (tb[XFRMA_IPTFS_PKT_SIZE])
++		fprintf(fp, " pkt-size %u",
++			rta_getattr_u32(tb[XFRMA_IPTFS_PKT_SIZE]));
++	fprintf(fp, "%s", _SL_);
++}
++
+ /* NOTE: reqid is used by host-byte order */
+ int xfrm_reqid_parse(__u32 *reqid, int *argcp, char ***argvp)
+ {
+diff --git a/ip/xfrm.h b/ip/xfrm.h
+index 5238fc8b..c7ca5846 100644
+--- a/ip/xfrm.h
++++ b/ip/xfrm.h
+@@ -120,6 +120,28 @@ int xfrm_policy_default_print(struct nlmsghdr *n, FILE *fp);
+ int xfrm_id_parse(xfrm_address_t *saddr, struct xfrm_id *id, __u16 *family,
+ 		  int loose, int *argcp, char ***argvp);
+ int xfrm_mode_parse(__u8 *mode, int *argcp, char ***argvp);
++
++#define XFRM_IPTFS_OPT_DROP_TIME	BIT(0)
++#define XFRM_IPTFS_OPT_REORDER_WINDOW	BIT(1)
++#define XFRM_IPTFS_OPT_DONT_FRAG	BIT(2)
++#define XFRM_IPTFS_OPT_INIT_DELAY	BIT(3)
++#define XFRM_IPTFS_OPT_MAX_QSIZE	BIT(4)
++#define XFRM_IPTFS_OPT_PKT_SIZE		BIT(5)
++
++struct xfrm_iptfs_opts {
++	__u32 set;		/* XFRM_IPTFS_OPT_* given on the command line */
++	__u32 drop_time;	/* usec */
++	__u32 init_delay;	/* usec */
++	__u32 max_qsize;	/* octets */
++	__u32 pkt_size;		/* octets, 0: path MTU */
++	__u16 reorder_window;	/* packets */
++};
++
++int xfrm_iptfs_opts_parse(struct xfrm_iptfs_opts *o, int *argcp,
++			  char ***argvp);
++int xfrm_iptfs_opts_addattr(struct nlmsghdr *n, int maxlen,
++			    const struct xfrm_iptfs_opts *o);
++void xfrm_iptfs_opts_print(struct rtattr *tb[], FILE *fp, const char *prefix);
+ int xfrm_encap_type_parse(__u16 *type, int *argcp, char ***argvp);
+ int xfrm_reqid_parse(__u32 *reqid, int *argcp, char ***argvp);
+ int xfrm_selector_parse(struct xfrm_selector *sel, int *argcp, char ***argvp);
+diff --git a/ip/xfrm_policy.c b/ip/xfrm_policy.c
+index ea7e8c0c..fe486439 100644
+--- a/ip/xfrm_policy.c
++++ b/ip/xfrm_policy.c
+@@ -77,7 +77,7 @@ static void usage(void)
+ 		strxf_xfrmproto(IPPROTO_ROUTING),
+ 		strxf_xfrmproto(IPPROTO_DSTOPTS));
+ 	fprintf(stderr,
+-		"MODE := transport | tunnel | beet | ro | in_trigger\n"
++		"MODE := transport | tunnel | beet | ro | in_trigger | iptfs\n"
+ 		"LEVEL := required | use\n");
+ 
+ 	exit(-1);
+diff --git a/ip/xfrm_state.c b/ip/xfrm_state.c
+index db80a0e0..e249c323 100644
+--- a/ip/xfrm_state.c
++++ b/ip/xfrm_state.c
+@@ -48,6 +48,7 @@ static void usage(void)
+ 		"        [ offload [ crypto | packet ] dev DEV dir DIR ]\n"
+ 		"        [ output-mark OUTPUT-MARK [ mask MASK ] ]\n"
+ 		"        [ if_id IF_ID ] [ tfcpad LENGTH ] [ pcpu-num CPUNUM ]\n"
++		"        [ iptfs-opts IPTFS-OPT-LIST ]\n"
+ 		"Usage: ip xfrm state allocspi ID [ mode MODE ] [ mark MARK [ mask MASK ] ]\n"
+ 		"        [ reqid REQID ] [ dir DIR ] [ seq SEQ ] [ min SPI max SPI ] [ pcpu-num CPUNUM ]\n"
+ 		"Usage: ip xfrm state { delete | get } ID [ mark MARK [ mask MASK ] ]\n"
+@@ -84,7 +85,7 @@ static void usage(void)
+ 		"        %s", strxf_algotype(XFRMA_ALG_COMP));
+ 	fprintf(stderr,
+ 		" ALGO-NAME\n"
+-		"MODE := transport | tunnel | beet | ro | in_trigger\n"
++		"MODE := transport | tunnel | beet | ro | in_trigger | iptfs\n"
+ 		"FLAG-LIST := [ FLAG-LIST ] FLAG\n"
+ 		"FLAG := noecn | decap-dscp | nopmtudisc | wildrecv | icmp | af-unspec | align4 | esn\n"
+ 		"EXTRA-FLAG-LIST := [ EXTRA-FLAG-LIST ] EXTRA-FLAG\n"
+@@ -97,7 +98,12 @@ static void usage(void)
+ 		"LIMIT := { time-soft | time-hard | time-use-soft | time-use-hard } SECONDS |\n"
+ 		"         { byte-soft | byte-hard } SIZE | { packet-soft | packet-hard } COUNT\n"
+ 		"ENCAP := { espinudp | espinudp-nonike | espintcp } SPORT DPORT OADDR\n"
+-		"DIR := in | out\n");
++		"DIR := in | out\n"
++		"IPTFS-OPT-LIST := IPTFS-OPT [ IPTFS-OPT-LIST ]\n"
++		"IPTFS-OPT := drop-time TIME | reorder-window COUNT |\n"
++		"             dont-frag | init-delay TIME |\n"
++		"             max-queue-size SIZE | { pkt-size | packet-size } SIZE\n"
++		"TIME := NUMBER[us|usec|usecs|ms|msec|msecs|s|sec|secs] (default unit: us)\n");
+ 
+ 	exit(-1);
+ }
+@@ -267,6 +273,78 @@ static void xfrm_dir_parse(__u8 *dir, int *argcp, char ***argvp)
+ 	*argvp = argv;
+ }
+ 
++enum {
++	IPTFS_SA_OK,		/* or the kernel cannot tell us: trust it */
++	IPTFS_SA_OTHER_MODE,
++	IPTFS_SA_NO_SUPPORT,
++};
++
++/*
++ * A kernel without IP-TFS support (CONFIG_XFRM_IPTFS off, or the
++ * xfrm_iptfs module not loadable) may accept an IP-TFS SA, drop its
++ * IP-TFS options and then fail its traffic. A kernel with it reports
++ * the SA's IP-TFS attributes back, defaults included, so ask. An
++ * update keeps the mode of an SA added before, so look at the mode
++ * first. The kernel looks an SA up by daddr, spi, proto, family and
++ * mark, and refuses XFRMA_SA_PCPU on GETSA, so pcpu-num is not sent
++ * here. The answer is only as good as that lookup: an SA without an
++ * SPI is not found, and an update finds its SA through the mask of
++ * the mark where GETSA may want mark and mask as the SA has them, so
++ * after an update GETSA may find no SA or another one. An SA that is
++ * not found is left alone, with a warning.
++ */
++static int xfrm_state_iptfs_check(struct rtnl_handle *rtnl,
++				  const struct xfrm_usersa_info *xsinfo,
++				  const struct xfrm_mark *mark)
++{
++	struct {
++		struct nlmsghdr	n;
++		struct xfrm_usersa_id	xsid;
++		char			buf[RTA_BUF_SIZE];
++	} req = {
++		.n.nlmsg_len = NLMSG_LENGTH(sizeof(req.xsid)),
++		.n.nlmsg_flags = NLM_F_REQUEST,
++		.n.nlmsg_type = XFRM_MSG_GETSA,
++		.xsid.daddr = xsinfo->id.daddr,
++		.xsid.spi = xsinfo->id.spi,
++		.xsid.family = xsinfo->family,
++		.xsid.proto = xsinfo->id.proto,
++	};
++	struct rtattr *tb[XFRMA_MAX + 1];
++	struct xfrm_usersa_info *info;
++	struct nlmsghdr *answer;
++	int ret = IPTFS_SA_OK;
++	int len, i;
++
++	if (mark->m)
++		addattr_l(&req.n, sizeof(req.buf), XFRMA_MARK, mark,
++			  sizeof(*mark));
++
++	if (rtnl_talk_suppress_rtnl_errmsg(rtnl, &req.n, &answer) < 0) {
++		fprintf(stderr, "the SA could not be read back; IP-TFS support was not checked.\n");
++		return IPTFS_SA_OK;
++	}
++
++	info = NLMSG_DATA(answer);
++	len = answer->nlmsg_len - NLMSG_SPACE(sizeof(*info));
++	if (answer->nlmsg_type == XFRM_MSG_NEWSA && len >= 0) {
++		if (info->mode != XFRM_MODE_IPTFS) {
++			ret = IPTFS_SA_OTHER_MODE;
++		} else {
++			parse_rtattr(tb, XFRMA_MAX, XFRMS_RTA(info), len);
++			ret = IPTFS_SA_NO_SUPPORT;
++			for (i = XFRMA_IPTFS_DROP_TIME;
++			     i <= XFRMA_IPTFS_PKT_SIZE; i++) {
++				if (tb[i])
++					ret = IPTFS_SA_OK;
++			}
++		}
++	}
++	free(answer);
++
++	return ret;
++}
++
+ static int xfrm_state_modify(int cmd, unsigned int flags, int argc, char **argv)
+ {
+ 	struct rtnl_handle xrth;
+@@ -310,6 +388,7 @@ static int xfrm_state_modify(int cmd, unsigned int flags, int argc, char **argv)
+ 	__u32 pcpu_num = -1;
+ 	__u32 if_id = 0;
+ 	__u32 tfcpad = 0;
++	struct xfrm_iptfs_opts iptfs = {};
+ 
+ 	while (argc > 0) {
+ 		if (strcmp(*argv, "mode") == 0) {
+@@ -463,6 +542,9 @@ static int xfrm_state_modify(int cmd, unsigned int flags, int argc, char **argv)
+ 			NEXT_ARG();
+ 			if (get_u32(&pcpu_num, *argv, 0))
+ 				invarg("value after \"pcpu-num\" is invalid", *argv);
++		} else if (strcmp(*argv, "iptfs-opts") == 0) {
++			NEXT_ARG();
++			xfrm_iptfs_opts_parse(&iptfs, &argc, &argv);
+ 		} else {
+ 			/* try to assume ALGO */
+ 			int type = xfrm_algotype_getbyname(*argv);
+@@ -653,12 +735,25 @@ static int xfrm_state_modify(int cmd, unsigned int flags, int argc, char **argv)
+ 	if (tfcpad)
+ 		addattr32(&req.n, sizeof(req.buf), XFRMA_TFCPAD, tfcpad);
+ 
++	if (iptfs.set) {
++		if (req.xsinfo.mode != XFRM_MODE_IPTFS) {
++			fprintf(stderr, "\"iptfs-opts\" requires \"mode iptfs\"\n");
++			exit(1);
++		}
++		if (xfrm_iptfs_opts_addattr(&req.n, sizeof(req.buf),
++					    &iptfs) < 0) {
++			fprintf(stderr, "XFRMA_IPTFS_* failed\n");
++			exit(1);
++		}
++	}
++
+ 	if (xfrm_xfrmproto_is_ipsec(req.xsinfo.id.proto)) {
+ 		switch (req.xsinfo.mode) {
+ 		case XFRM_MODE_TRANSPORT:
+ 		case XFRM_MODE_TUNNEL:
+ 			break;
+ 		case XFRM_MODE_BEET:
++		case XFRM_MODE_IPTFS:
+ 			if (req.xsinfo.id.proto == IPPROTO_ESP)
+ 				break;
+ 			/* fallthrough */
+@@ -781,6 +876,19 @@ static int xfrm_state_modify(int cmd, unsigned int flags, int argc, char **argv)
+ 	if (rtnl_talk(&xrth, &req.n, NULL) < 0)
+ 		exit(2);
+ 
++	if (req.xsinfo.mode == XFRM_MODE_IPTFS) {
++		switch (xfrm_state_iptfs_check(&xrth, &req.xsinfo, &mark)) {
++		case IPTFS_SA_OTHER_MODE:
++			fprintf(stderr,
++				"Error: the SA is not in iptfs mode; \"update\" does not change the mode of an existing SA.\n");
++			exit(2);
++		case IPTFS_SA_NO_SUPPORT:
++			fprintf(stderr,
++				"Error: the kernel has no IP-TFS support (CONFIG_XFRM_IPTFS, module xfrm_iptfs); the SA is installed but cannot pass traffic.\n");
++			exit(2);
++		}
++	}
++
+ 	rtnl_close(&xrth);
+ 
+ 	return 0;
+diff --git a/man/man8/ip-xfrm.8 b/man/man8/ip-xfrm.8
+index 50fbb1a7..ece57160 100644
+--- a/man/man8/ip-xfrm.8
++++ b/man/man8/ip-xfrm.8
+@@ -78,6 +78,8 @@ ip-xfrm \- transform configuration
+ .IR LENGTH " ]"
+ .RB "[ " pcpu-num
+ .IR CPUNUM " ]"
++.RB "[ " iptfs-opts
++.IR IPTFS-OPT-LIST " ]"
+ 
+ .ti -8
+ .B "ip xfrm state allocspi"
+@@ -90,6 +92,8 @@ ip-xfrm \- transform configuration
+ .IR MASK " ] ]"
+ .RB "[ " reqid
+ .IR REQID " ]"
++.RB "[ " dir
++.IR SA-DIR " ]"
+ .RB "[ " seq
+ .IR SEQ " ]"
+ .RB "[ " min
+@@ -169,12 +173,30 @@ ip-xfrm \- transform configuration
+ 
+ .ti -8
+ .IR MODE " := "
+-.BR transport " | " tunnel " | " beet " | " ro " | " in_trigger
++.BR transport " | " tunnel " | " beet " | " ro " | " in_trigger " | " iptfs
+ 
+ .ti -8
+ .IR SA-DIR " := "
+ .BR in " | " out
+ 
++.ti -8
++.IR IPTFS-OPT-LIST " := " IPTFS-OPT " [ " IPTFS-OPT-LIST " ]"
++
++.ti -8
++.IR IPTFS-OPT " := "
++.B drop-time
++.IR TIME " | "
++.B reorder-window
++.IR COUNT " | "
++.BR dont-frag " | "
++.B init-delay
++.IR TIME " |"
++.br
++.B max-queue-size
++.IR SIZE " | { "
++.BR pkt-size " | " packet-size " } "
++.I SIZE
++
+ .ti -8
+ .IR FLAG-LIST " := [ " FLAG-LIST " ] " FLAG
+ 
+@@ -425,7 +447,7 @@ ip-xfrm \- transform configuration
+ 
+ .ti -8
+ .IR MODE " := "
+-.BR transport " | " tunnel " | " beet " | " ro " | " in_trigger
++.BR transport " | " tunnel " | " beet " | " ro " | " in_trigger " | " iptfs
+ 
+ .ti -8
+ .IR LEVEL " :="
+@@ -558,6 +580,109 @@ Mobile IPv6 modes are route optimization
+ and inbound trigger
+ .RB "(" in_trigger ")."
+ 
++IPsec ESP also has IP Traffic Flow Security
++.RB "(" iptfs ","
++RFC 9347), which needs
++.BR dir " " in " or " out
++and takes
++.IR IPTFS-OPT-LIST "."
++
++.TP
++.I IPTFS-OPT-LIST
++sets IP-TFS parameters of an
++.B iptfs
++mode SA. Options not given keep the kernel defaults. Each option applies to
++one SA direction; the kernel refuses an option given for the other one.
++The list ends at the first word that is not an IP-TFS option.
++.I TIME
++is a number with an optional unit
++.BR us ", " usec ", " usecs ", " ms ", " msec ", " msecs ","
++.BR s ", " sec ", or " secs
++(in any case), as for times in
++.BR tc (8).
++Without a unit it is microseconds, unlike
++.B limit time-*
++(seconds).
++.I SIZE
++and
++.I COUNT
++are numbers without a unit (octets, packets).
++The mode and these settings are fixed when the SA is installed.
++.B ip xfrm state update
++installs an SA that
++.B ip xfrm state allocspi
++reserved with the same
++.BR dir ","
++with the mode and the settings given; on an SA that is installed
++already it changes neither (delete and add it again).
++The kernel needs
++.B CONFIG_XFRM_IPTFS
++(module
++.BR xfrm_iptfs ")."
++Some kernels without it accept an IP-TFS SA and then cannot pass its
++traffic;
++.B ip
++reads the SA back after
++.B add
++or
++.BR update ","
++reports an error and exits with status 2; the SA stays installed.
++It does the same when
++.B update
++leaves an installed SA in another mode.
++Both need the kernel to find the SA again. It may not find an SA added
++without
++.BR spi ","
++or one that
++.B update
++matched only through the mask of its mark;
++.B ip
++then prints a warning and exits with status 0.
++.RS
++.TP
++.BI drop-time " TIME"
++(in) how long to wait for a missing outer packet before treating it as lost
++(kernel default 1s).
++.TP
++.BI reorder-window " COUNT"
++(in) how many outer packets may be held to put them back in order; 0 turns
++reordering off (kernel default 3).
++.TP
++.B dont-frag
++(out) do not fragment inner packets across outer packets; an inner packet
++too large for one outer packet is dropped. This is not the DF bit of the
++outer IP header, nor
++.BR nopmtudisc .
++.TP
++.BI init-delay " TIME"
++(out) how long to wait for more inner packets before sending the first
++outer packet (kernel default 0).
++.TP
++.BI max-queue-size " SIZE"
++(out) the most octets of inner packets queued for sending (kernel default
++10485760, 10 MiB).
++.TP
++.BI pkt-size " SIZE"
++(out) the size of the outer packets in octets; 0 uses the path MTU (kernel
++default 0).
++.B packet-size
++is the same option.
++.RE
++.IP
++The RFC 9348 (YANG) names of these parameters are
++.B lost-packet-timer-interval
++.RB "(" drop-time "),"
++.B window-size
++.RB "(" reorder-window "),"
++.B dont-fragment
++.RB "(" dont-frag "),"
++.B max-aggregation-time
++.RB "(" init-delay "),"
++and
++.B outer-packet-size
++.RB "(" pkt-size ");"
++RFC 9348 counts times in milliseconds.
++
+ .TP
+ .I FLAG-LIST
+ contains one or more of the following optional flags:
+@@ -720,6 +845,10 @@ Mobile IPv6 modes are route optimization
+ and inbound trigger
+ .RB "(" in_trigger ")."
+ 
++IPsec ESP also has IP Traffic Flow Security
++.RB "(" iptfs ","
++RFC 9347).
++
+ .TP
+ .I LEVEL
+ can be
+
+base-commit: 06b62d179bbb5b62cba965dcda48a613dbc59416
 -- 
-2.43.0
+2.53.0
 
