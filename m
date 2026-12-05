@@ -1,143 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.228
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796424373;
-	b=Tyu5VVoJ4XLkwHJKv97BfnRET7OppLwIT7IAhOLE7MLneP2j9LjzM3sDORva9KCHzDRK
-	 K1ZFvF57ZoD0dcVB81080Pry6KoASsSeyloZ0xep/VahCPjAVLuRwb5G1wDBPnWph7sPO
-	 kNRfY36pcDOmcno5wvKEUToe5VD3VcAWKU7ZCNESHOnybRHr0ePkirctxwBGfxr0nOd+H
-	 4sQEEYDhmEcF5Qtu+WqDcIqlbdYvhS0Mr4QLvvHU+S6PoafXwdJJdjfP+xKfEHNsKDI2S
-	 CPgvCr51agme4svqbYJhhTBDfr84O59eIH9Z5ttS3f3OJ/hSqRAGOLePqtSElu/j1vw==
+	t=1796443981;
+	b=lF82zBoUTduCv1DBaCIdev9AWyck/JMgOo7AEhaQAfbtUu4srKNxh9s810c1o79cVdrl
+	 N1bvg1eDa2DWCvUN/YFNOE0q5dBHsH0O0jrgMDFQ9kccjenWBldtNNmAHMwZ688MSHdbp
+	 eGTPFAgmDyEw/ElpH87jeqwtO9w0wINR5OQD+n+E4Xvqme2nsu6OBrkjFmoO4ax3F7WU1
+	 SlYEaAqXgqXv0BdBwbsVP4dM+TiXQy2Zoh8YArgIv0mnU/o45bJa9rG9IQG38NduHse0t
+	 mqGzpQXilMCFB0l8pHsJrFOlP7IJvoUSt3tr5gbkqDwI22KTF27fxQaJ3y0eKR10svQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796424373;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796443981;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=rA8UdUXEIciHXgpIrl8DllfqzSCEylXM0DEkznNoF8o=;
-	b=ktNqjctDHeFLYi7opLw1Wuo8PrBV9vKEushZSUeqqR2UXdJn1PtxuDOq29ulyjUEMNP5
-	 lOkhQMfw95G8PbmcvMATd8tnI6xEBUTa0HjFaT1KsEwypjrIEZqKxVuNsLXWbqpKFtCad
-	 7yFXlodLp90mtByDM2I4wrNXvcNr4huC6voGs8MlVDO1owt37b3SjTPuT/+S5Udg2yLgq
-	 583NNIYrNI2qGF08FMWlEhrAKKUZJY6cnUOmYjyn77xp7T4kTaFOP6D/3D5LHggMDAi1A
-	 a0jHuLSd/kKwnQndNQrDIVYWN5bUFy7ueHtNXxnyvXvt3C5mneisFfb1sEKlyp7kTGQ==
+	 X-Relaying-Domain:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=gqlXH4cMtaRotmJiNsVpI/X3mDheN4XYHYV/u8mQ4qM=;
+	b=WNhLRtZT6uKqLm8bsX+matlKwf9W7hXXKm9keYg7u8d8H0tSH59itJr8sj3T/buU4t+a
+	 bINAhA1PJm6wN1WpiljVzvkQb39v/TbRLrAHV+q5PQAoQGLSDkaX1ou3RNmmv5Ho6eOid
+	 KWDILOAZPyO09hMHMhqacaiMYw/t8ty0NRKCACGbxGw9JRLgzaE/IvH0OLvtMfpn730zB
+	 yxGEuFwQvhpVvMH3fCAokeWSvcWqL0uVrVnqYtGwq4oO2CurzvgVcoxLiD52oFgoxsS4x
+	 GqRIowj0NgTXKoQl0EcISzMh4FuEMWlflg1CPt8zSuZz88v8AtATFi2BbaE4v/H9hTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=wEzNc+Rv;
-	arc=none smtp.remote-ip=209.85.208.43
-Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
+	dmarc=pass header.from=andrii.net;
+	spf=pass smtp.mailfrom=andrii.net;
+	dkim=pass header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b="QEewcD/J";
+	arc=none smtp.remote-ip=74.125.82.228
+Received: from mail-dy1-f228.google.com (mail-dy1-f228.google.com [74.125.82.228])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2420A606A32C
-	for <ipsec@lists.linux.dev>; Fri,  4 Dec 2026 22:46:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2420A606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71447606A339
+	for <ipsec@lists.linux.dev>; Sat,  5 Dec 2026 04:13:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71447606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andrii.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andrii.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=wEzNc+Rv
-Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6b8977f2785so1551221a12.3
-        for <ipsec@lists.linux.dev>; Fri, 04 Dec 2026 14:46:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=QEewcD/J
+Received: by mail-dy1-f228.google.com with SMTP id 5a478bee46e88-38431138772so2317425eec.1
+        for <ipsec@lists.linux.dev>; Fri, 04 Dec 2026 20:13:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1796424372; x=1797029172; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rA8UdUXEIciHXgpIrl8DllfqzSCEylXM0DEkznNoF8o=;
-        b=wEzNc+RvfEqcMgpCROdANHyuCmVRldk3ooS4ER44V6cF3h+dUTdZl7jbg6/Cen8MYn
-         7mus4poMWqsaTPxAyCuTmoXZMTEc+WVRJVUT1RMtCPqIBhAFLvXf6Amfusfu/ucNUjTk
-         PX+XS3DRh2aKmjkxhOyeRYQgo7QG1f2AX+NATZgKzzix32z8caEWkoTgS0xOUqK8pSBE
-         i+WEYuOC9lif7DhD1z3ZirwfZ4rcMJv91sZRLOoUmw8Ee3UNoQUe8hoz9l3qNEDqdW5Y
-         GsL8ZGAGa4ztXBGXKqvdaAJX64PJP6DNVIlgPXinXo1FsAVmntCcsxxopsHHBBJs6FuL
-         7P0Q==
+        d=andrii.net; s=gmail-2025; t=1796443980; x=1797048780; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=gqlXH4cMtaRotmJiNsVpI/X3mDheN4XYHYV/u8mQ4qM=;
+        b=QEewcD/JdVehDVIWgQXiwX8XSFuGpxAkJ4zQ8bc8aX87EKDIHHTqHzzh8EHDij5SjO
+         OmPiekZJsqFj1JLdlHciuzRNfqoETRvA2NdHkV9kw2dGc2AlzEQKKdKI02lTLIWYQjov
+         aWZzTHYeukFFDUA2Y/FGacjNAUFkPYHUsA8cP15wEbxF+lvd+ZEpOb2A4E0sGTSF++zz
+         4iDIOTE7yHlwv2Eo6YgzvnIkiJhFeYGdJa57pdyvZg65d2voun7Xoa1/dsMYGn9MzoLQ
+         jExkrZLt1bwoRSuVlFQrEsCjTQwGvyTrcmuSleC4cAhd3LXnU348WnqP0FLncNjtsOgx
+         MKVg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796424372; x=1797029172;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rA8UdUXEIciHXgpIrl8DllfqzSCEylXM0DEkznNoF8o=;
-        b=hx8Db9ftTRXhxuS1CHmmxqWJ6ox1Ltanm5yWh4kyCB56KcgZ2SNHZNTCo6Qahc2K1K
-         5RweU/iHMWnX1YKS3cB9EIUDaZFgnnfqIpwZXFlDn2Cc3rBODZnsJ/CA20xt1UUB6iQJ
-         0FXYaf+LvDutujQ0Dwx7L4gSimfkBKK4kqGMUM7CaiEYI+DgPmrv469SEGiOAfJ4pgd0
-         RZDkgTzOg08kufU32KanFnRcQNwPkOG6FhVzapHMjPtVPx4pTaVF3RWd9YYAO+v3vicw
-         xjsFujIp/7VNb4suXdZ//qa+8GMAJLxfaqLTWyG4LUKRf5nk6Skf6WEdJ1wk2AdHUvE8
-         4LRg==
-X-Forwarded-Encrypted: i=1; AL+hErFgDpqVxt+vHmfSb1bfuVNI2lldeJlwnyZ1pGwblEcvRH4B5D5m3w7ZwOTd68XCRuQ6YMg9sw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uF9VibBGF+2FL0Yx9LfwaULlz2LPtS1XKNjY2+QTqzHsiA6SZKI
-	2CiU61gfvmW1UD6xOwygIUZG9nX7WwPS0Z/H2XlBFAgZomMd95pZ6ApUbB+iNM+ggA==
-X-Gm-Gg: AZFdTZfpOE2w2G0ppM60uIGzuWf+pUZrkJjFHphhRX1nlc1b1G0XlCut7uP6DGyUMJb
-	OXjprLSjSFHgsNRAqvVg+eruT3XGvBmON75f9BcoqzHd4V9ph61MH7kZuMhY/bJYHBvfjHdZYxf
-	ZVlAWhr50HtTjGGXiy0kCKVCE3pelfmWcylohh64N5+0xqrrJfUbNiPw57aG+P0WDfXp/PrpDB6
-	vMewjoQnCyOpCPy7Zuwz1/j1NAqw72ALyVVkX4C/9sQTDP/EurL7wnQHxheqTxe3WcX1F1GaA3L
-	FYLPZqjYp21mFeKtwT+EWkR8W92K8vDrCvTPn6sVumEuQ6JAV2EJeK4DH3s2gvWuuk+6/AhujWq
-	cJAkbZpGi6TPpcA6M+biaRIBoq7xbDs+QaWGD0PHHdruDngQgNce/yWmkJTEyN+fs2eoKMlfZYH
-	noNks6CBuq0p2E2ptdcmhG4FE68I6sPSD4MbkDQhlJzsrtBqc1Q6YbU7h0AevKcqW212VDTy05a
-	CWLEVqp9YheH+xD33/F7Mc5rPcQFQzTKbyiqj+2vmeho71FksTyWRyi9eHBbhYRcvTya4iHZjH8
-	EXbAAaGgUzUKThfV2SaysvCVA3FqrokwdQZbfdztoAiw+KHPwKCBqXaPACmZTL8f89YJoP9F+Nq
-	0f7fNuku0e0JYRa/p3qpGVzp7r3fi4Ifdh1p9hSW16JJ5NO1iCYpbL1/Vf8HT0IOSG7sc448Six
-	W466euz9etsYyQD9KeG8W2jQ16rMinEgSggxKYxV2yn4HkVJf8aggnzRIjBQRgvq4oaSGN7JGd9
-	mlMDehnoqd6189/7oYRYPsmaEsaDayAoJJqQhmov5G2MQQMr7YeJ7S5s6DP10c5a1CcORXtGdgO
-	6ZYICKblZptgQ5OGkBFW8q7SNCBG9c9iD8iWkqyFsFw=
-X-Received: by 2002:a05:6402:c746:b0:6bc:3179:8ed4 with SMTP id 4fb4d7f45d1cf-6bcc192da07mr2111854a12.17.1796424371566;
-        Fri, 04 Dec 2026 14:46:11 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net (pd9513dea.dip0.t-ipconnect.de. [217.81.61.234])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bcbbfcd34csm1311998a12.17.2026.12.04.14.46.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 14:46:10 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: willemb@google.com
-Cc: netdev@vger.kernel.org,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	andrew+netdev@lunn.ch,
-	dsahern@kernel.org,
-	idosch@nvidia.com,
-	ncardwell@google.com,
-	kuniyu@google.com,
-	steffen.klassert@secunet.com,
-	herbert@gondor.apana.org.au,
-	ecree.xilinx@gmail.com,
-	andy.moreton@amd.com,
-	alex.austin@amd.com,
-	linux-net-drivers@amd.com,
-	saeedm@nvidia.com,
-	tariqt@nvidia.com,
-	mbloch@nvidia.com,
-	leon@kernel.org,
-	linux-rdma@vger.kernel.org,
-	alexei.starovoitov@gmail.com,
-	ast@kernel.org,
-	daniel@iogearbox.net,
-	andrii@kernel.org,
-	eddyz87@gmail.com,
-	memxor@gmail.com,
-	martin.lau@linux.dev,
-	song@kernel.org,
-	yonghong.song@linux.dev,
-	jolsa@kernel.org,
-	emil@etsalapatis.com,
-	ihor.solodrai@linux.dev,
-	john.fastabend@gmail.com,
-	sdf@fomichev.me,
-	izaiahsun@gmail.com,
-	zirajs7@gmail.com,
-	corbet@lwn.net,
-	skhan@linuxfoundation.org,
-	rdunlap@infradead.org,
-	shuah@kernel.org,
-	bpf@vger.kernel.org,
+        d=1e100.net; s=20260707; t=1796443980; x=1797048780;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=gqlXH4cMtaRotmJiNsVpI/X3mDheN4XYHYV/u8mQ4qM=;
+        b=2YIEmTCdKhwog5CleXO1F9VMGNtfmNo06HTzvhfRc+6jLUv7Y5lI7RJoSz3YOCKzvL
+         vmb6kV02YBmk5VgfKXVJeA1JpoKcdceIan6VxplZ4lJ+a4O6KSMPXUfj+yLJkGOBLIVl
+         zy+1BJ6SFtcXdJrZHA2bYgfEXtdUVgvyNIHw+h+yLaDYDjCZyDUaiNAPXsOLhur4+uO2
+         fT+6gJ37EiYs+pEEWsbG7eMw3DIbbB0KcykaghCuwRrvLXcSXKaj1vo/n95qdGTJxLbr
+         6j56VXk34YTvxIzdkywj9iAR0CAyeT2SjUBjffXJD8VdOPpMpQIHvxveCFWmwXw0U249
+         tQLw==
+X-Forwarded-Encrypted: i=1; AL+hErHoUiCqC2Fm/ZsSKXgcgS7wY7qiCgIwjsvZdMbdburVdvnnd7eV65A+LRso0riWBf2Xh4I+9w==@lists.linux.dev
+X-Gm-Message-State: AB4q+uE5nhixcVO+Vcta0lObT5PDbAPNyokj3NKhEFG/3lDOdBFnxrqQ
+	m/mKfLnhecFbJv2D67YfLwhNSY3InIWZ8CZuhY8A6ZB4MyJBo6sYmks0DenD6fWTZvoRYwHUor2
+	XNYcdD3m/j977Gx0qYy7beQTP9WPA6N4i1jMrES4XRjDszE9wqGGd
+X-Gm-Gg: AZFdTZdsBr3Jpr451oUew8uy0E2qMsmQOFfz4qlZ4CYDpl1fbqS/N5i/0lL50Cbwt1H
+	SWDqrIgMEEq7lgGafaJ5aelTd8lsMcxHMC2pe7ipeLLXyQm0zUk/QQVCX5/bEgWcSvM1EnBWMkl
+	4hSwc4rRc5Cj6Q59KpRUyGiZdzNrC0f3o6HFMxmf/Hae4Z6oP0vzRQf8T2bqy/YwY5aOuR5Vjc1
+	dhOlR81Bc2Tul2dd9Fpb1FhGD8U8s+tCApKxv8Tg/JWHplOeaR37fqBgU6/Hp2m5df3A/IlP5SC
+	LEV9aTNYH8R3wFseZnb09BnS5i1eac7wrASMBFPyw4iKcTVkNNq7xvAxnTJ+7nMbLZuBkeZxbdl
+	nDCbQQ91qwFveHWnEiRIfuUZrtT8=
+X-Received: by 2002:a05:7300:599f:b0:368:7c2d:a612 with SMTP id 5a478bee46e88-387521552e5mr3735761eec.10.1796443980440;
+        Fri, 04 Dec 2026 20:13:00 -0800 (PST)
+Received: from andrii.ai (mac.hestia.andrii.net. [2602:f337:ed:4865:7374:6961:204d:6163])
+        by smtp-relay.gmail.com with ESMTPS id 5a478bee46e88-387521b3bd5sm625934eec.14.2026.12.04.20.12.59
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 04 Dec 2026 20:13:00 -0800 (PST)
+X-Relaying-Domain: andrii.net
+From: Andrii Tereshchenko <opensource@andrii.net>
+To: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>
+Cc: Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Christian Hopps <chopps@labn.net>,
+	netdev@vger.kernel.org,
 	ipsec@lists.linux.dev,
-	linux-doc@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next v4 1/2] net: keep the TCP fixed-ID flags on the header they describe
-Date: Fri,  4 Dec 2026 23:46:10 +0100
-Message-ID: <20261204224610.237968-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <willemb.26a81c70aad48@google.com>
-References: <cover.1795869698.git.julius@bairaktaris.de> <c9ec995833aac63f552441e4a60bf420a0a52275.1795869698.git.julius@bairaktaris.de> <willemb.26a81c70aad48@google.com>
+	stable@vger.kernel.org
+Subject: [PATCH ipsec v2] xfrm: iptfs: give a runt-started inner packet a MAC header
+Date: Fri,  4 Dec 2026 20:12:59 -0800
+Message-ID: <1c38647f-c20d-4046-9956-ee0a926c9778@mid.andrii.net>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -147,31 +102,108 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-Willem de Bruijn wrote:
-> When !encap and a stale skb->inner_protocol remains from an earlier tunnel
-> decapsulation, does skipping xfrm_output_gso() without clearing
-> skb->inner_protocol cause xfrm4_tunnel_encap_add() and
-> xfrm6_tunnel_encap_add() to skip saving the inner header offsets?
+When an inner packet's IP header is split across two outer packets (a
+runt, which RFC 9347 allows), iptfs_reassem_cont() allocates the skb
+for the rest but never sets its MAC header. Any packet socket on the
+device then pushes back toward the unset header and panics:
 
-Yes. A tunnel that decapsulates clears skb->encapsulation but leaves
-inner_protocol set, and the xfrm tunnel and transport mode outputs take
-a set inner_protocol to mean that the inner headers are recorded.
+  skbuff: skb_under_panic: text:ffffffff82071ea5 len:-65455 put:-65455
+   skb_push+0x53/0x60
+   tpacket_rcv+0x91f/0xee0
+   netif_receive_skb_list_internal+0x49b/0x10e0
 
-[...]
-> qdisc_pkt_len_segs_init() then sees a negative or invalid
-> skb_inner_transport_offset(skb) on the offloaded SKB_GSO_ESP packet and
-> drops it with SKB_DROP_REASON_SKB_BAD_GSO.
+An unprivileged user can set the whole thing up (both tunnel ends and
+the capture in its own namespaces). With GRO on the ingress device,
+gro_list_prepare() reads past the head the same way, with no socket
+at all. Rebuild the MAC header from the outer packet.
 
-It does: after fraglist GRO inner_transport_header was never set. v5
-clears inner_protocol in the crypto offload path of xfrm_output() when
-the packet was not encapsulated on entry, so both modes record the
-packet's own offsets. The selftest now forwards a decapsulated VXLAN
-stream with rx-gro-list on into offloaded tunnel and transport mode
-SAs; both cases lose every segment on v4, transport mode also on
-net-next, and pass on v5:
-https://lore.kernel.org/netdev/cover.1796423662.git.julius@bairaktaris.de/
+Fixes: 075694765446 ("xfrm: iptfs: handle received fragmented inner packets")
+Cc: stable@vger.kernel.org
+Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
+---
+v2: fold in the fixes from verification record
+linux/patchwork-verify-2026-12/runtime-checks/pw-15031824/, so the patch
+no longer depends on C1 (patchwork 15029420) landing first:
+- if skb->mac_len exceeds the new skb's headroom, grow the head with
+  pskb_expand_head() or abandon the reassembly (Issue 1: standalone heap
+  OOB write for long MAC headers);
+- write h_proto only when skb->mac_len >= ETH_HLEN (Issue 2: short MAC
+  header corrupting inner IP bytes).
+The v1 note below the fold that this copy relies on C1 is dropped, and
+the AI-assistance note moved below the fold with it, out of the commit
+message.
 
-Julius
+v1: https://lore.kernel.org/all/e7d0ab12-61be-4ba7-9a2d-4a71ca73dc4e@mid.andrii.net/
+
+Found by an AI code review agent while testing an unlocked runt state.
+Validated with a shell + Python (cryptography) + C netlink reproducer,
+no kernel changes or fault injection; a sender without the SA's keys
+cannot reach it (ESP drops forged runts). Tested: the reproducer
+panics unmodified kernels, as root and as an unprivileged uid, and
+passes with the fix, with well-formed frames; KASAN and lockdep
+builds, panic_on_warn=1 on the fixed kernel. GRO evidence (no packet
+socket needed), on f0e68014f4ac: IPv6 ESP-in-UDP with runts through
+GRO + rx-gro-list at ingress triggers KASAN slab reports in
+dev_gro_receive() (read of size 8); the same traffic with runts=0 is
+clean, and the fixed stack forwards everything with no report. Also
+reproduced with the sender on one host and a KASAN victim on another,
+needing only CONFIG_XFRM_IPTFS (the xfrm_iptfs module, or built in);
+present since v6.14. A reproducer is available to the maintainers on
+request.
+
+The patch was written with an AI coding assistant and reviewed by the
+submitter.
+
+ net/xfrm/xfrm_iptfs.c | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+
+diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
+index 76272b0a1829..2564e1c74c78 100644
+--- a/net/xfrm/xfrm_iptfs.c
++++ b/net/xfrm/xfrm_iptfs.c
+@@ -9,6 +9,7 @@
+ 
+ #include <linux/kernel.h>
+ #include <linux/icmpv6.h>
++#include <linux/if_ether.h>
+ #include <linux/skbuff_ref.h>
+ #include <net/gro.h>
+ #include <net/icmp.h>
+@@ -845,6 +846,31 @@ static u32 iptfs_reassem_cont(struct xfrm_iptfs_data *xtfs, u64 seq,
+ 		}
+ 		xtfs->ra_newskb = newskb;
+ 
++		/* Rebuild the mac header from the outer packet, as
++		 * __input_process_payload() does for the skbs it allocates;
++		 * packet taps push back to it on receive.
++		 */
++		if (skb_mac_header_was_set(skb)) {
++			/* C1 grows this headroom centrally; stay safe when
++			 * this fix lands first.
++			 */
++			if (skb->mac_len > skb_headroom(newskb) &&
++			    pskb_expand_head(newskb, skb->mac_len -
++					     skb_headroom(newskb), 0,
++					     GFP_ATOMIC | __GFP_NOWARN)) {
++				XFRM_INC_STATS(xs_net(xtfs->x),
++					       LINUX_MIB_XFRMINBUFFERERROR);
++				goto abandon;
++			}
++			skb_set_mac_header(newskb, -skb->mac_len);
++			memcpy(skb_mac_header(newskb), skb_mac_header(skb),
++			       skb->mac_len);
++			if (skb->mac_len >= ETH_HLEN)
++				eth_hdr(newskb)->h_proto =
++					(xtfs->ra_runt[0] >> 4) == 6 ?
++					htons(ETH_P_IPV6) : htons(ETH_P_IP);
++		}
++
+ 		/* Copy the runt data into the buffer, but leave data
+ 		 * pointers the same as normal non-runt case. The extra `rrem`
+ 		 * recopied bytes are basically cacheline free. Allows using
+
+base-commit: 23e2765f3805a334b6b6dda454df2ff7b7cb1889
+--
+2.53.0
