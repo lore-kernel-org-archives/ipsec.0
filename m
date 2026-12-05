@@ -1,98 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796443981;
-	b=lF82zBoUTduCv1DBaCIdev9AWyck/JMgOo7AEhaQAfbtUu4srKNxh9s810c1o79cVdrl
-	 N1bvg1eDa2DWCvUN/YFNOE0q5dBHsH0O0jrgMDFQ9kccjenWBldtNNmAHMwZ688MSHdbp
-	 eGTPFAgmDyEw/ElpH87jeqwtO9w0wINR5OQD+n+E4Xvqme2nsu6OBrkjFmoO4ax3F7WU1
-	 SlYEaAqXgqXv0BdBwbsVP4dM+TiXQy2Zoh8YArgIv0mnU/o45bJa9rG9IQG38NduHse0t
-	 mqGzpQXilMCFB0l8pHsJrFOlP7IJvoUSt3tr5gbkqDwI22KTF27fxQaJ3y0eKR10svQ==
+	t=1796450089;
+	b=fUxWJR5cRdVfJNP5OCCqbhX9lgKpTWLLKlS2y2lmvbujInubgBiJo6yPc7mSMC+JcrOv
+	 6y+9x0HvubVgHbfhVBxmKu+1hkChy70qMh9O+Y6jnN8bzQg9zkg9U25ilVeqq+dLq/z4d
+	 0NPonO5icEBQTnKgJUC6pDh2vZU3ERlnn1LX4ifGWZ+PZdAJo8wk/GaPwYuHBPDC1a0pm
+	 ctBbjzDpqBWHtWqcXd64M6F1EYC0Mh7s7cp672BcwB63cTx01QD8GkASVJLi6d7OqC+Zo
+	 W4rHnYTpnyeVrH0xLKn0gw43m5e2e9CWqgQ07EvP30rcDDV4jTvOdR+NO3P8F+aGClQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796443981;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 X-Relaying-Domain:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=gqlXH4cMtaRotmJiNsVpI/X3mDheN4XYHYV/u8mQ4qM=;
-	b=WNhLRtZT6uKqLm8bsX+matlKwf9W7hXXKm9keYg7u8d8H0tSH59itJr8sj3T/buU4t+a
-	 bINAhA1PJm6wN1WpiljVzvkQb39v/TbRLrAHV+q5PQAoQGLSDkaX1ou3RNmmv5Ho6eOid
-	 KWDILOAZPyO09hMHMhqacaiMYw/t8ty0NRKCACGbxGw9JRLgzaE/IvH0OLvtMfpn730zB
-	 yxGEuFwQvhpVvMH3fCAokeWSvcWqL0uVrVnqYtGwq4oO2CurzvgVcoxLiD52oFgoxsS4x
-	 GqRIowj0NgTXKoQl0EcISzMh4FuEMWlflg1CPt8zSuZz88v8AtATFi2BbaE4v/H9hTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796450089;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=+IpKykdi7ygAk9UlXT0YdcqPqHgi0um4otbMz0JPEbw=;
+	b=qxWgB1s9TeXKY6svUb2gBLOz3tjGhQ1I0krQSz+u2Q0ZvZyO93M82rpj9I0JT+jTKcqT
+	 vMcnDTrQaLqUCbkaEUU+mEHCgSft0V0zcdczZl+myXmzHlTQSHE3bDCx6/cK3wwgRytAZ
+	 tCZ6gm4BnEBA4q4FIDGHDbHEuHbqRVW4NFTduuXAeqziXBUGq+cXTuIcxGcGHd2L0blb/
+	 xiG9bcObYj4VWErqH3zIljEFebVO2pXHNy+Vg2n0vpWexbBSo+w4y7USSh/RZoDzLQWgD
+	 jN/ARusCW+DiF5v19ExuOHfzwC3bAxTxDwSTp4ZXpnl8Y8I5XIzgjHq6K3lPK5vhx6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=andrii.net;
-	spf=pass smtp.mailfrom=andrii.net;
-	dkim=pass header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b="QEewcD/J";
-	arc=none smtp.remote-ip=74.125.82.228
-Received: from mail-dy1-f228.google.com (mail-dy1-f228.google.com [74.125.82.228])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h1GwlY9y;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71447606A339
-	for <ipsec@lists.linux.dev>; Sat,  5 Dec 2026 04:13:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71447606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andrii.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andrii.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E768606A322;
+	Sat,  5 Dec 2026 05:54:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=QEewcD/J
-Received: by mail-dy1-f228.google.com with SMTP id 5a478bee46e88-38431138772so2317425eec.1
-        for <ipsec@lists.linux.dev>; Fri, 04 Dec 2026 20:13:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=andrii.net; s=gmail-2025; t=1796443980; x=1797048780; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gqlXH4cMtaRotmJiNsVpI/X3mDheN4XYHYV/u8mQ4qM=;
-        b=QEewcD/JdVehDVIWgQXiwX8XSFuGpxAkJ4zQ8bc8aX87EKDIHHTqHzzh8EHDij5SjO
-         OmPiekZJsqFj1JLdlHciuzRNfqoETRvA2NdHkV9kw2dGc2AlzEQKKdKI02lTLIWYQjov
-         aWZzTHYeukFFDUA2Y/FGacjNAUFkPYHUsA8cP15wEbxF+lvd+ZEpOb2A4E0sGTSF++zz
-         4iDIOTE7yHlwv2Eo6YgzvnIkiJhFeYGdJa57pdyvZg65d2voun7Xoa1/dsMYGn9MzoLQ
-         jExkrZLt1bwoRSuVlFQrEsCjTQwGvyTrcmuSleC4cAhd3LXnU348WnqP0FLncNjtsOgx
-         MKVg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796443980; x=1797048780;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gqlXH4cMtaRotmJiNsVpI/X3mDheN4XYHYV/u8mQ4qM=;
-        b=2YIEmTCdKhwog5CleXO1F9VMGNtfmNo06HTzvhfRc+6jLUv7Y5lI7RJoSz3YOCKzvL
-         vmb6kV02YBmk5VgfKXVJeA1JpoKcdceIan6VxplZ4lJ+a4O6KSMPXUfj+yLJkGOBLIVl
-         zy+1BJ6SFtcXdJrZHA2bYgfEXtdUVgvyNIHw+h+yLaDYDjCZyDUaiNAPXsOLhur4+uO2
-         fT+6gJ37EiYs+pEEWsbG7eMw3DIbbB0KcykaghCuwRrvLXcSXKaj1vo/n95qdGTJxLbr
-         6j56VXk34YTvxIzdkywj9iAR0CAyeT2SjUBjffXJD8VdOPpMpQIHvxveCFWmwXw0U249
-         tQLw==
-X-Forwarded-Encrypted: i=1; AL+hErHoUiCqC2Fm/ZsSKXgcgS7wY7qiCgIwjsvZdMbdburVdvnnd7eV65A+LRso0riWBf2Xh4I+9w==@lists.linux.dev
-X-Gm-Message-State: AB4q+uE5nhixcVO+Vcta0lObT5PDbAPNyokj3NKhEFG/3lDOdBFnxrqQ
-	m/mKfLnhecFbJv2D67YfLwhNSY3InIWZ8CZuhY8A6ZB4MyJBo6sYmks0DenD6fWTZvoRYwHUor2
-	XNYcdD3m/j977Gx0qYy7beQTP9WPA6N4i1jMrES4XRjDszE9wqGGd
-X-Gm-Gg: AZFdTZdsBr3Jpr451oUew8uy0E2qMsmQOFfz4qlZ4CYDpl1fbqS/N5i/0lL50Cbwt1H
-	SWDqrIgMEEq7lgGafaJ5aelTd8lsMcxHMC2pe7ipeLLXyQm0zUk/QQVCX5/bEgWcSvM1EnBWMkl
-	4hSwc4rRc5Cj6Q59KpRUyGiZdzNrC0f3o6HFMxmf/Hae4Z6oP0vzRQf8T2bqy/YwY5aOuR5Vjc1
-	dhOlR81Bc2Tul2dd9Fpb1FhGD8U8s+tCApKxv8Tg/JWHplOeaR37fqBgU6/Hp2m5df3A/IlP5SC
-	LEV9aTNYH8R3wFseZnb09BnS5i1eac7wrASMBFPyw4iKcTVkNNq7xvAxnTJ+7nMbLZuBkeZxbdl
-	nDCbQQ91qwFveHWnEiRIfuUZrtT8=
-X-Received: by 2002:a05:7300:599f:b0:368:7c2d:a612 with SMTP id 5a478bee46e88-387521552e5mr3735761eec.10.1796443980440;
-        Fri, 04 Dec 2026 20:13:00 -0800 (PST)
-Received: from andrii.ai (mac.hestia.andrii.net. [2602:f337:ed:4865:7374:6961:204d:6163])
-        by smtp-relay.gmail.com with ESMTPS id 5a478bee46e88-387521b3bd5sm625934eec.14.2026.12.04.20.12.59
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Fri, 04 Dec 2026 20:13:00 -0800 (PST)
-X-Relaying-Domain: andrii.net
-From: Andrii Tereshchenko <opensource@andrii.net>
-To: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>
-Cc: Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Christian Hopps <chopps@labn.net>,
-	netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: [PATCH ipsec v2] xfrm: iptfs: give a runt-started inner packet a MAC header
-Date: Fri,  4 Dec 2026 20:12:59 -0800
-Message-ID: <1c38647f-c20d-4046-9956-ee0a926c9778@mid.andrii.net>
-X-Mailer: git-send-email 2.56.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h1GwlY9y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 268881F0092B;
+	Sat,  5 Dec 2026 05:54:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796450088;
+	bh=+IpKykdi7ygAk9UlXT0YdcqPqHgi0um4otbMz0JPEbw=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=h1GwlY9yqBla1I+ihn9VWupruvSeQeazekarj7JKaTqRvvg4gFpPu4jw+356/1Dt6
+	 yk1L7KwpS3mrMovxw/vOWYqg9O2utCe8DmoqFSTlu+xYajaEntRKjqk2yRqUNdwzzD
+	 5MobNbsATlfaCdFxYvwt5mvUAAVw5d+FhW6Heg9sBs6AkoR9fGVuoBz4xlVwRwGo5W
+	 42/DN4IYKqpq7apuiOCjxj+65ChMQUQ1driQOVkn8dobrvnFHcqmS6TwNYUXigghY2
+	 Ge6btofTthx4kiQXb7xFG56gTAgij/hbkpBEeXMciLCfUoBMgDnAhkviZMt3BHSdKD
+	 DndC2+WeGoXYw==
+Subject:
+ Re: [PATCH ipsec] xfrm: iptfs: initialize unset MAC headers on inner skbs
+From: netdev-bot+sashiko@kernel.org
+To: kyuwon.cho@skku.edu
+Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, chopps@labn.net, netdev@vger.kernel.org,
+ ipsec@lists.linux.dev
+Date: Sat, 05 Dec 2026 05:54:47 +0000
+Message-ID: <179645008761.3146.4279511890634013937@kernel.org>
+In-Reply-To: <179633878834.538813.3134233076431912228@skku.edu>
+References: <179633878834.538813.3134233076431912228@skku.edu>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -102,108 +64,198 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
 
-When an inner packet's IP header is split across two outer packets (a
-runt, which RFC 9347 allows), iptfs_reassem_cont() allocates the skb
-for the rest but never sets its MAC header. Any packet socket on the
-device then pushes back toward the unset header and panics:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-  skbuff: skb_under_panic: text:ffffffff82071ea5 len:-65455 put:-65455
-   skb_push+0x53/0x60
-   tpacket_rcv+0x91f/0xee0
-   netif_receive_skb_list_internal+0x49b/0x10e0
+Critical: 0 · High: 0 (1) · Medium: 1 · Low: 1
 
-An unprivileged user can set the whole thing up (both tunnel ends and
-the capture in its own namespaces). With GRO on the ingress device,
-gro_list_prepare() reads past the head the same way, with no socket
-at all. Rebuild the MAC header from the outer packet.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Fixes: 075694765446 ("xfrm: iptfs: handle received fragmented inner packets")
-Cc: stable@vger.kernel.org
-Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
----
-v2: fold in the fixes from verification record
-linux/patchwork-verify-2026-12/runtime-checks/pw-15031824/, so the patch
-no longer depends on C1 (patchwork 15029420) landing first:
-- if skb->mac_len exceeds the new skb's headroom, grow the head with
-  pskb_expand_head() or abandon the reassembly (Issue 1: standalone heap
-  OOB write for long MAC headers);
-- write h_proto only when skb->mac_len >= ETH_HLEN (Issue 2: short MAC
-  header corrupting inner IP bytes).
-The v1 note below the fold that this copy relies on C1 is dropped, and
-the AI-assistance note moved below the fold with it, out of the commit
-message.
+- [Medium] The fix gives runt-reassembled inner packets a zero-length L2
+  header on an Ethernet device, which is inconsistent with the other…
+- [Low] The commit message understates the impact and leaves out the
+  trigger.
 
-v1: https://lore.kernel.org/all/e7d0ab12-61be-4ba7-9a2d-4a71ca73dc4e@mid.andrii.net/
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the commit
+  message relies on it ("Preserve a valid L2 header when the receive…
 
-Found by an AI code review agent while testing an unlocked runt state.
-Validated with a shell + Python (cryptography) + C netlink reproducer,
-no kernel changes or fault injection; a sender without the SA's keys
-cannot reach it (ESP drops forged runts). Tested: the reproducer
-panics unmodified kernels, as root and as an unprivileged uid, and
-passes with the fix, with well-formed frames; KASAN and lockdep
-builds, panic_on_warn=1 on the fixed kernel. GRO evidence (no packet
-socket needed), on f0e68014f4ac: IPv6 ESP-in-UDP with runts through
-GRO + rx-gro-list at ingress triggers KASAN slab reports in
-dev_gro_receive() (read of size 8); the same traffic with runts=0 is
-clean, and the fixed stack forwards everything with no report. Also
-reproduced with the sender on one host and a KASAN victim on another,
-needing only CONFIG_XFRM_IPTFS (the xfrm_iptfs module, or built in);
-present since v6.14. A reproducer is available to the maintainers on
-request.
-
-The patch was written with an AI coding assistant and reviewed by the
-submitter.
-
- net/xfrm/xfrm_iptfs.c | 26 ++++++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
-
-diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
-index 76272b0a1829..2564e1c74c78 100644
---- a/net/xfrm/xfrm_iptfs.c
-+++ b/net/xfrm/xfrm_iptfs.c
-@@ -9,6 +9,7 @@
- 
- #include <linux/kernel.h>
- #include <linux/icmpv6.h>
-+#include <linux/if_ether.h>
- #include <linux/skbuff_ref.h>
- #include <net/gro.h>
- #include <net/icmp.h>
-@@ -845,6 +846,31 @@ static u32 iptfs_reassem_cont(struct xfrm_iptfs_data *xtfs, u64 seq,
- 		}
- 		xtfs->ra_newskb = newskb;
- 
-+		/* Rebuild the mac header from the outer packet, as
-+		 * __input_process_payload() does for the skbs it allocates;
-+		 * packet taps push back to it on receive.
-+		 */
-+		if (skb_mac_header_was_set(skb)) {
-+			/* C1 grows this headroom centrally; stay safe when
-+			 * this fix lands first.
-+			 */
-+			if (skb->mac_len > skb_headroom(newskb) &&
-+			    pskb_expand_head(newskb, skb->mac_len -
-+					     skb_headroom(newskb), 0,
-+					     GFP_ATOMIC | __GFP_NOWARN)) {
-+				XFRM_INC_STATS(xs_net(xtfs->x),
-+					       LINUX_MIB_XFRMINBUFFERERROR);
-+				goto abandon;
-+			}
-+			skb_set_mac_header(newskb, -skb->mac_len);
-+			memcpy(skb_mac_header(newskb), skb_mac_header(skb),
-+			       skb->mac_len);
-+			if (skb->mac_len >= ETH_HLEN)
-+				eth_hdr(newskb)->h_proto =
-+					(xtfs->ra_runt[0] >> 4) == 6 ?
-+					htons(ETH_P_IPV6) : htons(ETH_P_IP);
-+		}
-+
- 		/* Copy the runt data into the buffer, but leave data
- 		 * pointers the same as normal non-runt case. The extra `rrem`
- 		 * recopied bytes are basically cacheline free. Allows using
-
-base-commit: 23e2765f3805a334b6b6dda454df2ff7b7cb1889
 --
-2.53.0
+
+xfrm: iptfs: initialize unset MAC headers on inner skbs
+
+When an IPTFS inner skb never had its MAC header set,
+iptfs_complete_inner_skb() now resets it to the start of the inner
+packet. This avoids an skb_under_panic() in packet_rcv(). A MAC header
+that was already rebuilt from the outer skb is kept.
+
+> iptfs_alloc_skb() leaves the MAC header unset.  When reassembly completes,
+> iptfs_complete_inner_skb() sends the inner skb through gro_cells_receive()
+> without initializing it.  An AF_PACKET listener then derives a large push
+> length from the unset header and trips skb_under_panic():
+
+[Severity: Low]
+Could the commit message say where the unset header comes from and who
+can trigger it?
+
+The skb with no MAC header comes from the runt branch of
+iptfs_reassem_cont():
+
+net/xfrm/xfrm_iptfs.c:iptfs_reassem_cont() {
+    ...
+		/* For the runt case we don't attempt sharing currently. NOTE:
+		 * Currently, this IPTFS implementation will not create runts.
+		 */
+
+		newskb = iptfs_alloc_skb(skb, ipremain, false);
+    ...
+}
+
+No L2 header is rebuilt before iptfs_complete_inner_skb() runs. The
+same thing happens in __input_process_payload() when the outer skb had
+no MAC header.
+
+The comment only says the Linux sender does not create runts. A remote
+IPTFS peer can still create one by ending a payload with fewer than 4
+(IPv4) or 6 (IPv6) bytes of an inner packet.
+
+GRO also reads the unset header, before any packet socket sees the
+packet:
+
+xfrm_input(skb, 0, 0, -2)
+  gro_cells_receive()
+    gro_cell_poll()
+      napi_gro_receive()
+        dev_gro_receive()
+          gro_list_prepare()
+            compare_ether_header(skb_mac_header(p), skb_mac_header(skb))
+
+On an Ethernet device this reads 14 bytes at head + 0xffff. That
+happens whenever a held packet in the same bucket has the same raw
+hash, and every skb from iptfs_alloc_skb() has hash 0.
+
+The code change covers this case too. The message does not mention
+that a remote peer can trigger an out-of-bounds read in GRO without
+any packet socket. Would it help stable and security triage to say so?
+
+> diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
+> index 76272b0a18296..22f83e25a86ef 100644
+> --- a/net/xfrm/xfrm_iptfs.c
+> +++ b/net/xfrm/xfrm_iptfs.c
+> @@ -665,6 +665,8 @@ static u32 __iptfs_iplen(u8 *data)
+>   */
+>  static void iptfs_complete_inner_skb(struct xfrm_state *x, struct sk_buff *skb)
+>  {
+> +	if (!skb_mac_header_was_set(skb))
+> +		skb_reset_mac_header(skb);
+
+[Severity: Medium]
+Does this give runt-reassembled packets a zero-length L2 header on an
+Ethernet device, unlike the other inner-skb paths?
+
+In __input_process_payload(), newly allocated inner skbs get the outer
+L2 header rebuilt:
+
+net/xfrm/xfrm_iptfs.c:__input_process_payload() {
+    ...
+			if (old_mac) {
+				/* rebuild the mac header */
+				skb_set_mac_header(skb, -first_skb->mac_len);
+				memcpy(skb_mac_header(skb), old_mac, first_skb->mac_len);
+				eth_hdr(skb)->h_proto = skb->protocol;
+			}
+    ...
+}
+
+The reuse branch there also calls skb_mac_header_rebuild(). The runt
+branch of iptfs_reassem_cont() never copies the outer L2 header, even
+though the outer skb it holds has a valid one:
+
+		newskb = iptfs_alloc_skb(skb, ipremain, false);
+
+With this change that skb ends up with mac_header == data.
+__netif_receive_skb_core() then computes mac_len = 0. skb->dev, which
+iptfs_alloc_skb() copied from the outer packet, is still an Ethernet
+device with header_ops.
+
+So the same inner flow arrives with either a full Ethernet header or
+none at all, depending only on whether its first fragment was a runt.
+
+In packet_rcv() and tpacket_rcv(), dev_has_header(dev) is true, so this
+pushes 0 bytes:
+
+	skb_push(skb, skb->data - skb_mac_header(skb));
+
+SOCK_RAW captures would then show the IP header as an Ethernet frame.
+eth_header_parse() would report IP header bytes 6-11 as the source MAC.
+
+Three other users would also see a missing or bogus L2 header:
+
+  - tc flower ETH_ADDRS matching
+  - generic XDP
+  - mirred ingress-to-egress redirect, which pushes mac_len bytes
+
+Could the runt path rebuild the outer L2 header the way
+__input_process_payload() does? The reset to skb->data would then only
+be a fallback for outer skbs that really have no MAC header.
+
+[Severity: High]
+This isn't a bug introduced by this patch, but the commit message
+relies on it:
+
+  Preserve a valid L2 header when the receive path rebuilt one from the outer
+  skb.
+
+Is the header rebuilt in the alloc branch of __input_process_payload()
+always valid? That branch runs whenever old_mac is non-NULL:
+
+	old_mac = skb_mac_header_was_set(skb) ? skb_mac_header(skb) : NULL;
+
+It then stores h_proto without checking first_skb->mac_len:
+
+				skb_set_mac_header(skb, -first_skb->mac_len);
+				memcpy(skb_mac_header(skb), old_mac, first_skb->mac_len);
+				eth_hdr(skb)->h_proto = skb->protocol;
+
+Other code guards the same store with "if (skb->mac_len)": the reuse
+branch in the same function, and xfrm4_remove_tunnel_encap() and
+xfrm6_remove_tunnel_encap() in net/xfrm/xfrm_input.c.
+
+Two receive paths set the MAC header without an L2 header:
+
+  - PPP: ppp_receive_nonmp_frame() calls skb_reset_mac_header() and
+    then netif_rx()
+  - sit: ipip6_rcv() calls skb_reset_mac_header()
+
+For an outer ESP packet on either path, skb_reset_mac_len() in
+__netif_receive_skb_core() gives mac_len = 0 with the MAC header set.
+
+In that case the MAC header lands at skb->data, the memcpy copies 0
+bytes, and the h_proto store overwrites bytes 12-13 of the newly copied
+inner IP header.
+
+For IPv4 those bytes are the upper half of saddr, so the header
+checksum fails in ip_rcv_core(). For IPv6 they are saddr bytes 4-5,
+which become 0x86DD, so the TCP, UDP and ICMPv6 pseudo-header checksums
+fail. SCTP has no pseudo-header in its CRC32c, so SCTP packets would be
+delivered with a rewritten source address.
+
+This affects every inner packet that does not take the reuse branch:
+every packet after the first in an aggregated outer packet, plus any
+first packet that does not meet the reuse conditions. Would IPTFS over
+PPP, PPPoE, L2TP or sit lose most decapsulated traffic?
+
+The new check keeps any MAC header that is already set, so these
+corrupted packets are passed on unchanged.
+
+>  	skb_reset_network_header(skb);
+>  
+>  	/* The packet is going back through gro_cells_receive no need to
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179633878834.538813.3134233076431912228%40skku.edu
