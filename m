@@ -1,60 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796450089;
-	b=fUxWJR5cRdVfJNP5OCCqbhX9lgKpTWLLKlS2y2lmvbujInubgBiJo6yPc7mSMC+JcrOv
-	 6y+9x0HvubVgHbfhVBxmKu+1hkChy70qMh9O+Y6jnN8bzQg9zkg9U25ilVeqq+dLq/z4d
-	 0NPonO5icEBQTnKgJUC6pDh2vZU3ERlnn1LX4ifGWZ+PZdAJo8wk/GaPwYuHBPDC1a0pm
-	 ctBbjzDpqBWHtWqcXd64M6F1EYC0Mh7s7cp672BcwB63cTx01QD8GkASVJLi6d7OqC+Zo
-	 W4rHnYTpnyeVrH0xLKn0gw43m5e2e9CWqgQ07EvP30rcDDV4jTvOdR+NO3P8F+aGClQ==
+	t=1796524653;
+	b=DGTvu4KCYb40buVKagO1GjWnNdwIpRCarFgKzdtPGC3iDE1vNxUnWU+r6120Dbede5wD
+	 xhPSdUWzyc6rKpq9EZlQgy4o5XblVzv3AKR9sfLjLLMnod6b9ZSZltYFxXkpCDDk/IDHf
+	 APmvbYyR2nLfjJlAj0sS8XRsa867+DJ1e84w4kCXmVkXo6w5OywWtvshIVGl5uIZyNHGT
+	 67HYBhVGM0/yZFi8QNX4ApyCJ6R3IjhBQ+MxgoG6aj9WSAeMooUC3L0yEk9ZmCCQuFrDi
+	 nJtv8My8ZNo+FAI+5s3XlSmrU29k+Q/gqLupYxXe4e8U9C1TAj8iIrO8+SHh1TKhuzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796450089;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=+IpKykdi7ygAk9UlXT0YdcqPqHgi0um4otbMz0JPEbw=;
-	b=qxWgB1s9TeXKY6svUb2gBLOz3tjGhQ1I0krQSz+u2Q0ZvZyO93M82rpj9I0JT+jTKcqT
-	 vMcnDTrQaLqUCbkaEUU+mEHCgSft0V0zcdczZl+myXmzHlTQSHE3bDCx6/cK3wwgRytAZ
-	 tCZ6gm4BnEBA4q4FIDGHDbHEuHbqRVW4NFTduuXAeqziXBUGq+cXTuIcxGcGHd2L0blb/
-	 xiG9bcObYj4VWErqH3zIljEFebVO2pXHNy+Vg2n0vpWexbBSo+w4y7USSh/RZoDzLQWgD
-	 jN/ARusCW+DiF5v19ExuOHfzwC3bAxTxDwSTp4ZXpnl8Y8I5XIzgjHq6K3lPK5vhx6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796524653;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 X-Relaying-Domain:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=d8JLzYDDCfXuipyaaE0qVQJkLreq6xQZbPNTm8GZmA8=;
+	b=vmar1OudP5fut8J0eTnxp9V+wIQAoNgd65m5KCKcqpjJiHe2pVahYtRXajJXbxSt9jDh
+	 G7ypf931lz3Xl1WYQIc/bPgiLqwxkdc8ggf201VP5SSmwOhK/F1OKLuRHLu5rewG1mO8Y
+	 wz2zx3wyLZ8kTQbi08Ob3fbbeIFrwVRocwPMkGkqZpz2e1Z93Y8rYQC4OXK7qpXNolVIS
+	 qOpt8UiKMbHPjYK2Z29SEwhVdmE4S/N0YneSutpt8t3w0kenu+/QA1iologGLY3Mlcr24
+	 UFCeYO+do3i8Ym399fs82QPE/xufCwTgoicZIGJ7vXgIL/lWe3chscMRgAjMCi3DBWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h1GwlY9y;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=andrii.net;
+	spf=pass smtp.mailfrom=andrii.net;
+	dkim=pass header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=PDPXFO4d;
+	arc=none smtp.remote-ip=74.125.82.226
+Received: from mail-dy1-f226.google.com (mail-dy1-f226.google.com [74.125.82.226])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E768606A322;
-	Sat,  5 Dec 2026 05:54:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E46D606A31F
+	for <ipsec@lists.linux.dev>; Sun,  6 Dec 2026 02:37:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E46D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andrii.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andrii.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h1GwlY9y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 268881F0092B;
-	Sat,  5 Dec 2026 05:54:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796450088;
-	bh=+IpKykdi7ygAk9UlXT0YdcqPqHgi0um4otbMz0JPEbw=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=h1GwlY9yqBla1I+ihn9VWupruvSeQeazekarj7JKaTqRvvg4gFpPu4jw+356/1Dt6
-	 yk1L7KwpS3mrMovxw/vOWYqg9O2utCe8DmoqFSTlu+xYajaEntRKjqk2yRqUNdwzzD
-	 5MobNbsATlfaCdFxYvwt5mvUAAVw5d+FhW6Heg9sBs6AkoR9fGVuoBz4xlVwRwGo5W
-	 42/DN4IYKqpq7apuiOCjxj+65ChMQUQ1driQOVkn8dobrvnFHcqmS6TwNYUXigghY2
-	 Ge6btofTthx4kiQXb7xFG56gTAgij/hbkpBEeXMciLCfUoBMgDnAhkviZMt3BHSdKD
-	 DndC2+WeGoXYw==
-Subject:
- Re: [PATCH ipsec] xfrm: iptfs: initialize unset MAC headers on inner skbs
-From: netdev-bot+sashiko@kernel.org
-To: kyuwon.cho@skku.edu
-Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, chopps@labn.net, netdev@vger.kernel.org,
- ipsec@lists.linux.dev
-Date: Sat, 05 Dec 2026 05:54:47 +0000
-Message-ID: <179645008761.3146.4279511890634013937@kernel.org>
-In-Reply-To: <179633878834.538813.3134233076431912228@skku.edu>
-References: <179633878834.538813.3134233076431912228@skku.edu>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=PDPXFO4d
+Received: by mail-dy1-f226.google.com with SMTP id 5a478bee46e88-38699cf08dfso3197874eec.1
+        for <ipsec@lists.linux.dev>; Sat, 05 Dec 2026 18:37:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=andrii.net; s=gmail-2025; t=1796524651; x=1797129451; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=d8JLzYDDCfXuipyaaE0qVQJkLreq6xQZbPNTm8GZmA8=;
+        b=PDPXFO4du1quimiHY+Cv+5I4We9nRsVr55nhL2F9CMuwzMfv0qrMdyZZIoIhrtOoaV
+         YZnrmh1dANGVdfHbQcs69LY2FfwbbB5+hGP9/G4zYgAzWin9pubyrWbvHK1ZNElkeW59
+         nxYLwONf+ffMVI4TjmW/m60FrFsrTbq4oM8O5p36ZRV6HrjPM7ieEWsG5GEGf55QKA6e
+         Q5lhXYOlyiob0Ff3ncZWEjjzoQfoYhSOD7LHs1LFtJjVp2Uqv3fbm5OZqqBTPLsr8cb/
+         PB72oHHP9qp8TYKw/2nlYeftBw+7EuDocEoNN7IiOfStisXKMNkt6i1Xu/tmafmM8D9I
+         bN0g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796524651; x=1797129451;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=d8JLzYDDCfXuipyaaE0qVQJkLreq6xQZbPNTm8GZmA8=;
+        b=t3FNCeX/VIlFixZcAS4pFAl0Ob0/Xeiaj9i6BCnrclt1k/sNgTbMZN1P1dQCTO5Rq4
+         iqHqpD8EczqujKFXVvZLYGQlY09dfSmbeuy4dCC1rRE7tCY9G+1yRcbH7NZlxdXj/RWW
+         nWVep9AbNT4hQsNyPfhbD1lU74w6HW9VCQTxexc6hquhqZiKWp+d+j7UoAUniDF/i2w7
+         7XttpTOM4yipi4KCJnlZfu0LVss+x+1AWQeJEPB6Zm5mFl3bmnw6kxNM+KK1zAiSoO40
+         gIk4jKsM0NVXF8LvfZoYbQ+M9vGLDZBrrJFkQ+5LmvO/ThNb3mF39CBdJhtjenubocHb
+         yTTg==
+X-Forwarded-Encrypted: i=1; AL+hErHIcfvXFWrVMuGxaQ97hQcL5QOMBNvnKSq59L4f4vufKjH864H6MxgaEnYYYau7eMWPRspaAw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uEhPMQR/Rye73jUxj7egAuF7IoJ0VqxEeY30a3Uk+7DveA29MM2
+	k2k24H6norzrVz3NtiqKKk6C2FcY8iXo4AiI4HhM3wdpN4eDjCBDFTM5JBJ3312SBQ6tqkwNr5M
+	dmyYdzTL+KzcVz3jnYcHOH+1OanAlokmD/jE9/WPzyZXdrYKkGak9
+X-Gm-Gg: AZFdTZfbZgZ9sZTR/Otv/vjQXMXk3svxVlQkFV6yV6E88oeIwLpBlAESgU6b7EKi+ZS
+	q3JyqJmAobWpcAR/HWB719ZSMEI5N18Jg/1B9XOTPSwCc+QPDC+thR01oWCUyFs2FwXLVhikk43
+	S837bhvdzjM5ipioKHl/W36vAGI+kCs6XIHpfTWFd6tdhZ+t/hmtJNK48qMo1FPHaLrty1NXLDX
+	BVyBUn6yeR1jsvlMAGZscWzB4mqC0b+GgV3Q13xVmzb8E0HRMo6zj6SjV9LE2Sff3FUbnQWTTCa
+	Rk/2lcIp50kntbSNqoO8LO2yd4Y7suxluyzoY9diypwgT0zkCsXEVnF7X4ZZY7xjL/3fEcaKD84
+	q0jJQGO3II/d4u+sivOQZh34B5e4=
+X-Received: by 2002:a05:7300:104:b0:384:3123:a0cb with SMTP id 5a478bee46e88-3875216a3cbmr6485813eec.27.1796524651288;
+        Sat, 05 Dec 2026 18:37:31 -0800 (PST)
+Received: from andrii.ai (mac.hestia.andrii.net. [2602:f337:ed:4865:7374:6961:204d:6163])
+        by smtp-relay.gmail.com with ESMTPS id 5a478bee46e88-38752172ab1sm1087871eec.7.2026.12.05.18.37.29
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 05 Dec 2026 18:37:31 -0800 (PST)
+X-Relaying-Domain: andrii.net
+From: Andrii Tereshchenko <opensource@andrii.net>
+To: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>
+Cc: Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: [PATCH ipsec] xfrm: don't encrypt two copies of an ESP packet under one sequence number
+Date: Sat,  5 Dec 2026 18:37:28 -0800
+Message-ID: <d55acc67-0062-44e8-98df-69592dbeeade@mid.andrii.net>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -64,198 +101,244 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+A copy made after xfrm_output() shares the original's secpath and
+so its ESP sequence numbers; both copies then encrypt under one
+nonce. That exposes the XOR of the two plaintexts under any
+sequence-derived nonce (AES-GCM and the other seqno-nonce AEADs),
+and yields GCM's authentication key; CBC and NULL only drop the
+replayed copy.
+Give a still-shared copy a private secpath and new numbers before
+encryption, and each GSO segment its own secpath.
 
-Critical: 0 · High: 0 (1) · Medium: 1 · Low: 1
+Fixes: fca11ebde3f0 ("esp4: Reorganize esp_output")
+Fixes: 383d0350f2cc ("esp6: Reorganize esp_output")
+Cc: stable@vger.kernel.org
+Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
+---
+The reuse needs a qdisc copy (e.g. netem duplicate) or forwarded
+GSO traffic. In testing, a packet forged with a recovered key was
+accepted by the receiver. A copied segment's numbers run into the
+following packets', which drop as replays, so sustained
+duplication may stall the connection. Present since v4.12 (both
+Fixes: tags).
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Tested at ipsec master 23e2765f3805, ksft config (ESP and ESP6
+offload, netem): every case fails without this patch and passes
+with it, packet cases and live forgery both ways, xfrm_policy and
+xfrm_state green, no splats under KASAN + lockdep. NIPA GREEN.
+Uncopied traffic is unaffected: the unshare early-outs when the
+secpath is not shared, and only GSO ESP transmit pays per-segment
+secpath allocation. No hardware offload device was tested
+(software path only).
 
-- [Medium] The fix gives runt-reassembled inner packets a zero-length L2
-  header on an Ethernet device, which is inconsistent with the other…
-- [Low] The commit message understates the impact and leaves out the
-  trigger.
+Jeremy Jean's pending ESP IV/ESN series
+(https://lore.kernel.org/all/20261108142652.1330952-1-Jeremy.Jean@oss.cyber.gouv.fr/)
+fixes nonce reuse in the output path without any copy; this patch
+covers copies made later, at the qdisc. Disjoint sites, no
+ordering needed. Applies to 7.3.y and 7.2.y as-is; 7.1.y and
+older need the header hunk placed by hand.
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the commit
-  message relies on it ("Preserve a valid L2 header when the receive…
+An AI coding assistant was used to write this patch; I reviewed and
+tested the result.
 
---
+A reproducer is available to the maintainers on request.
 
-xfrm: iptfs: initialize unset MAC headers on inner skbs
+ include/net/xfrm.h      |  2 ++
+ net/ipv4/esp4_offload.c | 10 +++++++---
+ net/ipv6/esp6_offload.c | 10 +++++++---
+ net/xfrm/xfrm_device.c  | 78 +++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 98 insertions(+), 2 deletions(-)
 
-When an IPTFS inner skb never had its MAC header set,
-iptfs_complete_inner_skb() now resets it to the start of the inner
-packet. This avoids an skb_under_panic() in packet_rcv(). A MAC header
-that was already rebuilt from the outer skb is kept.
+diff --git a/include/net/xfrm.h b/include/net/xfrm.h
+index 445223a8dc6f1..b6d3d5a88942a 100644
+--- a/include/net/xfrm.h
++++ b/include/net/xfrm.h
+@@ -2145,6 +2145,8 @@ void __init xfrm_dev_init(void);
+ void xfrm_dev_resume(struct sk_buff *skb);
+ void xfrm_dev_backlog(struct softnet_data *sd);
+ struct sk_buff *validate_xmit_xfrm(struct sk_buff *skb, netdev_features_t features, bool *again);
++int xfrm_dev_seq_unshare(struct xfrm_state *x, struct sk_buff *skb, bool hdr);
++struct sk_buff *xfrm_dev_segs_unshare(struct sk_buff *segs);
+ int xfrm_dev_state_add(struct net *net, struct xfrm_state *x,
+ 		       const struct xfrm_user_offload *xuo,
+ 		       struct netlink_ext_ack *extack);
+diff --git a/net/ipv4/esp4_offload.c b/net/ipv4/esp4_offload.c
+index abd77162f5e75..ee6669beb0971 100644
+--- a/net/ipv4/esp4_offload.c
++++ b/net/ipv4/esp4_offload.c
+@@ -212,6 +212,8 @@ static struct sk_buff *esp4_gso_segment(struct sk_buff *skb,
+ 	netdev_features_t esp_features = features;
+ 	struct xfrm_offload *xo = xfrm_offload(skb);
+ 	struct sec_path *sp;
++	struct sk_buff *segs;
++	int err;
+ 
+ 	if (!xo)
+ 		return ERR_PTR(-EINVAL);
+@@ -221,6 +223,11 @@ static struct sk_buff *esp4_gso_segment(struct sk_buff *skb,
+ 
+ 	sp = skb_sec_path(skb);
+ 	x = sp->xvec[sp->len - 1];
++	err = xfrm_dev_seq_unshare(x, skb, false);
++	if (err)
++		return ERR_PTR(err);
++	xo = xfrm_offload(skb);
++
+ 	aead = x->data;
+ 	esph = ip_esp_hdr(skb);
+ 
+@@ -245,7 +252,8 @@ static struct sk_buff *esp4_gso_segment(struct sk_buff *skb,
+ 
+ 	xo->flags |= XFRM_GSO_SEGMENT;
+ 
+-	return xfrm4_outer_mode_gso_segment(x, skb, esp_features);
++	segs = xfrm4_outer_mode_gso_segment(x, skb, esp_features);
++	return xfrm_dev_segs_unshare(segs);
+ }
+ 
+ static int esp_input_tail(struct xfrm_state *x, struct sk_buff *skb)
+diff --git a/net/ipv6/esp6_offload.c b/net/ipv6/esp6_offload.c
+index 22895521a57d0..8cbb74651354f 100644
+--- a/net/ipv6/esp6_offload.c
++++ b/net/ipv6/esp6_offload.c
+@@ -252,6 +252,8 @@ static struct sk_buff *esp6_gso_segment(struct sk_buff *skb,
+ 	netdev_features_t esp_features = features;
+ 	struct xfrm_offload *xo = xfrm_offload(skb);
+ 	struct sec_path *sp;
++	struct sk_buff *segs;
++	int err;
+ 
+ 	if (!xo)
+ 		return ERR_PTR(-EINVAL);
+@@ -261,6 +263,11 @@ static struct sk_buff *esp6_gso_segment(struct sk_buff *skb,
+ 
+ 	sp = skb_sec_path(skb);
+ 	x = sp->xvec[sp->len - 1];
++	err = xfrm_dev_seq_unshare(x, skb, false);
++	if (err)
++		return ERR_PTR(err);
++	xo = xfrm_offload(skb);
++
+ 	aead = x->data;
+ 	esph = ip_esp_hdr(skb);
+ 
+@@ -283,7 +290,8 @@ static struct sk_buff *esp6_gso_segment(struct sk_buff *skb,
+ 
+ 	xo->flags |= XFRM_GSO_SEGMENT;
+ 
+-	return xfrm6_outer_mode_gso_segment(x, skb, esp_features);
++	segs = xfrm6_outer_mode_gso_segment(x, skb, esp_features);
++	return xfrm_dev_segs_unshare(segs);
+ }
+ 
+ static int esp6_input_tail(struct xfrm_state *x, struct sk_buff *skb)
+diff --git a/net/xfrm/xfrm_device.c b/net/xfrm/xfrm_device.c
+index f153bf695b9dd..61d43141f27eb 100644
+--- a/net/xfrm/xfrm_device.c
++++ b/net/xfrm/xfrm_device.c
+@@ -15,6 +15,7 @@
+ #include <linux/slab.h>
+ #include <linux/spinlock.h>
+ #include <net/dst.h>
++#include <net/esp.h>
+ #include <net/gso.h>
+ #include <net/xfrm.h>
+ #include <linux/notifier.h>
+@@ -112,6 +113,75 @@ static inline bool xmit_xfrm_check_overflow(struct sk_buff *skb)
+ 	return false;
+ }
+ 
++/* A copy of the skb made after xfrm_output(), such as a qdisc's duplicate,
++ * shares its secpath and so the sequence numbers in xo->seq. Two different
++ * packets encrypted with them would reuse the nonce. Give a copy that is
++ * still shared a private secpath and new sequence numbers, and its ESP
++ * header the new number if @hdr (GSO segments take theirs in ->xmit()).
++ */
++int xfrm_dev_seq_unshare(struct xfrm_state *x, struct sk_buff *skb, bool hdr)
++{
++	struct xfrm_skb_cb *cb = XFRM_SKB_CB(skb);
++	typeof(cb->seq) seq = cb->seq;
++	int err;
++
++	if (x->xso.type == XFRM_DEV_OFFLOAD_PACKET ||
++	    refcount_read(&skb->extensions->refcnt) == 1)
++		return 0;
++
++	if (!secpath_set(skb) || (hdr && skb_cow_head(skb, 0))) {
++		XFRM_INC_STATS(xs_net(x), LINUX_MIB_XFRMOUTERROR);
++		return -ENOMEM;
++	}
++
++	spin_lock_bh(&x->lock);
++	err = xfrm_replay_overflow(x, skb);
++	spin_unlock_bh(&x->lock);
++	/* It also set XFRM_SKB_CB(skb)->seq, which overlaps SKB_GSO_CB(skb). */
++	cb->seq = seq;
++	if (err) {
++		XFRM_INC_STATS(xs_net(x), LINUX_MIB_XFRMOUTSTATESEQERROR);
++		return err;
++	}
++
++	if (hdr)
++		ip_esp_hdr(skb)->seq_no = htonl(xfrm_offload(skb)->seq.low);
++	return 0;
++}
++EXPORT_SYMBOL_GPL(xfrm_dev_seq_unshare);
++
++/* The segments of an ESP GSO packet share its secpath, and ->xmit() hands
++ * them its sequence numbers in turn. Give each its own secpath and numbers
++ * instead, so that a copy of one segment is seen by xfrm_dev_seq_unshare().
++ */
++struct sk_buff *xfrm_dev_segs_unshare(struct sk_buff *segs)
++{
++	struct xfrm_offload *xo;
++	struct sk_buff *seg;
++	u32 low, hi;
++
++	if (IS_ERR_OR_NULL(segs))
++		return segs;
++
++	xo = xfrm_offload(segs);
++	low = xo->seq.low;
++	hi = xo->seq.hi;
++	for (seg = segs; seg; seg = seg->next) {
++		if (!secpath_set(seg)) {
++			kfree_skb_list(segs);
++			return ERR_PTR(-ENOMEM);
++		}
++		xo = xfrm_offload(seg);
++		xo->seq.low = low;
++		xo->seq.hi = hi;
++		low += skb_is_gso(seg) ? skb_shinfo(seg)->gso_segs : 1;
++		if (low < xo->seq.low)
++			hi++;
++	}
++	return segs;
++}
++EXPORT_SYMBOL_GPL(xfrm_dev_segs_unshare);
++
+ struct sk_buff *validate_xmit_xfrm(struct sk_buff *skb, netdev_features_t features, bool *again)
+ {
+ 	int err;
+@@ -155,6 +225,14 @@ struct sk_buff *validate_xmit_xfrm(struct sk_buff *skb, netdev_features_t featur
+ 		return skb;
+ 	}
+ 
++	/* A segment's transport header is not the ESP header yet. */
++	if (xfrm_dev_seq_unshare(x, skb, !(xo->flags & XFRM_GSO_SEGMENT))) {
++		kfree_skb_list(skb);
++		dev_core_stats_tx_dropped_inc(dev);
++		return NULL;
++	}
++	xo = xfrm_offload(skb);
++
+ 	if (skb_is_gso(skb) && (unlikely(x->xso.dev != dev) ||
+ 				unlikely(xmit_xfrm_check_overflow(skb)))) {
+ 		struct sk_buff *segs;
 
-> iptfs_alloc_skb() leaves the MAC header unset.  When reassembly completes,
-> iptfs_complete_inner_skb() sends the inner skb through gro_cells_receive()
-> without initializing it.  An AF_PACKET listener then derives a large push
-> length from the unset header and trips skb_under_panic():
-
-[Severity: Low]
-Could the commit message say where the unset header comes from and who
-can trigger it?
-
-The skb with no MAC header comes from the runt branch of
-iptfs_reassem_cont():
-
-net/xfrm/xfrm_iptfs.c:iptfs_reassem_cont() {
-    ...
-		/* For the runt case we don't attempt sharing currently. NOTE:
-		 * Currently, this IPTFS implementation will not create runts.
-		 */
-
-		newskb = iptfs_alloc_skb(skb, ipremain, false);
-    ...
-}
-
-No L2 header is rebuilt before iptfs_complete_inner_skb() runs. The
-same thing happens in __input_process_payload() when the outer skb had
-no MAC header.
-
-The comment only says the Linux sender does not create runts. A remote
-IPTFS peer can still create one by ending a payload with fewer than 4
-(IPv4) or 6 (IPv6) bytes of an inner packet.
-
-GRO also reads the unset header, before any packet socket sees the
-packet:
-
-xfrm_input(skb, 0, 0, -2)
-  gro_cells_receive()
-    gro_cell_poll()
-      napi_gro_receive()
-        dev_gro_receive()
-          gro_list_prepare()
-            compare_ether_header(skb_mac_header(p), skb_mac_header(skb))
-
-On an Ethernet device this reads 14 bytes at head + 0xffff. That
-happens whenever a held packet in the same bucket has the same raw
-hash, and every skb from iptfs_alloc_skb() has hash 0.
-
-The code change covers this case too. The message does not mention
-that a remote peer can trigger an out-of-bounds read in GRO without
-any packet socket. Would it help stable and security triage to say so?
-
-> diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
-> index 76272b0a18296..22f83e25a86ef 100644
-> --- a/net/xfrm/xfrm_iptfs.c
-> +++ b/net/xfrm/xfrm_iptfs.c
-> @@ -665,6 +665,8 @@ static u32 __iptfs_iplen(u8 *data)
->   */
->  static void iptfs_complete_inner_skb(struct xfrm_state *x, struct sk_buff *skb)
->  {
-> +	if (!skb_mac_header_was_set(skb))
-> +		skb_reset_mac_header(skb);
-
-[Severity: Medium]
-Does this give runt-reassembled packets a zero-length L2 header on an
-Ethernet device, unlike the other inner-skb paths?
-
-In __input_process_payload(), newly allocated inner skbs get the outer
-L2 header rebuilt:
-
-net/xfrm/xfrm_iptfs.c:__input_process_payload() {
-    ...
-			if (old_mac) {
-				/* rebuild the mac header */
-				skb_set_mac_header(skb, -first_skb->mac_len);
-				memcpy(skb_mac_header(skb), old_mac, first_skb->mac_len);
-				eth_hdr(skb)->h_proto = skb->protocol;
-			}
-    ...
-}
-
-The reuse branch there also calls skb_mac_header_rebuild(). The runt
-branch of iptfs_reassem_cont() never copies the outer L2 header, even
-though the outer skb it holds has a valid one:
-
-		newskb = iptfs_alloc_skb(skb, ipremain, false);
-
-With this change that skb ends up with mac_header == data.
-__netif_receive_skb_core() then computes mac_len = 0. skb->dev, which
-iptfs_alloc_skb() copied from the outer packet, is still an Ethernet
-device with header_ops.
-
-So the same inner flow arrives with either a full Ethernet header or
-none at all, depending only on whether its first fragment was a runt.
-
-In packet_rcv() and tpacket_rcv(), dev_has_header(dev) is true, so this
-pushes 0 bytes:
-
-	skb_push(skb, skb->data - skb_mac_header(skb));
-
-SOCK_RAW captures would then show the IP header as an Ethernet frame.
-eth_header_parse() would report IP header bytes 6-11 as the source MAC.
-
-Three other users would also see a missing or bogus L2 header:
-
-  - tc flower ETH_ADDRS matching
-  - generic XDP
-  - mirred ingress-to-egress redirect, which pushes mac_len bytes
-
-Could the runt path rebuild the outer L2 header the way
-__input_process_payload() does? The reset to skb->data would then only
-be a fallback for outer skbs that really have no MAC header.
-
-[Severity: High]
-This isn't a bug introduced by this patch, but the commit message
-relies on it:
-
-  Preserve a valid L2 header when the receive path rebuilt one from the outer
-  skb.
-
-Is the header rebuilt in the alloc branch of __input_process_payload()
-always valid? That branch runs whenever old_mac is non-NULL:
-
-	old_mac = skb_mac_header_was_set(skb) ? skb_mac_header(skb) : NULL;
-
-It then stores h_proto without checking first_skb->mac_len:
-
-				skb_set_mac_header(skb, -first_skb->mac_len);
-				memcpy(skb_mac_header(skb), old_mac, first_skb->mac_len);
-				eth_hdr(skb)->h_proto = skb->protocol;
-
-Other code guards the same store with "if (skb->mac_len)": the reuse
-branch in the same function, and xfrm4_remove_tunnel_encap() and
-xfrm6_remove_tunnel_encap() in net/xfrm/xfrm_input.c.
-
-Two receive paths set the MAC header without an L2 header:
-
-  - PPP: ppp_receive_nonmp_frame() calls skb_reset_mac_header() and
-    then netif_rx()
-  - sit: ipip6_rcv() calls skb_reset_mac_header()
-
-For an outer ESP packet on either path, skb_reset_mac_len() in
-__netif_receive_skb_core() gives mac_len = 0 with the MAC header set.
-
-In that case the MAC header lands at skb->data, the memcpy copies 0
-bytes, and the h_proto store overwrites bytes 12-13 of the newly copied
-inner IP header.
-
-For IPv4 those bytes are the upper half of saddr, so the header
-checksum fails in ip_rcv_core(). For IPv6 they are saddr bytes 4-5,
-which become 0x86DD, so the TCP, UDP and ICMPv6 pseudo-header checksums
-fail. SCTP has no pseudo-header in its CRC32c, so SCTP packets would be
-delivered with a rewritten source address.
-
-This affects every inner packet that does not take the reuse branch:
-every packet after the first in an aggregated outer packet, plus any
-first packet that does not meet the reuse conditions. Would IPTFS over
-PPP, PPPoE, L2TP or sit lose most decapsulated traffic?
-
-The new check keeps any MAC header that is already set, so these
-corrupted packets are passed on unchanged.
-
->  	skb_reset_network_header(skb);
->  
->  	/* The packet is going back through gro_cells_receive no need to
-
+base-commit: 23e2765f3805a334b6b6dda454df2ff7b7cb1889
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179633878834.538813.3134233076431912228%40skku.edu
+2.53.0
+
