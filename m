@@ -1,51 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.132.42.103
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.8.160.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796736726;
-	b=2160Y1+UZGN3pd+L1qX8iHZznv9j8fTAJouSvDqVwYOa/U/4+stGytaUDEQoOMXOAw3R
-	 F7C44ieRhMmjLLFG45q9GE5oLxCs154OstVY5FDfuvC7Ubu4du9zjnOvpwtWVmwh7Mkzh
-	 J4mhxvloCV/MRn41xQHMLs8Efp/SXqXsVH8Q4mPU+BnLTVO0hkH0XgEFoYuw2UyYuMw3u
-	 p8yf8MUAVe0AQVCw+dFT4UAantEiVnvK2pTVfN9f2dmMxN22o1UkSFWFuoKiqbqE5eKNE
-	 hosdiG0NFI40wUlpcW+PsQs/QjbD7lN0Zu4SRPbGojP+fkRBH77tAE08lJGrbys+s1g==
+	t=1796737862;
+	b=sjSQrA7xqIAqwtAnrXhH0P0tx8dnRPiXHYpDb8Gp5MtwrUg7ioTFmlqV+DcD8lZnYiai
+	 +Kip9nee5Xh+sqhow04pAyf25tpgf6ObnNB2UGUsNgWwIZQY165jywaSbMgtojvKkpod4
+	 EanAGSqj8HI1xo8pzi6xvVG05dRbAJSEhJmEJ2r5u5fpxNfoTL4zSatzMbsNK9EEHDV/o
+	 VNxjYijGEGUQhZHHJGgihMpKJv6ESa3P4baXJNdKFapSZGQcVUVEzuufCy9VyMfJfGRFP
+	 bC1f6VddzBzKhkJasTsv879h5c272AAHhmSs6gt0DT6sqfzTJ5mKr1Yy6Z1AkLRpc0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796736726;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=PkiTD/69uytizWgi2FyagEojuIA0mGo1o2pYV4knZ+k=;
-	b=glPd8X3CwVb/CED6JK3aQ/Ud24ggXLTeIr/Vj0q4nSvHvkBj3QaV6NBGN2Mbt/BtRqD5
-	 lfLrh7cA/FBF9dEgkcbUHmCRgBIfCrCkWfFZ+bqs8xoK5u+5z8c/Dfe/eRh2/RKboL9Jb
-	 QUo7bfqxXUJVuco036148rem8ODfbFm+WsZV99RvJnE3tNj2M0HMeZsGsNty8T2o2jgRZ
-	 MsouzErtr2bDb3x2RCF+W5ltsBLpvfywAUP4+9i/4QOSGjVjNEAjT6Kn4xmTXaSkPiYjY
-	 6gPdBoEkRFV9WhJI6dc4JmuTkiKtQO2qJuVQjaUErLcQ1+uc2RegWWHOW+YmTJT3k/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796737862;
+	h=DMARC-Filter:DKIM-Signature:Received:MIME-Version:Date:From:To:Cc:
+	 Subject:In-Reply-To:References:Message-ID:X-Sender:Content-Type:
+	 Content-Transfer-Encoding:X-Citrus-Version:X-Citrus-ID:
+	 X-Citrus-Virus-Scanned:X-Citrus-Spam-Score:X-Citrus-Spam-Report:
+	 X-Citrus-Spam:X-Citrus-Trust;
+	bh=TGfZiMFfCNgI1DUd907vHgYtxAtFhUvsx4hs4X4Y8LU=;
+	b=1C/IhSzCn/xedvV+Ief9jpkHop4OhVhkQxUrPnu/k2Xcat2v7u6gI0DDtQnsUf0S1Cji
+	 n6lvbOqsKaYEy3dNLjFTSLpdTF1RdN15hFSzGbCG+rEQgxDaK1aVvHmscdsUrooZObBjN
+	 dr9ufs3dl4FQVVMdd2bNBuVk9rwCDOReAr1t5tV/nszq171rn+uuZdAoskHVyG+cy6ZUO
+	 DLud2OlWBSW8t3QQahG5JlWij1nNt4LSFm/aiOhRIDlYKhMqjqSXmQppJ1BnGGANqjNS3
+	 +kT+Y4P0FgRPhciYCpc7r2Im4waTwBoa6RHE3W3bwB6WbNZWGTI3NbrANehJihP1cuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=phenome.org;
-	spf=none smtp.mailfrom=hal.phenome.org;
-	arc=none smtp.remote-ip=91.132.42.103
-Received: from hal.phenome.org (hal.connected.by.freedominter.net [91.132.42.103])
+	dmarc=pass header.from=citrus-it.co.uk;
+	spf=pass smtp.mailfrom=citrus-it.co.uk;
+	dkim=pass header.d=citrus-it.co.uk header.i=@citrus-it.co.uk header.a=rsa-sha256 header.s=moruga header.b=JV4jLePF;
+	arc=none smtp.remote-ip=159.8.160.46
+Received: from mail.citrus-it.net (trinidad.citrus-it.net [159.8.160.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0EA5606A32D
-	for <ipsec@lists.linux.dev>; Tue,  8 Dec 2026 13:32:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0EA5606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=phenome.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=hal.phenome.org
-Received: by hal.phenome.org (Postfix, from userid 0)
-	id D7599FF94C; Tue, 08 Dec 2026 14:31:56 +0100 (CET)
-Date: Tue, 8 Dec 2026 14:31:56 +0100
-From: Antony Antony <antony@phenome.org>
-To: Julius Bairaktaris <julius@bairaktaris.de>
-Cc: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Cosmin Ratiu <cratiu@nvidia.com>, Ilan Tayari <ilant@mellanox.com>,
-	netdev@vger.kernel.org, ipsec@lists.linux.dev
-Subject: Re: [PATCH ipsec] xfrm: set the inner transport header in BEET mode
-Message-ID: <axgGzLV0O8LfSqWz@bern>
-References: <20261206230503.627379-1-julius@bairaktaris.de>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D83F7606A31D
+	for <ipsec@lists.linux.dev>; Tue,  8 Dec 2026 13:51:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D83F7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=citrus-it.co.uk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=citrus-it.co.uk
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=citrus-it.co.uk header.i=@citrus-it.co.uk header.a=rsa-sha256 header.s=moruga header.b=JV4jLePF
+Authentication-Results: citrusmail; dkim=pass header.i=@citrus-it.co.uk
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=citrus-it.co.uk;
+	s=moruga; t=1796737829;
+	bh=15hqSctydAas7bS3F7yPGxLBlkJJaw6U41RLRbO2Oyg=;
+	h=MIME-Version:Date:From:To:Cc:Subject:In-Reply-To:References:
+	 Message-ID:X-Sender:Content-Transfer-Encoding:Content-Type;
+	b=JV4jLePF8FCyt35zMsgoqKndr91G2vmcOykNGXCs8Gx41JQ+WEP9xdC+Z5I13e774
+	 urIfsFreRQpg/5ruy7Yw7ocRQdYI+P5RxzpdcTNbjknTuewYxMB3afCZOTikdI9RJy
+	 J2dM8xKk3yp7daFnOD05ibfv5NJhVh90F2JvPMA4=
+Received: from webmail.citrus-it.net (scorpion.citrus-it.net [141.125.147.104])
+	(authenticated)
+	by mail.citrus-it.net with ESMTPSA id 6B8DoSjQ007656
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 8 Dec 2026 13:50:28 GMT
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -55,42 +58,129 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261206230503.627379-1-julius@bairaktaris.de>
+Date: Tue, 08 Dec 2026 13:50:28 +0000
+From: da@citrus-it.co.uk
+To: da@citrus-it.co.uk, steffen.klassert@secunet.com,
+        herbert@gondor.apana.org.au
+Cc: davem@davemloft.net, chopps@labn.net, edumazet@kernel.org, kuba@kernel.org,
+        pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+        netdev@vger.kernel.org, ipsec@lists.linux.dev
+Subject: [PATCH ipsec] xfrm: iptfs: unshare a cloned skb before changing its
+ frag_list
+In-Reply-To: <1e2c2c647e8de6b5fbc7c534a072ffa1@citrus-it.co.uk>
+References: <1e2c2c647e8de6b5fbc7c534a072ffa1@citrus-it.co.uk>
+Message-ID: <28d47c475d917c403d8c9d774b7b0d61@citrus-it.co.uk>
+X-Sender: da@citrus-it.co.uk
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Citrus-Version: 6.0.708f41c
+X-Citrus-ID: 106B8DoSjQ007656
+X-Citrus-Virus-Scanned: Clean
+X-Citrus-Spam-Score: -4.1
+X-Citrus-Spam-Report: ALL_TRUSTED -0.01,SMTP_AUTH -3.3,TXREP -0.778
+X-Citrus-Spam: False
+X-Citrus-Trust: Trusted
 
-On Mon, Dec 07, 2026 at 12:05:03AM +0100, Julius Bairaktaris wrote:
-> xfrm_output() marks a GSO skb as encapsulated whenever
-> xfrm_dev_offload_ok() accepts the state. That covers a state bound to
-> an offload device and also every ESP state without one once the ESP
-> offload type for its family is registered (esp4_offload/esp6_offload
-> built in or loaded): xfrm_set_type_offload() sets x->type_offload for
-> every new state, and xfrm_dev_offload_ok() returns true when no device
-> is set, so the packet takes the ESP GSO path in software.
-> 
-> Transport and tunnel mode save the inner transport header for it. The
-> BEET encap functions do not, so inner_transport_header keeps whatever
-> the skb had. For a forwarded TCP packet that was never encapsulated it
-> is unset, qdisc_pkt_len_segs_init() gets a negative inner transport
-> offset and drops every GSO packet as SKB_DROP_REASON_SKB_BAD_GSO: TCP
-> over a BEET SA stops as soon as the packets are GSO, with or without
-> crypto offload.
-> 
-> Save the inner transport header in xfrm4_beet_encap_add() and
-> xfrm6_beet_encap_add() as transport mode does, unless a tunnel layer
-> already saved it.
-> 
-> Fixes: f1bd7d659ef0 ("xfrm: Add encapsulation header offsets while SKB is not encrypted")
-> Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
-> ---
-> Found while chasing GSO drops on forwarded tunnel traffic. Tested in
-> QEMU with network namespaces on net 6902a2bb708c: a forwarded TCP
-> stream merged by GRO into an ESP BEET SA, once offloaded to netdevsim
-> and once with no offload device. Without the patch both GSO packets are
-> dropped as SKB_DROP_REASON_SKB_BAD_GSO in each case; with it they are
-> segmented and handed to the device.
+iptfs_output_queued() turns the first queued inner packet into the
+outer packet and attaches the following inner packets to its
+frag_list. It also re-homes the frag_list of an inner packet it
+appends. Neither checks whether the skb is a clone, so when it is,
+the frag_list being changed lives in a skb_shared_info that other skbs
+still use.
 
-I am curious.
-Do you have a testcase? would you like to share it?
-Is it something to add tools/testing/selftests/net/xfrm_state.sh? Would
-it fit into that test script model? with software offload.
+Locally generated TCP is the common case: TCP hands IP its transmit
+clones and keeps the original on its retransmit queue, and a
+retransmission is another clone of that original. The original and
+its siblings then appear to carry a frag_list that belongs to an IP-TFS
+outer packet. When a sibling is itself dequeued, IP-TFS re-homes that
+list into another outer packet and subtracts its length from the
+sibling, leaving it with len 0 (or wrapped below 0) while its data and
+tail pointers still describe its own linear data. ESP then writes its
+trailer at the stale tail, while the scatterlist maps the skb from
+its data, so the trailer actually encrypted is the start of an inner
+IP header. The same frag_list members also end up referenced from more
+than one place.
+
+Seen with iperf3 run on the tunnel endpoint itself through an IP-TFS
+SA: the receiver decrypts the ESP trailer as pad length 69 and next
+header 32 (0x45 0x20, an IPv4 header with DSCP CS1) for 1 in roughly
+35,000 to 550,000 outer packets, depending on load. Forwarded traffic
+was not affected (no clones).
+
+Unshare the skb with pskb_expand_head() before it becomes the outer
+packet, and before re-homing the frag_list of a cloned inner packet.
+
+Tested on Ubuntu 7.0.0-44-generic, where this code is the same as
+mainline, with a module parameter to switch the change on and off
+and the receiver counting wrong next headers: 0 in 24.7 million
+outer packets with the change, 102 in 22.3 million without; at the
+sender, outer packets with an emptied frag_list member: none with the
+change, present without. Throughput was unchanged (7.9 to 8.6 Gbit/s
+over a 9000-byte path). The mainline version builds without warnings
+(W=1) but has not been run.
+
+The cause was found and this patch written with an AI assistant
+(Claude, by Anthropic), working from our bpftrace probes, instrumented
+builds and the source; the testing is ours.
+
+Fixes: 0e4fbf013fa5 ("xfrm: iptfs: add user packet (tunnel ingress)
+handling")
+Signed-off-by: Duncan Austin <da@citrus-it.co.uk>
+---
+ net/xfrm/xfrm_iptfs.c | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
+
+diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
+index 76272b0a182..8a278cb7e90 100644
+--- a/net/xfrm/xfrm_iptfs.c
++++ b/net/xfrm/xfrm_iptfs.c
+@@ -2246,6 +2246,18 @@ static void iptfs_output_queued(struct xfrm_state
+*x, struct sk_buff_head *list)
+ 		 * dealing with any fragmentation into multiple outer packets
+ 		 * if necessary.
+ 		 */
++		/* The first inner packet becomes the outer packet and further
++		 * inner packets are attached to its frag_list. A clone (e.g.
++		 * TCP's transmit clone of its write-queue skb) shares
++		 * skb_shared_info with its siblings, so unshare it first.
++		 */
++		if (skb_cloned(skb) &&
++		    pskb_expand_head(skb, 0, 0, GFP_ATOMIC)) {
++			XFRM_INC_STATS(xs_net(x), LINUX_MIB_XFRMOUTERROR);
++			kfree_skb(skb);
++			continue;
++		}
++
+ 		if (iptfs_first_skb(&skb, xtfs, mtu))
+ 			continue;
+ 
+@@ -2290,6 +2302,16 @@ static void iptfs_output_queued(struct xfrm_state
+*x, struct sk_buff_head *list)
+ 
+ 			__skb_unlink(skb2, list);
+ 
++			/* Re-homing skb2's frag_list below changes it, so
++			 * unshare a cloned skb2 first (see above).
++			 */
++			if (skb_has_frag_list(skb2) && skb_cloned(skb2) &&
++			    pskb_expand_head(skb2, 0, 0, GFP_ATOMIC)) {
++				XFRM_INC_STATS(xs_net(x), LINUX_MIB_XFRMOUTERROR);
++				kfree_skb(skb2);
++				continue;
++			}
++
+ 			/* Consider the buffer Tx'd and no longer owned */
+ 			skb_orphan(skb);
+ 
+-- 
+2.43.0
+
+Regards,
+
+Duncan Austin
+da@citrus-it.co.uk
+-- 
+Citrus IT Limited | +44 (0)333 0124 007 | enquiries@citrus-it.co.uk
+Rock House Farm | Green Moor | Wortley | Sheffield | S35 7DQ
+Registered in England and Wales | Company number 4899123
+
