@@ -1,80 +1,81 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796801502;
-	b=RXt4BLfEXVo5AmIHqW+JtKbkdTLG+1OFXYxOCTI1sJOal1ZQAFL9HFpNXjC518BybapL
-	 HA5fH1FgncZ46U2MhhrXUVtCj2D9JshRkT306rAFi6seh7o7B/d3Vrohj+ZM4qXS0Xxbj
-	 iQUl1DbZx0PzQOsoUjRNIMdloXIzVPkT1eYs/EW6tM2to1zpF9euDFUv5teEXBi5PDn1z
-	 YKisaEkzJPviLyQeK53Yru4tVdX+IsFFUrNsvD8rNnJz16HzQY+roiKWB2KhlXVYG/obs
-	 PFtI83ZqdNoKyGfVBK/DKogLi/j4gLKAiF6ecmPNNoT8tj1JHMZ6vTSx9Z+NFlJpB2A==
+	t=1796801570;
+	b=urVERnHnDXVpF2+FH8//z9fhscBBphmjca3A83rKdIXmwwMFBQ5BtyFU5K9HZ//57Ufg
+	 /rUL4ssqEbJOWNRGtP+KUb18nlEhkwYPaK+ANNnXM+Xmd/PJFy/Wmlsot9LwwSdQGTmJy
+	 tEMuyVzz661dXjhsVGPEeFihSD4jrDhEH1bZMvKFOdhMRw3prOZzfZdN2WlWuDPGpBhWl
+	 QojxQR7xEF9dFZfu4ugPAKdPpR4WaBZxnZ009lD8jIscvgpVolHYMM5mLbeiLAY4tWhOX
+	 V+U6gTle3ynq4adROAknWCBoVGA/oHt8oU6sxX9xzO5BE5K2sPorastOrzluOz8F3nQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796801502;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796801570;
 	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
 	 DKIM-Signature:Received:Received:Date:From:To:CC:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
 	 X-ClientProxiedBy;
-	bh=4dvqkMn7qwkw4J9sHg2dmBilpfzGs3bS9vYX7s1ykKg=;
-	b=QI0Ndsn071aKL5CsYkcljc37ARz4hVo/fkwTLcY8itW3kxu1yvTCc4V5h8sEE+zY2v8O
-	 yD4UV9DyoDIINV9gv2jCffcxem3fyG7FBfLxo1I5KY2IaW5TJnn7Q6TUMkuhlRCfS22BE
-	 rT4yQL3lJQ7IFZQBZXphAXRDHovT5W4bPesWNoemyqxRvXqwBKQ+yhcWigJRV65KtIQeF
-	 ComCYXFT4DJ2ss8M6B5Cs80cpBYVa8RsznDiLGoaxnDvY6fQrZKMKqmDHtiIenqK91YPs
-	 CpTkfZm/XjkNGRjcDYi5aHNhMXmXvYKWgBGABszHOL3UMNAMU9TAY5M3W8pfXV6rqeA==
+	bh=oTLCZUlUmmv3v+kLq6pTaysUz1CZpfEpp9EwbheNJE4=;
+	b=ldbIvu3hMrsstFmAUu5g5S0ECOpagxOwcSJXxnHvvth7LmaZUcL2A5MJd9To1zGqJqxI
+	 9XdHxtGM6TDnA7v9pVfoszBWW1aq69cM44KzPftRBA/Vq0g85i5MkeRRGzN7Um6SuKJUw
+	 x8UgMAxDfX6O6cUsEv9QZx4Zjf62AcpulaIk7eT5/QXbaIkGz61iWB/9fJgRhM22j3U61
+	 UY2dHgnpOquATEYp5xxRp3CKV4cPZlEyQIZIGoEPgFnn9yVwggVqDjIb1ugUqshihHgpd
+	 SNlO8m/YzHd88N4ATK8FgwxIKYReTuWEuUGhELwx5TqUaec6SSOxydHyGMM1xEFMTCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=secunet.com;
 	spf=pass smtp.mailfrom=secunet.com;
-	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=lHtotNwT;
+	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=UqqziRVg;
 	arc=none smtp.remote-ip=62.96.220.36
 Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2AAE606A32D
-	for <ipsec@lists.linux.dev>; Wed,  9 Dec 2026 07:31:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2AAE606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B5E1606A31D
+	for <ipsec@lists.linux.dev>; Wed,  9 Dec 2026 07:32:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B5E1606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=lHtotNwT
+	dkim=pass (2048-bit key) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=UqqziRVg
 Received: from localhost (localhost [127.0.0.1])
-	by mx1.secunet.com (Postfix) with ESMTP id 988B3207BE;
-	Wed,  9 Dec 2026 08:31:33 +0100 (CET)
+	by mx1.secunet.com (Postfix) with ESMTP id 73129206D0;
+	Wed,  9 Dec 2026 08:32:47 +0100 (CET)
 X-Virus-Scanned: by secunet
 Received: from mx1.secunet.com ([127.0.0.1])
  by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
- with ESMTP id MLffRe4qKD64; Wed,  9 Dec 2026 08:31:32 +0100 (CET)
+ with ESMTP id YTOv3ipm_3il; Wed,  9 Dec 2026 08:32:46 +0100 (CET)
 Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by mx1.secunet.com (Postfix) with ESMTPS id C752F206D0;
-	Wed,  9 Dec 2026 08:31:32 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com C752F206D0
+	by mx1.secunet.com (Postfix) with ESMTPS id AAA742053D;
+	Wed,  9 Dec 2026 08:32:46 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com AAA742053D
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
-	s=202301; t=1796801492;
-	bh=4dvqkMn7qwkw4J9sHg2dmBilpfzGs3bS9vYX7s1ykKg=;
+	s=202301; t=1796801566;
+	bh=oTLCZUlUmmv3v+kLq6pTaysUz1CZpfEpp9EwbheNJE4=;
 	h=Date:From:To:CC:Subject:References:In-Reply-To:From;
-	b=lHtotNwT6kbF1O1bNvXJjEWkxpgUnLPALA4ATfgjgmyRknMX+ZZZoU1NuYAx3epC8
-	 EsZWJFEMk7pIUX6+xpbpby8d0hk5QwZeBqi2/S9TVbQ+GGS0iuseCHx1n/Se8Z+G5j
-	 MfI1RJUJRIh/kNAcey1XgtQqPZ2M0j1XwMN3od06nZmOrnip59D5Q/NsxrmS1flYKO
-	 nTYDbRqiheANYnfkQBhp1K3s+/gFrZwU2luIpHN8yFDrTfegdgRY9vJI3b70wcNTtl
-	 sHGGUtpVcaA6l0K28ZNWnLIr//IAd6i3gt7nar9hUftxVF8S8SHcC0C7x3nnL9jAr9
-	 DAHG7MgEJSqHQ==
+	b=UqqziRVgQeC0M2eTSn9QbmGnZJFqwbMtM6ZmBjfMIRX/tWqiqtjI167BE0EwNNPAZ
+	 qGed85cA8/rDe7aiMhW1NMudW6XUQ10nferDqMLJx5Ao6zgeBAV8AWoPpxs5BaHhF4
+	 sBOoBTe5Sjdi7sJzRaxE/uskVqsIXA2+v3idUV7BYtaERF+Rk12/a2eSfR1RiTUvcP
+	 Y1rr3O/GNTHqtdH7DunCmpzPNxqwhysFQrpGdYK4EFd5mtFl/QCsH+Xz9lSPDcdJ3L
+	 fsZC04BbLzYQY7Qw9zCW4BBdwJaCAcCaRVdzlxI6sTpdetXU2cBTs35M/rD4DZ5ik2
+	 M4IxeZqXMbmSA==
 Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Wed, 9 Dec
- 2026 08:31:32 +0100
-Received: (nullmailer pid 2783287 invoked by uid 1000);
-	Wed, 09 Dec 2026 07:31:31 -0000
-Date: Wed, 9 Dec 2026 08:31:31 +0100
+ 2026 08:32:45 +0100
+Received: (nullmailer pid 2786131 invoked by uid 1000);
+	Wed, 09 Dec 2026 07:32:45 -0000
+Date: Wed, 9 Dec 2026 08:32:45 +0100
 From: Steffen Klassert <steffen.klassert@secunet.com>
-To: Kyuwon Cho <kyuwoncho18@gmail.com>
-CC: Herbert Xu <herbert@gondor.apana.org.au>, "David S. Miller"
+To: Andrii Tereshchenko <opensource@andrii.net>
+CC: Herbert Xu <herbert@gondor.apana.org.au>, "David S . Miller"
 	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
-	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman
-	<horms@kernel.org>, Florian Westphal <fw@strlen.de>, Sabrina Dubroca
-	<sd@queasysnail.net>, Hui Peng <benquike@gmail.com>,
-	<netdev@vger.kernel.org>, <ipsec@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH ipsec v2 0/2] xfrm: refuse route optimization mode for ESP
-Message-ID: <axkD0yKoaYWsegvU@gauss4>
-References: <cover.1795573672.git.kyuwoncho18@gmail.com>
+	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
+	<willemb@google.com>, Simon Horman <horms@kernel.org>, Christian Hopps
+	<chopps@labn.net>, <netdev@vger.kernel.org>, <ipsec@lists.linux.dev>,
+	<linux-kernel@vger.kernel.org>, <security@kernel.org>,
+	<stable@vger.kernel.org>
+Subject: Re: [PATCH ipsec v2] xfrm: iptfs: don't modify skbs it doesn't own
+ when aggregating
+Message-ID: <axkEHXJ1OrfDnEYK@gauss4>
+References: <d6f4d771-7235-460b-9a6d-dc2348a24f83@mid.andrii.net>
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -86,53 +87,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="us-ascii"
 Content-Disposition: inline
-In-Reply-To: <cover.1795573672.git.kyuwoncho18@gmail.com>
-X-ClientProxiedBy: EXCH-01.secunet.de (10.32.0.171) To EXCH-01.secunet.de
+In-Reply-To: <d6f4d771-7235-460b-9a6d-dc2348a24f83@mid.andrii.net>
+X-ClientProxiedBy: EXCH-02.secunet.de (10.32.0.172) To EXCH-01.secunet.de
  (10.32.0.171)
 
-On Wed, Nov 25, 2026 at 11:37:01AM +0900, Kyuwon Cho wrote:
-> From: ChoKyuWon <kyuwoncho18@gmail.com>
+On Thu, Nov 26, 2026 at 07:43:24PM -0800, Andrii Tereshchenko wrote:
+> iptfs_output_queued() aggregates inner packets into the first skb,
+> writing to its shared info and relinking frag_lists. But a first skb
+> can share those with someone else: a clone (the original TCP keeps
+> for retransmission), a frag_list shared without cloning (skb_cow(),
+> pskb_copy()), or a nested frag_list (conntrack). The result is memory
+> corruption, a CPU-hanging list cycle, or leaked skbs:
 > 
-> An ESP state in route optimization mode can be created, and its first
-> packet hits the WARN_ON_ONCE()s in xfrm_state_mtu() and
-> xfrm_inner_mode_input(). Patch 1 accepts the mode in
-> verify_newsa_info() only for DSTOPTS and ROUTING, as in v1. Patch 2,
-> as Sabrina suggested, also makes ah_init_state(), esp_init_state() and
-> esp6_init_state() refuse the modes they do not support, like
-> ah6_init_state() already does.
+>   skbuff: skb_over_panic: ... len:-340 put:-340 ...
+>    skb_copy+0xfc/0x180
+>    esp_output_head+0x38a/0xb40
 > 
-> To Sabrina's questions: XFRM_MODE_IN_TRIGGER is already refused by
-> verify_newsa_info() ("Unsupported mode"). AH or ESP over IPv4 cannot
-> get route optimization mode at all: xfrm4_mode_map has no entry for it,
-> so __xfrm_init_state() fails with -EPROTONOSUPPORT before
-> ah_init_state() runs. So only ESP over IPv6 reaches these WARNs, and
-> the IPv4 part of patch 2 is for consistency.
+> Aggregate only into what IP-TFS owns: unclone the first skb, send a
+> first skb that has a frag_list on its own, and stop at a following
+> skb that has one. Nothing is un-nested any more, so
+> iptfs_rehome_fraglist() goes.
 > 
-> The issue was found by an LLM-guided test generator that we are
-> developing as a research prototype.
+> The two frag_list cases were found by an AI code review agent after
+> v1 was posted. The patch was written with an AI coding assistant and
+> reviewed by the submitter.
 > 
-> v2:
-> - Patch 1: say that esp6_init_state() accepts any mode instead of
->   "treats" an unknown mode as transport (Sabrina).
-> - Patch 2 is new (Sabrina, Steffen).
-> v1: https://lore.kernel.org/netdev/179550330841.535592.4607028415857424638@gmail.com/
-> 
-> The patches were written with LLM assistance; we reviewed and tested
-> them on the ipsec tree. ESP over IPv6 in route optimization mode is
-> refused with -EINVAL with patch 1, with patch 2 alone, and with both,
-> and the reproducer no longer warns. ESP and AH in transport, tunnel and
-> BEET mode over IPv4 and IPv6, and DSTOPTS and ROUTING states in route
-> optimization mode, are still accepted.
-> 
-> Kyuwon Cho (2):
->   xfrm: allow route optimization mode only for DSTOPTS and ROUTING
->     states
->   xfrm: refuse modes that AH and ESP do not support
-> 
->  net/ipv4/ah4.c       | 11 ++++++++++-
->  net/ipv4/esp4.c      | 18 +++++++++++++++---
->  net/ipv6/esp6.c      |  6 +++++-
->  net/xfrm/xfrm_user.c |  9 ++++++++-
->  4 files changed, 38 insertions(+), 6 deletions(-)
+> Fixes: 0e4fbf013fa5 ("xfrm: iptfs: add user packet (tunnel ingress) handling")
+> Link: https://lore.kernel.org/all/179171627713.434549.11629734394381610294@kernel.org/
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
 
-Series applied, thanks a lot!
+Applied, thanks a lot Andrii! 
