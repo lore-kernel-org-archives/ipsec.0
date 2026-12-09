@@ -1,98 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796821462;
-	b=OPAchTRgXG4biRLma1TqF9+Wd8phahxWTTnvuy0gtoOMGSjub0yKLLPVR96XTBOAuaqS
-	 RYBYfIb9khjWMRg9rTFU6VN/GJpAKoP2gqdae/7bi4fpRQrxForlE2AqK5RGq8AqVlLl1
-	 r1kn9RgsJ6bghoTDbZl90wq5t4sz+2aBGHkS8Ci9Qd2UJwB20mcKrFi4kfaL8pqZYujQg
-	 qfq6LsFDVQ03c4IzSox8PQyhb+FU9E0Tqm0lLma2HW+A2/uPZlYjmsKYUQXwaYwSYP/te
-	 uH7jY7q1Y53GVzxdcb9ih3GfPOhbzUbFLqie0T3wiqBIvfo77BBylpoRZA+qxGWkjnw==
+	t=1796825277;
+	b=IEPbVul8N6bsc7+j03D0Xeqh+ilNJK4sjCkdWiJPpZKUknk19D7Doqy9/bWk6sg1ik5a
+	 sHUFs1/xY6eQVd9cZZIgV+s4JHYMNidyDkJDkBsr//avWjhta/etzX+VGw8XXevWP6l8k
+	 FQoU5IROT75uTQ4vyxsYfrD0mMQ+2Gd0vEmS68GFRX12lHHEzcLf7J32KgSoZsYPZvgc/
+	 xP2UdSZbLYCX2W8di59kIVwJYzF62PpOK4mWW22F/P80bTybOoCMwS95vUptAIbLK1iFd
+	 c9wHmm53yZ1R3S6hpZRFczwP0XM/lDTGcoS6WARAL6pEfixPJ34qoeCF2Pe9p2OPjXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796821462;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796825277;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 X-Relaying-Domain:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Lid8R9WfU/bSnzoEz6/Zb6xuA9ljsBo0iBI4kjT3l5g=;
-	b=qWq6vv6KVAOu/4X8dubm0Vq2fVeooZ9FvgiSNB7oIN5LJHrvP7h59yE+Qt3DzjKm8hfZ
-	 qaDcdCJiFv4dfChOX4/EzLsTVyOq7Tfl8udyMqznWFfIyDe3JjUnXLSchzvCpjK79kSuQ
-	 Cq7guWzOWjoVaLxaK9Vpw1Xbhw8BRN0jJP6zEE7NiRkBzXZH9sjbegucXeeonXHU+Gwmm
-	 aDiS6iL5R7wLTtmTWVR6mXH+kujomW/WgFxoQjw7QCqPnwRpSAHozjo3PVeGwOK1Dv4xo
-	 7TqlamyTs8IfWb6pnxkZVDz4OcunbDR+w3NioQd2vO1h31d1FXdQqCB+csugbyWl7dw==
+	 Message-ID:Date:MIME-Version:User-Agent:Reply-To:Subject:To:Cc:
+	 References:From:Content-Language:Organization:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=psxSxJtc7kpTdOxf6m5b4vdRINbmS3rih7jKTXxSXe0=;
+	b=n+URmLiObQ4Zjq7fR0IEZKjnB7R7FKwIWpxshgbFGcdmcO2TVXJfynfR86/I9TJyW8Q0
+	 qIk/DQjeqo079i58Hiq4/7TqTVeYiBbvqcqKczuzSpHeNZ6LZnmMNW0GN5z1bbuOXscF7
+	 TTZt290+0etYsu6I9IUe8SWo42AVSutoNtiqGf6XHQeJ5Ct09/6LxlwE3qklvrPVIVyfs
+	 80RfCjyMOk4k31GO1qzxr+JzVJ4d3wt96GBOeZnxiwXF8tXnYAUxYliCFGUWYbhuuTt0o
+	 2aVP1JS9E4x1lT+sPqd5dQjUggy532p6PPEILQLulVKNYNT8ucQ/voNkldACkWGmWtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=andrii.net;
-	spf=pass smtp.mailfrom=andrii.net;
-	dkim=pass header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=bKZgPeBr;
-	arc=none smtp.remote-ip=209.85.214.228
-Received: from mail-pl1-f228.google.com (mail-pl1-f228.google.com [209.85.214.228])
+	dmarc=pass header.from=6wind.com;
+	spf=pass smtp.mailfrom=6wind.com;
+	dkim=pass header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=akcSRHEJ;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1E1E606A32D
-	for <ipsec@lists.linux.dev>; Wed,  9 Dec 2026 13:04:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1E1E606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andrii.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andrii.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5224606A330
+	for <ipsec@lists.linux.dev>; Wed,  9 Dec 2026 14:07:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5224606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=6wind.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=6wind.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=bKZgPeBr
-Received: by mail-pl1-f228.google.com with SMTP id d9443c01a7336-2f0458cc9easo10069415ad.3
-        for <ipsec@lists.linux.dev>; Wed, 09 Dec 2026 05:04:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=akcSRHEJ
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb67b3a18aso1102245e9.3
+        for <ipsec@lists.linux.dev>; Wed, 09 Dec 2026 06:07:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=andrii.net; s=gmail-2025; t=1796821461; x=1797426261; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Lid8R9WfU/bSnzoEz6/Zb6xuA9ljsBo0iBI4kjT3l5g=;
-        b=bKZgPeBrQJIok13UZMIZMuXzbcvmvI7DZbxc2LHVIc8RDlKUx2rLHBpdkiKHbwU18H
-         ZPtYnfrED1kUIlfvqgZK1qWoqjFVY3UZ5CvZqhn3CWk/gqhzqp0HCDId/lpn0Go5/Umw
-         QXxocUTqtjpxepN7210ekoW0jASjjsb3Hmwtm/pb+E1iyMaXLHzpmIcuiUTVdXk9GPtu
-         pbPBmhPC+k3D4u2FmTUvCK81LWPgfmjHZgslKZKPrj6JyuvJkTtTlmmIHxwlQgJaLmm8
-         yjqxAJn56wzTUX2q+KdF68uh1RgmivEIYb0d2H4NqM6I4mKhRhvyGybrL8t54p8gpFCL
-         wMCw==
+        d=6wind.com; s=google; t=1796825275; x=1797430075; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :content-language:from:references:cc:to:subject:reply-to:user-agent
+         :mime-version:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=psxSxJtc7kpTdOxf6m5b4vdRINbmS3rih7jKTXxSXe0=;
+        b=akcSRHEJftIJF7EGxhvXVyIB0ZNW5ePbUwv0ZLmpkX+IzPb8vNoUEFznKh5+wSP/l0
+         RBlDhg3mepI6NEdBbXdnmbw+koY+OW9Ed/2ww8r57kEu7GuYxxmrzHvJGLGHLaPbTtkO
+         gGLZ/OJJHRUb0QnsE2mWOi7x4KibeQPJSpQ94brRdpswQwUPDqrMb43R/LR5Ooa3Ngo6
+         wQc78jjhsC6C4myOHpmT1WCoxxrUsqfyYxryExKbH5t+VnhXeV9xxKufehZ8TPYpwiXZ
+         j6NMKqm1YeRBoBTriI4yX+QfTn+D2bXKdtLTIwRSn9NbY/6seEkW3XHvGNkvQ3hEZ04j
+         jjng==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796821461; x=1797426261;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Lid8R9WfU/bSnzoEz6/Zb6xuA9ljsBo0iBI4kjT3l5g=;
-        b=VwPfSbMwI3stxNPDOaTMgpB3/I5fRTt6FTp6uHURp/gPinQm6S4P/bl8lrhN/2A6OV
-         PzL8OfnYBufzwl3vl1OhEQYuqqN29UEcRKMd31w9PpPd6nYLj6NcN0CZDILxHoQvGMyF
-         GieaoterdcQl2Nt7mKmehHgoVANMqAjxkhk5fROesYlrsC3evOiTrp47fBFxA76qfcWC
-         HNdTKSsHEfBvITfPUbze9k1TdMChNShkKmzSsKu1GgIyxavWeUsVxPDpuJQYletBfSH5
-         SnILqzyXE0nXLWY0MjS4lCj7CaDZfmhdeHpYENkUZJ34k6GihW1r9aZ6Bu7CZ0IlB97x
-         VM0g==
-X-Forwarded-Encrypted: i=1; AL+hErElmWdpFHNzA1zA0Ie0sqCvqWEaPZfuRkmJx6xmFP7plIBl/S6UTsqx42/okaJZmjpGCVCoYw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHj4zZQFGJuaKeRECcUBGyN8p2mgA5njHkxc2qGpZ1L1RgOutHY
-	sRB9K/er3+238xBo0Am89DzGatIuJmskLTNKu0qcdVLDpbudYwHPb9DUPAtcLc5oijJ2MhXSeDw
-	Cfhg4gA5/A1US8a0Y7tl/3Vg5Rq5ce7Snm3FIHF9GJR8r4FcUOEMx
-X-Gm-Gg: AZFdTZc4SsfP3oowh8y6R0jE37UJaZyqAmWXaaw61oZNBDexSTpwbQKO88q5aOOvAWs
-	PSWi2+J1zd+mhXQc/3/QfIoRj5qpq8QkLdRY0KJPViDNnHdG8J7oJsvMBiKcWGxUFWhaIVwlxCX
-	ELGkwD2cf93tfXJvc0jJAG1E/Sbj0nCKXs+Ua+PmCDKv6yM1i1LhqJxKIr83gwJRTTl/2FVtjfj
-	XtLcvbwiX23pwJSr0mk6b9hoMyRl7h03VF7Q/bsxIN2/UQeRm1wBxTPIgGKxRbnhHkT6K+5I7J7
-	oTPRXEc61MRnK33rlsqNwC9hz1SQys5ALES/2S+ze/viJOcRML3wV+CtLnPnklFzO3TJBwHdbLe
-	zGJSoB+Ftg5PhWs2MaFsy5uQkx4o=
-X-Received: by 2002:a17:903:32cd:b0:2eb:1bba:abbd with SMTP id d9443c01a7336-2f42c574e40mr28043405ad.60.1796821461211;
-        Wed, 09 Dec 2026 05:04:21 -0800 (PST)
-Received: from andrii.ai (mac.hestia.andrii.net. [2602:f337:ed:4865:7374:6961:204d:6163])
-        by smtp-relay.gmail.com with ESMTPS id d9443c01a7336-2f42c33dfc3sm726245ad.3.2026.12.09.05.04.20
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 09 Dec 2026 05:04:21 -0800 (PST)
-X-Relaying-Domain: andrii.net
-From: Andrii Tereshchenko <opensource@andrii.net>
-To: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>
-Cc: Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Christian Hopps <chopps@labn.net>,
-	netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: [PATCH ipsec] xfrm: iptfs: report too-big packets after releasing x->lock
-Date: Wed,  9 Dec 2026 05:04:20 -0800
-Message-ID: <4eee16d5-40d6-4808-98f4-3e011e7a4c3f@mid.andrii.net>
-X-Mailer: git-send-email 2.56.0
+        d=1e100.net; s=20260707; t=1796825275; x=1797430075;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :content-language:from:references:cc:to:subject:reply-to:user-agent
+         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=psxSxJtc7kpTdOxf6m5b4vdRINbmS3rih7jKTXxSXe0=;
+        b=qmxbIYtYG8cqHf0WECtHpQ3AaHXF+MMZGmyZruSuIUFA5oNVurnUYHgwR68hFkAtnV
+         Rythjmwf0H2OG7w7/hGvksIW91PYczHi9UYynsLW+VLEs6AYO4bNkLI4OUYl0kybq6UT
+         c/QEqvQQA2DqzuF4OehEtFW/JS8K2QBK9p37Z1zvCNBMbdgBEBuEQesLAfwDCDPNZZcx
+         U+aYhPMOq7EgYXkSGKLmP4dGYBezCSAkOTRqQukfj/f6RTOBgJnsRAxMZ66IUfJOv7XZ
+         XPA2h4zR5rjYwrnk0tPDKdmlgqzAEjER5KXh/nThiRyK3sdJnLMgF+3pWcCd4HgOs2tj
+         903A==
+X-Forwarded-Encrypted: i=1; AL+hErHl8lEbeuolqIBMdo2AAaSWccGXp4SVtr8ULSSdqm8C/eDTFzARl/WnEJvOz02Em1BJg+gMkQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z8TSwprOl4JmbobDbwoeE8L+VAWZeNQQX/a4n9ie/x9+KLxM1TX
+	pOzRtTs+9+KPhAE+4OE89E+Z4HYV2Niba0OhuB5O2tf/HXEqxlrnoMXeKBngcsXPI/0=
+X-Gm-Gg: AZFdTZfwbvwWNmCA/AYtURWSXwsdpxGg43KCrdGZF1Zcek+s9AhUHSbZnmgRDcqYano
+	TnUWKSh9bcVhBJQo8k4oIUSQeLA2g6J5q2wpzUxN5X6X0diJHUyQyO6/STZkqnDbINw1ikSK5lV
+	at1RVXrkRCLqmlwZz/zqj9xTLoHyw05ZHApOWByvm2geU7q7DzWa+de/ZkxvcNe0xYBXlqc44MJ
+	6A03A2GO9HakpjUXGsJPd8e6pD2B78YecAVfIwFW60uE6sqaMFfU5LresvJYTxCocx44eOChdQJ
+	3sKpzFApLMzpt9EQ5bEErCFFzekhK2zch9kqSiqIJAhSFtXb1fE25Yd/cuyfQ9QeLi6HW8JYS2E
+	sJMN2b/eiQ1U4yRiHEjxZofJwvpMiUtfaur9u1Y7iiktLZ24Y9pw9E156Fi80A7YLhukJXmIizQ
+	7XkNeUyiPP9JZ/6C4TFOx12tYkhUXUC3oxNESCSB96FY+7gQ46bRjScifhu4FLeFVb+nnU2kBHb
+	z8aF17PhHaKn92hn9gAuULjW//QgNM4qi23s17pGofFLIeT9wyoOPdAq9qbM2cJ6f+BYnofOf0J
+	kOeHeU4ViIM8hv209mWGfQAeqWJN5QQB9DFNOto0STALcV58drK4tYKo6bFnEv5o62mzUyZxYDP
+	QuPec
+X-Received: by 2002:a05:600c:6c87:b0:4bb:b631:92e3 with SMTP id 5b1f17b1804b1-4bc11f003dfmr19514225e9.2.1796825275113;
+        Wed, 09 Dec 2026 06:07:55 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:ab7:2110:6a1d:efff:fe52:1959? ([2a01:e0a:ab7:2110:6a1d:efff:fe52:1959])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11d05415sm38719235e9.12.2026.12.09.06.07.54
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Dec 2026 06:07:54 -0800 (PST)
+Message-ID: <946158c9-fa70-4806-8034-497c37468d46@6wind.com>
+Date: Wed, 9 Dec 2026 15:07:53 +0100
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -102,107 +93,52 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Reply-To: nicolas.dichtel@6wind.com
+Subject: Re: [PATCH ipsec v4 1/2] xfrm: advance the route generation when
+ policies are removed
+To: Ralf Lici <ralf@mandelbit.com>,
+ Steffen Klassert <steffen.klassert@secunet.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>
+Cc: "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+ Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>,
+ Sabrina Dubroca <sd@queasysnail.net>, netdev@vger.kernel.org,
+ ipsec@lists.linux.dev, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Antonio Quartulli <antonio@mandelbit.com>
+References: <cover.1796810617.git.ralf@mandelbit.com>
+ <6e2fa09f775662abfd36f301c1946fd8dba1ad61.1796810617.git.ralf@mandelbit.com>
+From: Nicolas Dichtel <nicolas.dichtel@6wind.com>
+Content-Language: en-US
+Organization: 6WIND
+In-Reply-To: <6e2fa09f775662abfd36f301c1946fd8dba1ad61.1796810617.git.ralf@mandelbit.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-iptfs_output_collect() drops segments that do not fit a dont-frag SA
-while holding x->lock, and the error it reports can be an ICMP error
-routed back into an IP-TFS SA. When that is the same SA, the CPU spins
-on the lock it holds:
+Le 09/12/2026 à 11:37, Ralf Lici a écrit :> Only xfrm_policy_insert and
+xfrm_set_default advance the IPv4 and IPv6
+> route generations. Deleting, flushing or expiring a policy does not, so
+> a route that a socket cached while an allow policy without templates
+> matched its flow keeps validating after that policy is removed, and the
+> socket keeps sending in plaintext although a policy requiring IPsec now
+> matches. xfrm_policy_insert also advances the generation before
+> unlinking the policy that the new one replaces, which can still be
+> matched until then, since the new policy can be linked behind it.
+> 
+> Advance the generation once a policy is unlinked by a delete, once after
+> all policies are unlinked by a flush, and after the replaced policy is
+> unlinked by an insert. xfrm_policy_delete also runs from the policy
+> timer, in softirq context, where the IPv6 bump, a walk of the FIB, would
+> run once for each expiring policy, so leave it to a work item, which
+> coalesces the expiries into one walk in process context. Until the work
+> runs, an IPv6 socket can still send through a route cached while the
+> policy was in place. This also applies to a hard XFRM_MSG_POLEXPIRE,
+> which goes through xfrm_policy_delete as well. The IPv4 bump is a plain
+> atomic_inc, so order the unlink before it. Socket policies
+> only apply to their own socket and are left out.
+> 
+> Fixes: ee8372dd1989 ("xfrm: invalidate dst on policy insertion/deletion")
+> Signed-off-by: Ralf Lici <ralf@mandelbit.com>
 
-  watchdog: BUG: soft lockup - CPU#0 stuck for 45s! [swapper/0:0]
-   iptfs_output_collect+0x275/0x5b0
-   __icmp_send+0x59d/0xa90
-   iptfs_output_collect+0x424/0x5b0
-
-When a hub forwards between two spokes in both directions, two CPUs
-each wait for the other's lock.
-
-Keep the size check where it is, but move the too-big segments to a
-local list and report them once x->lock is released.
-
-Fixes: 0e4fbf013fa5 ("xfrm: iptfs: add user packet (tunnel ingress) handling")
-Cc: stable@vger.kernel.org
-Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
----
-Found by an AI code review agent. Reproduced on ipsec/master without
-kernel changes or fault injection. Tested with a kselftest, available
-to the maintainers on request: without this patch it locks up the
-machine; with it the test passes. Under KCSAN no race was reported
-near the change, and a bounded model check (CBMC) of the function
-finds no lock nesting and, for every segment, the same outcome as
-before.
-The patch was written with an AI coding assistant and reviewed by the
-submitter.
-
- net/xfrm/xfrm_iptfs.c | 22 +++++++++++++---------
- 1 file changed, 13 insertions(+), 9 deletions(-)
-
-diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
-index 76272b0a1829..398c5f76b651 100644
---- a/net/xfrm/xfrm_iptfs.c
-+++ b/net/xfrm/xfrm_iptfs.c
-@@ -1821,11 +1821,8 @@ static int iptfs_get_cur_pmtu(struct xfrm_state *x, struct xfrm_iptfs_data *xtfs
- 	return pmtu;
- }
- 
--static int iptfs_is_too_big(struct sock *sk, struct sk_buff *skb, u32 pmtu)
-+static void iptfs_report_too_big(struct sock *sk, struct sk_buff *skb, u32 pmtu)
- {
--	if (skb->len <= pmtu)
--		return 0;
--
- 	/* We only send ICMP too big if the user has configured us as
- 	 * dont-fragment.
- 	 */
-@@ -1838,8 +1835,6 @@ static int iptfs_is_too_big(struct sock *sk, struct sk_buff *skb, u32 pmtu)
- 		icmp_send(skb, ICMP_DEST_UNREACH, ICMP_FRAG_NEEDED, htonl(pmtu));
- 	else
- 		icmpv6_send(skb, ICMPV6_PKT_TOOBIG, 0, pmtu);
--
--	return 1;
- }
- 
- /* IPv4/IPv6 packet ingress to IPTFS tunnel, arrange to send in IPTFS payload
-@@ -1851,6 +1846,7 @@ static int iptfs_output_collect(struct net *net, struct sock *sk, struct sk_buff
- 	struct dst_entry *dst = skb_dst(skb);
- 	struct xfrm_state *x = dst->xfrm;
- 	struct xfrm_iptfs_data *xtfs = x->mode_data;
-+	struct sk_buff *too_big = NULL, **too_big_tail = &too_big;
- 	struct sk_buff *segs, *nskb;
- 	u32 pmtu = 0;
- 	bool ok = true;
-@@ -1914,11 +1910,13 @@ static int iptfs_output_collect(struct net *net, struct sock *sk, struct sk_buff
- 		}
- 
- 		/* If the user indicated no iptfs fragmenting check before
--		 * enqueue.
-+		 * enqueue. The error is reported after x->lock is released,
-+		 * as it can lead back into this or another IP-TFS SA.
- 		 */
--		if (xtfs->cfg.dont_frag && iptfs_is_too_big(sk, skb, pmtu)) {
-+		if (xtfs->cfg.dont_frag && skb->len > pmtu) {
- 			trace_iptfs_too_big(skb, xtfs, pmtu, was_gso);
--			kfree_skb_reason(skb, SKB_DROP_REASON_PKT_TOO_BIG);
-+			*too_big_tail = skb;
-+			too_big_tail = &skb->next;
- 			continue;
- 		}
- 
-@@ -1945,6 +1943,12 @@ static int iptfs_output_collect(struct net *net, struct sock *sk, struct sk_buff
- 	}
- 
- 	spin_unlock_bh(&x->lock);
-+
-+	skb_list_walk_safe(too_big, skb, nskb) {
-+		skb_mark_not_on_list(skb);
-+		iptfs_report_too_big(sk, skb, pmtu);
-+		kfree_skb_reason(skb, SKB_DROP_REASON_PKT_TOO_BIG);
-+	}
- 	return 0;
- }
- 
-
-base-commit: 23e2765f3805a334b6b6dda454df2ff7b7cb1889
--- 
-2.53.0
-
+Reviewed-by: Nicolas Dichtel <nicolas.dichtel@6wind.com>
