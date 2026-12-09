@@ -1,49 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.8.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796809650;
-	b=hVNJV6XGMDj7g65/gYsOWI9G6niUc3aKlQChRwZRDqxcYkxLJlXw1pEyp8wUWZuRIejT
-	 QgCKss3ckA7hXP5WfyoisCwYsDyL50G1EYZT/w0LPIc3va69bSIr6BCI0cgMQR1TDbX3Z
-	 bbBrEW0rxaH0X39gqnBOZd9jMF/vEpW5GicJYgpSLEcM1T6NuE9cWXYbgeclhc8feaopu
-	 pISSFGyKyuH9zSQNtqcMGsFsGGLCZhZKyc73N4fEp3qN/CYsJJ85ky8PllfQpTGI7YyEe
-	 yUPn+3eNvaeQbRztUveYml3RJp0EEz8HWIAQp15XdY+zC+qLDGkgO5S9vL+u25OUNLw==
+	t=1796811326;
+	b=STg495MUmckhwxJZYpQoYPjN8cyerXIQyib4tiYt4GgG4hjX+zo13sG1vZEni8MfWngg
+	 Riwu63tl6hAwoyWDbK6qtWGKtKctw7CAvl+cn7D2bYscdl2zmdw9FR+LA3buwKt6fileL
+	 YqZDcH6Gc4ZalWz5yrdL38Ypqwv2z/HAajb/bgbgrxebaS3ENh8ZvVUucOKAzhhR7/y8O
+	 FXAZeIRTRXqN2bwWVI4jIQLU6pnvv7wB50xC2OX51dAwdJjIZ4VDLLD+b0ZZZabhNGyxU
+	 vuJoCF/H9EOBeRYp0nZnubNAr3/0rWev24qZqqztssHWiHoCC26YByb4jY36eBlcCug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796809650;
-	h=DMARC-Filter:DKIM-Signature:From:To:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID:
-	 X-SES-Outgoing;
-	bh=xxmdnTTCGJO1XwGvcTnc2xgYLIwefjYHdBDiy5m3kuM=;
-	b=MAivgCPuzq/UtuDUbSe57cpJtG4XTT1984O989mlyqy0XmKiApqViH4WoNrNGK9bVYRs
-	 fM5lZW59or/Lkvs6hLKLyHIwtIBO639y98DE8CQKz9gxX8oR75kVpbCw+TrDH+Fett9AV
-	 z+uztpJa5LYobRJHJIY9WL55321E00vBLONnoBKhikjCDdCbIr8UJzSFctC+YRAO/E8SA
-	 8FRZGgs0geARuLTY8Nl8JLs3yCslcLyRpjRN1C9i/2lgmSi5+q00pbb1yRvqp7+BO+DxF
-	 GIg3EilDJAIbktFpadTDO2C85sv/eM6usM0H/EcJwNRLgP+wLwrRUjDUPnt4rCgV0dg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796811326;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
+	 DKIM-Signature:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy;
+	bh=DYGvS4y8AMpSQNO4dW9qQ79akCfmSztfpMTNMRkEhjQ=;
+	b=JPTVIEdllKOWzI38hpSiJWRuCG5OHVdGpFl083+ZwwsbeuKA0cEh76mjF+SX23s8wJak
+	 XLWvjZ3taiEcNoMBFokcVHnNNzFuEX4nvDRcdmtFgFtI3lC4diBnrVFCQMc8b2b6GDbfz
+	 /ViKdKHlRu78pk9Q+iKgzUTwGLhk67vCXRGN1funXejrM8KPCJkKo3tJZk4tmAimVbd3c
+	 SqvraElaCb9+N8CJcrDzdJm30G5GnIBsqSdB7QPuKFWM6F4A1fd8r3XyixA7miSv5nVoK
+	 D+wpmtU86iBL7DQdL77VlTcqlm2t31xty3qa0cZGSyL/c+L4zEgCVDnX+7jXnwkpjPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mslogicmx.net;
-	spf=pass smtp.mailfrom=amazonses.com;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=CxXZQ7Yd;
-	arc=none smtp.remote-ip=54.240.8.200
-Received: from a8-200.smtp-out.amazonses.com (a8-200.smtp-out.amazonses.com [54.240.8.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=secunet.com;
+	spf=pass smtp.mailfrom=secunet.com;
+	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=dIZ8U8Mx;
+	arc=none smtp.remote-ip=62.96.220.36
+Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C79E606A692
-	for <ipsec@lists.linux.dev>; Wed,  9 Dec 2026 09:47:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C79E606A692
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mslogicmx.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazonses.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DCD5606A338
+	for <ipsec@lists.linux.dev>; Wed,  9 Dec 2026 10:15:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DCD5606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=CxXZQ7Yd
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1796809648;
-	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID;
-	bh=xxmdnTTCGJO1XwGvcTnc2xgYLIwefjYHdBDiy5m3kuM=;
-	b=CxXZQ7YdZjWGO6wA+rmw04xjpUT05L2N4rhyCtEJMPaoC/DLmQLc+v3fbt18+v8H
-	6kKJkBlFDe6GJfxaz8mUy49ZqKw85XoFnJeT34RK6KFyGigrwyFOlhKagARCaihgQVy
-	eFax8zVIzumraJd9GdUKnVToeEcIeE4z8UrecoZY=
-From: Customer Billing <support@mslogicmx.net>
-To: ipsec@lists.linux.dev
-Subject: =?UTF-8?Q?About_your_AWS_account_(?=
- =?UTF-8?Q?suspension_12_December)=E2=80=8C=E2=80=8B?=
+	dkim=pass (2048-bit key) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=dIZ8U8Mx
+Received: from localhost (localhost [127.0.0.1])
+	by mx1.secunet.com (Postfix) with ESMTP id 34E42207B2;
+	Wed,  9 Dec 2026 11:15:23 +0100 (CET)
+X-Virus-Scanned: by secunet
+Received: from mx1.secunet.com ([127.0.0.1])
+ by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
+ with ESMTP id 5zh9xJ1EW_Z0; Wed,  9 Dec 2026 11:15:22 +0100 (CET)
+Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by mx1.secunet.com (Postfix) with ESMTPS id 98EAA20754;
+	Wed,  9 Dec 2026 11:15:22 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com 98EAA20754
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
+	s=202301; t=1796811322;
+	bh=DYGvS4y8AMpSQNO4dW9qQ79akCfmSztfpMTNMRkEhjQ=;
+	h=Date:From:To:CC:Subject:References:In-Reply-To:From;
+	b=dIZ8U8MxjSK5MhvCc7QwgkvMXT+xrGiwJVouOE/HJc7yOQpP6e/hmy0n4czEu9mvT
+	 UpaB2PBmCdpUkCS4adxmGV2E8Zhbalg9/9i6DPuvxwgkidLnMlMKQGyOXutEK1Mhr7
+	 fB6RR595vCuY8LYCFy80TlyN5/gap25J6xbtDbNFuuu1Kl5b99PKTZMXDuioP2Jj+E
+	 Mh+aOimN2LUfarl2puBhS4nOdSY0FVt/Kp/q1aGk2MGCfpysXlIB0IMchlJUlTBtLD
+	 T+fWVb0oBKb2nZx0zHxytU4D2V9HfnPFVHpxpDpe3zBlvax17aRBWS/jO5swE9DYy7
+	 FhwXv2WOMfs9w==
+Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Wed, 9 Dec
+ 2026 11:15:21 +0100
+Received: (nullmailer pid 3144532 invoked by uid 1000);
+	Wed, 09 Dec 2026 10:15:21 -0000
+Date: Wed, 9 Dec 2026 11:15:20 +0100
+From: Steffen Klassert <steffen.klassert@secunet.com>
+To: Andrii Tereshchenko <opensource@andrii.net>
+CC: Herbert Xu <herbert@gondor.apana.org.au>, "David S. Miller"
+	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
+	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
+	<willemdebruijn.kernel@gmail.com>, Simon Horman <horms@kernel.org>, Christian
+ Hopps <chopps@labn.net>, <netdev@vger.kernel.org>, <ipsec@lists.linux.dev>,
+	<linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH ipsec 2/2] selftests: net: test the truesize of IP-TFS
+ inner packets
+Message-ID: <axkqOPPpBt__wtZ2@gauss4>
+References: <11df3eb5-b410-41bb-9198-b6c64654d029@mid.andrii.net>
+ <94fca5ab-9c06-4319-8e48-ce3a4f5545ec@mid.andrii.net>
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -53,22 +85,38 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-Message-ID: <010001a25a336995-7dc24dbf-40b4-4b74-95c9-f40e3b24ac79-000000@email.amazonses.com>
-Date: Wed, 9 Dec 2026 09:47:28 +0000
-Feedback-ID: ::1.us-east-1.n+24UPVcaYZJiGnc8Dt+DsYB4MesNF1Vay6PuGlAPgo=:AmazonSES
-X-SES-Outgoing: 2026.12.09-54.240.8.200
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <94fca5ab-9c06-4319-8e48-ce3a4f5545ec@mid.andrii.net>
+X-ClientProxiedBy: EXCH-03.secunet.de (10.32.0.183) To EXCH-01.secunet.de
+ (10.32.0.171)
 
-Hello,
+On Sat, Nov 28, 2026 at 07:00:44PM -0700, Andrii Tereshchenko wrote:
+> No selftest covers IP-TFS, and ip(8) cannot configure it yet. Add
+> xfrm_iptfs_truesize.sh and a helper that adds the SAs over xfrm netlink.
+> A sender namespace only sends packets, which reach the receiver through a
+> tap device, as tun builds skbs with a page fragment head:
+> 
+>   frags  3000-byte IPv6 and 3500-byte IPv4 datagrams, which the sender
+>          fragments; their reassembly must not warn
+>   queue  datagrams for a socket that does not read them; it must be
+>          charged at least the bytes it holds
+> 
+> Both fail without the fix.
+> 
+> Made with an AI coding assistant, reviewed by the submitter.
+> 
+> Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
+> ---
+>  MAINTAINERS                                   |   1 +
+>  tools/testing/selftests/net/.gitignore        |   1 +
+>  tools/testing/selftests/net/Makefile          |   2 +
+>  tools/testing/selftests/net/config            |   2 +
+>  .../selftests/net/xfrm_iptfs_truesize.c       | 297 ++++++++++++++++++
+>  .../selftests/net/xfrm_iptfs_truesize.sh      | 135 ++++++++
+>  6 files changed, 438 insertions(+)
+>  create mode 100644 tools/testing/selftests/net/xfrm_iptfs_truesize.c
+>  create mode 100755 tools/testing/selftests/net/xfrm_iptfs_truesize.sh
 
-We need to let you know that your AWS account will be suspended on 12 Decem=
-ber 2026 because a recent payment did not go through.
-
-Please sign in to your AWS console to settle the balance:
-
-https://us-east-2-final-notice-0ffd.s3.us-east-2.amazonaws.com/account/fina=
-l.html?ref=3Dbilling&utm_medium=3Daccount-notice
-
-Kind regards,
-Customer Billing Team=E2=80=8C=E2=80=8D
+Do we really need this just for a truesize check? I don't mind
+having a IPTFS selftest, but it should cover more than this then.
