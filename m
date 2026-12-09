@@ -1,79 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.62
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796812701;
-	b=06wvfnFebYBZGzRHo13PgamTbCn8Oy1iKU6FTYeiVVk3EQ3pe5lP3QzEqK81fnK6Gqlh
-	 g0nDq7ZiFLd/rHODQdD/3BPFpslLbC9H6zR6uIFfqrdRv0yqGwDR5HlyPtWv/r9u8vofv
-	 0fQ0KUy3uBIDQbYZOLAuFqxlrkCi6pkbRKwb51HrHtyDL5ui1pw+YMvJuLCiX2SLboVzx
-	 lL16tbozvibR/E4HyJiy1cJ6Qh4iWFrmFqSoGE0Xv+Hxvd+UDXhXVxZ/3V3QSQh8MF9wI
-	 i7PREW1sj0VWzuDdF1ompj7OaVr2vsHU4baoB4aKrAJzbKnQ1RT/xnSivjgrmj1xQFA==
+	t=1796812822;
+	b=0TEn2FYn3l/1K2yU0lCqRjDWIftWTZPyf3Os8p+XBoQ3k1WkXzLGYEvmgq6lIVQdzRCo
+	 tXFnD62lk6SV106mI/rsklTKRKmf4zkBdatPqr+QM1bBJVRNmAe8CIPoNSF5EdzdjXgOw
+	 Jn5kN+HCvfNIxyuhXBVNQOvaaU55Hz2eYIXJ+oUj7qM+6lUMpWNGv4uySbUo90LJuFb7U
+	 Fefxe8Jrge2YkrhVTZ0LbbL6OnKd3Zj6EBXa4VRSrGZUcHCcozOml6q1d+IQKmBlM9vnr
+	 EUp9QvKnKrAOn5EBMYAl1yypjyHMHGgZf/6rXr5tmUXCbDjze3cfJNerwt/zgTGPpmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796812701;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Rspamd-Queue-Id;
-	bh=VjPslHvzFvJtdc7jkg/6yejVAulWS89zvxVzZDCtSvg=;
-	b=WPJrUKTWWsxRMC+VXQRBWU5TVgLkfGZx7trogh9qP+W760X39Q24F+rD0JI4v/kJSann
-	 I91V0Ys7HmwuZYrBt2HaeVBuBS6EAW62zJGKWvulJr5qvUWKZSx63KE7S8EgJ/Zzywyca
-	 7maxtGakx+GLLg6kRZVUUDLAWjih27yflmnlh8Cz/dS9lhaboAtJymHK+Shmig8tZWEAb
-	 oB77B146emJAOFIOu1k5Eyxjb63JWoQ06fTEtR4OXydRhKBcYBF1uCKgYLHBeDNaGrqAF
-	 8Ua9rQzwOj8RmiB32onjfHoYt4ADCaGlQ98toVoBzMcok0l8xMBdFoSuwmJdDYaZ8Qw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796812822;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
+	 DKIM-Signature:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy;
+	bh=fAVJfIc9EKN6LY/qoHyCNZVJH6Z7pR4wcgWSCJMU4h8=;
+	b=GIUpUFPp+U9XLbR7cj29VS7gl9vx4F2AyaTq7tZCRmUwo2yCKJYmsnXXWQcSlTsRN0T2
+	 AnF3JIc91Qx1nFzdE/FSFYZ/aroGMls4/5leaWgImGqqlFOm5SyUBPTWKvjNcpetvfZIH
+	 v5jwwj9FuCQr/xUkkiXbrq+PlOzoZztwyQT32UOCNJPLpK79GuYPXG2sYu7sZUw753cet
+	 IsYtDdVXrS36cOJ0p6EzgdFEISeeHczrzvDUuNEkmhR3/ySXlpW5pqzJuobxgi4uphfm+
+	 hOSL2b2LEdVGh8GT1wMAgBhnIhVza6DWnHyvwkMYKXICzDaqoWwuffXCYc0M7+wsbUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=HCez9YmR;
-	arc=none smtp.remote-ip=195.10.208.62
-Received: from mout-b-202.mailbox.org (mout-b-202.mailbox.org [195.10.208.62])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=secunet.com;
+	spf=pass smtp.mailfrom=secunet.com;
+	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=DCzo1zAl;
+	arc=none smtp.remote-ip=62.96.220.36
+Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83B2D606A69A
-	for <ipsec@lists.linux.dev>; Wed,  9 Dec 2026 10:38:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83B2D606A69A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84B47606A6AC
+	for <ipsec@lists.linux.dev>; Wed,  9 Dec 2026 10:40:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84B47606A6AC
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=HCez9YmR
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	dkim=pass (2048-bit key) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=DCzo1zAl
+Received: from localhost (localhost [127.0.0.1])
+	by mx1.secunet.com (Postfix) with ESMTP id CD1D02064C;
+	Wed,  9 Dec 2026 11:40:19 +0100 (CET)
+X-Virus-Scanned: by secunet
+Received: from mx1.secunet.com ([127.0.0.1])
+ by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
+ with ESMTP id IeNv8M6rebdI; Wed,  9 Dec 2026 11:40:19 +0100 (CET)
+Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by mout-b-202.mailbox.org (Postfix) with ESMTPS id 4jksk95fRWzKnxM;
-	Wed, 09 Dec 2026 11:38:09 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796812689;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=VjPslHvzFvJtdc7jkg/6yejVAulWS89zvxVzZDCtSvg=;
-	b=HCez9YmRTDOhkUsvdjG43du4PTz1FexQCDJdQbEXrC1gwi7eP8mQX/hVpOniqhNr9WoF4g
-	/eKrsxyluDPGgPet47tjyBSUYra/926fY0sQTFqk0EReGtlXg4qxKhbEAPuI6e5C7vSgWZ
-	syQmQcKFwny3TNbF3S7s/2Yb6hZhAreN8JLG3uuyezEzCLt0nR3ZVkK0EV7onjzNfYFNz7
-	EnXpv8L7wRRIP7cpJY+uLutqDJPp6lPr7IqEc6vaD7bstzzTqbu3P5IT0jLASzuhYnrXCI
-	AHRF5CZm5tKLdTjnly1QtrUk76xKlLvMXhZCikE251BtACbBKgbSa4e9Uth2CA==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
-From: Ralf Lici <ralf@mandelbit.com>
-To: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Nicolas Dichtel <nicolas.dichtel@6wind.com>,
-	Sabrina Dubroca <sd@queasysnail.net>,
-	netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Antonio Quartulli <antonio@mandelbit.com>
-Subject: [PATCH ipsec v4 0/2] xfrm: advance the route generation when policies are removed
-Date: Wed,  9 Dec 2026 11:37:51 +0100
-Message-ID: <cover.1796810617.git.ralf@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
+	by mx1.secunet.com (Postfix) with ESMTPS id 2832820049;
+	Wed,  9 Dec 2026 11:40:19 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com 2832820049
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
+	s=202301; t=1796812819;
+	bh=fAVJfIc9EKN6LY/qoHyCNZVJH6Z7pR4wcgWSCJMU4h8=;
+	h=Date:From:To:CC:Subject:References:In-Reply-To:From;
+	b=DCzo1zAl4m3ADcLaGc+9sPtxHw6zUa8skeWyQ7zZv/DSmUtLp1A6u8pxoPITOlE53
+	 /mm3Z3dlXqSyKqU8d8DF1vJmFFhhV9hZnndfiSQ/LDLvdeX5ekAXO5bgQCXAPQsYGp
+	 6m3IuNcIg6oYbZ8yWCVOW1+VbViuhj5r1g9soZ3b66uMUtiY8HLKsLb8wZ1kBNfScC
+	 mBbKxMXiDeMVxHHXp9DipDrq9QvvEHlw6b2sRYfHiU6yXKGEjnta9iCy3+4oOKEYjz
+	 sSMFhvjLZEuvaIZSXbAKE4H6Pd32NK3MRgrQZ0kwvm61fRm3AXD6E9/SFzdn0/nDCo
+	 ar1rPz5ESM/Kw==
+Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Wed, 9 Dec
+ 2026 11:40:18 +0100
+Received: (nullmailer pid 3199740 invoked by uid 1000);
+	Wed, 09 Dec 2026 10:40:18 -0000
+Date: Wed, 9 Dec 2026 11:40:17 +0100
+From: Steffen Klassert <steffen.klassert@secunet.com>
+To: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+CC: Herbert Xu <herbert@gondor.apana.org.au>, "David S . Miller"
+	<davem@davemloft.net>, <netdev@vger.kernel.org>, <ipsec@lists.linux.dev>,
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo
+ Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon
+ Horman <horms@kernel.org>, Christian Hopps <chopps@labn.net>, Antony Antony
+	<antony.antony@secunet.com>, Sabrina Dubroca <sd@queasysnail.net>, Shaomin
+ Chen <eeesssooo020@gmail.com>, Roshan Kumar <roshaen09@gmail.com>
+Subject: Re: [PATCH ipsec 1/4] xfrm: iptfs: free held packets on SA delete to
+ fix a netns UAF
+Message-ID: <axkwEUulzQSXwg94@gauss4>
+References: <20261201032200.37030-1-juanagusnicco@gmail.com>
+ <20261201032200.37030-2-juanagusnicco@gmail.com>
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -83,65 +86,111 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jksk95fRWzKnxM
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <20261201032200.37030-2-juanagusnicco@gmail.com>
+X-ClientProxiedBy: EXCH-02.secunet.de (10.32.0.172) To EXCH-01.secunet.de
+ (10.32.0.171)
 
-Hi,
+This is an AI-generated review of your patch. The human sending this
+email has considered the AI review valid, or at least plausible.
 
-Deleting, flushing or expiring an xfrm policy does not advance the IPv4
-and IPv6 route generations, so a socket that cached a plain route while
-an allow policy matched its flow keeps sending in plaintext after that
-policy is removed, although a policy requiring IPsec now matches.
-
-This was triggered at runtime in a VM test setup (not observed in
-production): a connected UDP socket keeps sending unencrypted datagrams
-after the allow policy that exempted its flow is deleted, deleted by
-index or expires, and keeps sending after a flush with the output
-default set to block. Patch 2 adds that reproducer as a selftest, which
-fails in all these cases without patch 1, for both IPv4 and IPv6.
-
-Thanks,
-
-Ralf Lici
-Mandelbit Srl
-
+If you believe none of the issues are legitimate, please reply to each
+issue and explain why the AI is wrong.
 ---
-Changes since v3 https://lore.kernel.org/netdev/cover.1796200887.git.ralf@mandelbit.com/
-- Mention in 1/2 that an IPv6 socket can still send through a route
-  cached under the removed policy until the deferred bump runs, also
-  for a hard XFRM_MSG_POLEXPIRE. (Nicolas)
-- Add Nicolas's Reviewed-by to 2/2.
+Author: Juan Agustin Niccolini <juanagusnicco@gmail.com>
 
-Changes since v2 https://lore.kernel.org/netdev/cover.1795797791.git.ralf@mandelbit.com/
-- Leave the IPv6 route generation bump in xfrm_policy_delete, which also
-  runs from the policy timer in softirq context, to a work item, which
-  coalesces the expiries into one FIB walk. (Sashiko, Nicolas)
-- Order the policy unlink before the IPv4 bump. (Sashiko)
-- Drop Nicolas's Reviewed-by on 1/2, since the delete path changed.
-- selftest: pass nodad for IPv6 only and give the expiring policy a
-  longer lifetime. (Nicolas)
-- selftest: fail rather than skip when a policy is rejected or the first
-  datagram fails, and wait for the deferred invalidation after an
-  expiry. (Sashiko)
+xfrm: iptfs: free held packets on SA delete to fix a netns UAF
 
-Changes since v1 https://lore.kernel.org/netdev/20261126111516.317545-1-ralf@mandelbit.com/
-- Add a selftest. (Nicolas)
-- Cc ipsec@lists.linux.dev.
+This commit adds a delete_state mode callback to free packets held in the
+IP-TFS reorder window and reassembly state when an SA is deleted, and
+flushes SAs during network namespace pre_exit.
 
-Ralf Lici (2):
-  xfrm: advance the route generation when policies are removed
-  selftests: net: add a test for xfrm policy removal
+> diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
+> index 76272b0a18296..0dde380eb16c4 100644
+> --- a/net/xfrm/xfrm_iptfs.c
+> +++ b/net/xfrm/xfrm_iptfs.c
 
- include/net/netns/xfrm.h                      |   1 +
- net/xfrm/xfrm_policy.c                        |  58 ++++-
- tools/testing/selftests/net/Makefile          |   1 +
- tools/testing/selftests/net/config            |   1 +
- .../selftests/net/xfrm_policy_removal.sh      | 236 ++++++++++++++++++
- 5 files changed, 287 insertions(+), 10 deletions(-)
- create mode 100755 tools/testing/selftests/net/xfrm_policy_removal.sh
+[ ... ]
 
+> @@ -1308,6 +1310,13 @@ static void iptfs_input_ordered(struct xfrm_state *x, struct sk_buff *skb)
+>  		skb_abort_seq_read(&skbseq);
+>  		kfree_skb(skb);
+>  	}
+> +
+> +	if (unlikely(READ_ONCE(xtfs->dead))) {
+> +		spin_lock(&xtfs->drop_lock);
+> +		if (xtfs->ra_newskb)
+> +			iptfs_reassem_abort(xtfs);
+> +		spin_unlock(&xtfs->drop_lock);
+> +	}
+>  }
 
-base-commit: 818dce1fc13f225e576aa5b7f78538a3575f7ceb
--- 
-2.56.1
+Can checking xtfs->dead after __input_process_payload() leave
+xtfs->drop_timer armed or leak an overwritten xtfs->ra_newskb?
 
+__input_process_payload() assigns xtfs->ra_newskb and starts
+xtfs->drop_timer under xtfs->drop_lock without checking xtfs->dead:
+
+net/xfrm/xfrm_iptfs.c:__input_process_payload() {
+	...
+		if (skb->len < iplen) {
+			/* Start reassembly */
+			spin_lock(&xtfs->drop_lock);
+
+			xtfs->ra_newskb = skb;
+			xtfs->ra_wantseq = seq + 1;
+			if (!hrtimer_is_queued(&xtfs->drop_timer)) {
+				/* softirq blocked lest the timer fire and interrupt us */
+				hrtimer_start(&xtfs->drop_timer,
+					      xtfs->drop_time_ns,
+					      IPTFS_HRTIMER_MODE);
+			}
+
+			spin_unlock(&xtfs->drop_lock);
+	...
+}
+
+When iptfs_drop_timer() runs and processes dequeued packets after
+releasing xtfs->drop_lock, it can race with iptfs_delete_state():
+
+CPU0                              CPU1
+iptfs_drop_timer()
+  spin_lock(&xtfs->drop_lock)
+  ...
+  spin_unlock(&xtfs->drop_lock)
+                                  iptfs_delete_state()
+                                    spin_lock(&xtfs->drop_lock)
+                                    WRITE_ONCE(xtfs->dead, true)
+                                    hrtimer_try_to_cancel(&xtfs->drop_timer)
+                                      --> returns -1 (callback running)
+                                    spin_unlock(&xtfs->drop_lock)
+  iptfs_input_ordered()
+    __input_process_payload()
+      spin_lock(&xtfs->drop_lock)
+      xtfs->ra_newskb = skb
+      hrtimer_start(&xtfs->drop_timer, ...)
+      spin_unlock(&xtfs->drop_lock)
+    if (READ_ONCE(xtfs->dead))
+      iptfs_reassem_abort()
+        ...
+          hrtimer_try_to_cancel(&xtfs->drop_timer)
+            --> returns -1 (callback running)  <-- timer remains queued
+
+Because hrtimer_callback_running(&xtfs->drop_timer) is true for the entire
+duration of iptfs_drop_timer(), hrtimer_try_to_cancel() fails to remove
+the re-armed timer, leaving xtfs->drop_timer active after the SA is
+deleted.
+
+In addition, because iptfs_input_ordered() runs without xtfs->drop_lock
+(and iptfs_input() bypasses the xtfs->dead check when reorder_win_size is
+0), two CPUs executing __input_process_payload() concurrently on partial
+inner packets can both assign xtfs->ra_newskb = skb before reaching the
+xtfs->dead check.  The second store overwrites the first skb pointer, so
+iptfs_reassem_abort() only frees the last skb and leaks the overwritten
+skb along with its secpath reference to the SA.
+
+Checking xtfs->dead under xtfs->drop_lock before assigning xtfs->ra_newskb
+or arming xtfs->drop_timer in __input_process_payload() and
+iptfs_reassem_cont() (and before re-arming xtfs->drop_timer in
+__reorder_drop()) would avoid both issues.
