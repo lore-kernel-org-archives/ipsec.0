@@ -1,101 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.228
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796820061;
-	b=Ifw3WYtF1g7Ziwy8McI9jwXsx38ScoeWQ/L7RP/ib3eTaLe5hBDoqacjgz9iCl/H7eAU
-	 PWjun0SGd6mC/LLVVrx08XI/vyToW4JpEu2C/US+L4nv8mx89PyQpgEjE86Vlk6kF5mGu
-	 iQoN8VjMX+kfByVq4xUnfvt47tMS5XeJJ4SZ4Stoqxqk2HEANdx9lOzyJgtjVq9oZF2h2
-	 qpOshK1mtg5KtzSEoyJiAIT3M3WmNrxfQj5yQkIBGEIUNuMi/K4VcfKUdaSB3yQ8lPM5O
-	 igGdYg/sali8oR9ZBMdH/33hyC8eemeAsANwAosB9eJw9PolCWjHUM4nT/KRIqWGI9Q==
+	t=1796821462;
+	b=OPAchTRgXG4biRLma1TqF9+Wd8phahxWTTnvuy0gtoOMGSjub0yKLLPVR96XTBOAuaqS
+	 RYBYfIb9khjWMRg9rTFU6VN/GJpAKoP2gqdae/7bi4fpRQrxForlE2AqK5RGq8AqVlLl1
+	 r1kn9RgsJ6bghoTDbZl90wq5t4sz+2aBGHkS8Ci9Qd2UJwB20mcKrFi4kfaL8pqZYujQg
+	 qfq6LsFDVQ03c4IzSox8PQyhb+FU9E0Tqm0lLma2HW+A2/uPZlYjmsKYUQXwaYwSYP/te
+	 uH7jY7q1Y53GVzxdcb9ih3GfPOhbzUbFLqie0T3wiqBIvfo77BBylpoRZA+qxGWkjnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796820061;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796821462;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 X-Relaying-Domain:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=zh93GE4D8PdrMX9ja3iBjjI2NugYSfKDY1k48nJDOJs=;
-	b=T4QPtRrLMXGiQL6TDf/yi02rjKXqc6engLJLChrg3KxaKmOhYA6QszVo4jQgk/6Pnt+8
-	 k7ADo8WSVNmAS5fXjIyGAJ1bB3nhwBxsWkpHGGTIZhnVB5JXQrpxN+gFP1ysuYRVu/i9C
-	 tKXHAnyOBSMjMoq4Iy/WsT/ZOM0O4QTfBjJwXvz0yoh5bNsanA/bnf5B29akR5m4hqHu5
-	 k7oQKVLgMj5sEtvetiOznkdg+cJ68q6OO1jRbBeWa2kKvW2DcetkWjuyVzScUf5hDM1sX
-	 qeKU77HgCJpefyB1gZt43IsizyxomS/XRgIQO+Ds3MfzPslFHIMWw0b4IKc54C1zlFQ==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Lid8R9WfU/bSnzoEz6/Zb6xuA9ljsBo0iBI4kjT3l5g=;
+	b=qWq6vv6KVAOu/4X8dubm0Vq2fVeooZ9FvgiSNB7oIN5LJHrvP7h59yE+Qt3DzjKm8hfZ
+	 qaDcdCJiFv4dfChOX4/EzLsTVyOq7Tfl8udyMqznWFfIyDe3JjUnXLSchzvCpjK79kSuQ
+	 Cq7guWzOWjoVaLxaK9Vpw1Xbhw8BRN0jJP6zEE7NiRkBzXZH9sjbegucXeeonXHU+Gwmm
+	 aDiS6iL5R7wLTtmTWVR6mXH+kujomW/WgFxoQjw7QCqPnwRpSAHozjo3PVeGwOK1Dv4xo
+	 7TqlamyTs8IfWb6pnxkZVDz4OcunbDR+w3NioQd2vO1h31d1FXdQqCB+csugbyWl7dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=andrii.net;
 	spf=pass smtp.mailfrom=andrii.net;
-	dkim=pass header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=S+RDI3C+;
-	arc=none smtp.remote-ip=209.85.216.98
-Received: from mail-pj1-f98.google.com (mail-pj1-f98.google.com [209.85.216.98])
+	dkim=pass header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=bKZgPeBr;
+	arc=none smtp.remote-ip=209.85.214.228
+Received: from mail-pl1-f228.google.com (mail-pl1-f228.google.com [209.85.214.228])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 729AF606A32D
-	for <ipsec@lists.linux.dev>; Wed,  9 Dec 2026 12:41:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 729AF606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1E1E606A32D
+	for <ipsec@lists.linux.dev>; Wed,  9 Dec 2026 13:04:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1E1E606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andrii.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andrii.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=S+RDI3C+
-Received: by mail-pj1-f98.google.com with SMTP id 98e67ed59e1d1-3b877050391so355448a91.0
-        for <ipsec@lists.linux.dev>; Wed, 09 Dec 2026 04:41:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=bKZgPeBr
+Received: by mail-pl1-f228.google.com with SMTP id d9443c01a7336-2f0458cc9easo10069415ad.3
+        for <ipsec@lists.linux.dev>; Wed, 09 Dec 2026 05:04:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=andrii.net; s=gmail-2025; t=1796820061; x=1797424861; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zh93GE4D8PdrMX9ja3iBjjI2NugYSfKDY1k48nJDOJs=;
-        b=S+RDI3C+SwofBZ9aSNb4mTKCZ1AtzZ6NWI6Fo+eeVYupcWD0//OqhPSP6MxwdmL7Er
-         dWqnyrTT5ZHoLAaEW4XJbeK2U6LdF71Iq53hXLr4Ljn0OuK9DfN9tNaFN/SXIA6GHGyd
-         pcxGjIgzB0oCEyOMxCqm/FoJFEhc+SN0wVv3KUVQnWdmOnljOh7/7i8n+U+RKA3RqlSv
-         tggDKn7Uxo5joYLVAa6HRwJDzmDOsOIMRGtAciSAC/jiiS8TVISGDF3wp4pkJKbhXrZt
-         8tpY2kDXxcCuLI9OxHU5D/1UaiAf+llgYEYaKVqwZoQOoyIfY/rzxohrSRXLFkDILhjH
-         Jt6A==
+        d=andrii.net; s=gmail-2025; t=1796821461; x=1797426261; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Lid8R9WfU/bSnzoEz6/Zb6xuA9ljsBo0iBI4kjT3l5g=;
+        b=bKZgPeBrQJIok13UZMIZMuXzbcvmvI7DZbxc2LHVIc8RDlKUx2rLHBpdkiKHbwU18H
+         ZPtYnfrED1kUIlfvqgZK1qWoqjFVY3UZ5CvZqhn3CWk/gqhzqp0HCDId/lpn0Go5/Umw
+         QXxocUTqtjpxepN7210ekoW0jASjjsb3Hmwtm/pb+E1iyMaXLHzpmIcuiUTVdXk9GPtu
+         pbPBmhPC+k3D4u2FmTUvCK81LWPgfmjHZgslKZKPrj6JyuvJkTtTlmmIHxwlQgJaLmm8
+         yjqxAJn56wzTUX2q+KdF68uh1RgmivEIYb0d2H4NqM6I4mKhRhvyGybrL8t54p8gpFCL
+         wMCw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796820061; x=1797424861;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zh93GE4D8PdrMX9ja3iBjjI2NugYSfKDY1k48nJDOJs=;
-        b=J4NPWYiZnml2l69MedqIOneRH/xmquK2aGIu0Cj0k9hJSHIaz0S8qo8WnNfnd4rliI
-         LI+eEopIO/2NaXFT0R8y6TfO8qGKFqNW+lsbTNfdRQ7AAWLupLpeQtyteIvRKTSFpayb
-         V4+Rr6+NJK+vp24zUt8wPK4xvjuNk8MiHwcabkkorvyJ1IMNpdZGRF3Lllkjuu3QHqqd
-         HTPoYwbvPfKERZdTScUP6ez30+v8SynP1OEgoxiCfZ6u8g5bealW6ks42BIu0vUQqzy4
-         t+d3W100wAghzZ0bAl84A9zKQKcbNtvtNxLS8Q8jySMeXwHPu8m29GRJKyH47FPOhR3G
-         Xo3A==
-X-Forwarded-Encrypted: i=1; AL+hErEsJUfoIYYrI6N38UuqQ+BR5y2m4WS5HVagwDucKW2JCuchcw4a39sRfVdWobdn2P+ekQMH/g==@lists.linux.dev
-X-Gm-Message-State: AB4q+uE/fQtItVYVSLYwoNtwA/YiTJ/bNBRTL3OTLXt3favWokg4LhmL
-	cF+P2bzo4BU0UF/Zm4fHURQtGoJnn4dJipBIA9jv7Y7fvBIAtDVHNlX6LWU1jHiAPhuPtcd0iLQ
-	h8WnxtktL785mQQB0IuGFJ0K5gwLX+x63L8Np4LL33aK9EtodRfLi
-X-Gm-Gg: AZFdTZcpLSmhWNb0wi2UUYisar8XHFiJqqbqxnWBVbBonh0JtE246jkLC1AcCkeDpFr
-	Feb94yz21eGNQgF+vW9r3QHHfQIiArIJSjVN/oVz4nFfWW8/kwq5djY/G3G+ktF6fqwkyS3HLTz
-	ZYBRZH7SH5IEqAIJlIFIjg5VOr318GdqgG8hiw2zwki2mWNdrr6MGNY4NhsMuA/6pzN4rxrvRzr
-	Okpp+Y7z0X8Tim8H5iKV/7rolNcRwHw1MFIBSc5VViKsQGhYSpdd192VXNq1/0xhyNofZOtXuPW
-	8HkrggKPJEOJ/Iha6ZoGb+nl6t+AVTIMV7aGyQtEHS8W3BUDth1v5JHCqZD8JPY9alRHoRnbiKu
-	IyeQJFTKRCMAayFmqZFg2sPH71gY=
-X-Received: by 2002:a17:90b:2d8d:b0:3b3:bcc2:6f8a with SMTP id 98e67ed59e1d1-3b86f39c54bmr2050616a91.35.1796820060716;
-        Wed, 09 Dec 2026 04:41:00 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796821461; x=1797426261;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Lid8R9WfU/bSnzoEz6/Zb6xuA9ljsBo0iBI4kjT3l5g=;
+        b=VwPfSbMwI3stxNPDOaTMgpB3/I5fRTt6FTp6uHURp/gPinQm6S4P/bl8lrhN/2A6OV
+         PzL8OfnYBufzwl3vl1OhEQYuqqN29UEcRKMd31w9PpPd6nYLj6NcN0CZDILxHoQvGMyF
+         GieaoterdcQl2Nt7mKmehHgoVANMqAjxkhk5fROesYlrsC3evOiTrp47fBFxA76qfcWC
+         HNdTKSsHEfBvITfPUbze9k1TdMChNShkKmzSsKu1GgIyxavWeUsVxPDpuJQYletBfSH5
+         SnILqzyXE0nXLWY0MjS4lCj7CaDZfmhdeHpYENkUZJ34k6GihW1r9aZ6Bu7CZ0IlB97x
+         VM0g==
+X-Forwarded-Encrypted: i=1; AL+hErElmWdpFHNzA1zA0Ie0sqCvqWEaPZfuRkmJx6xmFP7plIBl/S6UTsqx42/okaJZmjpGCVCoYw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHj4zZQFGJuaKeRECcUBGyN8p2mgA5njHkxc2qGpZ1L1RgOutHY
+	sRB9K/er3+238xBo0Am89DzGatIuJmskLTNKu0qcdVLDpbudYwHPb9DUPAtcLc5oijJ2MhXSeDw
+	Cfhg4gA5/A1US8a0Y7tl/3Vg5Rq5ce7Snm3FIHF9GJR8r4FcUOEMx
+X-Gm-Gg: AZFdTZc4SsfP3oowh8y6R0jE37UJaZyqAmWXaaw61oZNBDexSTpwbQKO88q5aOOvAWs
+	PSWi2+J1zd+mhXQc/3/QfIoRj5qpq8QkLdRY0KJPViDNnHdG8J7oJsvMBiKcWGxUFWhaIVwlxCX
+	ELGkwD2cf93tfXJvc0jJAG1E/Sbj0nCKXs+Ua+PmCDKv6yM1i1LhqJxKIr83gwJRTTl/2FVtjfj
+	XtLcvbwiX23pwJSr0mk6b9hoMyRl7h03VF7Q/bsxIN2/UQeRm1wBxTPIgGKxRbnhHkT6K+5I7J7
+	oTPRXEc61MRnK33rlsqNwC9hz1SQys5ALES/2S+ze/viJOcRML3wV+CtLnPnklFzO3TJBwHdbLe
+	zGJSoB+Ftg5PhWs2MaFsy5uQkx4o=
+X-Received: by 2002:a17:903:32cd:b0:2eb:1bba:abbd with SMTP id d9443c01a7336-2f42c574e40mr28043405ad.60.1796821461211;
+        Wed, 09 Dec 2026 05:04:21 -0800 (PST)
 Received: from andrii.ai (mac.hestia.andrii.net. [2602:f337:ed:4865:7374:6961:204d:6163])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b87147d00bsm649607a91.1.2026.12.09.04.41.00
+        by smtp-relay.gmail.com with ESMTPS id d9443c01a7336-2f42c33dfc3sm726245ad.3.2026.12.09.05.04.20
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 09 Dec 2026 04:41:00 -0800 (PST)
+        Wed, 09 Dec 2026 05:04:21 -0800 (PST)
 X-Relaying-Domain: andrii.net
 From: Andrii Tereshchenko <opensource@andrii.net>
-To: Steffen Klassert <steffen.klassert@secunet.com>
-Cc: Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
+To: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>
+Cc: Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+	Willem de Bruijn <willemb@google.com>,
 	Simon Horman <horms@kernel.org>,
 	Christian Hopps <chopps@labn.net>,
 	netdev@vger.kernel.org,
 	ipsec@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH ipsec 2/2] selftests: net: test the truesize of IP-TFS inner packets
-Date: Wed,  9 Dec 2026 04:41:00 -0800
-Message-ID: <17b1c02c-77c7-4653-a58e-398dd18ca195@mid.andrii.net>
+	stable@vger.kernel.org
+Subject: [PATCH ipsec] xfrm: iptfs: report too-big packets after releasing x->lock
+Date: Wed,  9 Dec 2026 05:04:20 -0800
+Message-ID: <4eee16d5-40d6-4808-98f4-3e011e7a4c3f@mid.andrii.net>
 X-Mailer: git-send-email 2.56.0
-In-Reply-To: <axkqOPPpBt__wtZ2@gauss4>
-References: <11df3eb5-b410-41bb-9198-b6c64654d029@mid.andrii.net> <94fca5ab-9c06-4319-8e48-ce3a4f5545ec@mid.andrii.net> <axkqOPPpBt__wtZ2@gauss4>
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -107,21 +104,105 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 09, 2026 at 11:15:20AM +0100, Steffen Klassert wrote:
-> Do we really need this just for a truesize check? I don't mind
-> having a IPTFS selftest, but it should cover more than this then.
+iptfs_output_collect() drops segments that do not fit a dont-frag SA
+while holding x->lock, and the error it reports can be an ICMP error
+routed back into an IP-TFS SA. When that is the same SA, the CPU spins
+on the lock it holds:
 
-Fair point. Please drop 2/2 and take 1/2 on its own; the fix does not
-depend on the test. If you would rather have 1/2 resent alone, I will
-do that.
+  watchdog: BUG: soft lockup - CPU#0 stuck for 45s! [swapper/0:0]
+   iptfs_output_collect+0x275/0x5b0
+   __icmp_send+0x59d/0xa90
+   iptfs_output_collect+0x424/0x5b0
 
-Instead I will work on an IP-TFS selftest for ipsec-next that covers
-the subsystem as a whole: SA setup, aggregation and fragmentation of
-inner packets on output, reassembly and the reorder window on input,
-with the receive-side accounting of 2/2 as one case among the rest.
-It would configure the SAs with ip xfrm once the iproute2 IP-TFS
-support [1] is in, rather than with a helper of its own.
+When a hub forwards between two spokes in both directions, two CPUs
+each wait for the other's lock.
 
-[1] https://lore.kernel.org/netdev/b5e4c6c6-66cf-40d2-b62f-08806661ba0b@mid.andrii.net/
+Keep the size check where it is, but move the too-big segments to a
+local list and report them once x->lock is released.
 
-Andrii Tereshchenko
+Fixes: 0e4fbf013fa5 ("xfrm: iptfs: add user packet (tunnel ingress) handling")
+Cc: stable@vger.kernel.org
+Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
+---
+Found by an AI code review agent. Reproduced on ipsec/master without
+kernel changes or fault injection. Tested with a kselftest, available
+to the maintainers on request: without this patch it locks up the
+machine; with it the test passes. Under KCSAN no race was reported
+near the change, and a bounded model check (CBMC) of the function
+finds no lock nesting and, for every segment, the same outcome as
+before.
+The patch was written with an AI coding assistant and reviewed by the
+submitter.
+
+ net/xfrm/xfrm_iptfs.c | 22 +++++++++++++---------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
+
+diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
+index 76272b0a1829..398c5f76b651 100644
+--- a/net/xfrm/xfrm_iptfs.c
++++ b/net/xfrm/xfrm_iptfs.c
+@@ -1821,11 +1821,8 @@ static int iptfs_get_cur_pmtu(struct xfrm_state *x, struct xfrm_iptfs_data *xtfs
+ 	return pmtu;
+ }
+ 
+-static int iptfs_is_too_big(struct sock *sk, struct sk_buff *skb, u32 pmtu)
++static void iptfs_report_too_big(struct sock *sk, struct sk_buff *skb, u32 pmtu)
+ {
+-	if (skb->len <= pmtu)
+-		return 0;
+-
+ 	/* We only send ICMP too big if the user has configured us as
+ 	 * dont-fragment.
+ 	 */
+@@ -1838,8 +1835,6 @@ static int iptfs_is_too_big(struct sock *sk, struct sk_buff *skb, u32 pmtu)
+ 		icmp_send(skb, ICMP_DEST_UNREACH, ICMP_FRAG_NEEDED, htonl(pmtu));
+ 	else
+ 		icmpv6_send(skb, ICMPV6_PKT_TOOBIG, 0, pmtu);
+-
+-	return 1;
+ }
+ 
+ /* IPv4/IPv6 packet ingress to IPTFS tunnel, arrange to send in IPTFS payload
+@@ -1851,6 +1846,7 @@ static int iptfs_output_collect(struct net *net, struct sock *sk, struct sk_buff
+ 	struct dst_entry *dst = skb_dst(skb);
+ 	struct xfrm_state *x = dst->xfrm;
+ 	struct xfrm_iptfs_data *xtfs = x->mode_data;
++	struct sk_buff *too_big = NULL, **too_big_tail = &too_big;
+ 	struct sk_buff *segs, *nskb;
+ 	u32 pmtu = 0;
+ 	bool ok = true;
+@@ -1914,11 +1910,13 @@ static int iptfs_output_collect(struct net *net, struct sock *sk, struct sk_buff
+ 		}
+ 
+ 		/* If the user indicated no iptfs fragmenting check before
+-		 * enqueue.
++		 * enqueue. The error is reported after x->lock is released,
++		 * as it can lead back into this or another IP-TFS SA.
+ 		 */
+-		if (xtfs->cfg.dont_frag && iptfs_is_too_big(sk, skb, pmtu)) {
++		if (xtfs->cfg.dont_frag && skb->len > pmtu) {
+ 			trace_iptfs_too_big(skb, xtfs, pmtu, was_gso);
+-			kfree_skb_reason(skb, SKB_DROP_REASON_PKT_TOO_BIG);
++			*too_big_tail = skb;
++			too_big_tail = &skb->next;
+ 			continue;
+ 		}
+ 
+@@ -1945,6 +1943,12 @@ static int iptfs_output_collect(struct net *net, struct sock *sk, struct sk_buff
+ 	}
+ 
+ 	spin_unlock_bh(&x->lock);
++
++	skb_list_walk_safe(too_big, skb, nskb) {
++		skb_mark_not_on_list(skb);
++		iptfs_report_too_big(sk, skb, pmtu);
++		kfree_skb_reason(skb, SKB_DROP_REASON_PKT_TOO_BIG);
++	}
+ 	return 0;
+ }
+ 
+
+base-commit: 23e2765f3805a334b6b6dda454df2ff7b7cb1889
+-- 
+2.53.0
+
