@@ -1,82 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.98
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796812822;
-	b=0TEn2FYn3l/1K2yU0lCqRjDWIftWTZPyf3Os8p+XBoQ3k1WkXzLGYEvmgq6lIVQdzRCo
-	 tXFnD62lk6SV106mI/rsklTKRKmf4zkBdatPqr+QM1bBJVRNmAe8CIPoNSF5EdzdjXgOw
-	 Jn5kN+HCvfNIxyuhXBVNQOvaaU55Hz2eYIXJ+oUj7qM+6lUMpWNGv4uySbUo90LJuFb7U
-	 Fefxe8Jrge2YkrhVTZ0LbbL6OnKd3Zj6EBXa4VRSrGZUcHCcozOml6q1d+IQKmBlM9vnr
-	 EUp9QvKnKrAOn5EBMYAl1yypjyHMHGgZf/6rXr5tmUXCbDjze3cfJNerwt/zgTGPpmg==
+	t=1796820061;
+	b=Ifw3WYtF1g7Ziwy8McI9jwXsx38ScoeWQ/L7RP/ib3eTaLe5hBDoqacjgz9iCl/H7eAU
+	 PWjun0SGd6mC/LLVVrx08XI/vyToW4JpEu2C/US+L4nv8mx89PyQpgEjE86Vlk6kF5mGu
+	 iQoN8VjMX+kfByVq4xUnfvt47tMS5XeJJ4SZ4Stoqxqk2HEANdx9lOzyJgtjVq9oZF2h2
+	 qpOshK1mtg5KtzSEoyJiAIT3M3WmNrxfQj5yQkIBGEIUNuMi/K4VcfKUdaSB3yQ8lPM5O
+	 igGdYg/sali8oR9ZBMdH/33hyC8eemeAsANwAosB9eJw9PolCWjHUM4nT/KRIqWGI9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796812822;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
-	 DKIM-Signature:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy;
-	bh=fAVJfIc9EKN6LY/qoHyCNZVJH6Z7pR4wcgWSCJMU4h8=;
-	b=GIUpUFPp+U9XLbR7cj29VS7gl9vx4F2AyaTq7tZCRmUwo2yCKJYmsnXXWQcSlTsRN0T2
-	 AnF3JIc91Qx1nFzdE/FSFYZ/aroGMls4/5leaWgImGqqlFOm5SyUBPTWKvjNcpetvfZIH
-	 v5jwwj9FuCQr/xUkkiXbrq+PlOzoZztwyQT32UOCNJPLpK79GuYPXG2sYu7sZUw753cet
-	 IsYtDdVXrS36cOJ0p6EzgdFEISeeHczrzvDUuNEkmhR3/ySXlpW5pqzJuobxgi4uphfm+
-	 hOSL2b2LEdVGh8GT1wMAgBhnIhVza6DWnHyvwkMYKXICzDaqoWwuffXCYc0M7+wsbUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796820061;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 X-Relaying-Domain:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=zh93GE4D8PdrMX9ja3iBjjI2NugYSfKDY1k48nJDOJs=;
+	b=T4QPtRrLMXGiQL6TDf/yi02rjKXqc6engLJLChrg3KxaKmOhYA6QszVo4jQgk/6Pnt+8
+	 k7ADo8WSVNmAS5fXjIyGAJ1bB3nhwBxsWkpHGGTIZhnVB5JXQrpxN+gFP1ysuYRVu/i9C
+	 tKXHAnyOBSMjMoq4Iy/WsT/ZOM0O4QTfBjJwXvz0yoh5bNsanA/bnf5B29akR5m4hqHu5
+	 k7oQKVLgMj5sEtvetiOznkdg+cJ68q6OO1jRbBeWa2kKvW2DcetkWjuyVzScUf5hDM1sX
+	 qeKU77HgCJpefyB1gZt43IsizyxomS/XRgIQO+Ds3MfzPslFHIMWw0b4IKc54C1zlFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=secunet.com;
-	spf=pass smtp.mailfrom=secunet.com;
-	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=DCzo1zAl;
-	arc=none smtp.remote-ip=62.96.220.36
-Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=andrii.net;
+	spf=pass smtp.mailfrom=andrii.net;
+	dkim=pass header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=S+RDI3C+;
+	arc=none smtp.remote-ip=209.85.216.98
+Received: from mail-pj1-f98.google.com (mail-pj1-f98.google.com [209.85.216.98])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84B47606A6AC
-	for <ipsec@lists.linux.dev>; Wed,  9 Dec 2026 10:40:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84B47606A6AC
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 729AF606A32D
+	for <ipsec@lists.linux.dev>; Wed,  9 Dec 2026 12:41:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 729AF606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andrii.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andrii.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=DCzo1zAl
-Received: from localhost (localhost [127.0.0.1])
-	by mx1.secunet.com (Postfix) with ESMTP id CD1D02064C;
-	Wed,  9 Dec 2026 11:40:19 +0100 (CET)
-X-Virus-Scanned: by secunet
-Received: from mx1.secunet.com ([127.0.0.1])
- by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
- with ESMTP id IeNv8M6rebdI; Wed,  9 Dec 2026 11:40:19 +0100 (CET)
-Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by mx1.secunet.com (Postfix) with ESMTPS id 2832820049;
-	Wed,  9 Dec 2026 11:40:19 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com 2832820049
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
-	s=202301; t=1796812819;
-	bh=fAVJfIc9EKN6LY/qoHyCNZVJH6Z7pR4wcgWSCJMU4h8=;
-	h=Date:From:To:CC:Subject:References:In-Reply-To:From;
-	b=DCzo1zAl4m3ADcLaGc+9sPtxHw6zUa8skeWyQ7zZv/DSmUtLp1A6u8pxoPITOlE53
-	 /mm3Z3dlXqSyKqU8d8DF1vJmFFhhV9hZnndfiSQ/LDLvdeX5ekAXO5bgQCXAPQsYGp
-	 6m3IuNcIg6oYbZ8yWCVOW1+VbViuhj5r1g9soZ3b66uMUtiY8HLKsLb8wZ1kBNfScC
-	 mBbKxMXiDeMVxHHXp9DipDrq9QvvEHlw6b2sRYfHiU6yXKGEjnta9iCy3+4oOKEYjz
-	 sSMFhvjLZEuvaIZSXbAKE4H6Pd32NK3MRgrQZ0kwvm61fRm3AXD6E9/SFzdn0/nDCo
-	 ar1rPz5ESM/Kw==
-Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Wed, 9 Dec
- 2026 11:40:18 +0100
-Received: (nullmailer pid 3199740 invoked by uid 1000);
-	Wed, 09 Dec 2026 10:40:18 -0000
-Date: Wed, 9 Dec 2026 11:40:17 +0100
-From: Steffen Klassert <steffen.klassert@secunet.com>
-To: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-CC: Herbert Xu <herbert@gondor.apana.org.au>, "David S . Miller"
-	<davem@davemloft.net>, <netdev@vger.kernel.org>, <ipsec@lists.linux.dev>,
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo
- Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon
- Horman <horms@kernel.org>, Christian Hopps <chopps@labn.net>, Antony Antony
-	<antony.antony@secunet.com>, Sabrina Dubroca <sd@queasysnail.net>, Shaomin
- Chen <eeesssooo020@gmail.com>, Roshan Kumar <roshaen09@gmail.com>
-Subject: Re: [PATCH ipsec 1/4] xfrm: iptfs: free held packets on SA delete to
- fix a netns UAF
-Message-ID: <axkwEUulzQSXwg94@gauss4>
-References: <20261201032200.37030-1-juanagusnicco@gmail.com>
- <20261201032200.37030-2-juanagusnicco@gmail.com>
+	dkim=pass (2048-bit key) header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=S+RDI3C+
+Received: by mail-pj1-f98.google.com with SMTP id 98e67ed59e1d1-3b877050391so355448a91.0
+        for <ipsec@lists.linux.dev>; Wed, 09 Dec 2026 04:41:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=andrii.net; s=gmail-2025; t=1796820061; x=1797424861; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zh93GE4D8PdrMX9ja3iBjjI2NugYSfKDY1k48nJDOJs=;
+        b=S+RDI3C+SwofBZ9aSNb4mTKCZ1AtzZ6NWI6Fo+eeVYupcWD0//OqhPSP6MxwdmL7Er
+         dWqnyrTT5ZHoLAaEW4XJbeK2U6LdF71Iq53hXLr4Ljn0OuK9DfN9tNaFN/SXIA6GHGyd
+         pcxGjIgzB0oCEyOMxCqm/FoJFEhc+SN0wVv3KUVQnWdmOnljOh7/7i8n+U+RKA3RqlSv
+         tggDKn7Uxo5joYLVAa6HRwJDzmDOsOIMRGtAciSAC/jiiS8TVISGDF3wp4pkJKbhXrZt
+         8tpY2kDXxcCuLI9OxHU5D/1UaiAf+llgYEYaKVqwZoQOoyIfY/rzxohrSRXLFkDILhjH
+         Jt6A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796820061; x=1797424861;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zh93GE4D8PdrMX9ja3iBjjI2NugYSfKDY1k48nJDOJs=;
+        b=J4NPWYiZnml2l69MedqIOneRH/xmquK2aGIu0Cj0k9hJSHIaz0S8qo8WnNfnd4rliI
+         LI+eEopIO/2NaXFT0R8y6TfO8qGKFqNW+lsbTNfdRQ7AAWLupLpeQtyteIvRKTSFpayb
+         V4+Rr6+NJK+vp24zUt8wPK4xvjuNk8MiHwcabkkorvyJ1IMNpdZGRF3Lllkjuu3QHqqd
+         HTPoYwbvPfKERZdTScUP6ez30+v8SynP1OEgoxiCfZ6u8g5bealW6ks42BIu0vUQqzy4
+         t+d3W100wAghzZ0bAl84A9zKQKcbNtvtNxLS8Q8jySMeXwHPu8m29GRJKyH47FPOhR3G
+         Xo3A==
+X-Forwarded-Encrypted: i=1; AL+hErEsJUfoIYYrI6N38UuqQ+BR5y2m4WS5HVagwDucKW2JCuchcw4a39sRfVdWobdn2P+ekQMH/g==@lists.linux.dev
+X-Gm-Message-State: AB4q+uE/fQtItVYVSLYwoNtwA/YiTJ/bNBRTL3OTLXt3favWokg4LhmL
+	cF+P2bzo4BU0UF/Zm4fHURQtGoJnn4dJipBIA9jv7Y7fvBIAtDVHNlX6LWU1jHiAPhuPtcd0iLQ
+	h8WnxtktL785mQQB0IuGFJ0K5gwLX+x63L8Np4LL33aK9EtodRfLi
+X-Gm-Gg: AZFdTZcpLSmhWNb0wi2UUYisar8XHFiJqqbqxnWBVbBonh0JtE246jkLC1AcCkeDpFr
+	Feb94yz21eGNQgF+vW9r3QHHfQIiArIJSjVN/oVz4nFfWW8/kwq5djY/G3G+ktF6fqwkyS3HLTz
+	ZYBRZH7SH5IEqAIJlIFIjg5VOr318GdqgG8hiw2zwki2mWNdrr6MGNY4NhsMuA/6pzN4rxrvRzr
+	Okpp+Y7z0X8Tim8H5iKV/7rolNcRwHw1MFIBSc5VViKsQGhYSpdd192VXNq1/0xhyNofZOtXuPW
+	8HkrggKPJEOJ/Iha6ZoGb+nl6t+AVTIMV7aGyQtEHS8W3BUDth1v5JHCqZD8JPY9alRHoRnbiKu
+	IyeQJFTKRCMAayFmqZFg2sPH71gY=
+X-Received: by 2002:a17:90b:2d8d:b0:3b3:bcc2:6f8a with SMTP id 98e67ed59e1d1-3b86f39c54bmr2050616a91.35.1796820060716;
+        Wed, 09 Dec 2026 04:41:00 -0800 (PST)
+Received: from andrii.ai (mac.hestia.andrii.net. [2602:f337:ed:4865:7374:6961:204d:6163])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b87147d00bsm649607a91.1.2026.12.09.04.41.00
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 09 Dec 2026 04:41:00 -0800 (PST)
+X-Relaying-Domain: andrii.net
+From: Andrii Tereshchenko <opensource@andrii.net>
+To: Steffen Klassert <steffen.klassert@secunet.com>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+	Simon Horman <horms@kernel.org>,
+	Christian Hopps <chopps@labn.net>,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH ipsec 2/2] selftests: net: test the truesize of IP-TFS inner packets
+Date: Wed,  9 Dec 2026 04:41:00 -0800
+Message-ID: <17b1c02c-77c7-4653-a58e-398dd18ca195@mid.andrii.net>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <axkqOPPpBt__wtZ2@gauss4>
+References: <11df3eb5-b410-41bb-9198-b6c64654d029@mid.andrii.net> <94fca5ab-9c06-4319-8e48-ce3a4f5545ec@mid.andrii.net> <axkqOPPpBt__wtZ2@gauss4>
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -86,111 +105,23 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <20261201032200.37030-2-juanagusnicco@gmail.com>
-X-ClientProxiedBy: EXCH-02.secunet.de (10.32.0.172) To EXCH-01.secunet.de
- (10.32.0.171)
+Content-Transfer-Encoding: 7bit
 
-This is an AI-generated review of your patch. The human sending this
-email has considered the AI review valid, or at least plausible.
+On Wed, Dec 09, 2026 at 11:15:20AM +0100, Steffen Klassert wrote:
+> Do we really need this just for a truesize check? I don't mind
+> having a IPTFS selftest, but it should cover more than this then.
 
-If you believe none of the issues are legitimate, please reply to each
-issue and explain why the AI is wrong.
----
-Author: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+Fair point. Please drop 2/2 and take 1/2 on its own; the fix does not
+depend on the test. If you would rather have 1/2 resent alone, I will
+do that.
 
-xfrm: iptfs: free held packets on SA delete to fix a netns UAF
+Instead I will work on an IP-TFS selftest for ipsec-next that covers
+the subsystem as a whole: SA setup, aggregation and fragmentation of
+inner packets on output, reassembly and the reorder window on input,
+with the receive-side accounting of 2/2 as one case among the rest.
+It would configure the SAs with ip xfrm once the iproute2 IP-TFS
+support [1] is in, rather than with a helper of its own.
 
-This commit adds a delete_state mode callback to free packets held in the
-IP-TFS reorder window and reassembly state when an SA is deleted, and
-flushes SAs during network namespace pre_exit.
+[1] https://lore.kernel.org/netdev/b5e4c6c6-66cf-40d2-b62f-08806661ba0b@mid.andrii.net/
 
-> diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
-> index 76272b0a18296..0dde380eb16c4 100644
-> --- a/net/xfrm/xfrm_iptfs.c
-> +++ b/net/xfrm/xfrm_iptfs.c
-
-[ ... ]
-
-> @@ -1308,6 +1310,13 @@ static void iptfs_input_ordered(struct xfrm_state *x, struct sk_buff *skb)
->  		skb_abort_seq_read(&skbseq);
->  		kfree_skb(skb);
->  	}
-> +
-> +	if (unlikely(READ_ONCE(xtfs->dead))) {
-> +		spin_lock(&xtfs->drop_lock);
-> +		if (xtfs->ra_newskb)
-> +			iptfs_reassem_abort(xtfs);
-> +		spin_unlock(&xtfs->drop_lock);
-> +	}
->  }
-
-Can checking xtfs->dead after __input_process_payload() leave
-xtfs->drop_timer armed or leak an overwritten xtfs->ra_newskb?
-
-__input_process_payload() assigns xtfs->ra_newskb and starts
-xtfs->drop_timer under xtfs->drop_lock without checking xtfs->dead:
-
-net/xfrm/xfrm_iptfs.c:__input_process_payload() {
-	...
-		if (skb->len < iplen) {
-			/* Start reassembly */
-			spin_lock(&xtfs->drop_lock);
-
-			xtfs->ra_newskb = skb;
-			xtfs->ra_wantseq = seq + 1;
-			if (!hrtimer_is_queued(&xtfs->drop_timer)) {
-				/* softirq blocked lest the timer fire and interrupt us */
-				hrtimer_start(&xtfs->drop_timer,
-					      xtfs->drop_time_ns,
-					      IPTFS_HRTIMER_MODE);
-			}
-
-			spin_unlock(&xtfs->drop_lock);
-	...
-}
-
-When iptfs_drop_timer() runs and processes dequeued packets after
-releasing xtfs->drop_lock, it can race with iptfs_delete_state():
-
-CPU0                              CPU1
-iptfs_drop_timer()
-  spin_lock(&xtfs->drop_lock)
-  ...
-  spin_unlock(&xtfs->drop_lock)
-                                  iptfs_delete_state()
-                                    spin_lock(&xtfs->drop_lock)
-                                    WRITE_ONCE(xtfs->dead, true)
-                                    hrtimer_try_to_cancel(&xtfs->drop_timer)
-                                      --> returns -1 (callback running)
-                                    spin_unlock(&xtfs->drop_lock)
-  iptfs_input_ordered()
-    __input_process_payload()
-      spin_lock(&xtfs->drop_lock)
-      xtfs->ra_newskb = skb
-      hrtimer_start(&xtfs->drop_timer, ...)
-      spin_unlock(&xtfs->drop_lock)
-    if (READ_ONCE(xtfs->dead))
-      iptfs_reassem_abort()
-        ...
-          hrtimer_try_to_cancel(&xtfs->drop_timer)
-            --> returns -1 (callback running)  <-- timer remains queued
-
-Because hrtimer_callback_running(&xtfs->drop_timer) is true for the entire
-duration of iptfs_drop_timer(), hrtimer_try_to_cancel() fails to remove
-the re-armed timer, leaving xtfs->drop_timer active after the SA is
-deleted.
-
-In addition, because iptfs_input_ordered() runs without xtfs->drop_lock
-(and iptfs_input() bypasses the xtfs->dead check when reorder_win_size is
-0), two CPUs executing __input_process_payload() concurrently on partial
-inner packets can both assign xtfs->ra_newskb = skb before reaching the
-xtfs->dead check.  The second store overwrites the first skb pointer, so
-iptfs_reassem_abort() only frees the last skb and leaks the overwritten
-skb along with its secpath reference to the SA.
-
-Checking xtfs->dead under xtfs->drop_lock before assigning xtfs->ra_newskb
-or arming xtfs->drop_timer in __input_process_payload() and
-iptfs_reassem_cont() (and before re-arming xtfs->drop_timer in
-__reorder_drop()) would avoid both issues.
+Andrii Tereshchenko
