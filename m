@@ -1,60 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796790765;
-	b=A7oMM2KscrXZMOxNofcbK4R4CQXygpsJPHsvnubgYbkDBHRunSIa3uGiZD+pUAuv51qj
-	 D5/8UiyFPHrSzmjGFXWVQuhMxekxsu5claME9fxo9TeCTyq9xotrPiMi7B+YKgFmYfeKc
-	 VoFwwViPMCOwoen20rDAN5+1qZQ12re3dj9dKXvLS5IFNLW0A6aGoQDbza0v7YgPORnhF
-	 raetuI/qd1IlCmLh5Qu7rT2JicGMNRn7u52ipj6iE4BbWQVSQtUfI5Yf3ggjZduVwMFej
-	 nIwCNlCoyoG/7PuLeku4+ZU9YTxYlytUYMLXqLYLSwLqia9Y0GQ/aQUFq0PpfboiR6w==
+	t=1796801502;
+	b=RXt4BLfEXVo5AmIHqW+JtKbkdTLG+1OFXYxOCTI1sJOal1ZQAFL9HFpNXjC518BybapL
+	 HA5fH1FgncZ46U2MhhrXUVtCj2D9JshRkT306rAFi6seh7o7B/d3Vrohj+ZM4qXS0Xxbj
+	 iQUl1DbZx0PzQOsoUjRNIMdloXIzVPkT1eYs/EW6tM2to1zpF9euDFUv5teEXBi5PDn1z
+	 YKisaEkzJPviLyQeK53Yru4tVdX+IsFFUrNsvD8rNnJz16HzQY+roiKWB2KhlXVYG/obs
+	 PFtI83ZqdNoKyGfVBK/DKogLi/j4gLKAiF6ecmPNNoT8tj1JHMZ6vTSx9Z+NFlJpB2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796790765;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=qsxbsanseML6vZ+So0oK5g7hqsOAwvjMsActdPAlHjE=;
-	b=G3kxzgnpwakZIzCrtKukz//e3LDUX56q2DVxhwcSZ+1qli0JMjVldrmdWMzvCVCxkc6B
-	 I5uWabZZSAgm1VDnEPUMJEvbReoy8QNOiES6l2AAgYGI0wlm5ruFbyqxeRTdGL/74BBUf
-	 o/gLL3eTj545nmaxPrKkYz1V3gkJEELoPbA7kkqxn3e2MfOgOLNB/BzBNb/VhfdYpHWbh
-	 129WGs0GHkslwUk057GtEWhgDcoH2KhsFS61Sh293oaCjaAqa7cZ5Z+V+uba+A4yjk2Za
-	 u9RIBYn+rcKVO/zfVqpzZoQEifOaFOeta/YCnXr4HAkCBHFd6nkxw8sRSdX5CRA991A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796801502;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
+	 DKIM-Signature:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy;
+	bh=4dvqkMn7qwkw4J9sHg2dmBilpfzGs3bS9vYX7s1ykKg=;
+	b=QI0Ndsn071aKL5CsYkcljc37ARz4hVo/fkwTLcY8itW3kxu1yvTCc4V5h8sEE+zY2v8O
+	 yD4UV9DyoDIINV9gv2jCffcxem3fyG7FBfLxo1I5KY2IaW5TJnn7Q6TUMkuhlRCfS22BE
+	 rT4yQL3lJQ7IFZQBZXphAXRDHovT5W4bPesWNoemyqxRvXqwBKQ+yhcWigJRV65KtIQeF
+	 ComCYXFT4DJ2ss8M6B5Cs80cpBYVa8RsznDiLGoaxnDvY6fQrZKMKqmDHtiIenqK91YPs
+	 CpTkfZm/XjkNGRjcDYi5aHNhMXmXvYKWgBGABszHOL3UMNAMU9TAY5M3W8pfXV6rqeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jQmUcE7g;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=secunet.com;
+	spf=pass smtp.mailfrom=secunet.com;
+	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=lHtotNwT;
+	arc=none smtp.remote-ip=62.96.220.36
+Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7762606A320;
-	Wed,  9 Dec 2026 04:32:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2AAE606A32D
+	for <ipsec@lists.linux.dev>; Wed,  9 Dec 2026 07:31:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2AAE606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jQmUcE7g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1D741F0092B;
-	Wed,  9 Dec 2026 04:32:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796790764;
-	bh=qsxbsanseML6vZ+So0oK5g7hqsOAwvjMsActdPAlHjE=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=jQmUcE7gDflNZItIDzd2ihTfALX6I1JmQCjtcgCw1zik3MLOUesUdIekxmvRnh4F/
-	 PMECAXQARdBpPfM6uUxp9zRHQvPZFInTEWMyoGW6VE4v5W7os4ThknpC3wBtmXfKQP
-	 r5e+0PTKApW7KYjDC/zkFoHcjVUoBia3tDIvxWeVwUymTB+QDeAGX65GXx8Gdq4br+
-	 WzM7L+Uyug5YecEmKtZ0Uspo8xCsp8bSGIbYDi5hCoVBUozcr7re/vRktfFSsIBLum
-	 3ruWwLgVk092VQoUmJUralCZWpnOnVV0/Z4PFTGnds/CI+9yoYPFPWKtuRcTsiuKbr
-	 VdrYHSYt3YS7w==
-Subject: Re: [PATCH ipsec v2] xfrm: iptfs: give a runt-started inner packet a
- MAC header
-From: netdev-bot+sashiko@kernel.org
-To: opensource@andrii.net
-Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, chopps@labn.net, netdev@vger.kernel.org,
- ipsec@lists.linux.dev, stable@vger.kernel.org
-Date: Wed, 09 Dec 2026 04:32:43 +0000
-Message-ID: <179679076346.3148.303514404159719269@kernel.org>
-In-Reply-To: <1c38647f-c20d-4046-9956-ee0a926c9778@mid.andrii.net>
-References: <1c38647f-c20d-4046-9956-ee0a926c9778@mid.andrii.net>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=lHtotNwT
+Received: from localhost (localhost [127.0.0.1])
+	by mx1.secunet.com (Postfix) with ESMTP id 988B3207BE;
+	Wed,  9 Dec 2026 08:31:33 +0100 (CET)
+X-Virus-Scanned: by secunet
+Received: from mx1.secunet.com ([127.0.0.1])
+ by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
+ with ESMTP id MLffRe4qKD64; Wed,  9 Dec 2026 08:31:32 +0100 (CET)
+Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by mx1.secunet.com (Postfix) with ESMTPS id C752F206D0;
+	Wed,  9 Dec 2026 08:31:32 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com C752F206D0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
+	s=202301; t=1796801492;
+	bh=4dvqkMn7qwkw4J9sHg2dmBilpfzGs3bS9vYX7s1ykKg=;
+	h=Date:From:To:CC:Subject:References:In-Reply-To:From;
+	b=lHtotNwT6kbF1O1bNvXJjEWkxpgUnLPALA4ATfgjgmyRknMX+ZZZoU1NuYAx3epC8
+	 EsZWJFEMk7pIUX6+xpbpby8d0hk5QwZeBqi2/S9TVbQ+GGS0iuseCHx1n/Se8Z+G5j
+	 MfI1RJUJRIh/kNAcey1XgtQqPZ2M0j1XwMN3od06nZmOrnip59D5Q/NsxrmS1flYKO
+	 nTYDbRqiheANYnfkQBhp1K3s+/gFrZwU2luIpHN8yFDrTfegdgRY9vJI3b70wcNTtl
+	 sHGGUtpVcaA6l0K28ZNWnLIr//IAd6i3gt7nar9hUftxVF8S8SHcC0C7x3nnL9jAr9
+	 DAHG7MgEJSqHQ==
+Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Wed, 9 Dec
+ 2026 08:31:32 +0100
+Received: (nullmailer pid 2783287 invoked by uid 1000);
+	Wed, 09 Dec 2026 07:31:31 -0000
+Date: Wed, 9 Dec 2026 08:31:31 +0100
+From: Steffen Klassert <steffen.klassert@secunet.com>
+To: Kyuwon Cho <kyuwoncho18@gmail.com>
+CC: Herbert Xu <herbert@gondor.apana.org.au>, "David S. Miller"
+	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
+	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman
+	<horms@kernel.org>, Florian Westphal <fw@strlen.de>, Sabrina Dubroca
+	<sd@queasysnail.net>, Hui Peng <benquike@gmail.com>,
+	<netdev@vger.kernel.org>, <ipsec@lists.linux.dev>,
+	<linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH ipsec v2 0/2] xfrm: refuse route optimization mode for ESP
+Message-ID: <axkD0yKoaYWsegvU@gauss4>
+References: <cover.1795573672.git.kyuwoncho18@gmail.com>
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -64,205 +84,55 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <cover.1795573672.git.kyuwoncho18@gmail.com>
+X-ClientProxiedBy: EXCH-01.secunet.de (10.32.0.171) To EXCH-01.secunet.de
+ (10.32.0.171)
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+On Wed, Nov 25, 2026 at 11:37:01AM +0900, Kyuwon Cho wrote:
+> From: ChoKyuWon <kyuwoncho18@gmail.com>
+> 
+> An ESP state in route optimization mode can be created, and its first
+> packet hits the WARN_ON_ONCE()s in xfrm_state_mtu() and
+> xfrm_inner_mode_input(). Patch 1 accepts the mode in
+> verify_newsa_info() only for DSTOPTS and ROUTING, as in v1. Patch 2,
+> as Sabrina suggested, also makes ah_init_state(), esp_init_state() and
+> esp6_init_state() refuse the modes they do not support, like
+> ah6_init_state() already does.
+> 
+> To Sabrina's questions: XFRM_MODE_IN_TRIGGER is already refused by
+> verify_newsa_info() ("Unsupported mode"). AH or ESP over IPv4 cannot
+> get route optimization mode at all: xfrm4_mode_map has no entry for it,
+> so __xfrm_init_state() fails with -EPROTONOSUPPORT before
+> ah_init_state() runs. So only ESP over IPv6 reaches these WARNs, and
+> the IPv4 part of patch 2 is for consistency.
+> 
+> The issue was found by an LLM-guided test generator that we are
+> developing as a research prototype.
+> 
+> v2:
+> - Patch 1: say that esp6_init_state() accepts any mode instead of
+>   "treats" an unknown mode as transport (Sabrina).
+> - Patch 2 is new (Sabrina, Steffen).
+> v1: https://lore.kernel.org/netdev/179550330841.535592.4607028415857424638@gmail.com/
+> 
+> The patches were written with LLM assistance; we reviewed and tested
+> them on the ipsec tree. ESP over IPv6 in route optimization mode is
+> refused with -EINVAL with patch 1, with patch 2 alone, and with both,
+> and the reproducer no longer warns. ESP and AH in transport, tunnel and
+> BEET mode over IPv4 and IPv6, and DSTOPTS and ROUTING states in route
+> optimization mode, are still accepted.
+> 
+> Kyuwon Cho (2):
+>   xfrm: allow route optimization mode only for DSTOPTS and ROUTING
+>     states
+>   xfrm: refuse modes that AH and ESP do not support
+> 
+>  net/ipv4/ah4.c       | 11 ++++++++++-
+>  net/ipv4/esp4.c      | 18 +++++++++++++++---
+>  net/ipv6/esp6.c      |  6 +++++-
+>  net/xfrm/xfrm_user.c |  9 ++++++++-
+>  4 files changed, 38 insertions(+), 6 deletions(-)
 
-Critical: 0 · High: 0 (1) · Medium: 1 · Low: 1
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] xfrm: iptfs: h_proto write corrupts non-Ethernet or tagged L2
-  headers
-- [Low] The comments added to iptfs_reassem_cont()
-  (net/xfrm/xfrm_iptfs.c, around lines 849-856) point at things that do…
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the patch adds
-  headroom and ETH_HLEN guards to the runt path and leaves the same MAC-…
-
---
-
-xfrm: iptfs: give a runt-started inner packet a MAC header
-
-When an inner packet's IP header is split across two outer packets (a
-runt), iptfs_reassem_cont() allocates a new skb but never sets its MAC
-header, so packet taps and GRO push or read past the skb head. This patch
-rebuilds the MAC header on the new skb from the outer packet. It grows
-the headroom with pskb_expand_head() when mac_len exceeds it, and writes
-h_proto only when mac_len >= ETH_HLEN.
-
-> diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
-> index 76272b0a18296..2564e1c74c78b 100644
-> --- a/net/xfrm/xfrm_iptfs.c
-> +++ b/net/xfrm/xfrm_iptfs.c
-
-[ ... ]
-
-> @@ -845,6 +846,31 @@ static u32 iptfs_reassem_cont(struct xfrm_iptfs_data *xtfs, u64 seq,
->  		}
->  		xtfs->ra_newskb = newskb;
->  
-> +		/* Rebuild the mac header from the outer packet, as
-> +		 * __input_process_payload() does for the skbs it allocates;
-> +		 * packet taps push back to it on receive.
-> +		 */
-> +		if (skb_mac_header_was_set(skb)) {
-> +			/* C1 grows this headroom centrally; stay safe when
-> +			 * this fix lands first.
-> +			 */
-
-[Severity: Low]
-Could these comments be reworded so they still make sense once this is
-merged?
-
-"C1 grows this headroom centrally" seems to refer to an unmerged
-companion patch. Nothing in the tree grows the receive-side headroom.
-iptfs_alloc_skb() with l3resv == false always does:
-
-	resv = XFRM_IPTFS_MIN_L2HEADROOM;
-
-and that is a fixed 64 or 80 bytes. The words "when this fix lands first"
-also stop making sense once either patch is merged. The v2 notes say the
-C1 dependency was dropped, but this comment still refers to it.
-
-The comment above, "as __input_process_payload() does for the skbs it
-allocates", suggests the two sites are equivalent. However, the rebuild
-in __input_process_payload() has neither the headroom growth nor the
-ETH_HLEN check.
-
-Two behaviour changes from v2 are described only below the "---":
-
-- the reassembly is abandoned and LINUX_MIB_XFRMINBUFFERERROR is
-  counted when pskb_expand_head() fails
-- h_proto is written only when mac_len >= ETH_HLEN
-
-This patch is tagged for stable. Would it be worth moving these into the
-commit message so they end up in git history?
-
-> +			if (skb->mac_len > skb_headroom(newskb) &&
-> +			    pskb_expand_head(newskb, skb->mac_len -
-> +					     skb_headroom(newskb), 0,
-> +					     GFP_ATOMIC | __GFP_NOWARN)) {
-> +				XFRM_INC_STATS(xs_net(xtfs->x),
-> +					       LINUX_MIB_XFRMINBUFFERERROR);
-> +				goto abandon;
-> +			}
-> +			skb_set_mac_header(newskb, -skb->mac_len);
-> +			memcpy(skb_mac_header(newskb), skb_mac_header(skb),
-> +			       skb->mac_len);
-> +			if (skb->mac_len >= ETH_HLEN)
-> +				eth_hdr(newskb)->h_proto =
-> +					(xtfs->ra_runt[0] >> 4) == 6 ?
-> +					htons(ETH_P_IPV6) : htons(ETH_P_IP);
-> +		}
-
-[Severity: Medium]
-The mac_len >= ETH_HLEN test keeps the store inside the copied header,
-but does it guarantee that bytes 12-13 are an EtherType?
-
-skb->mac_len here is whatever the ingress device left between
-mac_header and network_header. The new pskb_expand_head() branch exists
-so that headers longer than an Ethernet header can be copied. For any of
-those headers, eth_hdr(newskb)->h_proto can land on some other field.
-
-IPoIB is one concrete case. ipoib_ib_handle_rx_wc() calls
-skb_add_pseudo_hdr(), which does three things:
-
-- pushes a zeroed 20-byte ipoib_pseudo_header in front of the 4-byte
-  ipoib_header
-- resets the mac header to the start of the pseudo header
-- pulls IPOIB_HARD_LEN
-
-__netif_receive_skb_core() then ends up with mac_len == IPOIB_HARD_LEN
-(24). Offset 12 is inside ipoib_pseudo_header.hwaddr, so this store
-writes ETH_P_IP or ETH_P_IPV6 into the pseudo address. The real
-protocol field at offset 20 keeps whatever the outer packet carried.
-
-A frame that still has an 802.1Q or 802.1ad tag in front of the network
-header has a similar problem. The TPID at offset 12 is replaced, so a
-tap would parse the TCI as the start of the L3 header.
-
-The inner IP data is not touched. However, AF_PACKET taps on the device
-see a corrupted link-layer header for runt-started inner packets, and
-the rewritten bytes are the ones gro_list_prepare() compares.
-
-Would it be better to rewrite h_proto only when skb->dev->type ==
-ARPHRD_ETHER and skb->mac_len == ETH_HLEN, and otherwise copy the
-header unchanged? Or is there a reason to fix up the protocol field at
-a device-specific offset instead?
-
-[Severity: High]
-This isn't a bug introduced by this patch, but the same MAC header
-rebuild in __input_process_payload() has neither of these guards:
-
-net/xfrm/xfrm_iptfs.c:__input_process_payload() {
-    ...
-			skb->protocol = protocol;
-			if (old_mac) {
-				/* rebuild the mac header */
-				skb_set_mac_header(skb, -first_skb->mac_len);
-				memcpy(skb_mac_header(skb), old_mac, first_skb->mac_len);
-				eth_hdr(skb)->h_proto = skb->protocol;
-			}
-    ...
-}
-
-The skb there comes from iptfs_pskb_extract_seq() or
-iptfs_pskb_add_frags(). Both call iptfs_alloc_skb(..., false), so the
-headroom is only XFRM_IPTFS_MIN_L2HEADROOM.
-
-When mac_len is 0, does the h_proto store overwrite bytes 12-13 of the
-inner IP header? A point-to-point GRE ingress device is one way to get
-there:
-
-  __ipgre_rcv()
-    skb_reset_mac_header()   /* header_ops != &ipgre_header_ops */
-  ip_tunnel_rcv()            /* network header at offset 0 */
-  __netif_receive_skb_core()
-    skb_reset_mac_len()      /* mac_len == 0 */
-
-In that case eth_hdr(skb) is skb->data, so the store lands on the inner
-IPv4 saddr or on IPv6 source address bytes.
-
-iptfs_complete_inner_skb() sets CHECKSUM_NONE, so inner IPv4 packets
-fail the header checksum in ip_rcv_core() and are dropped. IPv6 packets
-are either dropped by L4 checksum checks or delivered with a wrong source
-address.
-
-This affects every inner packet that takes the allocate path, for
-example every non-first inner packet in an aggregated outer packet.
-
-When first_skb->mac_len is larger than the headroom, can skb->mac_header
-(a u16) wrap so that the memcpy() writes outside the skb head? With
-ipgre_header_ops, skb_pop_mac_header() sets mac_len to the outer IP
-header plus the GRE header, which can be up to 76 bytes. The headroom is
-only 64 bytes when L1_CACHE_BYTES > 64:
-
-  #define XFRM_IPTFS_MIN_L2HEADROOM (L1_CACHE_BYTES > 64 ? 64 : 64 + 16)
-
-The reuse path a little earlier in __input_process_payload() uses yet
-another check:
-
-				skb_mac_header_rebuild(skb);
-				if (skb->mac_len)
-					eth_hdr(skb)->h_proto = skb->protocol;
-
-The commit message doesn't mention the sibling path. A stable backport
-of this patch alone would leave the non-runt path open to both problems
-that the v2 notes call Issue 1 and Issue 2.
-
-Should the rebuild in __input_process_payload() get the same headroom
-and ETH_HLEN guards?
-
-> +
->  		/* Copy the runt data into the buffer, but leave data
->  		 * pointers the same as normal non-runt case. The extra `rrem`
->  		 * recopied bytes are basically cacheline free. Allows using
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/1c38647f-c20d-4046-9956-ee0a926c9778%40mid.andrii.net
+Series applied, thanks a lot!
