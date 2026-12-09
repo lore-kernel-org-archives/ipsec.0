@@ -1,54 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.8.160.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796738826;
-	b=QOltFLRrMwj0qQwO/RyW50V8rzYEw/UT7cTSaEFxliSQqCQfv2mmztiLwV+9a0mOjo2t
-	 vOynCwaTnF2RaZXhfwBJfWMeSIn2/y+sOkOlBu/1AkP0CMKua2gWU9mFawEaZmej2CQBm
-	 pa464tffWD7bgJqICcKC5p+VTsSyRjoqfmWrsBfHAObZsdXNugb6GYA5zR9ROayFBlv+D
-	 c6r71k4dR/8o8AbVJVKHuS+N6Eltm1cJv2K6gi0U1ZHKjBLj3AvSzsOn6l40ujSi+bqaR
-	 nnTaoWgmbMTVg8JThGpX6r190G8VR0D6M028xGThfy3F40WhkTp8E6R5bFAVZuTq9hg==
+	t=1796778037;
+	b=44fOYDAYrCTXh13wB3jU6JAPVgm7jMcv5dMeVrK9ZUljINz7v5n01lnRu1Y9TqNY8AYD
+	 mpuM1w2PGL+aaT4N9jdXO123HrgeINiVMDTaccqc95MAZAVEg4RZPlNcWMLyYyObsmKwZ
+	 mUGj3/h+2LKlhkT5A/+naWsVnx3H3SidwM348D0F5GdRoTjZZC2ocG1wwYmfyAoC0RBD+
+	 8dH9StTm9lJVGBYEBr+5gexNvtJVdzYLqDWZo39eVBAOu1EfcFUgrUNbmVV+WfvYZAC+z
+	 k98c7PCNS57aiLnqexTMA4Sd1ByaIcceZULpAOfVsvDor3vFvp2TPy5mXwUnBqvCA6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738826;
-	h=DMARC-Filter:DKIM-Signature:Received:MIME-Version:Date:From:To:Cc:
-	 Subject:Message-ID:X-Sender:Content-Type:Content-Transfer-Encoding:
-	 X-Citrus-Version:X-Citrus-ID:X-Citrus-Virus-Scanned:
-	 X-Citrus-Spam-Score:X-Citrus-Spam-Report:X-Citrus-Spam:
-	 X-Citrus-Trust;
-	bh=HJZt0ICRtERXtXlmvdyqfcBX/wgSCyCmcGx5/nds/uk=;
-	b=2hLBH4CMElyor0h4xpMsQFwSctHvIeLTORWNGZIg1wVNonvLSP17M51uX7LWh23vhG4j
-	 2bGGYMtWXTkpb8siR1rOA34nVLNp/Tdnw6UVTH6Tf4Q9lWuHDqb3a88hAf5YdRVI9uyJl
-	 WBRwvgBSskF3e1ij8QVseJE3froBcRn7ZnzgbrighIh+YXn777EUv6sBMWc5k/ne9tuBq
-	 qs7EfYy01kdrCV2E1ybh5O/sVuXBlqu1TJQ9DGSRwOjStbrOy/5FvBCm4vp1ePFHCDyAw
-	 OYzEMYsoKAyN1m5l1Pncc8g+Exnixg0cOhf/uYKYXP9smfKnRLINR0jxiWzvOAq398w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796778037;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Mifj/xlygWBMBpS1mi5NoDP3fv4JSXKgiHU9uZkJBOs=;
+	b=gecRw0g0wgTsZcQwl+c+9jhWuv1cMgmzzuTQAKL8k8F2AIfn6T/pbK92m4jNQhxe1SGl
+	 2pkWcV3E1FJ2ZP+ezqlxS4GLmaSWwYCked4kf3PEYt40vSySA/dclUkgUOiFiqAzbLbhS
+	 /OGGWHgPbajKlRMSMCKoKGrj46ozt/vcZonULkM4u1Lx7BvpDvTDSlv6JJaw+sX4nvy4F
+	 G6qlcX9dJdQISY/MS4Sq/D9HwS7EH4VEGRL0nHyQFhpyta45j9jAzOBYuoV1gXR6YEqKe
+	 NF4upoZPIQR84fhRZF63QhYLMfYQAAPk+AOLJdD8JiNTs6DfApxi5J+Qkusic2UBtLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=citrus-it.co.uk;
-	spf=pass smtp.mailfrom=citrus-it.co.uk;
-	dkim=pass header.d=citrus-it.co.uk header.i=@citrus-it.co.uk header.a=rsa-sha256 header.s=moruga header.b=IJmmLVrj;
-	arc=none smtp.remote-ip=159.8.160.46
-Received: from mail.citrus-it.net (trinidad.citrus-it.net [159.8.160.46])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E4xKysJV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78CAA606A69C
-	for <ipsec@lists.linux.dev>; Tue,  8 Dec 2026 14:07:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78CAA606A69C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=citrus-it.co.uk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=citrus-it.co.uk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3208C606A6BA;
+	Wed,  9 Dec 2026 01:00:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=citrus-it.co.uk header.i=@citrus-it.co.uk header.a=rsa-sha256 header.s=moruga header.b=IJmmLVrj
-Authentication-Results: citrusmail; dkim=pass header.i=@citrus-it.co.uk
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=citrus-it.co.uk;
-	s=moruga; t=1796738808;
-	bh=7WU9jW42vZPzzWTQ6KyTzTyTlpmFphYFSJifhYmcoKI=;
-	h=MIME-Version:Date:From:To:Cc:Subject:Message-ID:X-Sender:
-	 Content-Transfer-Encoding:Content-Type;
-	b=IJmmLVrjrVcz7hOxcZg8oURfPqBJJwSX+1j9aLcxTCmj+BBkLXVzFFyckle3yMiTG
-	 BYIsexbIaXQd3xongWq1DacbZwmhS32dcq8uFMjv1KvVDNUUxnXwj5CnCvIxm8fKlD
-	 JagqpTRhZjPAbhW1KaDdUy6Ru2qUA8r5II9ljAHs=
-Received: from webmail.citrus-it.net (scorpion.citrus-it.net [141.125.147.104])
-	(authenticated)
-	by mail.citrus-it.net with ESMTPSA id 6B8E6lcn009015
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 8 Dec 2026 14:06:47 GMT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E4xKysJV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B90D1F00936;
+	Wed,  9 Dec 2026 01:00:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796778037;
+	bh=Mifj/xlygWBMBpS1mi5NoDP3fv4JSXKgiHU9uZkJBOs=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=E4xKysJVb0ZZi0oEON5bh2M5hLk2sTRw13EMxhFE7/vsqE1EN8vMy7uHb+mtgOfYc
+	 16G0yGJ+hg/ByeLQM5XHpyDcBO69w+tlyBYH8iTcawulnNnSFfKE6uG2V19s8bezyq
+	 xOH2rTqKklIabjvPiKfLqpfQXfZSo4L7b1Wwp7/A4VU1KRLoKe9NOhJ4V2O+reo0Zb
+	 dJePHhaZ4CHIO142Itee9Qki22bGuPezJx2LhXERyclB48wZocMLrzjSTMxtbxyrR9
+	 kthYQWA1/2xmR4W3FZC9Pg4ij7+bYiK4BqtirUAvYkzV2rfFH4DoYocGtstHFt8GKY
+	 tf6mvPt4u1/8Q==
+Subject: Re: [PATCH net-next v6 1/3] xfrm: unclone the header before the
+ offload path sets SKB_GSO_ESP
+From: netdev-bot+sashiko@kernel.org
+To: julius@bairaktaris.de
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ andrew+netdev@lunn.ch, dsahern@kernel.org, idosch@nvidia.com,
+ ncardwell@google.com, kuniyu@google.com, steffen.klassert@secunet.com,
+ herbert@gondor.apana.org.au, ecree.xilinx@gmail.com, andy.moreton@amd.com,
+ alex.austin@amd.com, linux-net-drivers@amd.com, saeedm@nvidia.com,
+ tariqt@nvidia.com, mbloch@nvidia.com, leon@kernel.org,
+ linux-rdma@vger.kernel.org, alexei.starovoitov@gmail.com, ast@kernel.org,
+ daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com,
+ martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev,
+ jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
+ john.fastabend@gmail.com, sdf@fomichev.me, izaiahsun@gmail.com,
+ zirajs7@gmail.com, corbet@lwn.net, skhan@linuxfoundation.org,
+ rdunlap@infradead.org, shuah@kernel.org, bpf@vger.kernel.org,
+ ipsec@lists.linux.dev, linux-doc@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Wed, 09 Dec 2026 01:00:33 +0000
+Message-ID: <179677803392.3148.17164928468226174562@kernel.org>
+In-Reply-To: <20261206165742.2696132-2-julius@bairaktaris.de>
+References: <20261206165742.2696132-2-julius@bairaktaris.de>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -58,153 +76,180 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 14:06:47 +0000
-From: da@citrus-it.co.uk
-To: da@citrus-it.co.uk, steffen.klassert@secunet.com,
-        herbert@gondor.apana.org.au
-Cc: davem@davemloft.net, chopps@labn.net, edumazet@kernel.org, kuba@kernel.org,
-        pabeni@redhat.com, willemb@google.com, horms@kernel.org,
-        netdev@vger.kernel.org, ipsec@lists.linux.dev
-Subject: [PATCH ipsec] xfrm: iptfs: don't take the sequence number's upper
- half from skb->cb
-Message-ID: <58edfdb35c1e4293e0e3f420a2d31e0a@citrus-it.co.uk>
-X-Sender: da@citrus-it.co.uk
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Citrus-Version: 6.0.708f41c
-X-Citrus-ID: 106B8E6lcn009015
-X-Citrus-Virus-Scanned: Clean
-X-Citrus-Spam-Score: -4.1
-X-Citrus-Spam-Report: ALL_TRUSTED -0.01,SMTP_AUTH -3.3,TXREP -0.78
-X-Citrus-Spam: False
-X-Citrus-Trust: Trusted
 
-__esp_seq() builds the 64-bit ESP sequence number that IP-TFS's
-reorder window works with from XFRM_SKB_CB(skb)->seq.input.low and
-->seq.input.hi. By the time IP-TFS's input runs, ->seq.input.hi no
-longer holds what xfrm_input() stored there: in skb->cb it overlaps
-XFRM_MODE_SKB_CB()'s ihl, tos, ttl and protocol, and xfrm_input() sets
-->protocol to the ESP next header just before calling the mode input.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Without ESN, every sequence number therefore has 0x90 (IPPROTO_AGGFRAG)
-in its upper half. That is harmless while it stays constant, but a
-packet that decrypts to a different next header moves the window: a
-lower value makes that packet look old, a higher one makes every
-following packet look old, and the SA silently drops everything until
-it is replaced. With ESN, the low byte of the upper half is replaced
-in the same way.
+Critical: 0 · High: 1 · Medium: 0 · Low: 2
 
-Recompute the upper half with xfrm_replay_seqhi(), as xfrm_input()
-does before it stores it (it returns 0 without ESN).
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Tested on Ubuntu 7.0.0-44-generic, where this code is the same as
-mainline, with an equivalent change and a counter of packets whose
-cb value was not the expected one: over 190 million packets, the only
-ones were packets with a corrupted ESP trailer (from a separate sender
-bug), each of which cost that packet only. Before the change, one such
-packet with next header 146 made an SA drop all traffic until it was
-replaced. Only non-ESN SAs were tested. The mainline version builds
-without warnings (W=1) but has not been run.
+- [High] The fix is incomplete.
+- [Low] The commit message names the origin of the bug in prose ("The
+  write goes back to commit d77e38e612a0 (\"xfrm: Add an IPsec hardware…
+- [Low] xfrm: premature skb_header_unclone() before xfrm_output_gso()
+  fallback
 
-The cause was found and this patch written with an AI assistant
-(Claude, by Anthropic), working from our bpftrace probes and the
-source; the testing is ours.
+--
 
-Fixes: 075694765446 ("xfrm: iptfs: handle received fragmented inner
-packets")
-Signed-off-by: Duncan Austin <da@citrus-it.co.uk>
----
- net/xfrm/xfrm_iptfs.c | 22 ++++++++++++++--------
- 1 file changed, 14 insertions(+), 8 deletions(-)
+xfrm: unclone the header before the offload path sets SKB_GSO_ESP
 
-diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
-index 76272b0a182..494ac0aabea 100644
---- a/net/xfrm/xfrm_iptfs.c
-+++ b/net/xfrm/xfrm_iptfs.c
-@@ -219,11 +219,17 @@ static u32 __trace_ip_proto_seq(struct iphdr *iph)
- }
- #endif /*TRACEPOINTS_ENABLED*/
- 
--static u64 __esp_seq(struct sk_buff *skb)
-+/* The 64-bit ESP sequence number of an input skb. The upper half is
-not
-+ * taken from XFRM_SKB_CB(skb)->seq.input.hi: those cb bytes are shared
-with
-+ * XFRM_MODE_SKB_CB()'s ihl/tos/ttl/protocol, and xfrm_input() has
-stored the
-+ * ESP next header in ->protocol before calling the mode's input.
-Recompute
-+ * it from the replay state instead (0 without ESN).
-+ */
-+static u64 __esp_seq(struct xfrm_state *x, struct sk_buff *skb)
- {
--	u64 seq = ntohl(XFRM_SKB_CB(skb)->seq.input.low);
-+	__be32 low = XFRM_SKB_CB(skb)->seq.input.low;
- 
--	return seq | (u64)ntohl(XFRM_SKB_CB(skb)->seq.input.hi) << 32;
-+	return (u64)xfrm_replay_seqhi(x, low) << 32 | ntohl(low);
- }
- 
- /* ======================= */
-@@ -978,7 +984,7 @@ static bool __input_process_payload(struct
-xfrm_state *x, u32 data,
- 	first_skb = NULL;
- 	defer = NULL;
- 
--	seq = __esp_seq(skb);
-+	seq = __esp_seq(x, skb);
- 
- 	/* Save the old mac header if set */
- 	old_mac = skb_mac_header_was_set(skb) ? skb_mac_header(skb) : NULL;
-@@ -1246,7 +1252,7 @@ static void iptfs_input_ordered(struct xfrm_state
-*x, struct sk_buff *skb)
- 	xtfs = x->mode_data;
- 	net = xs_net(x);
- 
--	seq = __esp_seq(skb);
-+	seq = __esp_seq(x, skb);
- 
- 	/* Large enough to hold both types of header */
- 	ipth = (struct ip_iptfs_hdr *)&iptcch;
-@@ -1441,7 +1447,7 @@ static void __reorder_future_fits(struct
-xfrm_iptfs_data *xtfs,
- 				  struct sk_buff *inskb,
- 				  struct list_head *freelist)
- {
--	const u64 inseq = __esp_seq(inskb);
-+	const u64 inseq = __esp_seq(xtfs->x, inskb);
- 	const u64 wantseq = xtfs->w_wantseq;
- 	const u64 distance = inseq - wantseq;
- 	const u32 savedlen = xtfs->w_savedlen;
-@@ -1492,7 +1498,7 @@ static void __reorder_future_shifts(struct
-xfrm_iptfs_data *xtfs,
- 				    struct list_head *list)
- {
- 	const u32 nslots = xtfs->cfg.reorder_win_size + 1;
--	const u64 inseq = __esp_seq(inskb);
-+	const u64 inseq = __esp_seq(xtfs->x, inskb);
- 	u32 savedlen = xtfs->w_savedlen;
- 	u64 wantseq = xtfs->w_wantseq;
- 	struct skb_wseq *wnext;
-@@ -1638,7 +1644,7 @@ static void iptfs_input_reorder(struct
-xfrm_iptfs_data *xtfs,
- 				struct list_head *freelist)
- {
- 	const u32 nslots = xtfs->cfg.reorder_win_size + 1;
--	u64 inseq = __esp_seq(inskb);
-+	u64 inseq = __esp_seq(xtfs->x, inskb);
- 	u64 wantseq;
- 
- 	assert_spin_locked(&xtfs->drop_lock);
+This patch makes xfrm_output() call skb_header_unclone() on GSO packets
+in the ESP crypto offload branch before SKB_GSO_ESP is ORed into the
+shared info. The goal is to keep a header-cloned skb from leaking the ESP
+flag into the clone. One example is a skb that dev_queue_xmit_nit() clones
+for a packet socket on an xfrm interface.
+
+> Unclone the header of a GSO packet first, as iptunnel_handle_offloads()
+> does before it changes gso_type. The write goes back to commit
+> d77e38e612a0 ("xfrm: Add an IPsec hardware offloading API").
+
+[Severity: Low]
+This isn't a bug, but the origin is already named here. Should there also
+be a tag like this?
+
+Fixes: d77e38e612a0 ("xfrm: Add an IPsec hardware offloading API")
+
+That commit added the SKB_GSO_ESP write to xfrm_output() without an
+unclone. Without the tag, stable and backport tooling won't connect this
+fix to it.
+
+> diff --git a/net/xfrm/xfrm_output.c b/net/xfrm/xfrm_output.c
+> index 60ffe9549c094..f4419ff8dda03 100644
+> --- a/net/xfrm/xfrm_output.c
+> +++ b/net/xfrm/xfrm_output.c
+> @@ -796,6 +796,13 @@ int xfrm_output(struct sock *sk, struct sk_buff *skb)
+>  	if (xfrm_dev_offload_ok(skb, x)) {
+>  		struct sec_path *sp;
+>  
+> +		/* SKB_GSO_ESP goes into the shared info */
+> +		if (skb_is_gso(skb)) {
+> +			err = skb_header_unclone(skb, GFP_ATOMIC);
+> +			if (err)
+> +				goto error;
+> +		}
+> +
+
+[Severity: Low]
+This isn't a correctness problem, but does the unclone happen earlier
+than it needs to?
+
+The only shared info write it protects is the SKB_GSO_ESP OR further
+down. An encapsulated GSO packet (skb->inner_protocol set) on a tunnel
+mode SA never reaches that write. It returns through xfrm_output_gso()
+instead, which calls skb_gso_segment() and then kfree_skb() on the
+original skb right away. skb_gso_segment() handles a cloned skb on its
+own, which is why the non-offload branch passes GSO packets to
+xfrm_output_gso() without any unclone.
+
+For a header-cloned packet on that path, skb_header_unclone() still
+does a GFP_ATOMIC pskb_expand_head(). That copies the linear header
+and skb_shared_info and takes frag references, and the new head is
+freed a few lines later. It also adds an -ENOMEM drop for a packet
+that would otherwise have been segmented in software.
+
+Could the unclone move into the existing skb_is_gso() block, right
+after the xfrm_output_gso() return and before the SKB_GSO_ESP write?
+That would also remove the second skb_is_gso() test. The error label
+already frees the skb, which releases the sec_path and the xfrm_state
+reference taken just above.
+
+A later patch in this series adds a SKB_GSO_TCP_FIXEDID_OUTER write.
+It only fires for non-encapsulated transport or BEET packets, and
+those never take the xfrm_output_gso() return. So that write could
+move next to the SKB_GSO_ESP write as well, under the same unclone.
+
+[Severity: High]
+Is this fix complete? The commit message says xfrmi_xmit2() hands
+xfrm_output() a skb that dev_queue_xmit_nit() has header-cloned. The
+unclone here only covers GSO packets in the offload branch.
+
+For non-GSO packets in transport or BEET mode, the same header-cloned skb
+still seems to get its head rewritten in place:
+
+xfrm_output()
+  xfrm_output2()
+    xfrm_output_one()
+      xfrm_skb_check_space()
+      xfrm_outer_mode_output()
+        xfrm4_transport_output() / xfrm6_transport_output()
+
+xfrm_skb_check_space() calls pskb_expand_head() only when headroom or
+tailroom is short. It never checks skb_header_cloned(). After that:
+
+net/xfrm/xfrm_output.c:xfrm4_transport_output() {
+    ...
+	skb_set_network_header(skb, -x->props.header_len);
+    ...
+	__skb_pull(skb, ihl);
+	memmove(skb_network_header(skb), iph, ihl);
+}
+
+With AES-GCM or ChaCha20-Poly1305, the ESP transport header_len is 16,
+which is less than ihl. So the memmove overlaps the IP header that the nit
+clone points at. For IPv6, the 40 byte header always overlaps.
+
+On the offload branch, a non-GSO packet on a device with
+NETIF_F_HW_ESP_TX_CSUM takes the goto out and skips skb_checksum_help().
+esp4_gso_encap() then writes into the shared head as well:
+
+	esph->spi = x->id.spi;
+	esph->seq_no = htonl(XFRM_SKB_CB(skb)->seq.output.low);
+
+netdevsim sets NETIF_F_HW_ESP_TX_CSUM in NSIM_ESP_FEATURES.
+
+On the non-offload path, esp_output_head() does copy the head through
+skb_cow_data(), but only after the memmove has already happened.
+skb_checksum_help() only unclones CHECKSUM_PARTIAL packets.
+
+Two example triggers:
+
+  - An offloaded transport mode SA used through an xfrm interface,
+    carrying non-GSO TCP segments (SYN, pure ACKs, small writes). With
+    MAX_TCP_HEADER headroom, xfrm_skb_check_space() doesn't expand the
+    head.
+
+  - A non-offload transport mode SA with packets that are not
+    CHECKSUM_PARTIAL and have enough headroom. Examples are TCP after
+    "ethtool -K xfrm0 tx off", or forwarded packets.
+
+ICMP or UDP packets built by ip_append_data() with only LL_RESERVED_SPACE
+headroom seem to get uncloned only by chance, when xfrm_skb_check_space()
+expands the head.
+
+packet_rcv() queues the nit clone without copying the head. A recvmsg()
+on a non-ring ETH_P_ALL AF_PACKET socket bound to the xfrm interface would
+then read an IP header overwritten by the moved header and the ESP header.
+
+The other IP tunnel xmit paths call skb_cow_head() before writing, for
+example ip_tunnel_xmit(), ip6_tnl_xmit() and the ipgre xmit functions.
+xfrmi_xmit2() goes straight to dst_output():
+
+net/xfrm/xfrm_interface_core.c:xfrmi_xmit2() {
+    ...
+	skb_dst_set(skb, dst);
+	skb->dev = tdev;
+
+	err = dst_output(xi->net, skb_to_full_sk(skb), skb);
+    ...
+}
+
+Would an unclone or skb_cow_head() in xfrmi_xmit2() fit better here? A
+single unconditional unclone at the top of xfrm_output() would also work.
+Either one would replace this GSO-only unclone rather than add to it.
+
+There is one more effect for GSO packets in transport or BEET mode on the
+offload path. This unclone also keeps the memmove and the ESP header write
+from corrupting the clone's IP header.
+
+Could the commit message mention that too? Right now it only describes the
+SKB_GSO_ESP flag.
+
+[ ... ]
+
 -- 
-2.43.0
-
-Regards,
-
-Duncan Austin
-da@citrus-it.co.uk
--- 
-Citrus IT Limited | +44 (0)333 0124 007 | enquiries@citrus-it.co.uk
-Rock House Farm | Green Moor | Wortley | Sheffield | S35 7DQ
-Registered in England and Wales | Company number 4899123
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261206165742.2696132-1-julius%40bairaktaris.de
