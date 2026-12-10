@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796861827;
-	b=ENE60a9+g/TKzhCnEdqUxw7fttIdHdde8Ctm7d5mIDIJ+DVEiCUGFfe2MjXv0uAkXKmE
-	 lVqYVmYfLUjUb9XcbQ2kw76Qlgf55W1WPITPLv2ajOQZD7B1wrJidZ3VvuJfu1AwlHTyv
-	 gX7TFRF6pJ0K0IxALGpcGyqlblRt1CKloBIiA0nsIfcGYGWuyra9kcyO8/lPVPCpFK+2V
-	 Or43NWAG/kjWNFkGZPaSkgVybdOf/pcJxpS70NqSOAqyPwXPVN/R4btfzKhG41k9oQUwY
-	 oIU/YTkv5lVIAhhTJD1vjZL3mrROHVkQ1kDndw7lVH0vnGuETKEaFuz1zrLnro5Qq1g==
+	t=1796861830;
+	b=oLf06TVitJdgVMG+t7eLb102g12eLsVgUZ9pAvFXdY60P8YnjnWgkBJIXaAoD8/TwCy2
+	 6RVz6tm/A/uHtmlu9gFLNAWmdBHgGDn3jjFo9zeSjX/MFBHoQNQnyqUtbZAGnmzhG1nU+
+	 5J3ylp3KMiwLRwhf0h1dhUqz3RBl0a8DyFC3/6Zj8Ag4Am146UViuV/ZrNW9LHyjNTR+C
+	 +srHTijZyWzASqXuDDm+0rw8Zknaqth+l7vhYSw/eVltQSZG9hypzvV7NzNSj2BlzIDW9
+	 D0NNsDVnJvkXkt0AfxAi6d6CaX4J900Ti9mVC/QtV74wcOFXCaAeyO0CzrXrtt/DAqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796861827;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796861830;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=7z7VCmMA2ApEJTamQ+lmyjiiuGY6UHce/VD3+JNOL9o=;
-	b=Iqkc2JH9Y9ZicHQAHvQ6leGFBkYVWL60oUV66tC7rmSaoDOCgbalORspz0KLwHQqYWa5
-	 f3J6vE3OLWFC65Lg4N+nQhetENMQLccXBvxdC1XiVzPpADZwOtSqFRtASgtDBJdgfVPyr
-	 rBsYFGasZQ2Ta4rw0ObcUqUjiPmTs9Sgs6qdYcdCx/QeTWXY+It1PVdhxBTojpFXciqiT
-	 siyR+JnKX1uSG0g0ODae2v0DBD3rDv63QuifsgP54kNc55L4DF1wkrYFWAmWAKXBt+8/S
-	 UrvR6DVOoawLwquEJqPjy5MZn1VYNp5SY5cHpzzGEuKtGH9rLuHUkDro+nPL/WW5miA==
+	bh=2qjxZDZjgHqQLB+rjevY51VL8MgWtRZa90lne7HZxBk=;
+	b=iRTsXjAcFb+ZS61MvIMWMr0Ag/iy84hl9/wmBuS6RAFSSpg5Vy097AbTt1KBCqiUG5yL
+	 AtEntzQqJQKbGgQygZpt26vsoYLLmgg+Au+xzreqoA9cvOFrlISSuhSn1GFsVP2qyM/sh
+	 fU7otq3XAY51G2xYIZBfPKo4LJWf9/WODF2l9ZI1kKS8s0TKhEc1+VXroxFkRCQMTwEre
+	 aWZitT1Hlr0vRBu7lfIjHeqB0QfRX0j9/g/AFfrnHOOqlXzg0/32QGXigvwh5t65ZywLT
+	 YBTJkFTM0ZrzhJ3nekZvAaR8FIgwFLRVAcWDo5b3+lEULnR4Sts5KLR6UX9EdoaLd+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KJ7SQBbo;
-	arc=none smtp.remote-ip=209.85.210.174
-Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ipl+Sb4b;
+	arc=none smtp.remote-ip=209.85.216.45
+Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4284C606A697
-	for <ipsec@lists.linux.dev>; Thu, 10 Dec 2026 00:17:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4284C606A697
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C5DC606A693
+	for <ipsec@lists.linux.dev>; Thu, 10 Dec 2026 00:17:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C5DC606A693
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KJ7SQBbo
-Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8e42d1a7eccso339381b3a.3
-        for <ipsec@lists.linux.dev>; Wed, 09 Dec 2026 16:17:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ipl+Sb4b
+Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b43d6c3485so260083a91.1
+        for <ipsec@lists.linux.dev>; Wed, 09 Dec 2026 16:17:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796861827; x=1797466627; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796861830; x=1797466630; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=7z7VCmMA2ApEJTamQ+lmyjiiuGY6UHce/VD3+JNOL9o=;
-        b=KJ7SQBboc+mXT/k/N6CxLv1+a2s+ItHQmmsn2FcnuNOkMq3XBevSRzeSvtNMf9b3Xq
-         u1NeBtVx2+djgPW3tkWautPAq5zCjde1cVmyoVmdo3T83DmucRwod+z2RbRT7LSoZ+Cb
-         Fvf+RZsD7uFrvzOMwWBU/lwU0iFgHLgAbGFjQLo5TpDO9rw/mSgkdikubtJuBp1qvO99
-         2sSv+sUSUAIuLVvx1L7ak98VPz9+aFGjqzf7WN0KCsnn5MkNWJ/jTgGzEW9yaPlyfk61
-         w60G1un1aF/uN5Ca1nqnf0lyLGEEGSNLjIo9UtdoKtzFKwPEnI1Knu8gDYIXvYqSJbyd
-         z/eg==
+        bh=2qjxZDZjgHqQLB+rjevY51VL8MgWtRZa90lne7HZxBk=;
+        b=Ipl+Sb4bdfwoOtpdgpYBppjRQtIfrMuAwu0EDX56wCiO9w2ohQV7jKJawEPoi0Sl62
+         eJ3tqFkLj/1Ae3iCfmH7U13Ecemh8SKs8gz+Dsta0FFCJgYQ536IqOGKniHFwUSDQWY1
+         xmL1aC7WChVb8oKA5wowIysYTlgYyf/aiGHHJ3rXHFpY0teOieLGduRTJ8NQ2X5AQJMY
+         k6kcJEWfRb2Kp2IrJ90g8QyigCyM/4MWVHCvK9nWFfIOMvdwgrcBPdHg6dBD41i+lpGl
+         viA0YAKFuAQ+WdOYbTvpFCk3bzZTIOJpmhfmBKwWk419zbmmXCUw7UUnA9qmvQanb+cU
+         T8HA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796861827; x=1797466627;
+        d=1e100.net; s=20260707; t=1796861830; x=1797466630;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7z7VCmMA2ApEJTamQ+lmyjiiuGY6UHce/VD3+JNOL9o=;
-        b=ulTZGbXjrD3F8XF19lkqAlYnWAx/z1f5/WB22auiwTAMivhXaFq0t9oUrBkgU7NgNU
-         j1H0bVNjqx5Zu/gGY4JyyDRJxDhE3I3UHR8Oousw/0J5BXGvKx5fI7go61eZrbh0SMby
-         H71ld2mmZ4xpcptiUtOKWtpMOBpHC1w5V7TZDgHB1wFIfpah4fIZ0VqpOh8u2xrdoVpB
-         jUgGQnj9rWAImraHO06RB7xlltmoaMBeZ1BRLyGq4js6/MwpeMZn45h8FU1Epkkm6irv
-         KVb/XOOffmt6f2sMZpIOYJbFUEkWomsUGdcSk+MvEi3hbdw25eMYxzVolzIFvYqD1SE9
-         J6lg==
-X-Forwarded-Encrypted: i=1; AL+hErEicYekLBArVmaDNBz0K5ho/aY/ySs4ygd7sJtM8/T+y49VZjluXTE7Z5wtMNLm4XDs/xRdUw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGnFlegfptsjud/zdLiFo2WSD6DYaDp7tuBvXW6qENFJt1AeUU5
-	ZP2/MPLRVFQDzes5AJqrqpEcVqI7j+1dvNHEhA46IeCtEPV/nb9c/3oJ
-X-Gm-Gg: AZFdTZfk1FScCcwnExCW6zghhs6ezRwKiprQe0bSaNecGBooBenV2OgucWqbe/066MI
-	Ipttycf9PvaHhEsjpi6iOxE+WcDD/I1J7wHEIgyovaA7ohPl5AvTlatx2+JSKIHeb0OqKpgdExj
-	I3AKM+B202Syc4FU2YWI8ZbAgXDoD5WF7y8RClIN0YdUSFxKwiNWL5rEOa4bX2d9S9oVzT9vUki
-	zsNtcYh8XKSANIVpUp38pGqhV60Sjk3BKTlLTZ+HlN+2qx/GGPkkQZsVEnS4EREWqY3gonSh4n3
-	DVPwZXPB8KnXVPcHj3dUQa9aPB5Awn33lepjKvndM1i2R4gGOodjDyAzgLrB2Y43Pyug32ueO52
-	S2Yemq462qOkifdPtqF62UUjFARZYFLLI25sHg2eO6KXy0FEcRX2tMsKOjatZn/MskmvmbJVctB
-	ER7suS4sDaJxEqX/X0Q6vfDKnx7/pFxf5ZOV8oriC0gbCoFfggN0DmEmsG96rNnwDY/pFRfN7AQ
-	8afr7JpK6ZuLCkb2Zsi8S00LUbQYmu0vGLsWRLhL41HIKGMu4rZ6CKxWwulpbyjlMc7bIpdPxTf
-	0BDriyIGRFJkq0Y17IXn7Z7HsOxLC7UzburOaMH4x/uK8HdA0EhmVBfUucCNmxLC85FK3qGOvh2
-	tR+gaY/TcTlDEmYCEkADsM0d5WusSpve0SkM=
-X-Received: by 2002:a17:90b:3e48:b0:3b4:393:453c with SMTP id 98e67ed59e1d1-3b881422c94mr5124016a91.6.1796861826638;
-        Wed, 09 Dec 2026 16:17:06 -0800 (PST)
+        bh=2qjxZDZjgHqQLB+rjevY51VL8MgWtRZa90lne7HZxBk=;
+        b=HvdnwW9qzp8hcM9jHSK9GlPw6G6mdB+42Gpvn1wiaTBpt4dDI6sHzkWS7lTFB46cCz
+         BpscQww/2M7GwugyaxTeuMZesNETIJsO0ZV7e7OMfsfQ2lb+g0MI6BTqwOr87oLgWPdf
+         erhm7VXCymKyo7U8/vmie3vTtQ3UNV1FHG/bUEWcYPQyAJdi38I2H+2OFhNEbIaNWo69
+         YQJQpEGdYkTY3vps01Dl4sHHT7c0PFKh04UYbGAnoODR/Huuw+9QmQgtgcQ65JhCGx++
+         rJ+rEMTIypvkngYmbfgpz8ZvLPjBIQ7Lr5hOs4MIaglhNy+gHDSiRPVWHu/xaMwlJ9fV
+         kKuQ==
+X-Forwarded-Encrypted: i=1; AL+hErFZYFtyYaCYn3TST6B9nri/zZzM+ncWDWRv07HONfF7oZ2e7MnkvRBCFszNT5ft9FiOL/LUMg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGEbh0Ra639YRlJ3TFi1aNqMe4NrwiDZjAtqs6pZI9l/aaAYoAW
+	x7GcKV5tM/PHlJcd8ylGp2/cVeXrpRncSr5Yxq++fCszOI2RzxeD1K1I
+X-Gm-Gg: AZFdTZcZC7hn5Fk0fNZBOylOEdoDYLpxESNXv/2wM2n7s/WRmro/4XimLYNSRFNek8N
+	kCRgP+7CUdCFC7IMQkW+Oos0s7cIgeng6NRmV/XQREq0YmfyWBOVg/Fna2yY79jaRXyT2HZrNvf
+	W727CdfOXB/hoXkvV4FJ9x6XL5ZVKlG15pNwJfcWVWjPxqQISl6b0BgJga2/pGzpGdURnP7l+Uw
+	ohKztKYyUzM4UE6BHr2G+Rm5F4PjMapUoLRvgOkb5yqsvUQRbLhVarvIXD42JnYCXzLAX1lTZOS
+	sBxiXl214K+rIHD3o3kjFuA7WH88MmLA1X9pEwqv5nDxrnY0+okvIC9eOPD1OGn6LCc3+DDAkvY
+	74cLn3tz0qFyQ2iCflQwmWWes4JaHV4jv3g6Tf5Jrd/J6asl6JQxg/S2n4d8o32IMgT1WY7exGO
+	B+9L4pqOdW0d0OilHZaFX5E93xZ1Lth4OZHno8BUUsDCnbZfeXB9Ns3Y/Gr41BhhsEVZUk8kX4d
+	8rtqf1DMpwFDGAJLvvM6Z5tCEt5FA4x41pVwEFwuk4T4fA3awlX5u4PPI4vnvycVTtT82GgeNKZ
+	6rlfDK+uBs1A2Lbp7lzyCR2ICe1uz31920Lx7lzXyS5mo7ekpKhvZE73BRo46Z334r8tSI+kyeP
+	K8pwOR6vA70GNJ3SQxI3HUK3kn0JAuOmlrYg=
+X-Received: by 2002:a17:90b:2804:b0:3b5:dd3e:8fc8 with SMTP id 98e67ed59e1d1-3b87f09625amr5084224a91.0.1796861829755;
+        Wed, 09 Dec 2026 16:17:09 -0800 (PST)
 Received: from localhost.localdomain ([114.205.61.184])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89d35858asm1244284a91.4.2026.12.09.16.17.03
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89d35858asm1244284a91.4.2026.12.09.16.17.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 16:17:06 -0800 (PST)
+        Wed, 09 Dec 2026 16:17:09 -0800 (PST)
 From: Sanghyun Park <z2ad0nam@gmail.com>
 To: Steffen Klassert <steffen.klassert@secunet.com>,
 	Herbert Xu <herbert@gondor.apana.org.au>,
@@ -92,9 +92,9 @@ Cc: netdev@vger.kernel.org,
 	ipsec@lists.linux.dev,
 	Patrick McHardy <kaber@trash.net>,
 	Joakim Koskela <jookos@gmail.com>
-Subject: [PATCH ipsec 1/2] xfrm: ah: reserve room for the BEET mode headers
-Date: Thu, 10 Dec 2026 09:16:47 +0900
-Message-ID: <20261210001648.1707-2-z2ad0nam@gmail.com>
+Subject: [PATCH ipsec 2/2] xfrm: beet: refuse IPv4 packets on states with an IPv6 selector
+Date: Thu, 10 Dec 2026 09:16:48 +0900
+Message-ID: <20261210001648.1707-3-z2ad0nam@gmail.com>
 X-Mailer: git-send-email 2.52.0.windows.1
 In-Reply-To: <20261210001648.1707-1-z2ad0nam@gmail.com>
 References: <20261210001648.1707-1-z2ad0nam@gmail.com>
@@ -109,69 +109,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-xfrm4_beet_encap_add() and xfrm6_beet_encap_add() put the outer IP
-header at skb->data - x->props.header_len and, when the selector
-family is not AF_INET6, move it IPV4_BEET_PHMAXLEN bytes forward. That
-is only correct if header_len contains room for the BEET pseudo header
-and, for an IPv4 packet carried in IPv6, for the difference between
-the two IP header sizes. esp_init_state() and esp6_init_state() add
-that room. ah_init_state() and ah6_init_state() accept BEET mode but
-do not.
+BEET mode reserves the room it needs in front of the payload in
+x->props.header_len when the state is created, based on
+x->sel.family: only when the selector is not AF_INET6 do
+esp6_init_state() and ah6_init_state() reserve the extra bytes needed
+to replace a 20 byte IPv4 header with a 40 byte IPv6 header.
+xfrm6_beet_encap_add() uses the same test to decide where the outer
+header goes.
 
-With an AH state in BEET mode the outer header and the AH header are
-therefore placed 8 bytes (IPv4 outer header) or 28 bytes (IPv6 outer
-header, IPv4 inner packet) too far forward, on top of the start of the
-payload, which the AH header and its ICV then overwrite. When the
-payload is shorter than that, ah_output() and ah6_output() write past
-skb->tail, and into the skb_shared_info that follows the data area
-when the skb has little tailroom.
+The packet that reaches the state does not have to be of the selector
+family, though. xfrm_tmpl_resolve_one() looks up every state of a
+bundle with the family of the original flow, so when an earlier
+template is a tunnel or BEET template to IPv4, a later BEET state with
+an IPv6 selector and IPv6 addresses is handed an IPv4 packet.
+xfrm6_beet_encap_add() then pulls the 20 byte IPv4 header but places
+the outer header as if 40 bytes had been removed, so the ESP or AH
+header is put 20 bytes too far forward, over the start of the payload.
+For a short payload esp6_output() and ah6_output() write past
+skb->tail, and into the skb_shared_info behind it when there is little
+tailroom.
 
-Reserve the same room that ESP reserves. This also makes AH in BEET
-mode with an IPv4 selector carry traffic, which it does not do today
-because the receiver finds the AH header shifted into the payload.
+The state has no room to transform such a packet correctly, so drop
+it. XFRM_MODE_SKB_CB(skb)->ihl is set to the size of the base header
+by xfrm4_extract_header() and xfrm6_extract_header(), so it tells
+which family arrived. The error is counted as XfrmOutStateModeError.
+
+The IPv4 outer header side needs no check: there an IPv6 packet on a
+state with a non-IPv6 selector leaves an unused gap in front of the
+transform header, and nothing is written outside the packet.
 
 The problem was found, and this change and its tests were prepared,
 with the help of an AI coding assistant (Claude). I triggered it on
 unmodified x86_64 kernels in QEMU with a reproducer that I can share
-privately. With this patch the reproducer no longer writes past
-skb->tail, and pings over AH BEET states with IPv4 and IPv6 outer
-headers now get through. I did not run the kernel selftests.
+privately, using two ESP states. With this patch such packets are
+dropped and counted as XfrmOutStateModeError, for two ESP states and
+for ESP followed by AH, and nothing is written past skb->tail. I did
+not run the kernel selftests.
 
-Fixes: ac758e3c55c5 ("[XFRM]: beet: fix worst case header_len calculation")
 Fixes: abf5cdb89d09 ("ipsec: Interfamily IPSec BEET, ipv4-inner ipv6-outer")
 Cc: stable@vger.kernel.org
 Signed-off-by: Sanghyun Park <z2ad0nam@gmail.com>
 ---
- net/ipv4/ah4.c | 3 +++
- net/ipv6/ah6.c | 4 ++++
- 2 files changed, 7 insertions(+)
+ net/xfrm/xfrm_output.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/net/ipv4/ah4.c b/net/ipv4/ah4.c
-index 320941697..cc696fd36 100644
---- a/net/ipv4/ah4.c
-+++ b/net/ipv4/ah4.c
-@@ -537,6 +537,9 @@ static int ah_init_state(struct xfrm_state *x, struct netlink_ext_ack *extack)
- 						  ahp->icv_trunc_len);
- 	switch (x->props.mode) {
- 	case XFRM_MODE_BEET:
-+		if (x->sel.family != AF_INET6)
-+			x->props.header_len += IPV4_BEET_PHMAXLEN;
-+		break;
- 	case XFRM_MODE_TRANSPORT:
- 		break;
- 	case XFRM_MODE_TUNNEL:
-diff --git a/net/ipv6/ah6.c b/net/ipv6/ah6.c
-index ec9aba2bc..264a4e945 100644
---- a/net/ipv6/ah6.c
-+++ b/net/ipv6/ah6.c
-@@ -747,6 +747,10 @@ static int ah6_init_state(struct xfrm_state *x, struct netlink_ext_ack *extack)
- 					  ahp->icv_trunc_len);
- 	switch (x->props.mode) {
- 	case XFRM_MODE_BEET:
-+		if (x->sel.family != AF_INET6)
-+			x->props.header_len += IPV4_BEET_PHMAXLEN +
-+					       (sizeof(struct ipv6hdr) - sizeof(struct iphdr));
-+		break;
- 	case XFRM_MODE_TRANSPORT:
- 		break;
- 	case XFRM_MODE_TUNNEL:
+diff --git a/net/xfrm/xfrm_output.c b/net/xfrm/xfrm_output.c
+index 60ffe9549..eae737481 100644
+--- a/net/xfrm/xfrm_output.c
++++ b/net/xfrm/xfrm_output.c
+@@ -367,6 +367,15 @@ static int xfrm6_beet_encap_add(struct xfrm_state *x, struct sk_buff *skb)
+ 	struct ip_beet_phdr *ph;
+ 	int optlen, hdr_len;
+ 
++	/* With an IPv6 selector no room was reserved for replacing a
++	 * 20 byte IPv4 header with the 40 byte outer header.  An IPv4
++	 * packet still gets here when an earlier transform of the
++	 * bundle changed the family.
++	 */
++	if (x->sel.family == AF_INET6 &&
++	    XFRM_MODE_SKB_CB(skb)->ihl != sizeof(struct ipv6hdr))
++		return -EAFNOSUPPORT;
++
+ 	hdr_len = 0;
+ 	optlen = XFRM_MODE_SKB_CB(skb)->optlen;
+ 	if (unlikely(optlen))
