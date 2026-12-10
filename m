@@ -1,102 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796890368;
-	b=P+85tlV/HiMowF7wD6Dbd+CGuV6tAo+BFten8EIwtCHjQGlr/NwJUKtwsvGtvQIn0Bu8
-	 VHbTCeMpIdgqIRI+qfErFvV1q6Znn4PeoSk2sqoBkNnNpUqgIAZfPfLtAQayMMLSeUo3t
-	 j5qSVia5JDzx8pEOZ4TDsY2La0jlmfndA+BvEriTpz1eoJuNaFuvbLAOUF7Z+cN2kxN+V
-	 xttp06MNKIdc/OYjLuR6IRcU1bH2dJtFkgtNabUeVQS6pudyfWKkxWlMzzrNaUBzhFC2j
-	 4221jN7CzCBFBrPjdAfoQXSuInQXcYJRUNwJslxPWxbVAF9sE1URcBsy2QFdHqte3gg==
+	t=1796890675;
+	b=1Ate7BcST6qm+hueSSDIMrVenTX54Zl81gSua9yJPloCRBSXLWTH0PC2w2FgHMaxbqbG
+	 DV7kZlFQSpzCs8Q2OavUKNay8HCjWffnjfQBGLmD1sWQ/6+2xUgUDo1DTqH+lF+4c4vZu
+	 q84qJkRk0uXqNKSsg2aLMSDH/a60XK598cwyXX9Axd2ImtShREnPG+wMighwn5YATNur2
+	 0v95qQKHtunnqf/1+jFeIObLJ5TxClZ7L35aplIIOOCT3NI3Pag+zwLNS1QP4HGUHLFgB
+	 IAu3pxJpCysPXuxcTSOvgAsu5fLT5y8Q740LMfhgD38pxXkN9YSQlSoRD9zv6KPABig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796890368;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=hjsTLW6OtnuF6ayw97WeH72acL6Z6lp0K9JfUMdjc9U=;
-	b=Bb+L0vv06fIFyLXLI6JkJjucrKgDsS4V88Tm5jSP5cvomDBoGC4Ax/X1Qoskm6//kuA0
-	 4sRgaY9S3Z4xZczGD25CZ9E2Z8eubv+DUfnPJdKB3beElw9NvWvNGX2VetktLn18Q5l8w
-	 zLLC1v0hAjClUl46HvCeIAfP2gghkOFviGfBHMUsedgPnBV8i7itJ4ykI1OmGsKU8VxO3
-	 rGCKBqQGtR6exaCZfnPYrQuDetrqFvvwRFKSM1LGW0XzGrOoPIdR5X0z9mKd2QuiCUiU5
-	 LoT97wYcOb/W1H6Hmy/G/IP18KpVZJ7gGnGTCp4BHAKhFoX22HYSRJBd7VzdHQSXn/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796890675;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=8eJgp2IDYtDirxNxAUEfy0pAGHYxReZH7yRIn8/hFEY=;
+	b=HEUy3qL5dEDVd4y3QuSZhso3+ECrHq/1B9evK/xdpcgqp/Ze07FjiLdx5jUtq3vrxJHo
+	 xkY+BFMyBDnlghrhsubCLVMexkggjs3NMjLYAjMqxUQutXCF0hXM/GlJByQhhZeMNJpnL
+	 2SmCceAynXY+oc2hiIJ76VjtIpdvWrCpt7iqVVx9aZyNHURUDy6Nz1GcJNecPu00qTgNP
+	 izpi8ZxGaLAWQbk3/YFxRIofh1zlAG0l6IaIL4n5ZofhoqBDFPhi+TnteojOQ9WwItLMZ
+	 g/vqkoCOLhxEpo7F/Mc48Tq145N2CUvx0oqIwS2BCELHF1x+MmEtVq7NeA+WRDePIbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U+xUfwxR;
-	arc=none smtp.remote-ip=209.85.128.172
-Received: from mail-yw1-f172.google.com (mail-yw1-f172.google.com [209.85.128.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NMlyI7Kg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EB5E606A327
-	for <ipsec@lists.linux.dev>; Thu, 10 Dec 2026 08:12:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EB5E606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F416A606A31A;
+	Thu, 10 Dec 2026 08:17:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U+xUfwxR
-Received: by mail-yw1-f172.google.com with SMTP id 00721157ae682-8b0d126f631so3068157b3.2
-        for <ipsec@lists.linux.dev>; Thu, 10 Dec 2026 00:12:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796890367; x=1797495167; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hjsTLW6OtnuF6ayw97WeH72acL6Z6lp0K9JfUMdjc9U=;
-        b=U+xUfwxR0HtHPMDocGnV6j9K7gs1i+F4DdTJFmJ+ynydzyFTzxGI9mQgJstXq5ZgF/
-         x3yfj9lEWUz1gBekknXj1EfjUev5NARtiwo1CXj8azKQujQSkh6jdpp6MenBZP8TSMuy
-         1eoAo01Nn6Qrft266xAmRhrH+uWaEgIG/cwtEtxZ+4O3X9z07ULHX7YoHV1VmWAWMwoe
-         vo2SzdFIR/xJfsbEAcZPygY4ubXwoFzvYv5Odo+hJH9MjPelTN5MDdXTjjPzMD5TI1+D
-         Z9tjX5gP5mZTbVNp1/6Kr+nBE0/qr4t62hx+vnZwhvL/oAu8bPxLsrsBJT62BK+LfLrC
-         594w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796890367; x=1797495167;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hjsTLW6OtnuF6ayw97WeH72acL6Z6lp0K9JfUMdjc9U=;
-        b=UZjXUDvHdxmQ3053aEzRw/1RU06TqVkWremZwBQaQGoxqAPtd/s0IpLuD0tG995AeE
-         i0JBmX2dQj7gz3t05B8ypf1/n1JvaCDlq1NLVfC/2O/PbyRMXyuhlabU7H0UTyiNBmDR
-         JLXSUMaBF0NO8pzLDj5lndxxIVS1o0XrSD8mTCInMDLkSMmgu6cpID1iG6op9qmndQop
-         q3VfXwhqO6xf6F6jwhpn+CvmF3oJolU+lDmQyAgNnc1V09YZwtg5sdCzFBXCuJAcTHm2
-         dIOObz5Fe02qj4b1u+u3R41RokAl1k7FssSJu/3PE0mSauLC6aR3R4OIPsSJH1Z29S2/
-         fy8A==
-X-Forwarded-Encrypted: i=1; AL+hErHIvSPpYLtxIYJbZw3uJoBNGwIGz8cnyFdnIUFQOvQs3ZAOwq5YblnN6xGDHz6fbSzVTwy36g==@lists.linux.dev
-X-Gm-Message-State: APuU4Z/ptSN76ExA/XQCMHz3paal/sAu8V4sCX3WYV+VM6yYl7AfBVsW
-	GNqScbzv3jRlVEKpGdf40t9nx3j1sNL9zZ+mMWW9Q7i/UXEAV9sqaPPQ
-X-Gm-Gg: AZFdTZfd3Wg9D8McefqIz57sH++LhS/bo8Hv8w5oxwWejftySuY/mWYPpcXgWmL68v9
-	it5rEtkkGyHLIzmhV6awW6dUiX+Vh6iLa56wCgM7wmY9+RQj5CVPinSQgMVMwO5PhaIY8O4jAy1
-	aKf3EcmZXNKxG9OovFn39bDcNG/e0Z4QobprPEykTPjiQtpFUadQQ8Tz8psSCfsQtiz/4Vb/i3Z
-	y5/sAwUKfQjFV8ERBcjBzeSho/lKVWuXFPik5j29N9abTBMchlcvsxgF5jt+H5xOn4WoC6b3j2B
-	GdYB2h/7n/5yHKFxsBEctsI2rWMVNNrIt0syUBRcGSNxk4BiSuBr5QEsLFuZjKEbMhvnvZu+9ok
-	0gcym3povdt3sYiFLSFre+qwpjrM+M+4ufHTLCsvjCl5obdBl/56224BuPTCybFL1XZBflTCG2n
-	QbxkHauCT/03DRPeAF79P5kDGSUOFsulD0RnowCWrmxZt4l7QGquKiLxDqEivEWJ8RHeGALy76O
-	GjSayMs0TrnMHxuTOqlkwtdYpjxmsqvel56hGzRi66Gu9rTDY/c5dI0vvJGWnU/JNX+qdWAD8M5
-	XCNS9Qf9gcyePgARV3YchR0GUFGXVdi7+X1X/7riFxmr3us9i4Kqn3jdW4zEP8N5w01ADQ/lzte
-	5zO2hsNy8rYUlhKtRzd5FUnUfsbL3fAdB0+OKVcUGaypkEPqMVTmC1up8TBjT3RVqCRoh+yqA+P
-	IhcFF3Q3xBBQ6Xca3a/WxpBHuiPp5JGULKk+oyrji/V38Q1f4PyLfEm2Q5mdMae2o2EXVniVRax
-	MA1SMXBQJZKtBPPq7YdA7TDLydrQtaqNJXDAA==
-X-Received: by 2002:a05:690c:6991:b0:8b3:90df:3952 with SMTP id 00721157ae682-8b735af2540mr22984027b3.30.1796890367215;
-        Thu, 10 Dec 2026 00:12:47 -0800 (PST)
-Received: from tokyo ([2601:c2:b00:663::c746])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b73664d889sm21281797b3.8.2026.12.10.00.12.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 00:12:46 -0800 (PST)
-From: Atharva Vartak <atharva.a.vartak@gmail.com>
-To: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: "David S . Miller" <davem@davemloft.net>,
-	Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Atharva Vartak <atharva.a.vartak@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH net] xfrm: fix UAF in xfrm_dev_resume() during async ESP crypto
-Date: Thu, 10 Dec 2026 03:12:07 -0500
-Message-ID: <20261210081220.971668-1-atharva.a.vartak@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NMlyI7Kg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 062B91F0092B;
+	Thu, 10 Dec 2026 08:17:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796890674;
+	bh=8eJgp2IDYtDirxNxAUEfy0pAGHYxReZH7yRIn8/hFEY=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=NMlyI7KgqXSkkpRZ8fBG0sjZrOUFbXz3kew4bqg7csCyMNZNag73Bpr2Z0+x0l4hn
+	 r2nWP3MzAHQP+H0evkVDgv8hAWGpsaw2DZJ8HTfcOeRA/rn1J1cGEM3NIRj/MO9tSA
+	 9l2WhK4CF+rlplTcqy35hcJGB4b30R90DJyC7OKZP6FsWivDx/ueEmdnYYKgYtQD8m
+	 TG0VwO4/rWp509SjZtnp07ki8BYm1LZFz75HgKHggHug3RD08/V/MSjKeqph2othyR
+	 wxYu0jSjJ7w09FYF8Mja2ey5thPHr8YnqDyUgtFfIMHVHJVULSgBQGGiToeGx1x/t7
+	 i20hisvfOeLSA==
+Subject:
+ Re: [PATCH ipsec v3] xfrm: use the frame's own socket in the too big checks
+From: netdev-bot+sashiko@kernel.org
+To: rmustafin@cloudlinux.com
+Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, netdev@vger.kernel.org,
+ ipsec@lists.linux.dev, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Thu, 10 Dec 2026 08:17:53 +0000
+Message-ID: <179689067351.3148.33244166449591959@kernel.org>
+In-Reply-To: <20261207141707.927138-1-rmustafin@cloudlinux.com>
+References: <20261207141707.927138-1-rmustafin@cloudlinux.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -106,114 +64,171 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-When ESP encryption completes asynchronously, esp_output_done()
-calls xfrm_dev_resume() which accesses skb->dev to pick a TX
-queue and transmit.  No reference is held on the device while the
-packet waits in the crypto layer, so if the device is unregistered
-and freed before the crypto completion fires, xfrm_dev_resume()
-uses a freed net_device.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-This is reachable from an unprivileged user+net namespace using
-software ESP states with asynchronous crypto (cryptd).  No offload
-hardware is involved.
+Critical: 0 · High: 1 · Medium: 1 · Low: 0
 
-Fix this by taking a device reference with dev_hold() in
-validate_xmit_xfrm() before calling the offload xmit that may go
-async, and releasing it with dev_put() in xfrm_dev_resume() once
-the device is no longer needed.  On synchronous completion or
-error in validate_xmit_xfrm(), the reference is released
-immediately.  On the error path in esp_output_done() (both IPv4
-and IPv6) that frees the skb without calling xfrm_dev_resume(),
-the reference is released before kfree_skb().  When
-xfrm_dev_resume() re-queues the packet to xfrm_backlog because
-the TX queue is busy, the reference is kept until the backlog
-retry successfully transmits.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-The receive side already handles this correctly: xfrm_input()
-takes dev_hold() before the async decrypt call.
+- [High] The fix is incomplete: the same NULL dereference this patch
+  fixes in __xfrm6_output() can still be reached through the IP-TFS…
+- [Medium] The patch changes the IPV6_DONTFRAG test in __xfrm6_output()
+  from the caller's sk to skb_to_full_sk(skb) (xfrm6_output.c:91).
 
-Fixes: f53c723902d1 ("net: Add asynchronous callbacks for xfrm on layer 2.")
-Fixes: 95bff4b580e7 ("xfrm: Allow to use the layer2 IPsec GSO codepath for software crypto.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Atharva Vartak <atharva.a.vartak@gmail.com>
----
- net/ipv4/esp4.c        | 1 +
- net/ipv6/esp6.c        | 1 +
- net/xfrm/xfrm_device.c | 8 ++++++++
- 3 files changed, 10 insertions(+)
+--
 
-diff --git a/net/ipv4/esp4.c b/net/ipv4/esp4.c
-index ae701561d9f1..e3b1dc584b1f 100644
---- a/net/ipv4/esp4.c
-+++ b/net/ipv4/esp4.c
-@@ -229,6 +229,7 @@ static void esp_output_done(void *data, int err)
- 	if (xo && (xo->flags & XFRM_DEV_RESUME)) {
- 		if (err) {
- 			XFRM_INC_STATS(xs_net(x), LINUX_MIB_XFRMOUTSTATEPROTOERROR);
-+			dev_put(skb->dev);
- 			kfree_skb(skb);
- 			return;
- 		}
-diff --git a/net/ipv6/esp6.c b/net/ipv6/esp6.c
-index d654f0f44238..ea31eed136a2 100644
---- a/net/ipv6/esp6.c
-+++ b/net/ipv6/esp6.c
-@@ -266,6 +266,7 @@ static void esp_output_done(void *data, int err)
- 	if (xo && (xo->flags & XFRM_DEV_RESUME)) {
- 		if (err) {
- 			XFRM_INC_STATS(xs_net(x), LINUX_MIB_XFRMOUTSTATEPROTOERROR);
-+			dev_put(skb->dev);
- 			kfree_skb(skb);
- 			return;
- 		}
-diff --git a/net/xfrm/xfrm_device.c b/net/xfrm/xfrm_device.c
-index f153bf695b9d..bc33fdba7561 100644
---- a/net/xfrm/xfrm_device.c
-+++ b/net/xfrm/xfrm_device.c
-@@ -179,15 +179,18 @@ struct sk_buff *validate_xmit_xfrm(struct sk_buff *skb, netdev_features_t featur
- 
- 		xo->flags |= XFRM_DEV_RESUME;
- 
-+		dev_hold(dev);
- 		err = x->type_offload->xmit(x, skb, esp_features);
- 		if (err) {
- 			if (err == -EINPROGRESS)
- 				return ERR_PTR(-EINPROGRESS);
- 
-+			dev_put(dev);
- 			XFRM_INC_STATS(xs_net(x), LINUX_MIB_XFRMOUTSTATEPROTOERROR);
- 			kfree_skb(skb);
- 			return NULL;
- 		}
-+		dev_put(dev);
- 
- 		skb_push(skb, skb->data - skb_mac_header(skb));
- 
-@@ -203,10 +206,13 @@ struct sk_buff *validate_xmit_xfrm(struct sk_buff *skb, netdev_features_t featur
- 
- 		xfrm_outer_mode_prep(x, skb2);
- 
-+		dev_hold(dev);
- 		err = x->type_offload->xmit(x, skb2, esp_features);
- 		if (!err) {
-+			dev_put(dev);
- 			skb2->next = nskb;
- 		} else if (err != -EINPROGRESS) {
-+			dev_put(dev);
- 			XFRM_INC_STATS(xs_net(x), LINUX_MIB_XFRMOUTSTATEPROTOERROR);
- 			skb2->next = nskb;
- 			kfree_skb_list(skb2);
-@@ -495,6 +501,8 @@ void xfrm_dev_resume(struct sk_buff *skb)
- 		skb_queue_tail(&sd->xfrm_backlog, skb);
- 		raise_softirq_irqoff(NET_TX_SOFTIRQ);
- 		local_irq_restore(flags);
-+	} else {
-+		dev_put(dev);
- 	}
- 	rcu_read_unlock();
- }
+xfrm: use the frame's own socket in the too big checks
+
+This patch changes the IPV6_DONTFRAG test and the local error test in
+__xfrm6_output() so they use skb_to_full_sk(skb) instead of the sk
+argument. This avoids a NULL dereference in xfrm_local_error() when a
+vxlan or geneve tunnel passes its own socket as sk for a forwarded frame
+that has no skb->sk.
+
+> diff --git a/net/ipv6/xfrm6_output.c b/net/ipv6/xfrm6_output.c
+> index 44b221a09a0c8..d383116459089 100644
+> --- a/net/ipv6/xfrm6_output.c
+> +++ b/net/ipv6/xfrm6_output.c
+> @@ -88,14 +88,14 @@ static int __xfrm6_output(struct net *net, struct sock *sk, struct sk_buff *skb)
+>  
+>  	toobig = skb->len > mtu && !skb_is_gso(skb);
+>  
+> -	if (toobig && xfrm6_local_dontfrag(sk)) {
+> +	if (toobig && xfrm6_local_dontfrag(skb_to_full_sk(skb))) {
+>  		xfrm6_local_rxpmtu(skb, mtu);
+
+[Severity: Medium]
+Can this hand the outer tunnel endpoint address to the socket that sent
+the inner frame?
+
+Before this change, tunnelled frames could not take this branch. vxlan
+and geneve pass their kernel tunnel socket as sk, and that socket never
+sets DONTFRAG. ip6_tunnel passes NULL. Now the DONTFRAG decision comes
+from skb->sk, which is the inner sender's socket.
+
+xfrm6_local_rxpmtu() always takes the destination from the current
+network header:
+
+net/ipv6/xfrm6_output.c:xfrm6_local_rxpmtu() {
+    ...
+	fl6.oif = sk->sk_bound_dev_if;
+	fl6.daddr = ipv6_hdr(skb)->daddr;
+
+	ipv6_local_rxpmtu(sk, &fl6, mtu);
+}
+
+For a tunnelled frame, that header is the outer one that
+udp_tunnel6_xmit_skb() or ip6_tnl_xmit() pushed. Unlike
+xfrm6_local_error(), this code does not check skb->encapsulation.
+
+skb->sk also survives the trip into a host tunnel. Neither
+____dev_forward_skb() (veth) nor skb_scrub_packet() orphans the skb,
+even when it crosses netns. On the bridge path, the only orphan is in
+br_netfilter.
+
+So a UDPv6 socket in a container with IPV6_DONTFRAG and
+IPV6_RECVPATHMTU set, neither of which needs privilege, could receive
+an IPV6_PATHMTU cmsg through this path:
+
+ipv6_local_rxpmtu() -> np->rxpmtu -> udpv6_recvmsg() -> ipv6_recv_rxpmtu()
+
+That cmsg would carry the host netns underlay VTEP or tunnel endpoint
+address and the host xfrm MTU.
+
+For a non-GSO frame to arrive here too big, one of these has to hold:
+
+- vxlan or geneve is not a bridge port (tc/bpf redirect, collect_md),
+  so skb_tunnel_check_pmtu() with reply=false returns 0 and transmit
+  continues.
+- The xfrm aware MTU is below IPV6_MIN_MTU.
+- ip6_tunnel/ip6gre is in the IPV6_MIN_MTU clamp window of
+  ip6_tnl_xmit().
+
+Sockets in the same netns that use IPV6_RECVPATHMTU over such tunnels
+would also see the tunnel endpoint and outer MTU instead of their real
+destination.
+
+Would it make sense to use the inner header when skb->encapsulation is
+set, as xfrm6_local_error() does? Another option is to take the
+DONTFRAG/rxpmtu path only when sk == skb_to_full_sk(skb), or at least
+only when both are in the same netns.
+
+>  		kfree_skb(skb);
+>  		return -EMSGSIZE;
+>  	} else if (toobig && xfrm6_noneed_fragment(skb)) {
+>  		skb->ignore_df = 1;
+>  		goto skip_frag;
+> -	} else if (!skb->ignore_df && toobig && sk) {
+> +	} else if (!skb->ignore_df && toobig && skb_to_full_sk(skb)) {
+>  		xfrm_local_error(skb, mtu);
+
+[Severity: High]
+Is the fix complete? The IP-TFS too big check seems to have the same
+mismatch between the sk argument and skb->sk.
+
+For an IP-TFS SA, xfrm_bundle_create() installs the mode output
+callback:
+
+	dst1->output = xfrm[i]->mode_cbs->output;
+
+So IP-TFS frames go to iptfs_output_collect() and never reach
+__xfrm6_output(). For a frame that vxlan or geneve forwards, the sk
+argument is still the tunnel socket from udp_tunnel6_xmit_skb() ->
+ip6tunnel_xmit() -> ip6_local_out(), and skb->sk is NULL.
+
+With xtfs->cfg.dont_frag set, iptfs_output_collect() does:
+
+	if (xtfs->cfg.dont_frag && iptfs_is_too_big(sk, skb, pmtu)) {
+
+and iptfs_is_too_big() checks only the sk argument:
+
+net/xfrm/xfrm_iptfs.c:iptfs_is_too_big() {
+    ...
+	if (sk)
+		xfrm_local_error(skb, pmtu);
+	else if (ip_hdr(skb)->version == 4)
+		icmp_send(skb, ICMP_DEST_UNREACH, ICMP_FRAG_NEEDED, htonl(pmtu));
+	else
+		icmpv6_send(skb, ICMPV6_PKT_TOOBIG, 0, pmtu);
+    ...
+}
+
+__ip6_local_out() has already set skb->protocol to ETH_P_IPV6. So
+xfrm_local_error() reaches the unchecked dereference:
+
+net/xfrm/xfrm_output.c:xfrm_local_error() {
+    ...
+	else if (skb->protocol == htons(ETH_P_IPV6) &&
+		 skb->sk->sk_family == AF_INET6)
+    ...
+}
+
+That looks like the same null-ptr-deref as the one in the commit
+message. On IPv4, xfrm4_local_error() returns early when
+skb_to_full_sk() is NULL, so the frame is dropped silently and never
+reaches the icmp_send() fallback.
+
+The subject reads as covering the xfrm too big checks in general, but
+only __xfrm6_output() changes. The IP-TFS site is mentioned only below
+the "---" line, so it won't be in git history or visible to stable
+backporters. The notes there say two earlier reviews also pointed it
+out:
+
+https://lore.kernel.org/all/20260908224856.1591189-1-kuba@kernel.org/
+https://lore.kernel.org/all/179369310739.488856.16665150928122536725@kernel.org/
+
+Could iptfs_is_too_big() be gated on skb_to_full_sk(skb) in the same
+way? Alternatively, xfrm_local_error() could use skb_to_full_sk(skb)
+and return on NULL, which would stop the oops at both sites.
+
+>  		kfree_skb(skb);
+>  		return -EMSGSIZE;
+
 -- 
-2.56.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207141707.927138-1-rmustafin%40cloudlinux.com
