@@ -1,62 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796890713;
-	b=ww/Ihta9C6ITy8ddT9Cp3mlYsdmcLLho4rpkyn/G5nS2dP9evPfy9qlJ0ossynwJeCwT
-	 OUSoZ19AqXGgN2F9VBbLgU6HJgg7Vb7yLS9WhMiIFKWH35q6VIZ+IbzrzJlAtGbkHvobo
-	 fAQWuPKrTkP0MP6yWX5fCw0jSmtpje1KfA4hUTzgrMbMqhpAUnGGIRBKvxx0UEhL03/PW
-	 YjPuK2DHg258Lg4rjV/vfdU/QajA/HYYLRkm6UonkurG/uS7MIaIM52GWBzSqVfcra6ZB
-	 hndzunR+89Xz427ZRlL9HhAGZ5dxf4WNGIG9XIMWRGPtdw4Lr7L+5CZl3aHwVp8OfmQ==
+	t=1796891982;
+	b=197fg5XjA39XXEReMU+yuJJ49lhZRol6824aWzl80a8jVosgWirjEL+Mcd6hjJt2ODAu
+	 RIwCLOBVdYe6Yl6XQM75lU7S+yLVOdW8XMBcE0YNTM5FLDHXiZZ7TEFaZkzpHLa6mnKsa
+	 oaMOIQxm5drFjtH2qrZr4jOG3ZEOLIMJ/Oy5imRspxr4EguzhhOY7Mimx4Lp1LKZHFi6b
+	 9+sqgqBve1zx2Aisc7viJB5WleHODMpotXHpM2b+dyYfAWtfxI0I22xUqFGojH/TwTj5Q
+	 2Zp3wLOkKaGpDcEHXnLEarc7z24yFJ/4zDwAr2tATzCxBeQQMw89+iDLLBEAX6XgI6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796890713;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=t3cgYHEnQQ7yM01AkPlkW/F6iPES4q7EZdPaQZqohD3stb7G0x80aTBKAlC1VU4tXpmJ
-	 4kMV8/9KEOzY3/axgITrF9mm2fYaOypABxzlqrC9tB+muk0tGGz+yzBwJ6WkbF9GhUsc/
-	 gvDm8eyjpG0FnndukfxnuRy5K/aW8O04I6MKSGZ/sTYCuYGsV8CKG/VsLslcPKz3L9RMj
-	 95V9mCEtC6EaajZpKy8PrytfOI3M5aIFCwl9LAF+T0dPipjs+x36kU+DFAJ/n90BzEl67
-	 AFCBbJpDPhmKn+TcwVmaf+PcKlpVjqB3c4LsPPfmDA1ez6D4jmNYmHo8iT0xUyPA5Xw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796891982;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:
+	 Feedback-ID:X-SES-Outgoing;
+	bh=JqVucHWzh31BbLCHUp5N2moXb6RslyPMhoAOz6d0hZc=;
+	b=Hhy4ejbnFCpuaurMyGFxeuTZEXylwvVU96IZTBsTDgVOH9N2gjZe8v2xIDmRdqfCgwZr
+	 ZgSXeGAl8chntkzwM/iMRKorQ+L8aVPe/4xCDQppvvWul8ArEtfsaFoqs0nW3hOx8qksa
+	 aitmAox1W04cHmIlr2a3fOHzZVdLZQedJjh3e3CopNVDQWrTMKqOJTWO5nsR+8Jde2RVU
+	 m/oXcg/aom13di3XoL/cpCYSqMJ4cZuRkmNm4SNCL5q8E1vuCbgjvOmZyK9+uSHAnQqYs
+	 wES6zfqwoGY+Cb2kGsdVa3RT/dK39SG0DzW5CrH4iFXFmkYu2fHJFI81ft8vAiowT8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P2OyzIeF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=chinamailservice.com;
+	spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com;
+	dkim=pass header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b=wXoISZlF;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=NdkbCT6K;
+	arc=none smtp.remote-ip=23.251.234.1
+Received: from e234-1.smtp-out.ap-northeast-1.amazonses.com (e234-1.smtp-out.ap-northeast-1.amazonses.com [23.251.234.1])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F41E606A31A;
-	Thu, 10 Dec 2026 08:18:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48779606A31A
+	for <ipsec@lists.linux.dev>; Thu, 10 Dec 2026 08:39:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48779606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=chinamailservice.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ap-northeast-1.amazonses.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P2OyzIeF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FEB51F0092B;
-	Thu, 10 Dec 2026 08:18:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796890713;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=P2OyzIeF68bm2A0cbUOssMO5duS+CW6XE3Tt3rO1572Gym9Xd3Aux/VpvjTXWbF7s
-	 rjz9/hXIUGw7NqRoaqpJvFIbbeq/KwKr9WWcGh6X078uMXBAaGDg0XaY1L01Ynu2il
-	 pEqEAD5ZiJ9q0eliM5L8wwf5NIF3jdheoE2VNQE6iq2yz2jJDt4P1axeNrLccY920p
-	 xlX0aM25ddndrJCpM8uA5ZuZ+S+Ly/KXPo+ECfZds8HquP+RfV2u08M4aqUyUoB9wc
-	 X4Cwy1X/Rw+SMR5uIy04FBaHYEYqCkDr7aSHtPAHDabaqYVhA6k8r6SX1CofmJNYOG
-	 nCFlWGk0Kau6w==
-From: netdev-bot+sinfo@kernel.org
-To: Atharva Vartak <atharva.a.vartak@gmail.com>
-Cc: Steffen Klassert <steffen.klassert@secunet.com>,
- Herbert Xu <herbert@gondor.apana.org.au>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- "David S . Miller" <davem@davemloft.net>, Simon Horman <horms@kernel.org>,
- netdev@vger.kernel.org, ipsec@lists.linux.dev, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Subject: 
- Re: [PATCH net] xfrm: fix UAF in xfrm_dev_resume() during async ESP crypto
-Date: Thu, 10 Dec 2026 08:18:32 +0000
-Message-ID: <179689071215.3307.1415761816453795130@kernel.org>
-In-Reply-To: <20261210081220.971668-1-atharva.a.vartak@gmail.com>
-References: <20261210081220.971668-1-atharva.a.vartak@gmail.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key, unprotected) header.d=chinamailservice.com header.i=@chinamailservice.com header.a=rsa-sha256 header.s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n header.b=wXoISZlF;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=NdkbCT6K
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=dhsz5z7vkfw4ydv63ebsk4cxzpnfwm3n; d=chinamailservice.com;
+	t=1796891981;
+	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date;
+	bh=JqVucHWzh31BbLCHUp5N2moXb6RslyPMhoAOz6d0hZc=;
+	b=wXoISZlFTWihXx3gIRakw4gqJ8bZkqeavIb7pJduMeHGTwPA+0TsnCD8sbNOEjgn
+	ZLcZcXavXTGzcq+Wa3wP6q//PF4Nki64iHiz5sDUQNV5p4G2QMgG4MCQo4W6a5ozZXU
+	lT4obFXHjbJhr5qYTGC3Vy2SBHgDcdtzsbYKaw1dZVFpwjtCb12qWJWLx+bNklj/y7o
+	N1w+3Al14yVtMiWEy2qpVEq2l+3EgsVk607hWcgPnn0qgLzGOJQIIDv0B6BD31ZuuKA
+	kKe22iY8kSLv1XZUDd8bgYiFXbpp3nyUMZ4MPyUyotaqjX83lL1FaeHHWI+pcblJEJK
+	GFn25hAT4g==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1796891981;
+	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID;
+	bh=JqVucHWzh31BbLCHUp5N2moXb6RslyPMhoAOz6d0hZc=;
+	b=NdkbCT6KKrT8+v3TRP3bMGhGKPvOZXKDKvubLv9t7LrrbMRM5+9hE+euEb5In9jy
+	OlI2JNc4dNN4/oHSG5ha96J6G3YFnZzZeT7/PmEeavPwZo96dBGkzD8+1heLBB85F+a
+	v/TKkpwC+sw3GvgLMV9mDKhhzacplNIKa9QvfLK0=
+From: Customer Care <care@chinamailservice.com>
+To: ipsec@lists.linux.dev
+Subject: =?UTF-8?Q?Scheduled_suspension_of_your_AWS_account=E2=80=8C=E2=80=8C?=
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -66,26 +65,24 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Message-ID: <010601a25f1bb4e6-b19bb227-1506-4e50-a0da-b6421a9a26de-000000@ap-northeast-1.amazonses.com>
+Date: Thu, 10 Dec 2026 08:39:41 +0000
+Feedback-ID: ::1.ap-northeast-1.Ft7eluOYmSKQUkTcnI8PM+9Xat6Asi8qc1bS/8WgUkQ=:AmazonSES
+X-SES-Outgoing: 2026.12.10-23.251.234.1
 
-Hi!
+Hello,
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+An unpaid balance on your AWS account has placed it in the suspension queue=
+. The suspension takes effect on 15 December 2026.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+Sign in to your AWS console to settle the balance and remove the account fr=
+om suspension.
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+Kind regards,
+Customer Care
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+https://us-east-2-suspension-notice-c529.s3.us-east-2.amazonaws.com/account=
+/suspension.html
+=E2=80=8C=E2=80=8D
