@@ -1,61 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.125.147.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.8.160.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796995110;
-	b=uQpJcT7Dik/iYp6SaPLqkaSFGhJX/gQErCHr1IAU+Rf2HQlT0UeCPYE9rVFIO3+GAl79
-	 SdhbYa7OLGBiFe88JRM6H4MINBVhaahRm1IlKXKTLMNVxsFFeJ337fIYWj3JAMIsnInhx
-	 1sh3DOrfPSnuIdprrO3xdUfzH3nqR2Z6OjUBmG17TCm7K4GXV1hN6l1JfeZPXLnddJr0M
-	 qKlDySRVnqCdGxcvMxdnu61kiSITPzw5MXuv/qXfszbGtRNqAmS3TuA/W3yAMJksaVq23
-	 q4QsnRu65gAUIX4lAZoasjYjbNfSBqFp3LJ81DOfzU9p3OdDJJKYqIP94qYdCFLf/UA==
+	t=1797000538;
+	b=apSHsoYSlTnBiYR2Blx04VHckIMTfyXRtgAoacCzUu2O4bcCfvFR5/7U/rbDnLwIwGMm
+	 xiBS58xcy6IDG7el03tizd8Yr+skToJ8I/JN6rPDIc/OJS0kPmArmRPW4eXH/UcFFJ3an
+	 bkJx+TBcWUWrcxEZ1S7wa3K76X/z/x6jrOnOZuHjU4C39hrsMrOYkB7moK6bi6oqiCUvG
+	 XDEZsrIe7z6cpZTIjpIvxNxP9xpdEtPO3SYPti792UmYwI3kXenpyyBigFXAVClSRZvXs
+	 4VjHHTgxAJNe9V1oQG1VsqS90FJ+F2fV63I9wbqH8Wz9puwdYgyEkg5LI77N9WFFLCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796995110;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000538;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Citrus-Version:
 	 X-Citrus-ID:X-Citrus-Virus-Scanned:X-Citrus-Spam-Score:
 	 X-Citrus-Spam-Report:X-Citrus-Spam:X-Citrus-Trust;
-	bh=g/zf1JrKVUHLVaso2U/o58sUA1QoDmifJv8EmSRrXGk=;
-	b=qc54ypA7F2HJuBoGjlTqV84XF5oRREKiHSCZx6tkFIz0OWlj2luobBPzbG8Gz4CkhO5I
-	 pwMKcF9FNj3/EQwAFnofAReolppSStsYd88gMwOP3Hnyriob4OFDcaiqrsRst7KlRuC8R
-	 9I1Rc31X2aiPTMK9lbsemdPXlZbASCmYVHSikBX1dSUkyqNKB+JW/j7kBpyJiLYNXSUUA
-	 lAQqP8jOQf3MWcq4BCo5uH6PBMEDzx8DkWU9m3bwcAGR9wdtxqljSYy1gl02YlIkCbwmV
-	 Jpe3nLTRnd/5cgl2kDqvmR8Ne3HmUKlZzTu+cSNxYDJaJ2AtaDsmiCxNsJlkBc9nVEQ==
+	bh=jD7LchZ59AkHFtre/LUDZBRrgG6BDkoVhkQUQno5Bjg=;
+	b=OE1lsr1hzoK3OhzJZm1sA2t/JXvqOupm3GP9V+NfS3Ju/6GssIx0F63Bxp+tkVVcBHXW
+	 Ra5XIoDdQTOKUrz0F4oOhCdLrnj+zzhnSc47hqRnUPSKJQ9wOMrARczd0eHa9w1LYl9uu
+	 ynSsvDeOPN516MjEMLERa5cZZYE+1M/NhEO+Fe2/amd7kB3XyphcxTqnBE4YHxilUrVC+
+	 ehs8MCfG6lHErvVNifw5MbjAjMZq5SJ6o4h9SD8GJEM72oGWyZcvYr8CL/7Wm0BgEf5sT
+	 Xotl9MU+11N6f1Qd2UHvyN2UPm6gyMQH/DTDnBwhGT/XRIvFghuvIzy0Kw+VUmWOAqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=citrus-it.co.uk;
 	spf=pass smtp.mailfrom=citrus-it.co.uk;
-	dkim=pass header.d=citrus-it.co.uk header.i=@citrus-it.co.uk header.a=rsa-sha256 header.s=moruga header.b=VF++UNKM;
-	arc=none smtp.remote-ip=141.125.147.104
-Received: from mail.citrus-it.net (scorpion.citrus-it.net [141.125.147.104])
+	dkim=pass header.d=citrus-it.co.uk header.i=@citrus-it.co.uk header.a=rsa-sha256 header.s=moruga header.b=aOU2jKYZ;
+	arc=none smtp.remote-ip=159.8.160.46
+Received: from mail.citrus-it.net (trinidad.citrus-it.net [159.8.160.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 974F8606A31D
-	for <ipsec@lists.linux.dev>; Fri, 11 Dec 2026 13:18:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 974F8606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEDCE606A32E
+	for <ipsec@lists.linux.dev>; Fri, 11 Dec 2026 14:48:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEDCE606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=citrus-it.co.uk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=citrus-it.co.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=citrus-it.co.uk header.i=@citrus-it.co.uk header.a=rsa-sha256 header.s=moruga header.b=VF++UNKM
+	dkim=pass (1024-bit key) header.d=citrus-it.co.uk header.i=@citrus-it.co.uk header.a=rsa-sha256 header.s=moruga header.b=aOU2jKYZ
 Authentication-Results: citrusmail; dkim=pass header.i=@citrus-it.co.uk
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=citrus-it.co.uk;
-	s=moruga; t=1796995072;
-	bh=1FEo7yWkWSc89FRUfMDBIvKSO/NgaP49Nl0faLGrBow=;
+	s=moruga; t=1797000521;
+	bh=hgC8RAMP9pjVFz2pMd5Qvl+R59pwBUZ5dWVW5et86O4=;
 	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
 	 Content-Transfer-Encoding;
-	b=VF++UNKMAmVbDx7wYqZWkgR8hOaTcOu3ed6Ddk779t8nrc7IK0pJJF9ix+iwZIh5h
-	 gGH5l5drpIiuzFmZ8FsasxfEKe0vZfd6gnTWZ5m1M6DTMsM7QmhkOP6cM6/nnHz0h8
-	 JgZt7MbsZek/ASQGlIB7oDMp9/3MWbHYTUY27/LQ=
+	b=aOU2jKYZ7PrA7lHuh8YNMDC/RH/j8LipeKDdkmqvUyUfbgmyEHV0fcM1T4Z+h6xNP
+	 8tPlfI4V+zH2YOcHYGx1AHct1eFxHLkA/rX5mC4xcXhKnKMmYuxav1DiqRZUPOVN5J
+	 KULojMDQG92K3UOMkhHL9LA3EfSGSGmtMDzQkUMs=
 Received: from ibm2-cl8012-fil-03.pve.eticore.cloud (99.b5.089f.ip4.static.sl-reverse.com [159.8.181.153])
 	(authenticated)
-	by mail.citrus-it.net with ESMTPSA id 6BBDHnHe023600
+	by mail.citrus-it.net with ESMTPSA id 6BBEmbJR012456
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 13:17:52 GMT
+	Fri, 11 Dec 2026 14:48:41 GMT
 From: Duncan Austin <da@citrus-it.co.uk>
 To: steffen.klassert@secunet.com, herbert@gondor.apana.org.au
 Cc: davem@davemloft.net, chopps@labn.net, edumazet@kernel.org, kuba@kernel.org,
         pabeni@redhat.com, horms@kernel.org, netdev@vger.kernel.org,
         ipsec@lists.linux.dev
-Subject: [PATCH ipsec v2] xfrm: iptfs: don't take the sequence number's upper half from skb->cb
-Date: Fri, 11 Dec 2026 13:17:47 +0000
-Message-ID: <20261211131747.730553-1-da@citrus-it.co.uk>
+Subject: [PATCH ipsec] xfrm: iptfs: pin the IP-TFS timers to the CPU that starts them
+Date: Fri, 11 Dec 2026 14:48:34 +0000
+Message-ID: <20261211144834.224703-1-da@citrus-it.co.uk>
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -67,124 +67,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Citrus-Version: 6.0.708f41c
-X-Citrus-ID: 116BBDHnHe023600
+X-Citrus-ID: 106BBEmbJR012456
 X-Citrus-Virus-Scanned: Clean
-X-Citrus-Spam-Score: -3.7
-X-Citrus-Spam-Report: ALL_TRUSTED -0.01,SMTP_AUTH -3.3,TXREP -0.386
+X-Citrus-Spam-Score: -1.4
+X-Citrus-Spam-Report: ALL_TRUSTED -0.01,SMTP_AUTH -3.3,TO_NO_BRKTS_PCNT 2.5,TXREP -0.571
 X-Citrus-Spam: False
 X-Citrus-Trust: Trusted
 
-__esp_seq() builds the 64-bit ESP sequence number that IP-TFS's
-reorder window works with from XFRM_SKB_CB(skb)->seq.input.low and
-->seq.input.hi. By the time IP-TFS's input runs, ->seq.input.hi no
-longer holds what xfrm_input() stored there: in skb->cb it overlaps
-XFRM_MODE_SKB_CB()'s ihl, tos, ttl and protocol, and xfrm_input() sets
-->protocol to the ESP next header just before calling the mode input.
+IP-TFS sends its queued output from iptfs_delay_timer(). The timer is
+started with HRTIMER_MODE_REL_SOFT, so with timer migration on
+(kernel.timer_migration = 1, the default) it can expire on another CPU
+than the one that started it. The aggregated outer packets of one SA
+are then encrypted and transmitted from several CPUs, through different
+transmit queues, and can arrive out of order. The receiver's reorder
+window absorbs some of that; what falls outside it is dropped.
 
-Without ESN, every sequence number therefore has 0x90 (IPPROTO_AGGFRAG)
-in its upper half. That is harmless while it stays constant, but a
-packet that decrypts to a different next header moves the window: a
-lower value makes that packet look old, a higher one makes every
-following packet look old, and the SA silently drops everything until
-it is replaced. With ESN, the low byte of the upper half is replaced
-in the same way.
+This matters most with per-CPU SAs (RFC 9611, e.g. strongSwan
+per_cpu_sas): each such SA is used only by the CPU its packets are
+queued on, so its packets would otherwise leave in order. We measured
+it on a sender with per-CPU SAs, where all of one SA's output was
+queued on CPU 0 (a single shaping IFB in front of the xfrm interface):
+counting esp_output() per SA and CPU over 10 seconds with bpftrace,
+6-9% of that SA's outer packets were encrypted on CPUs 1-3, and every
+one of those had iptfs_delay_timer() <- __hrtimer_run_queues() <-
+hrtimer_run_softirq() on its stack (run from ksoftirqd). With
+kernel.timer_migration set to 0 on the sender, the same test encrypted
+all of that SA's packets on CPU 0, with no timer expiries elsewhere,
+at the same rate (3,159 against 3,051 Mbit/s for that SA in the
+sample).
 
-Recompute the upper half with xfrm_replay_seqhi(), as xfrm_input()
-does before it stores it (it returns 0 without ESN).
+We have not traced why the timer moves. It is presumably the usual
+idle-CPU case: the timer is started from softirq processing on IRQ
+exit while the idle task is current, the CPU counts as idle, and the
+expiry is moved to a busy CPU.
 
-Tested on Ubuntu 7.0.0-44-generic, where this code is the same as
-mainline, with an equivalent change and a counter of packets whose
-cb value was not the expected one: over 190 million packets, the only
-ones were packets with a corrupted ESP trailer (from a separate sender
-bug), each of which cost that packet only. Before the change, one such
-packet with next header 146 made an SA drop all traffic until it was
-replaced. Only non-ESN SAs were tested. The mainline version builds
+Start both timers pinned. The delay timer then expires on the CPU that
+queued the packets, and a per-CPU SA stays on its CPU. An SA used from
+several CPUs is no worse off than before: its timer still expires on
+the CPU that last started it. The drop timer (receive reorder window
+and reassembly) is pinned for the same reason, since its expiry
+delivers the held inner packets on whichever CPU it runs on; that part
+is not separately tested.
+
+Tested on Ubuntu 7.0.0-48-generic, where this code is the same as
+mainline, with this change and kernel.timer_migration = 1 (the
+default) on the same sender: capturing its outer packets for 10
+seconds in each of three runs, 5.1 million packets on four per-CPU
+SAs, none left the sender out of order. The mainline version builds
 without warnings (W=1) but has not been run.
 
 The cause was found and this patch written with an AI assistant
 (Claude, by Anthropic), working from our bpftrace probes and the
 source; the testing is ours.
 
-Fixes: 075694765446 ("xfrm: iptfs: handle received fragmented inner packets")
+Fixes: 0e4fbf013fa5 ("xfrm: iptfs: add user packet (tunnel ingress) handling")
 Signed-off-by: Duncan Austin <da@citrus-it.co.uk>
 ---
-v2: no code changes. Resent with git send-email: v1 was line-wrapped by
-my mail client and did not apply. Rebased onto ipsec master.
-v1: https://lore.kernel.org/all/58edfdb35c1e4293e0e3f420a2d31e0a@citrus-it.co.uk/
-
- net/xfrm/xfrm_iptfs.c | 22 ++++++++++++++--------
- 1 file changed, 14 insertions(+), 8 deletions(-)
+ net/xfrm/xfrm_iptfs.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
-index 1e286403929..6e6fd30d304 100644
+index 6e6fd30d304..058783590f3 100644
 --- a/net/xfrm/xfrm_iptfs.c
 +++ b/net/xfrm/xfrm_iptfs.c
-@@ -219,11 +219,17 @@ static u32 __trace_ip_proto_seq(struct iphdr *iph)
- }
- #endif /*TRACEPOINTS_ENABLED*/
+@@ -98,7 +98,7 @@
  
--static u64 __esp_seq(struct sk_buff *skb)
-+/* The 64-bit ESP sequence number of an input skb. The upper half is not
-+ * taken from XFRM_SKB_CB(skb)->seq.input.hi: those cb bytes are shared with
-+ * XFRM_MODE_SKB_CB()'s ihl/tos/ttl/protocol, and xfrm_input() has stored the
-+ * ESP next header in ->protocol before calling the mode's input. Recompute
-+ * it from the replay state instead (0 without ESN).
-+ */
-+static u64 __esp_seq(struct xfrm_state *x, struct sk_buff *skb)
- {
--	u64 seq = ntohl(XFRM_SKB_CB(skb)->seq.input.low);
-+	__be32 low = XFRM_SKB_CB(skb)->seq.input.low;
+ #define NSECS_IN_USEC 1000
  
--	return seq | (u64)ntohl(XFRM_SKB_CB(skb)->seq.input.hi) << 32;
-+	return (u64)xfrm_replay_seqhi(x, low) << 32 | ntohl(low);
- }
+-#define IPTFS_HRTIMER_MODE HRTIMER_MODE_REL_SOFT
++#define IPTFS_HRTIMER_MODE HRTIMER_MODE_REL_PINNED_SOFT
  
- /* ======================= */
-@@ -993,7 +999,7 @@ static bool __input_process_payload(struct xfrm_state *x, u32 data,
- 	first_skb = NULL;
- 	defer = NULL;
- 
--	seq = __esp_seq(skb);
-+	seq = __esp_seq(x, skb);
- 
- 	/* Save the old mac header if set */
- 	old_mac = skb_mac_header_was_set(skb) ? skb_mac_header(skb) : NULL;
-@@ -1263,7 +1269,7 @@ static void iptfs_input_ordered(struct xfrm_state *x, struct sk_buff *skb)
- 	xtfs = x->mode_data;
- 	net = xs_net(x);
- 
--	seq = __esp_seq(skb);
-+	seq = __esp_seq(x, skb);
- 
- 	/* Large enough to hold both types of header */
- 	ipth = (struct ip_iptfs_hdr *)&iptcch;
-@@ -1458,7 +1464,7 @@ static void __reorder_future_fits(struct xfrm_iptfs_data *xtfs,
- 				  struct sk_buff *inskb,
- 				  struct list_head *freelist)
- {
--	const u64 inseq = __esp_seq(inskb);
-+	const u64 inseq = __esp_seq(xtfs->x, inskb);
- 	const u64 wantseq = xtfs->w_wantseq;
- 	const u64 distance = inseq - wantseq;
- 	const u32 savedlen = xtfs->w_savedlen;
-@@ -1509,7 +1515,7 @@ static void __reorder_future_shifts(struct xfrm_iptfs_data *xtfs,
- 				    struct list_head *list)
- {
- 	const u32 nslots = xtfs->cfg.reorder_win_size + 1;
--	const u64 inseq = __esp_seq(inskb);
-+	const u64 inseq = __esp_seq(xtfs->x, inskb);
- 	u32 savedlen = xtfs->w_savedlen;
- 	u64 wantseq = xtfs->w_wantseq;
- 	struct skb_wseq *wnext;
-@@ -1655,7 +1661,7 @@ static void iptfs_input_reorder(struct xfrm_iptfs_data *xtfs,
- 				struct list_head *freelist)
- {
- 	const u32 nslots = xtfs->cfg.reorder_win_size + 1;
--	u64 inseq = __esp_seq(inskb);
-+	u64 inseq = __esp_seq(xtfs->x, inskb);
- 	u64 wantseq;
- 
- 	assert_spin_locked(&xtfs->drop_lock);
+ /**
+  * struct xfrm_iptfs_config - configuration for the IPTFS tunnel.
+
+base-commit: bc86677763374a47d1722270f7bc5d37d586708a
+prerequisite-patch-id: 0e6f30bf650436c1b69c4545a8f1de92b96c9f26
+prerequisite-patch-id: 6190395f70c7683769c3760faa2aba0c8a41ab7f
 -- 
 2.43.0
 
