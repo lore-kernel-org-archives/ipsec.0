@@ -1,61 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.8.160.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797000538;
-	b=apSHsoYSlTnBiYR2Blx04VHckIMTfyXRtgAoacCzUu2O4bcCfvFR5/7U/rbDnLwIwGMm
-	 xiBS58xcy6IDG7el03tizd8Yr+skToJ8I/JN6rPDIc/OJS0kPmArmRPW4eXH/UcFFJ3an
-	 bkJx+TBcWUWrcxEZ1S7wa3K76X/z/x6jrOnOZuHjU4C39hrsMrOYkB7moK6bi6oqiCUvG
-	 XDEZsrIe7z6cpZTIjpIvxNxP9xpdEtPO3SYPti792UmYwI3kXenpyyBigFXAVClSRZvXs
-	 4VjHHTgxAJNe9V1oQG1VsqS90FJ+F2fV63I9wbqH8Wz9puwdYgyEkg5LI77N9WFFLCA==
+	t=1797005959;
+	b=RUvM+ADGIOftVvVgT6/Bilfxa9Zns3Ai2CUX2iNPm6f1Ic444c26Xavk1/zZnj7jcSsG
+	 hAEwcye4fyHcg94eUSKSxxTkAr60S7I/ugn9GCc4p24OHwP18GSW5rYEiYPx4wTzrlrLJ
+	 mkQk0lyvCwqrCzFAFpiMDXcJgyVLZgUk4NTxqHCFe7GHOXsxvkmjPl/rMqq/hzYMWIIWX
+	 LZ+BcJmekkwXMbjy/KyL81NgCL5P8lKgppFMq/ilGN6Fj4GqVid2znTy7wUlWLraGX/3G
+	 9lCBlDJDHqQDsm5/ZN6CduRGp1Jym0rp+lVRu+At0C+gUbxyt+ZsSnjAClogS10s6zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000538;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Citrus-Version:
-	 X-Citrus-ID:X-Citrus-Virus-Scanned:X-Citrus-Spam-Score:
-	 X-Citrus-Spam-Report:X-Citrus-Spam:X-Citrus-Trust;
-	bh=jD7LchZ59AkHFtre/LUDZBRrgG6BDkoVhkQUQno5Bjg=;
-	b=OE1lsr1hzoK3OhzJZm1sA2t/JXvqOupm3GP9V+NfS3Ju/6GssIx0F63Bxp+tkVVcBHXW
-	 Ra5XIoDdQTOKUrz0F4oOhCdLrnj+zzhnSc47hqRnUPSKJQ9wOMrARczd0eHa9w1LYl9uu
-	 ynSsvDeOPN516MjEMLERa5cZZYE+1M/NhEO+Fe2/amd7kB3XyphcxTqnBE4YHxilUrVC+
-	 ehs8MCfG6lHErvVNifw5MbjAjMZq5SJ6o4h9SD8GJEM72oGWyZcvYr8CL/7Wm0BgEf5sT
-	 Xotl9MU+11N6f1Qd2UHvyN2UPm6gyMQH/DTDnBwhGT/XRIvFghuvIzy0Kw+VUmWOAqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797005959;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=oJ4yRFWRaRTtv1jmhyRDidmtsMRLSHfnu2dR9v33dc4=;
+	b=WALYis9KV8ot5iUKnw2WdyGphdWmaS/ujr36H4agxk1nHvlrCJXnffzTy6tzILjAKt62
+	 hniS6MNUKiEcOkpNuaEoQhEunHHlzn7Fl13ZqIb4ffCtTT/xDMc6M4xE0NjzGdbCXwp2t
+	 EjW4P+WLhvKnFrzBwsbz72+PCAFk3kia5+9s7S2Br0cgGlrj+hhioJmL/o3i7e8/Thc8/
+	 1wNYozQmPqOgYYxOvey6ANEOGAfJtjPX71of90xvvSjUHJvpgULxRiL7D2z/QBsfAXE9L
+	 vXjK5W2pVfWNhG/MjZSpmkkYby878EkdmQ1HpImPw7XAHk8Tqfl2dOLdkSUVXWaU1EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=citrus-it.co.uk;
-	spf=pass smtp.mailfrom=citrus-it.co.uk;
-	dkim=pass header.d=citrus-it.co.uk header.i=@citrus-it.co.uk header.a=rsa-sha256 header.s=moruga header.b=aOU2jKYZ;
-	arc=none smtp.remote-ip=159.8.160.46
-Received: from mail.citrus-it.net (trinidad.citrus-it.net [159.8.160.46])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ddzcwnTu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEDCE606A32E
-	for <ipsec@lists.linux.dev>; Fri, 11 Dec 2026 14:48:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEDCE606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=citrus-it.co.uk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=citrus-it.co.uk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4781C606A31A;
+	Fri, 11 Dec 2026 16:19:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=citrus-it.co.uk header.i=@citrus-it.co.uk header.a=rsa-sha256 header.s=moruga header.b=aOU2jKYZ
-Authentication-Results: citrusmail; dkim=pass header.i=@citrus-it.co.uk
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=citrus-it.co.uk;
-	s=moruga; t=1797000521;
-	bh=hgC8RAMP9pjVFz2pMd5Qvl+R59pwBUZ5dWVW5et86O4=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	b=aOU2jKYZ7PrA7lHuh8YNMDC/RH/j8LipeKDdkmqvUyUfbgmyEHV0fcM1T4Z+h6xNP
-	 8tPlfI4V+zH2YOcHYGx1AHct1eFxHLkA/rX5mC4xcXhKnKMmYuxav1DiqRZUPOVN5J
-	 KULojMDQG92K3UOMkhHL9LA3EfSGSGmtMDzQkUMs=
-Received: from ibm2-cl8012-fil-03.pve.eticore.cloud (99.b5.089f.ip4.static.sl-reverse.com [159.8.181.153])
-	(authenticated)
-	by mail.citrus-it.net with ESMTPSA id 6BBEmbJR012456
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 11 Dec 2026 14:48:41 GMT
-From: Duncan Austin <da@citrus-it.co.uk>
-To: steffen.klassert@secunet.com, herbert@gondor.apana.org.au
-Cc: davem@davemloft.net, chopps@labn.net, edumazet@kernel.org, kuba@kernel.org,
-        pabeni@redhat.com, horms@kernel.org, netdev@vger.kernel.org,
-        ipsec@lists.linux.dev
-Subject: [PATCH ipsec] xfrm: iptfs: pin the IP-TFS timers to the CPU that starts them
-Date: Fri, 11 Dec 2026 14:48:34 +0000
-Message-ID: <20261211144834.224703-1-da@citrus-it.co.uk>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ddzcwnTu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A192F1F01562;
+	Fri, 11 Dec 2026 16:19:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797005958;
+	bh=oJ4yRFWRaRTtv1jmhyRDidmtsMRLSHfnu2dR9v33dc4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=ddzcwnTuELxdU0mg9/LtRpj5axSaEPPBZIoGgfRfRoT2hnIIvAxZ5UuLtL/ZhjfHm
+	 psonEi6Mlb1gl8UaIU227qeh1BtMfEcEgRb/FwfD1BiHuvFyGFIghsT+Y5RUScohyz
+	 Zbrv7V7nr6T8FRsPS7LuvUAUF3R8e2XesKpc6y1+x3GK89um/vhlKmVgtzz/h0ROx1
+	 jTI1xqlaJuJz0PMboDZ77MPGafNrTLwl4YI6pxvL//znI0ks+wUZf0udUtiX/FAfLf
+	 PwunAgfM8zl4GdaQHAmN9v8uEice/DJw2lvKiKVxSZwfQJlBMqp7QQwexG4UGaCZ1X
+	 MEcyJ5wCyLE5A==
+Message-ID: <c7d610d4-2b94-4c03-84f3-99c8d17604af@kernel.org>
+Date: Fri, 11 Dec 2026 09:19:17 -0700
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -65,84 +51,141 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Citrus-Version: 6.0.708f41c
-X-Citrus-ID: 106BBEmbJR012456
-X-Citrus-Virus-Scanned: Clean
-X-Citrus-Spam-Score: -1.4
-X-Citrus-Spam-Report: ALL_TRUSTED -0.01,SMTP_AUTH -3.3,TO_NO_BRKTS_PCNT 2.5,TXREP -0.571
-X-Citrus-Spam: False
-X-Citrus-Trust: Trusted
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH iproute2-next v2] ip: xfrm: add IP-TFS mode and iptfs-opts
+Content-Language: en-US
+To: Andrii Tereshchenko <opensource@andrii.net>
+Cc: Stephen Hemminger <stephen@networkplumber.org>,
+ Steffen Klassert <steffen.klassert@secunet.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>, Christian Hopps <chopps@labn.net>,
+ Sabrina Dubroca <sd@queasysnail.net>, netdev@vger.kernel.org,
+ ipsec@lists.linux.dev
+References: <b5e4c6c6-66cf-40d2-b62f-08806661ba0b@mid.andrii.net>
+From: David Ahern <dsahern@kernel.org>
+In-Reply-To: <b5e4c6c6-66cf-40d2-b62f-08806661ba0b@mid.andrii.net>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-IP-TFS sends its queued output from iptfs_delay_timer(). The timer is
-started with HRTIMER_MODE_REL_SOFT, so with timer migration on
-(kernel.timer_migration = 1, the default) it can expire on another CPU
-than the one that started it. The aggregated outer packets of one SA
-are then encrypted and transmitted from several CPUs, through different
-transmit queues, and can arrive out of order. The receiver's reorder
-window absorbs some of that; what falls outside it is dropped.
+Review comments from codex inline
 
-This matters most with per-CPU SAs (RFC 9611, e.g. strongSwan
-per_cpu_sas): each such SA is used only by the CPU its packets are
-queued on, so its packets would otherwise leave in order. We measured
-it on a sender with per-CPU SAs, where all of one SA's output was
-queued on CPU 0 (a single shaping IFB in front of the xfrm interface):
-counting esp_output() per SA and CPU over 10 seconds with bpftrace,
-6-9% of that SA's outer packets were encrypted on CPUs 1-3, and every
-one of those had iptfs_delay_timer() <- __hrtimer_run_queues() <-
-hrtimer_run_softirq() on its stack (run from ksoftirqd). With
-kernel.timer_migration set to 0 on the sender, the same test encrypted
-all of that SA's packets on CPU 0, with no timer expiries elsewhere,
-at the same rate (3,159 against 3,051 Mbit/s for that SA in the
-sample).
+On 12/4/26 9:44 AM, Andrii Tereshchenko wrote:
+> diff --git a/ip/xfrm_state.c b/ip/xfrm_state.c
+> index db80a0e0..e249c323 100644
+> --- a/ip/xfrm_state.c
+> +++ b/ip/xfrm_state.c
+> +	if (mark->m)
+> +		addattr_l(&req.n, sizeof(req.buf), XFRMA_MARK, mark,
+> +			  sizeof(*mark));
+> +
+> +	if (rtnl_talk_suppress_rtnl_errmsg(rtnl, &req.n, &answer) < 0) {
+> +		fprintf(stderr, "the SA could not be read back; IP-TFS support was not checked.\n");
+> +		return IPTFS_SA_OK;
+> +	}
+> +
+> +	info = NLMSG_DATA(answer);
+> +	len = answer->nlmsg_len - NLMSG_SPACE(sizeof(*info));
+> +	if (answer->nlmsg_type == XFRM_MSG_NEWSA && len >= 0) {
+> +		if (info->mode != XFRM_MODE_IPTFS) {
+> +			ret = IPTFS_SA_OTHER_MODE;
 
-We have not traced why the timer moves. It is presumably the usual
-idle-CPU case: the timer is started from softirq processing on IRQ
-exit while the idle task is current, the CPU counts as idle, and the
-expiry is moved to a busy CPU.
+[Severity: Medium]
+Can this diagnose a different SA from the one selected by update?
+On kernels with exact GETSA matching, UPDSA uses masked mark matching
+while GETSA compares both mark fields exactly.
 
-Start both timers pinned. The delay timer then expires on the CPU that
-queued the packets, and a per-CPU SA stays on its CPU. An SA used from
-several CPUs is no worse off than before: its timer still expires on
-the CPU that last started it. The drop timer (receive reorder window
-and reassembly) is pinned for the same reason, since its expiry
-delivers the held inner packets on whichever CPU it runs on; that part
-is not separately tested.
+For the same destination, SPI, protocol, family and direction, install a
+tunnel SA with mark 0x12/0xff, then an IP-TFS SA with mark 0x10/0xf0.
+Updating with mark 0x12/0xff selects the newer IP-TFS SA through its
+mask, but this GETSA returns the tunnel SA.
 
-Tested on Ubuntu 7.0.0-48-generic, where this code is the same as
-mainline, with this change and kernel.timer_migration = 1 (the
-default) on the same sender: capturing its outer packets for 10
-seconds in each of three runs, 5.1 million packets on four per-CPU
-SAs, none left the sender out of order. The mainline version builds
-without warnings (W=1) but has not been run.
+The resulting regression makes a successful IP-TFS update exit 2 with a
+wrong-mode error.  The returned SA needs to be tied to the updated
+object before its mode is used as a definitive result.
 
-The cause was found and this patch written with an AI assistant
-(Claude, by Anthropic), working from our bpftrace probes and the
-source; the testing is ours.
 
-Fixes: 0e4fbf013fa5 ("xfrm: iptfs: add user packet (tunnel ingress) handling")
-Signed-off-by: Duncan Austin <da@citrus-it.co.uk>
----
- net/xfrm/xfrm_iptfs.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> +		} else {
+> +			parse_rtattr(tb, XFRMA_MAX, XFRMS_RTA(info), len);
+> +			ret = IPTFS_SA_NO_SUPPORT;
+> +			for (i = XFRMA_IPTFS_DROP_TIME;
+> +			     i <= XFRMA_IPTFS_PKT_SIZE; i++) {
+> +				if (tb[i])
+> +					ret = IPTFS_SA_OK;
+> +			}
+> +		}
+> +	}
+> +	free(answer);
+> +
+> +	return ret;
+> +}
+> +
+>  static int xfrm_state_modify(int cmd, unsigned int flags, int argc, char **argv)
+>  {
+>  	struct rtnl_handle xrth;
+> @@ -310,6 +388,7 @@ static int xfrm_state_modify(int cmd, unsigned int flags, int argc, char **argv)
+>  	__u32 pcpu_num = -1;
+>  	__u32 if_id = 0;
+>  	__u32 tfcpad = 0;
+> +	struct xfrm_iptfs_opts iptfs = {};
+>  
+>  	while (argc > 0) {
+>  		if (strcmp(*argv, "mode") == 0) {
+> @@ -463,6 +542,9 @@ static int xfrm_state_modify(int cmd, unsigned int flags, int argc, char **argv)
+>  			NEXT_ARG();
+>  			if (get_u32(&pcpu_num, *argv, 0))
+>  				invarg("value after \"pcpu-num\" is invalid", *argv);
+> +		} else if (strcmp(*argv, "iptfs-opts") == 0) {
+> +			NEXT_ARG();
+> +			xfrm_iptfs_opts_parse(&iptfs, &argc, &argv);
+>  		} else {
+>  			/* try to assume ALGO */
+>  			int type = xfrm_algotype_getbyname(*argv);
+> @@ -653,12 +735,25 @@ static int xfrm_state_modify(int cmd, unsigned int flags, int argc, char **argv)
+>  	if (tfcpad)
+>  		addattr32(&req.n, sizeof(req.buf), XFRMA_TFCPAD, tfcpad);
+>  
+> +	if (iptfs.set) {
+> +		if (req.xsinfo.mode != XFRM_MODE_IPTFS) {
+> +			fprintf(stderr, "\"iptfs-opts\" requires \"mode iptfs\"\n");
+> +			exit(1);
+> +		}
+> +		if (xfrm_iptfs_opts_addattr(&req.n, sizeof(req.buf),
+> +					    &iptfs) < 0) {
+> +			fprintf(stderr, "XFRMA_IPTFS_* failed\n");
+> +			exit(1);
+> +		}
+> +	}
+> +
+>  	if (xfrm_xfrmproto_is_ipsec(req.xsinfo.id.proto)) {
+>  		switch (req.xsinfo.mode) {
+>  		case XFRM_MODE_TRANSPORT:
+>  		case XFRM_MODE_TUNNEL:
+>  			break;
+>  		case XFRM_MODE_BEET:
+> +		case XFRM_MODE_IPTFS:
+>  			if (req.xsinfo.id.proto == IPPROTO_ESP)
+>  				break;
+>  			/* fallthrough */
+> @@ -781,6 +876,19 @@ static int xfrm_state_modify(int cmd, unsigned int flags, int argc, char **argv)
+>  	if (rtnl_talk(&xrth, &req.n, NULL) < 0)
+>  		exit(2);
+>  
+> +	if (req.xsinfo.mode == XFRM_MODE_IPTFS) {
+> +		switch (xfrm_state_iptfs_check(&xrth, &req.xsinfo, &mark)) {
+> +		case IPTFS_SA_OTHER_MODE:
+> +			fprintf(stderr,
+> +				"Error: the SA is not in iptfs mode; \"update\" does not change the mode of an existing SA.\n");
+> +			exit(2);
 
-diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
-index 6e6fd30d304..058783590f3 100644
---- a/net/xfrm/xfrm_iptfs.c
-+++ b/net/xfrm/xfrm_iptfs.c
-@@ -98,7 +98,7 @@
- 
- #define NSECS_IN_USEC 1000
- 
--#define IPTFS_HRTIMER_MODE HRTIMER_MODE_REL_SOFT
-+#define IPTFS_HRTIMER_MODE HRTIMER_MODE_REL_PINNED_SOFT
- 
- /**
-  * struct xfrm_iptfs_config - configuration for the IPTFS tunnel.
+[Severity: Low]
+Can the read-back attribute a replacement SA to the completed add?
+Another administrator in the same network namespace can replace the SA
+between these separate transactions:
 
-base-commit: bc86677763374a47d1722270f7bc5d37d586708a
-prerequisite-patch-id: 0e6f30bf650436c1b69c4545a8f1de92b96c9f26
-prerequisite-patch-id: 6190395f70c7683769c3760faa2aba0c8a41ab7f
--- 
-2.43.0
+Process A                         Process B
+add IP-TFS SA succeeds
+                                  delete that SA
+                                  add tunnel SA with the same identity
+GETSA returns the tunnel SA
+exit(2)  <-- false failure
+
 
