@@ -1,81 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796974411;
-	b=f1EvH00psZ7cToxk/u268cWK17Ukli47NsnVyBoqaJ2f7/AusdlahYxtgd/n+1hp0wp6
-	 qxC3aufh38MCxx2+8fwZm0Wq9tWgOyo5f1wc5SbaglsrAHz/kD64krYswTFHsWxp0Hwle
-	 41ofZJ2cFJY8mIxTZ/xSh8x5msHARK1LZsNOkFwGURDLJoqd08ASFsbe/7+8KRWuuN47A
-	 x3egDzoGaqc7CeBkQz1eV7CRqTRFR6SeElSHt38aKmc98MIfTxlN1ShhaCSWuYfysaJIy
-	 tqeya6fbznCRaMvc3+2YCNmlMzgdYAbg4kqXKRnq8/wZ2SuKdLTm5FyVsG7MzNo1T4g==
+	t=1796981405;
+	b=ufcVFvUVfi6/B+K2nVI0Hu2BmWuZQ5X71wU6cV/xwk+fpuaDbV9DX5whfPbh/m+xsU9x
+	 EnD8q7HaRuuE+qDwKThHk0cWZX6Qfd+lNyfUzEWkYO35uY6xC4tmsEM0rmay1oM+s6L8F
+	 8oSyI3s7RXUZmyb1dPFAIqTL5N/UO40hyVcu60HgzoW3fzuz4O1JN6yz6Tskn4d6HHToK
+	 /5yUDL0bBXcIp79+JYCg0VAFbzALCR8xCcSx+6u6BIQLxQeeUDHIs95/gqNq/1QhesFTB
+	 ecazx+YaOc1Yo4YeuI12XPrxXQzqUlpvc+z9PPyp+rxVfgxhV7QAZmBvK5/I3JhF97A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796974411;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
-	 DKIM-Signature:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy;
-	bh=bFHooPx5JDO3xR5N0pJa8BZRYlJJ+U3+X2CNluNG/9U=;
-	b=VyD0bOxvJ+sCIAXBhgyw6jeERwIzhtTRWUAoUPidEj7Zr5sdle0sLTfbsGqhktM7JLcg
-	 /OsfgF2oSDI7OL6qSXm8Uig1qMnMrrxkZMvFFTxTQkkRE6UfPpYbnDZjgFfVGB7o0XqSx
-	 F98MK8WHg5oft+JZOE95KFpyQNzHIXWEK2L+nQDWX+bUUBGxvi/rPgZzBtw0A1TjY7KYF
-	 reD3oSoRSumnQjNW8ogoBAN/X05gny334UQwua15Qj30C5xNWllMKzr63LmeGKFzqKUJw
-	 5ycPCw0dEjRU9hvwxBzyPZgIKsN0s0xHLmNSnQmyOhyD5Hl+nm0zwufKcmSCb9rM5pQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796981405;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=mtrP0rcaAodGD8OqpgVKGdLrNgrMIbiKDJS33due+Go=;
+	b=pWQ8+KmNG20mFxclTOP1orFFbWuPFzA6pROu6+R4UEtrg+Z3eczXD6fOSIph8bcCN4qb
+	 yBdxGx05ESjrO8evID98sPq7dwGLBahr3SHcFZBSAiRCA0QwNmbKJ92ABZCRCVNCZmGNX
+	 /6PJcATHSJkJOsUh/W4mCw5zZnIUZCzc57iuuYk2/54egUqc7ztPyp4h9skfpEh7+w8rS
+	 7waAK1xfUfR8k9bj92Ml+PIWfmtbFyNIHUFasItmYnV2u+ZT+2vNtNhz0qRMGai5PwksK
+	 zcLr6LXsMIvney6b0u6OrQpk9gmMgeyRI6NGBLN9dMFZQmalLcxMfoJu9SgiwGPZMNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=secunet.com;
-	spf=pass smtp.mailfrom=secunet.com;
-	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=QYqgigL1;
-	arc=none smtp.remote-ip=62.96.220.36
-Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ltEGweFY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF103606A31D
-	for <ipsec@lists.linux.dev>; Fri, 11 Dec 2026 07:33:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF103606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD87A606A32F;
+	Fri, 11 Dec 2026 09:30:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=QYqgigL1
-Received: from localhost (localhost [127.0.0.1])
-	by mx1.secunet.com (Postfix) with ESMTP id A2B7D207BE;
-	Fri, 11 Dec 2026 08:33:28 +0100 (CET)
-X-Virus-Scanned: by secunet
-Received: from mx1.secunet.com ([127.0.0.1])
- by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
- with ESMTP id z4RqszKIWVpF; Fri, 11 Dec 2026 08:33:28 +0100 (CET)
-Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by mx1.secunet.com (Postfix) with ESMTPS id 1FFE2207BB;
-	Fri, 11 Dec 2026 08:33:28 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com 1FFE2207BB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
-	s=202301; t=1796974408;
-	bh=bFHooPx5JDO3xR5N0pJa8BZRYlJJ+U3+X2CNluNG/9U=;
-	h=Date:From:To:CC:Subject:References:In-Reply-To:From;
-	b=QYqgigL1Z5Yv0Yr+UEUuREvRNEgVHQ3sEuPVJrOaxNl6cjzirb4OLVx2iyVeZdW6j
-	 Yomgp0fQKOIbmZutYVZRZVslDbeLHSQ5XWt7+10hkD8GgIwaaSNbrO0rtHUN98Z4pn
-	 TkqCIjxDEA3KsEDEzcSK3ZsZlNYbYZqSxjCnxMTUqy3JwOO0w5TlZMPza379R4XOcp
-	 nZFz7Hl/BVwOO37LLrzQXhUSwEsO8tj5IIf67zuA8tXuAxQaFmtTSG+tQ6VzfcvFTL
-	 ToDD4bBtUc4tM3sn6q5fuIJxlnvxOUrcgcAKJ90L/G2WpTUUi8P75uY+eW+wmRDzYs
-	 oiQtmBundkRNg==
-Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Fri, 11 Dec
- 2026 08:33:26 +0100
-Received: (nullmailer pid 628082 invoked by uid 1000);
-	Fri, 11 Dec 2026 07:33:25 -0000
-Date: Fri, 11 Dec 2026 08:33:25 +0100
-From: Steffen Klassert <steffen.klassert@secunet.com>
-To: Rustam Mustafin <rmustafin@cloudlinux.com>
-CC: <netdev-bot+sashiko@kernel.org>, <herbert@gondor.apana.org.au>,
-	<davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
-	<pabeni@redhat.com>, <willemb@google.com>, <horms@kernel.org>,
-	<netdev@vger.kernel.org>, <ipsec@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
-Subject: Re: [PATCH ipsec v3] xfrm: use the frame's own socket in the too big
- checks
-Message-ID: <axunReKvE-8wbARV@gauss4>
-References: <20261207141707.927138-1-rmustafin@cloudlinux.com>
- <179689067351.3148.33244166449591959@kernel.org>
- <CAG6=z5tduTROp8JKLMB6PGEtz1Kazq-9B2opPj9AEutiajtQ9A@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ltEGweFY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45F1F1F00A12;
+	Fri, 11 Dec 2026 09:30:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796981405;
+	bh=mtrP0rcaAodGD8OqpgVKGdLrNgrMIbiKDJS33due+Go=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=ltEGweFYn6wqgJwZJOgqP0qKAGjtJGo2PBtKsDEu5QdPEhis0VrSEnSnHg+wcCXKr
+	 4YbN7Qah/U5QPTLQFz8FrTa0iY0z7ShOMtg+EQSVp6W2+RYcRrutOE/6Et2Qz2OfLW
+	 VR2STrvg+RpIFbcPkZ1FsfSEzhiEEJulQMcpb3hxNqfcONp7q7s1CNihWH/+l4ruCW
+	 mp0Lm42QW+obMkx9zuc7Z7htA5LzPNH6IU9VaSNizXKEWpnIqwqPfFTR6u5EsrxZnM
+	 I4sb0iVM/iinZVCa5MGp3EggHe6wI+JDLXCkMoxuopwg1OvakPkw8oNFJtmyhgnT9E
+	 887P9NqO5wwOg==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1F2973809A90;
+	Fri, 11 Dec 2026 09:30:05 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -85,38 +53,49 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <CAG6=z5tduTROp8JKLMB6PGEtz1Kazq-9B2opPj9AEutiajtQ9A@mail.gmail.com>
-X-ClientProxiedBy: EXCH-03.secunet.de (10.32.0.183) To EXCH-01.secunet.de
- (10.32.0.171)
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH ipsec 0/2] xfrm: iptfs: charge shared fragments to the
+ inner
+ packet's truesize
+From: patchwork-bot+ipsec@kernel.org
+Message-Id: 
+ <179698140358.24203.9107844784801225244.git-patchwork-notify@kernel.org>
+Date: Fri, 11 Dec 2026 09:30:03 +0000
+References: <11df3eb5-b410-41bb-9198-b6c64654d029@mid.andrii.net>
+In-Reply-To: <11df3eb5-b410-41bb-9198-b6c64654d029@mid.andrii.net>
+To: Andrii Tereshchenko <opensource@andrii.net>
+Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemdebruijn.kernel@gmail.com, horms@kernel.org, chopps@labn.net,
+ netdev@vger.kernel.org, ipsec@lists.linux.dev, linux-kernel@vger.kernel.org
 
-On Thu, Dec 10, 2026 at 06:23:30PM +0700, Rustam Mustafin wrote:
-> On Thu, Dec 10, 2026 at 3:17 PM <netdev-bot+sashiko@kernel.org> wrote:
-> > > - if (toobig && xfrm6_local_dontfrag(sk)) {
-> > > + if (toobig && xfrm6_local_dontfrag(skb_to_full_sk(skb))) {
-> > > xfrm6_local_rxpmtu(skb, mtu);
-> >
-> > Can this hand the outer tunnel endpoint address to the socket that sent
-> > the inner frame?
-> 
-> This is pre-existing. Before commit 1620c88887b1 ("xfrm: Fix the usage
-> of skb->sk") this condition used skb->sk, and this patch restores that.
-> The outer address comes from xfrm6_local_rxpmtu(), which this patch
-> does not change.
-> 
-> > [ ... ]
-> > Another option is to take the DONTFRAG/rxpmtu path only when
-> > sk == skb_to_full_sk(skb), or at least only when both are in the same
-> > netns.
-> 
-> Steffen, taking this path only when sk == skb_to_full_sk(skb) would
-> avoid the outer address. The ip6_tunnel case from the v1 review would
-> then get EMSGSIZE with the inner address, instead of the path MTU
-> report with the outer one. Should this go into this patch or into a
-> separate one?
+Hello:
 
-I can't find the v1 in my inbox. But do it in this patch to
-make the fix complete.
+This series was applied to klassert/ipsec.git (master)
+by Steffen Klassert <steffen.klassert@secunet.com>:
 
-Thanks!
+On Sat, 28 Nov 2026 19:00:42 -0700 you wrote:
+> 1/2 makes the inner packets that share the outer packet's page fragments
+> pay for them in truesize. Without it, any sender whose large packets
+> cross the tunnel can trip a WARN in skb_try_coalesce() on the receiver,
+> and receive queues hold more than they are charged for. 2/2 adds a
+> selftest.
+> 
+> Andrii Tereshchenko (2):
+>   xfrm: iptfs: charge shared fragments to the inner packet's truesize
+>   selftests: net: test the truesize of IP-TFS inner packets
+> 
+> [...]
+
+Here is the summary with links:
+  - [1/2] xfrm: iptfs: charge shared fragments to the inner packet's truesize
+    https://git.kernel.org/klassert/ipsec/c/bc8667776337
+  - [2/2] selftests: net: test the truesize of IP-TFS inner packets
+    (no matching commit)
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
