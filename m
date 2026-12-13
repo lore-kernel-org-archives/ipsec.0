@@ -1,108 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797093047;
-	b=JhFNrFDj4JN4V4kzXqzw6oWR+hcz07NVGTwdp+XKH3Gg5SgbFwkp8LjFyCwwmEOzZtfa
-	 RoSsNIPTg6Nqp1jFV9GxS9982wYMWzzUsB3get3Eig9IupjcQVJXl+nCAPvmmWMhxw/mR
-	 RfgcbgvzuqLmxtkn4CsCMWYcfOBlJKO8Lu3dN+J4yUrEGXeSWthPbJYkFJjQbkJqLVWFo
-	 mbLxGDFrx80sT4kPC7eTdQnTMu1h2x3GcE5KvThD3a6MlWXnfKcIi4+3xX1W5CMmp6l+p
-	 q975zR3GZOKDQjLEXYo3Z+sRgBfxTvCUBYfSbz1rri4MuN/DAJSSp7o+jhK2PuQhkOQ==
+	t=1797152625;
+	b=tlwqVnc/+JyApj+ztwdm0/OWz34JqEfZXPiYSExiFwhf1NUEFIal7BWAfQuFDLAjnexN
+	 AQ5oBRAWjBuAYE0n5OPfDazH1wPenP1i5xsaAl1mKl5TzgXQfdE3LwvT+mfyg5tHuGJsc
+	 DNgmJcd4Ry5uVph62bV0nXOdyC3+VWuZRpAHlGooOqZ0TkS+4j888NH6CUbCQ7FyssVwK
+	 qnngAXC3bitvUmqsimmnoJaEI2c6H7XtxICTDLmq+wdwEYwMJYw0n77YWzdYciP53Zg2h
+	 SSj/+yoMZ+aev/Fbb65Z93L2Nu/0gzO0qkIX8+0PPo23kSWQk1JXwh4ccEa/+El3f3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797093047;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=XIOZLaLCDQfLXAOoI1+4/ZVCoi0B0zW+BHEyeqrodfg=;
-	b=16tb9rJWIlHZf9fqJu/TxQT0Ak1sDCqBdRmteQLW7Z5GmgOlW9/hr/xzOGigw/VWDunz
-	 WutOmSJEmgyVFfHInlPeAXbQD7LjCHC3pVz7pXG8qO7eGbSC2YldYDVrzZ11b+dQ9e7NK
-	 LIPrinkcHraPJmfPWW/iajY2rJ4LIZ2JtIMMaEf9pZ2xffD/e7h9/Ilk/Uo3nlyzOZoei
-	 IJj7gd6/fdeifVIccWeF8XRFE/wQFPeTMcPi7z2PkFmjJDGx99WgBOSCV/408acHc7sV0
-	 Ddjnh0Txfir+zuKyIOj2JF+IMaftEWoRCuMzmWFPZvT8VCeNVUKZej4WY4yYA7fWDsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797152625;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=fj5eE41Bjhnj465N1Qw54tXfLcn1jP3vSEbvd6/HYZw=;
+	b=qEmiK68hIFSOvXQQzKM78R5SloCk8alTA+KH49qam7tyQfG50pa+fwLPyJBLH2lFzUMA
+	 LCylSFpWMSnxb7LFyuXLN1+yadEVk2719U3Q1tBLwxaccslJz1uEO6h6g4rxb2ctwVAT7
+	 Xx7PdNIkZ4I89w6c0LOUll7NjpJo7ecHJPSUSruTDslctD+VKMJG++gSCuTjVbbMhF2F3
+	 /QXfZoQgWuT9uU21wwGB8ogifSBt/z1OTKt+qHdnGjSSXSncNs5fFDnMsnQm3pw9q1LZ/
+	 hvBJcLDl3MxVGEDnpbl5GQAIZboZ8IPsXo7qPx+UZIGw+0xxzyyzg3Mccr2gv397yCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b="GYbAa/Zg";
-	arc=none smtp.remote-ip=209.85.218.45
-Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kX6X5ecS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3AB6606A31D
-	for <ipsec@lists.linux.dev>; Sat, 12 Dec 2026 16:30:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3AB6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2ABE606A31D;
+	Sun, 13 Dec 2026 09:03:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=GYbAa/Zg
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c5198302d38so271311766b.0
-        for <ipsec@lists.linux.dev>; Sat, 12 Dec 2026 08:30:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797093045; x=1797697845; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=XIOZLaLCDQfLXAOoI1+4/ZVCoi0B0zW+BHEyeqrodfg=;
-        b=GYbAa/ZgcI+MNhRNBnDu7kAykkaSJ2UP5jGX0VA82OYziq2vQWMCZhz2TT0P8uJpTc
-         EmMYsY8EbbDw7/rgzi11Ce39e6Xvb/SMQ8JFENJRW856bg++iROa9e70Rr15b7acOjA1
-         mwSLPchgnZLYhy5t7HvacY1DYWBsbTsVJhTe/40stvH/DTUfcTxRRftC3uKrRyxzKlzu
-         b4ii29VPXaqDFYegvuOwLmmvwfR60w9kIbBfLFrAA7eWDLVhz58jkZynkHg8sIeIifyK
-         PYmCHosCSOeFX8YNlLkghxlbSDzDKQrZ+0CKUj3oRACHuWynglI/RHkgI7lUJpL1AVf2
-         hx2Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797093045; x=1797697845;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=XIOZLaLCDQfLXAOoI1+4/ZVCoi0B0zW+BHEyeqrodfg=;
-        b=IlXDqIx8pYvlBp9+49EMX8q396z8HxvrpiZAtNkjq+CgqQLsZjnx+6stNqvtnqH7bg
-         2KTPxSwDbbbDGxwsL1pMmXB+cMr6Danb8yNShWyjHWLkwwrxP9lejgbPNVBHecjChOld
-         QwljRRhHM5syJSQMckM5Xme6IIf1TZ4CvUPa7+ULPny3c0XyvIbRdfsKg6ypKE4koCJV
-         8TrqnpZUGVy3aL2jMmbFqP/RBhY0dBY1loGAsV3f9YwZptb/bXAA89n6nqbp6O7qiEuZ
-         w7xcZW3YZVxueN6NB77HL2ZG15/A5JHdxr5lmLviMJ70LGvVOgzSvtmsRW6L4KkUoQyc
-         iZcA==
-X-Forwarded-Encrypted: i=1; AL+hErGp2VOfeZaBXks7VfxXO5AaokgI3NQD0rgoWciJqd97r4rAAx0WSCqBg9n919Vn1tBHHOfUpQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHB8H2XJk2qAtLCG0rhGatlSuGAFQ2THnYAPGSlEOKjHpt2HlvJ
-	dVzL08xuSku1BzjPkmZbY4tzH0HHyUv6yrga8fDaYAicJ8tYVAhbe/5Pvo2XUVNUBg==
-X-Gm-Gg: AZFdTZeuOXhqBO+1zKlx9thiz0geF2sKazCko24NF1HgmbKpv0u+mb+Lr15DxUY0sRY
-	3d289zVZygLSsazXadaw/bGoZB7N1ZT7M/PuUXqvozOoNujIwwTDd690WsWxQXvhfF9JllyByJt
-	Acqz6f2fRWYZvlEi1IJbFeVEQnefdAuLVGZqbWNGSmMBx3ZkvNpytkklVjJgu9kdPIiT3+NPrah
-	iKpuil7qDRAXCR2UqR5c9xAQKB4yQynbhxqbSzKDJ/13tMOOHvP0ghxijB1aTzy3oovCDjLrbQy
-	MRsBzZPhaZ7/unDui50es8C6zAq+xw6QnTdxfOdhjgAfunKydZ4jLBYcz2FmYU0Xu7KVnhcEVA7
-	9ogHRyyyn+cPfVi0iIoAJloutbZUH4QezdL90lisnfEhuZgYyVaq9IpnT8NrKnkIb/R/rlPNJyL
-	clPKWS1GnSscGB/Bxs1Ub5XRYlSGNHk3tF244LyOuSQv7XfQj98ecFwP368HTXkxajBITEuNoQs
-	d7rMmCeZwWiVe0UHwGuIb1FlzEyT/ltU9M8cZgybcVbHm+dJ14dWj6aPyBaLG8FgzQ4wRzJlRjY
-	90Cm/P5CaEHbc+CuCATGlkmr4DUjl1IeR6m1fxp86OCGOqcKdIc+ya/dFWxxZl7YHOEj5pERJQH
-	sJKDb3/bcKwZgjD7bjqKuaBMcRxoSsiUR5Z7fNNJuxbNgTW+yg1kbIKj3Kndt2ES2+LtVdFYFeb
-	dA+AmTMXjayBJh7GyfOUJn87qo2I6wtA2JFrjl9HtARzfNRno1zP3Q6xynHEWU0rqul5cgWZxez
-	zx9QE39pjC07kwMITy8Pqa142OmRPIhfsuDpSNWkW1bFF/2QEJRLD9HhKGeRVdYaRYfpRaXo0cL
-	C7F5rRYH8n0=
-X-Received: by 2002:a17:906:7308:b0:c55:9141:f083 with SMTP id a640c23a62f3a-c55edb2adf2mr128566566b.29.1797093045239;
-        Sat, 12 Dec 2026 08:30:45 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([202.71.146.25])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c55d09509d0sm203696966b.22.2026.12.12.08.30.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 08:30:44 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: netdev-bot+sashiko@kernel.org
-Cc: steffen.klassert@secunet.com,
-	herbert@gondor.apana.org.au,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	willemb@google.com,
-	cratiu@nvidia.com,
-	ilant@mellanox.com,
-	netdev@vger.kernel.org,
-	ipsec@lists.linux.dev
-Subject: Re: [PATCH ipsec] xfrm: set the inner transport header in BEET mode
-Date: Sat, 12 Dec 2026 17:30:43 +0100
-Message-ID: <20261212163043.3651261-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <179678566882.3148.4137738007858492267@kernel.org>
-References: <20261206230503.627379-1-julius@bairaktaris.de> <179678566882.3148.4137738007858492267@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kX6X5ecS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAFF11F00936;
+	Sun, 13 Dec 2026 09:03:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797152625;
+	bh=fj5eE41Bjhnj465N1Qw54tXfLcn1jP3vSEbvd6/HYZw=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=kX6X5ecS2EyZRVjnyP+POfSLWmgPywkSVbtY3S/sZE1Df4lktZYUVnEITCW3oCvD8
+	 DP14D33vq4CAu4frc5aMhkM/+2V1urX88rSzJFAX/taadr/AxCdS2Qlnp6Q9E2FehM
+	 v/QDyl6Jn5U2aeMwyuyHAtXlT/B6Vg7Cup4eQ2AFjXTCXOTrvyQQOagsTILZchSLuU
+	 AdMsz9c7crDB2Q2gZ7QYV4LSUDJd+HKl2J8OK1L3HwVjva4jV3qxdFQk8KqhkI2nU4
+	 kmavgSAx9KeQb5yHGfAkLr7FknSTw7JvYE28Sn+xN8oS9o4dh2NMHg8L6V0nCmSK+S
+	 ZF71hNYfezvbA==
+Subject: Re: [PATCH net] xfrm: ipcomp: clear SKBFL_MANAGED_FRAG_REFS after
+ trimming skb
+From: netdev-bot+sashiko@kernel.org
+To: pointerliu@126.com
+Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, ipsec@lists.linux.dev,
+ netdev@vger.kernel.org, stable@vger.kernel.org
+Date: Sun, 13 Dec 2026 09:03:44 +0000
+Message-ID: <179715262420.3136.9381860221874594857@kernel.org>
+In-Reply-To: <20261209080949.1268029-1-pointerliu@126.com>
+References: <20261209080949.1268029-1-pointerliu@126.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -112,31 +64,159 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
 
-On Wed, 09 Dec 2026 03:07:48 +0000, netdev-bot+sashiko@kernel.org wrote:
-> Does skb_transport_offset() always point at the TCP header here?
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-No, a forwarded IPv6 packet with a Destination Options header has it
-at that header. That is not specific to BEET: the non-encapsulated
-branch of qdisc_pkt_len_segs_init() reads skb_transport_offset() too.
-A QEMU guest forwarding TCP with an 8-byte Destination Options header
-between two veth pairs, with no xfrm state at all, drops 237 GSO
-packets as SKB_DROP_REASON_SKB_BAD_GSO on the router's egress.
+Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0
 
-> Would an offset that always points at L4 work better here? For example,
-> skb_checksum_start_offset() for CHECKSUM_PARTIAL GSO skbs, or the offset
-> past the extension headers.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-In BEET alone it would leave tunnel mode and plain forwarding with the
-same misread. This patch gives BEET the offset that transport and
-tunnel mode already save; the extension header case belongs where the
-forwarded IPv6 transport header is set or read.
+- [Medium] The Fixes: tag blames the wrong commit.
 
-v2, now for ipsec-next, names 7fb4c1967011 in the message:
-https://lore.kernel.org/all/cover.1797092914.git.julius@bairaktaris.de/
+Pre-existing issues:
+- [High] IPTFS output aggregation leaks page references through the same
+  SKBFL_MANAGED_FRAG_REFS mechanism this patch fixes in ipcomp, and the…
 
-pw-bot: cr
+--
 
-Julius
+xfrm: ipcomp: clear SKBFL_MANAGED_FRAG_REFS after trimming skb
+
+This patch clears SKBFL_MANAGED_FRAG_REFS in ipcomp_post_acomp() right
+after pskb_trim_unique(skb, 0) drops the original fragments. Without it,
+skb_release_data() skips the unref for the newly allocated GFP_ATOMIC
+compression pages that get attached as frags, and those pages leak.
+
+> Fixes: 753f1ca4e1e5 ("net: introduce managed frags infrastructure")
+> Cc: stable@vger.kernel.org
+
+[Severity: Medium]
+Is this the right commit for the Fixes: tag?
+
+The sequence being fixed is pskb_trim_unique(skb, 0) in
+ipcomp_post_acomp(), followed by attaching the pages that
+ipcomp_setup_req() allocated as frags:
+
+net/xfrm/xfrm_ipcomp.c:ipcomp_setup_req() {
+    ...
+		page = alloc_page(GFP_ATOMIC);
+		if (!page)
+			break;
+		sg_set_page(dsg + i, page, PAGE_SIZE, 0);
+    ...
+}
+
+All of that code appears to come from eb2953d26971 ("xfrm: ipcomp: Use
+crypto_acomp interface"), which went into v6.15.
+
+Before that commit, ipcomp_output() called skb_linearize_cow(skb). That
+goes through __skb_linearize()->__pskb_pull_tail(), which calls
+skb_zcopy_clear() once data_len reaches 0. That clears
+SKBFL_MANAGED_FRAG_REFS.
+
+ipcomp_compress() then memcpy()'d the compressed output from a per-CPU
+scratch buffer into the linear area. It never attached page frags to the
+outgoing skb.
+
+With Cc: stable, the current tag points at 6.1.y, 6.6.y and 6.12.y. Those
+trees have no ipcomp_post_acomp(), so the bug isn't there and the patch
+won't apply.
+
+Should this be the following instead?
+
+Fixes: eb2953d26971 ("xfrm: ipcomp: Use crypto_acomp interface")
+
+> diff --git a/net/xfrm/xfrm_ipcomp.c b/net/xfrm/xfrm_ipcomp.c
+> index c2cc88c8c360f..3ebd6aacb4c79 100644
+> --- a/net/xfrm/xfrm_ipcomp.c
+> +++ b/net/xfrm/xfrm_ipcomp.c
+> @@ -63,6 +63,7 @@ static int ipcomp_post_acomp(struct sk_buff *skb, int err, int hlen)
+>  	dlen = req->dlen;
+>  
+>  	pskb_trim_unique(skb, 0);
+> +	skb_shinfo(skb)->flags &= ~SKBFL_MANAGED_FRAG_REFS;
+>  	__skb_put(skb, hlen);
+
+[Severity: High]
+This is a pre-existing issue, not one introduced by this patch. Does the
+IPTFS output aggregation path leak page references through the same
+SKBFL_MANAGED_FRAG_REFS mechanism?
+
+In iptfs_output_queued(), the head skb can share frags without any check
+for managed frags. Only skb2 goes through skb_zcopy():
+
+net/xfrm/xfrm_iptfs.c:iptfs_output_queued() {
+    ...
+		if (shi->frag_list || skb_cloned(skb) || skb_shared(skb))
+			share_ok = false;
+    ...
+			if (share_ok &&
+			    (shi2->frag_list ||
+			     (!skb2->head_frag && skb_headlen(skb)) ||
+			     skb->pp_recycle != skb2->pp_recycle ||
+			     skb_zcopy(skb2) ||
+			     (shi->nr_frags + shi2->nr_frags + 1 > MAX_SKB_FRAGS)))
+				share_ok = false;
+    ...
+			if (share_ok) {
+				iptfs_consume_frags(skb, skb2);
+    ...
+}
+
+iptfs_consume_frags() then takes a real page reference on skb2's head. It
+also moves skb2's refcounted frags into the head skb:
+
+net/xfrm/xfrm_iptfs.c:iptfs_consume_frags() {
+    ...
+		iptfs_skb_head_to_frag(from, &toi->frags[toi->nr_frags]);
+		skb_frag_ref(to, toi->nr_frags++);
+    ...
+	memcpy(&toi->frags[toi->nr_frags], fromi->frags,
+	       sizeof(fromi->frags[0]) * fromi->nr_frags);
+    ...
+}
+
+If the head skb still has SKBFL_MANAGED_FRAG_REFS set, it now holds both
+unrefcounted user frags and refcounted pages from skb2. If the flag is
+still set at free time, skb_release_data() skips the unref for all of
+them:
+
+net/core/skbuff.c:skb_release_data() {
+    ...
+		bool skip_unref = shinfo->flags & SKBFL_MANAGED_FRAG_REFS;
+
+		skb_zcopy_clear(skb, true);
+		if (skip_unref)
+			goto free_head;
+    ...
+}
+
+ESP may downgrade first, in the esp_output_head() frag-append path or in
+pskb_expand_head(). In that case __skb_zcopy_downgrade_managed() adds a
+reference to every frag, including the ones already refcounted from skb2.
+So doesn't each page that came from skb2 still keep one extra reference?
+
+One possible trigger is an IPv6 UDP socket with UDP_NO_CHECK6_TX sending
+through io_uring IORING_OP_SEND_ZC with a registered buffer:
+
+- io_sg_from_iter() sets SKBFL_MANAGED_FRAG_REFS.
+- udp_v6_send_skb() sets CHECKSUM_NONE.
+- iptfs_first_skb() then skips skb_checksum_help() and does not
+  linearize the skb.
+
+A following queued packet with head_frag set, matching pp_recycle and no
+zerocopy then gets aggregated into it. A forwarded TAP packet is one
+example.
+
+Would either of these avoid the leak:
+
+- calling skb_zcopy_downgrade_managed(skb) on the head skb before
+  iptfs_consume_frags()
+- clearing share_ok when skb_zcopy_managed(skb) is true
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261209080949.1268029-1-pointerliu%40126.com
