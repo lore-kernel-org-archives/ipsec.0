@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236571;
-	b=cUZN2A3kyDYBO1W56UYBA8NOd7/C7ELqdknaDcTsL6h6fPNV/0E7fznBWQq1RlhAW9wy
-	 +RNAf5iQIWIFWI+ZihYaYm2KTFp7ncCMd/BQLz9VP9N9pt0mp5Ml1Tw46wucdiVeN50JQ
-	 qGBV8Gz4xtMnmlSLEeAi8SNr0S818w1O3Ves8nRjz8gXva7C1tLw9tpcgSO6TZA5Z8WaB
-	 LeT+AqY5RsiI91hFMqFdsgB8tMKEbt2JSIuoEbVz6BdTONPQ/5lnxsmPiZUMCgiijmHww
-	 NPc225p2agHBzg9fi1KdUqKpeBW3xrX83j1hA38Gk42ogyXOn2JdU4ZBGXjB/yCngNQ==
+	t=1797241534;
+	b=GGHf6GI9CCoA5rc6oWp0kO0JGUqlozzW/UgV37qR01uOeFng3BDZMJAjPOtBLqoQv2D8
+	 yJQ3MCt/a6yE9UwQ1XXBnIb76dut6aZVnAChzZrbsvDLi9jvhHFfkzf6FdK83QUr/yfhU
+	 hvIMfPsqqq30JljCAymBvD/xIrA9XibmycH4xBOcPZ6c8CZdqpGdTtGb2bjzrAR6uqXb+
+	 bkOQSN/347uAbdZN8WJiRjv2BCKiGvVmiqUVrrl+KR3Hp7rBZn4gRXXGP5857Qm4S3LhF
+	 EXRo85akorC9qEiK4PJBeRPCiqRZGyWFeuEfg3yXogR61f4eAFFnfOCPWmqWp9HLckg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236571;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797241534;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=PIZDdu4SE8QxllSE+d4UJi/Pawze9gShhveevCGkOHM=;
-	b=uCycC74skao9bHkSmgVCDsKzt8HGprG2PYBjK/V08QqBkvhjwuqb+/NF5ehlA2kBQvE+
-	 jAB0sNvmYNxO/kN66Gb0bhLMpo0btUodroXbhkK539nxOb6WUpPah8LppvCyDeo5pQu/Y
-	 aiOkDmrszvaB+ettqumIrhzW73Xk/OLjL9ks7oEfQ1LH9QUNTfdKlTO5nwkb1Edw2aWa5
-	 TL2GtqutwfAjqq2UQvcEustMAOHlZgcLTkkECWlEQhFu0+4GyolHnU55ahUXf+VkS9gAw
-	 y2Vebjg+xiEVaPbSQXLKjyCkPDNgrrzLzemT1BmS4KvBoMqxl+ylTPcf9M7ZrT5pfKA==
+	bh=9Bn5XDELwi5R7EP2LhMit34Jm4rYKJ3LNBFn0jcIR00=;
+	b=DcFMSiRvHfNndOoxnipgQVrGKMwTsSv8/QTF2A9dahdEXUCuu14IgnTtqJcaWt6d+qdH
+	 SrFdt8zSrsWbufASdprqd9iyPJ6v5bm1UZAFwZhdyi2XJijA1gN9lVlfobUYipD3BqDud
+	 hAFP8KKjKOdRns/pbkzfq/rnQ4S4nAx2GoZ6JJdcaEynQks/0ws45pZ1uxZwY34UnEQG+
+	 7NMbw0xXBn8oi9pI6PuMJ9bJhG6hSpw7pUvPaKUIfJIL38DrvggnXCZDRnkR/+nLNgE2t
+	 ZPJ1s0Btkjl0Huxp1g7kthUouk73KXB608QinaXROyl0ZXXFJ2+5tWDIlh6F8/p2SJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i9+pRMgz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQtjkFBR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2851660A2612;
-	Mon, 14 Dec 2026 08:22:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3217E606A329;
+	Mon, 14 Dec 2026 09:45:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i9+pRMgz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B59B1F01571;
-	Mon, 14 Dec 2026 08:22:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OQtjkFBR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1904C1F01564;
+	Mon, 14 Dec 2026 09:45:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797236571;
-	bh=PIZDdu4SE8QxllSE+d4UJi/Pawze9gShhveevCGkOHM=;
+	s=k20260515; t=1797241533;
+	bh=9Bn5XDELwi5R7EP2LhMit34Jm4rYKJ3LNBFn0jcIR00=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=i9+pRMgzU5MuChuTafMP7xoFWuADiFlRopIOCZP5nn4D6toIX282VuxFWAabJtIa5
-	 uSTft24xRRyiCWOvIkuGnWhEnABydXLZod3KBbv38ywcAXodSwKnMJ1mkniFE3rhqO
-	 wsn/lT/Kv7GDPXRXlWlf1cdD45W/m483MxNBu+t2AuU2FJB56p1jxeId1TcIar3Fk8
-	 Hxn554a+fNojyLjKV3WCpEB0gNWmx6qoyOsg1UVR4uZmDkshoFzWAGsiVLsz2kGAbc
-	 LRSPqUbpT0TECcetx7pzZqdSMgAAUKJ+BNnjbddrMXBWC/kbPPhr4EJzpzy1sygk7B
-	 ciI3xpcQ+tYHg==
-Subject: Re: [PATCH ipsec] xfrm: iptfs: fix KASAN slab-out-of-bounds write of
- the mac header
+	b=OQtjkFBR85h+2MwFtPp/Xxf39vv8IUJ3uM5fmkh/qZHfe8QaN4CoiWVLrfKkcBEkw
+	 QpA+0ZB3txUikRhX/zN80jOLK9o/hPit61QBiD7ViO1Hinnzm+x1QkbjmKFsgwP0OU
+	 Rcyg54g96m1VQksu2miNXMrFvInx18gpjYD7757J/w3ei6IdypQYi6iwiFRe6T31SC
+	 YZxZpCqqdJJxNyox9DrBAlvZ3sjylxzNx9Zd85hbqTPkUtkzV7emB4ZYbZYwq0FWh6
+	 S/ZXa4F2nxD4ALomRmtHE1gKMDDpaK1ReeLDV8f65QOJWaNBITLqDTosEXJvQ8gtul
+	 sDEHA+de+KViw==
+Subject:
+ Re: [PATCH net] xfrm: fix UAF in xfrm_dev_resume() during async ESP crypto
 From: netdev-bot+sashiko@kernel.org
-To: piyus@iiitd.ac.in
+To: atharva.a.vartak@gmail.com
 Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, netdev@vger.kernel.org, ipsec@lists.linux.dev,
- horms@kernel.org, linux-kernel@vger.kernel.org, kapil@presceralabs.ai,
- chopps@labn.net
-Date: Mon, 14 Dec 2026 08:22:49 +0000
-Message-ID: <179723656975.3136.12052041456083879025@kernel.org>
-In-Reply-To: <20261210075114.2258219-1-piyus@iiitd.ac.in>
-References: <20261210075114.2258219-1-piyus@iiitd.ac.in>
-X-sashiko-severity: Medium
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, davem@davemloft.net,
+ horms@kernel.org, netdev@vger.kernel.org, ipsec@lists.linux.dev,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Mon, 14 Dec 2026 09:45:32 +0000
+Message-ID: <179724153265.3136.13963963696474814314@kernel.org>
+In-Reply-To: <20261210081220.971668-1-atharva.a.vartak@gmail.com>
+References: <20261210081220.971668-1-atharva.a.vartak@gmail.com>
+X-sashiko-severity: Critical
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: ipsec@lists.linux.dev
@@ -66,10 +65,10 @@ List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0
+Critical: 1 · High: 2 · Medium: 0 (1) · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -77,129 +76,213 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The commit message describes a bug that the target tree has
-  already fixed, and the code it adds can never run.
+- [Critical] xfrm: UAF in xfrm_dev_resume() after ndo_stop() and
+  ndo_uninit()
+- [High] If the TX queue never wakes up, the new device reference on an
+  skb in the per-CPU xfrm backlog is never released.
+- [High] validate_xmit_xfrm() assumes every -EINPROGRESS from
+  x->type_offload->xmit() means the skb will come back through…
 
 Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but it sits on the
-  exact lines the patch changes.
+- [Medium] This problem was not introduced by this patch, and no concrete
+  driver is shown to be affected.
 
 --
 
-xfrm: iptfs: fix KASAN slab-out-of-bounds write of the mac header
+xfrm: fix UAF in xfrm_dev_resume() during async ESP crypto
 
-This patch adds a skb_cow_head() call in __input_process_payload() before
-the outer mac header is copied in front of a newly allocated inner skb.
-If skb_cow_head() fails, the inner packet is dropped and
-LINUX_MIB_XFRMINBUFFERERROR is incremented. The goal is to stop the
-mac_header offset from wrapping when mac_len exceeds the skb headroom.
+This patch takes a net_device reference with dev_hold() in
+validate_xmit_xfrm() before calling the offload xmit that may complete
+asynchronously. The reference is dropped in xfrm_dev_resume() after a
+successful transmit, or in the esp_output_done() error paths. The goal is
+to keep xfrm_dev_resume() from using a freed skb->dev when async ESP crypto
+completes after the device has been unregistered.
 
-> diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
-> index 9c24849787396..b8cd47cefed2b 100644
-> --- a/net/xfrm/xfrm_iptfs.c
-> +++ b/net/xfrm/xfrm_iptfs.c
-> @@ -1162,6 +1162,13 @@ static bool __input_process_payload(struct xfrm_state *x, u32 data,
->  			skb->protocol = protocol;
->  			if (old_mac) {
->  				/* rebuild the mac header */
-> +				if (skb_cow_head(skb, first_skb->mac_len)) {
-> +					XFRM_INC_STATS(net,
-> +						       LINUX_MIB_XFRMINBUFFERERROR);
-> +					kfree_skb(skb);
-> +					data += capturelen;
-> +					continue;
-> +				}
-
-[Severity: Medium]
-Can this skb_cow_head() call ever fail here? The commit message says:
-
-  The new skb comes from iptfs_alloc_skb() with only
-  XFRM_IPTFS_MIN_L2HEADROOM bytes of headroom, 80 on x86-64.  Nothing
-  checks that the mac header fits, and it can be longer.
-
-The tree this applies to already has commit 818dce1fc13f ("xfrm: iptfs:
-reserve room for the outer MAC header in new inner skbs"). That commit has
-the same Fixes: tag and Cc: stable. It makes iptfs_alloc_skb() reserve
-room for the template's mac_len:
-
-net/xfrm/xfrm_iptfs.c:iptfs_alloc_skb() {
-    ...
-	if (!l3resv) {
-		resv = XFRM_IPTFS_MIN_L2HEADROOM;
-		...
-		if (unlikely(tpl->mac_len > resv))
-			resv += ALIGN(tpl->mac_len - resv, L1_CACHE_BYTES);
-    ...
-	skb_reserve(skb, resv);
-}
-
-Both allocators that reach this block use first_skb as the template:
-
-  iptfs_pskb_add_frags(first_skb, ...)
-    iptfs_alloc_skb(tpl, copy_len, false)
-
-  iptfs_pskb_extract_seq(...)
-    iptfs_alloc_skb(st->root_skb, skblen, false)
-
-Here st->root_skb is first_skb. The new skb is freshly allocated and not
-cloned, so skb_headroom(skb) >= first_skb->mac_len and __skb_cow() should
-return 0. If so, the XFRMINBUFFERERROR / kfree_skb() / continue branch
-can never run.
-
-The test base named below the cut line, d70570cf8003, does not appear to
-contain 818dce1fc13f. That would explain why KASAN reproduced there.
-
-Should this patch be dropped as superseded, or reworded as hardening on
-top of 818dce1fc13f? As written, the commit message describes an
-out-of-bounds write that a user in a user namespace can trigger. Together
-with the Cc: stable tag, it suggests the current tree is still affected.
-
->  				skb_set_mac_header(skb, -first_skb->mac_len);
->  				memcpy(skb_mac_header(skb), old_mac, first_skb->mac_len);
->  				eth_hdr(skb)->h_proto = skb->protocol;
+> diff --git a/net/xfrm/xfrm_device.c b/net/xfrm/xfrm_device.c
+> index 3bbb970cd337f..d02b7b19e4a80 100644
+> --- a/net/xfrm/xfrm_device.c
+> +++ b/net/xfrm/xfrm_device.c
+> @@ -179,15 +179,18 @@ struct sk_buff *validate_xmit_xfrm(struct sk_buff *skb, netdev_features_t featur
+>  
+>  		xo->flags |= XFRM_DEV_RESUME;
+>  
+> +		dev_hold(dev);
+>  		err = x->type_offload->xmit(x, skb, esp_features);
+>  		if (err) {
+>  			if (err == -EINPROGRESS)
+>  				return ERR_PTR(-EINPROGRESS);
 
 [Severity: High]
-This isn't a bug introduced by this patch, but it is on the lines being
-changed. Is this h_proto store safe when first_skb->mac_len is smaller
-than ETH_HLEN?
+Can this leak the reference on dev when the SA uses TCP encapsulation?
 
-old_mac only records whether a mac header was set, not how long it is:
+This return keeps the reference because it assumes every -EINPROGRESS
+means esp_output_done()->xfrm_dev_resume() will run later. However,
+esp_output_tail() also returns -EINPROGRESS when crypto_aead_encrypt()
+succeeds synchronously on an espintcp SA:
 
-	old_mac = skb_mac_header_was_set(skb) ? skb_mac_header(skb) : NULL;
+net/ipv4/esp4.c:esp_output_tail() {
+    ...
+	if (!err && x->encap && x->encap->encap_type == TCP_ENCAP_ESPINTCP)
+		err = esp_output_tail_tcp(x, skb);
+    ...
+}
 
-ESP can arrive on an L3 device with no link-layer header, such as tun in
-IFF_TUN mode, PPP/PPPoE, ipip/sit/ip6tnl or non-NBMA ipgre. Then the mac
-header is set but mac_len is 0. skb_set_mac_header(skb, 0) points at the
-inner IP header that was just copied in, and the eth_hdr(skb)->h_proto
-store overwrites bytes 12-13 of that header.
+net/ipv4/esp4.c:esp_output_tail_tcp() {
+    ...
+	/* EINPROGRESS just happens to do the right thing.  It
+	 * actually means that the skb has been consumed and
+	 * isn't coming back.
+	 */
+	return err ?: -EINPROGRESS;
+}
 
-For IPv4 this overwrites the first two bytes of saddr. After
-xfrm_input(skb, 0, 0, -2) re-injects the packet, the ip_fast_csum() check
-in ip_rcv_core() fails and the packet is dropped.
+On this path no AEAD completion callback runs, so neither
+esp_output_done() nor xfrm_dev_resume() calls dev_put().
 
-For IPv6 it overwrites part of saddr. iptfs_complete_inner_skb() sets
-ip_summed to CHECKSUM_NONE, so the transport checksum either drops the
-packet or it is delivered with a corrupted source address. Any mac_len
-from 1 to 13 gives the same overwrite.
+esp_xmit() and esp6_xmit() reach esp_output_tail() on the CRYPTO_FALLBACK
+path. That happens when validate_xmit_xfrm() strips NETIF_F_HW_ESP for a
+rerouted GSO skb or on sequence overflow, or when esp-hw-offload is turned
+off with ethtool. Neither xfrm_dev_state_add() nor drivers such as
+netdevsim and ixgbe reject x->encap for crypto offload states.
 
-The reuse path earlier in __input_process_payload() already guards the
-same store:
+The segment-list loop below has the same problem. Its final -EINPROGRESS
+else branch also skips dev_put(), so one reference would leak per segment.
+The IPv6 path (esp6_output_tail()->esp_output_tail_tcp()) looks the same.
 
-	skb_mac_header_rebuild(skb);
-	if (skb->mac_len)
-		eth_hdr(skb)->h_proto = skb->protocol;
+Wouldn't the leaked reference leave the device stuck in
+netdev_wait_allrefs_any() at unregister time?
 
-xfrm4_remove_tunnel_encap() and xfrm6_remove_tunnel_encap() in
-net/xfrm/xfrm_input.c guard it the same way.
+[ ... ]
 
-This affects every inner packet that takes the new-skb path. That
-includes the second and later packets of each aggregated payload.
+> @@ -495,6 +501,8 @@ void xfrm_dev_resume(struct sk_buff *skb)
+>  		skb_queue_tail(&sd->xfrm_backlog, skb);
+>  		raise_softirq_irqoff(NET_TX_SOFTIRQ);
+>  		local_irq_restore(flags);
+> +	} else {
+> +		dev_put(dev);
+>  	}
+>  	rcu_read_unlock();
+>  }
 
-Should this block be gated on first_skb->mac_len? Ideally the h_proto
-write would require mac_len >= ETH_HLEN.
+[Severity: Critical]
+Does holding a reference on dev here actually make xfrm_dev_resume()
+safe once the device is being unregistered?
 
->  			}
->  		}
+dev_hold() only delays free_netdev() until netdev_run_todo() sees the
+refcount drop in netdev_wait_allrefs_any(). It does not stop
+unregister_netdevice_many_notify() from running __dev_close_many()
+(ndo_stop), dev_shutdown(), the NETDEV_UNREGISTER notifiers and
+ndo_uninit() while the skb is still sitting in cryptd.
+
+When the completion fires afterwards,
+esp_output_done()->xfrm_dev_resume() calls netdev_core_pick_tx(),
+which may invoke ndo_select_queue(). It then calls
+dev_hard_start_xmit() whenever the txq is not stopped. Nothing checks
+netif_running(dev) or dev->reg_state first.
+
+Looking closer at macvlan and vxlan, this doesn't seem theoretical.
+
+macvlan_stop() does not stop the TX queues, while macvlan_uninit() does
+free_percpu(vlan->pcpu_stats) and can call macvlan_port_destroy(). A
+late macvlan_start_xmit() would then go through macvlan_queue_xmit()
+using vlan->port and update this_cpu_ptr(vlan->pcpu_stats), which is a
+write to freed per-CPU memory.
+
+vxlan_uninit() calls rhashtable_destroy(&vxlan->fdb_hash_tbl) and
+vxlan_vnigroup_uninit(), again with the queues left running, so a late
+vxlan_xmit()->vxlan_find_mac_tx() would walk a destroyed table.
+
+An unprivileged user inside a user+net namespace can create both
+devices and a software ESP SA backed by cryptd. Deleting the device or
+exiting the netns while encryption is in flight therefore looks
+reachable without privileges.
+
+So on these drivers the patch moves the UAF from the struct net_device
+to the driver-private state. For drivers that do stop their queues in
+ndo_stop(), it ends up in the xfrm_backlog retry loop described above.
+
+Would it be enough to test netif_running(dev) inside the existing
+rcu_read_lock() section in xfrm_dev_resume(), and drop the skb with a
+dev_put() when the device is down? That would rely on the
+synchronize_net() that follows clearing __LINK_STATE_START on the
+close path. Or is there a better place to flush these in-flight skbs
+at unregister time?
+
+[Severity: High]
+Does anything release this reference if the TX queue never wakes up?
+
+The commit message says:
+
+  When xfrm_dev_resume() re-queues the packet to xfrm_backlog because
+  the TX queue is busy, the reference is kept until the backlog
+  retry successfully transmits.
+
+The only consumer of sd->xfrm_backlog is xfrm_dev_backlog(), called from
+net_tx_action(). It just calls xfrm_dev_resume() again:
+
+	while (!skb_queue_empty(&list)) {
+		skb = __skb_dequeue(&list);
+		xfrm_dev_resume(skb);
+	}
+
+It has no device state check, no retry limit and no drop path.
+
+Nothing else cleans up these skbs either. flush_backlog() only walks
+input_pkt_queue and process_queue. dev_cpu_dead() neither migrates nor
+frees xfrm_backlog. So nothing purges these skbs when the device is
+unregistered or the CPU goes offline.
+
+For example, with a software ESP SA using cryptd over a tun device:
+
+validate_xmit_xfrm()
+    dev_hold(dev)
+    esp_xmit() returns -EINPROGRESS
+ip link set tun0 down
+    tun_net_close() stops all TX queues
+esp_output_done()
+    xfrm_dev_resume()
+        netif_xmit_frozen_or_stopped(txq) is true
+        skb re-queued to xfrm_backlog, reference kept
+net_tx_action()->xfrm_dev_backlog()->xfrm_dev_resume()
+    re-queued again, indefinitely
+
+Deleting tun0 or exiting the netns would then wait forever in
+netdev_wait_allrefs_any() ("unregister_netdevice: waiting for tun0 to
+become free"). In the netns exit case this would also stall cleanup_net().
+
+Before this patch, the same sequence was the use-after-free being fixed.
+On this path, the patch seems to turn the UAF into a permanent reference
+hold.
+
+Would this need a purge of xfrm_backlog entries for a device being
+unregistered, and at CPU-dead time, with a matching dev_put()? The other
+option would be to release the reference before re-queueing.
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but should xfrm_dev_resume()
+check netif_running() or reg_state before calling into the driver?
+
+xfrm_dev_resume() runs from the async crypto completion, outside the
+original __dev_queue_xmit() RCU-BH section. The only check before
+dev_hard_start_xmit() is netif_xmit_frozen_or_stopped(txq):
+
+	txq = netdev_core_pick_tx(dev, skb, NULL);
+
+	HARD_TX_LOCK(dev, txq, smp_processor_id());
+	if (!netif_xmit_frozen_or_stopped(txq))
+		skb = dev_hard_start_xmit(skb, dev, txq, &ret);
+
+The synchronize_net() in dev_deactivate_many() does not wait for pending
+crypto requests. So ndo_start_xmit could be entered after ndo_stop, or
+after ndo_uninit during unregister, on a driver that does not stop its
+queues.
+
+The new dev_hold() only pins the struct net_device allocation and does
+not order against teardown.
+
+No in-tree driver has been found that actually dereferences freed
+resources here. vxlan, ip_tunnel and wireguard looked safe, so this may be
+theoretical.
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210075114.2258219-1-piyus%40iiitd.ac.in
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210081220.971668-1-atharva.a.vartak%40gmail.com
