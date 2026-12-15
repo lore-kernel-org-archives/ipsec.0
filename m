@@ -1,134 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.146
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.8.160.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797375248;
-	b=NvrMbQRDF+jvjkmn6vrJ88bfI4e7mhuub8zoOrw0xiuKyhp/ywsDUa7eDlJi9mDHC00L
-	 0+oKoZKh2BtohJ5u3tItYR2T4H7G9hAUVUDpRE3ywS8PMGtaiRocO2Kc34bXGtz3uNuRT
-	 fPgFb8vp/pV5gak7ZMeEDyWcHB4n8SMj5Bk/deCEGTfyhEs9ub/6WtDRDX4GMnUzdM2Gw
-	 m79TJp7iAEd9rg9E0Lho+re0yKBy0AffPLK1al41KQ7U7agEoz2xZ/7DtxwQC34nYeSAw
-	 OpJHv6oWHjYfsy9kaSjxUY9fNux0OLNtNpgI35yxE0fMblBKEnbe5qc5USYDalDZh8A==
+	t=1797376370;
+	b=zGUxCIFH47gq6mUxYEVp2TP0Y06+eEyc2Ie6+TLpdr+48skcaqBiWjggMIt2wauFBWpD
+	 0mUSgsYEfPl52iaUbT/vrLQE7fwzsNHiuYmfd2Utkn80TKfMHtVz5l9G8qIObrxoceDWQ
+	 vuZCLkJbmE1Vy2vQ3MGFZEscxP6j3XY2EoF5/R3SWhY0NHwnZmPmLMNQxB84ddnY3c2cb
+	 72zi+Q9ThQUgBLzLkgvHQEGmArrDGJSommcTVrtNwiZ8Dx19iN7Uqg8MeEbZ0ficPDWw7
+	 JYxF7T+0g8Ei/JaXmKKSh0dm6goZ6WklbiNoFO63+DwdymGLhfS64JZ6UtKe+VCGRlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797375248;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=hpfFl5HgyOOmiuwprvOkKHb8ILFisHxWr2bvDEzdLCI=;
-	b=hvBYa8Q3dDcbq5y4ZIGZq8tlwz4iEgV58SgqA8/9ThTfdERZ/gJrJJu1q7JABNDO6U7/
-	 4kagmaDIKNmbLB7NA6VU6PTbCgqRSlNvEG+fBSLFosLRvBNOZs0UbZhkeXy2I4I/wgLZG
-	 dPWLeXnHypXfUxOfFcEyC56FRfsOqJOzsNn1bKElTJkcyxX7eua36XfnO2UC/Qt4hTWr1
-	 V2jasMlQR5ersYCDlo+fxuyXpFWrMHEYJvJo+wZ0XDkxRjLT4pXPkFojycAJ8p1zWJPzU
-	 eGe1ddFqEBkN9RYwSqMWT8ZslbJVKC//WdhYjI7dovs+NLuLpN7l62PFfW1EubulsoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797376370;
+	h=DMARC-Filter:DKIM-Signature:Received:MIME-Version:Date:From:To:Cc:
+	 Subject:In-Reply-To:References:Message-ID:X-Sender:Content-Type:
+	 Content-Transfer-Encoding:X-Citrus-Version:X-Citrus-ID:
+	 X-Citrus-Virus-Scanned:X-Citrus-Spam-Score:X-Citrus-Spam-Report:
+	 X-Citrus-Spam:X-Citrus-Trust;
+	bh=M/DOh1jcTZFVEJpi4ELifDMYG/E89YkjZdJY6xaRdJI=;
+	b=YyLjZxQEMxkciglq9JnEMJ0sZXBFOD/GfytxZhHXsU9eG/Z7+5Br8PJHWd9GdE2sEkC1
+	 +iNqUzjf+4XkDRzRNh7xWHFfv+3T+bz7tWJ6D3f9J8WHc0eDq3U/4x7QahZpti6kquaur
+	 1I8bQdio98LUOCL6O/4bOEKa3ZQs3TZBVArmhC2eLaYZcKgAZ4LGgb+EUUHdwVgaK/oN0
+	 CkrT9MkF9OzZju3iTxJzvbEp1wv6OH3B6ag6OfLzIKJgRZVCVeK4RgrorlookYkNbJKhG
+	 T7UjWcV2bifgeMO1ablhUN/7+2iFKH7+IzEeSs2fF2YhX/+73QX1IibkhKn8LFJrdVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=queasysnail.net;
-	spf=pass smtp.mailfrom=queasysnail.net;
-	dkim=pass header.d=queasysnail.net header.i=@queasysnail.net header.a=rsa-sha256 header.s=fm2 header.b=MXwAa5Qh;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=VYtrZEwI;
-	arc=none smtp.remote-ip=103.168.172.146
-Received: from fout-a3-smtp.messagingengine.com (fout-a3-smtp.messagingengine.com [103.168.172.146])
+	dmarc=pass header.from=citrus-it.co.uk;
+	spf=pass smtp.mailfrom=citrus-it.co.uk;
+	dkim=pass header.d=citrus-it.co.uk header.i=@citrus-it.co.uk header.a=rsa-sha256 header.s=moruga header.b="ZtRowP/p";
+	arc=none smtp.remote-ip=159.8.160.46
+Received: from mail.citrus-it.net (trinidad.citrus-it.net [159.8.160.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CED79606A322
-	for <ipsec@lists.linux.dev>; Tue, 15 Dec 2026 22:54:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CED79606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=queasysnail.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=queasysnail.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3D83606A31D
+	for <ipsec@lists.linux.dev>; Tue, 15 Dec 2026 23:12:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3D83606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=citrus-it.co.uk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=citrus-it.co.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=queasysnail.net header.i=@queasysnail.net header.a=rsa-sha256 header.s=fm2 header.b=MXwAa5Qh;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=VYtrZEwI
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfout.phl.internal (Postfix) with ESMTP id 0B1AEEC0625
-	for <ipsec@lists.linux.dev>; Tue, 15 Dec 2026 17:54:07 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-02.internal (MEProxy); Tue, 15 Dec 2026 17:54:07 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=queasysnail.net;
-	 h=cc:cc:content-transfer-encoding:content-type:content-type
-	:date:date:from:from:in-reply-to:in-reply-to:message-id
-	:mime-version:references:reply-to:subject:subject:to:to; s=fm2;
-	 t=1797375246; x=1797461646; bh=hpfFl5HgyOOmiuwprvOkKHb8ILFisHxW
-	r2bvDEzdLCI=; b=MXwAa5QhYWyjLMQCHVcmvDv4J3Lk5tsfdAw9ywqKmW3Rb1TU
-	Ws8RKWvCJ4KCS66GTigwQ3d+99XDEw6vpIrlEErU45sDZ9257Uz2/2rA3KnWB367
-	EXawlzJK/pipLkXQ7gDW/FoGDBJ4y3ID+ZfbI+V0Wx8shJQCHIsCOfJL/DTdXs4U
-	JSR+VlwaqhePH+qoWjQav8u5uOR8ixe2gfZ75zDtGUkXAMMdk3vX75BT40HUpyzZ
-	MCcDkUCHGZ5uvkdYShtpjZO/GJR692Gc+BpOihKmqwI3/51vM0qrQ+y2niIAGrt2
-	Pvm5EtkKDp8h+6PTcts+IVPJSmqxZk15JrU3wA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797375246; x=
-	1797461646; bh=hpfFl5HgyOOmiuwprvOkKHb8ILFisHxWr2bvDEzdLCI=; b=V
-	YtrZEwIXggRYHVzi/QSBHhG8Y8OIz3mAwVeyHLPN7273i7EKhVzwepm4pP6lSWPX
-	j7JD/qiklvC7YJNB+ERcSEBslkSsf8ffTRXZ/5OT6QP5Eoh88pCNbrHw8WUVhkSZ
-	EhDY7pxPlOw2l9hes9+Vzfe+f+py+DE72TaFAmdVxWCvj8YnVcfnOhITmFAOfrUt
-	lqFX1GDLb6Dt3A3xydj9L+cwrHJ2f4AKmYKNPP+7qjTXMvRX8+sylE3oWwaQUq/q
-	UAkyXsEWKM+0TpHkpralxaDMNAz1zzJhbMvR01fx8tttRbj0SDtHCdZAcSGAKZ2B
-	tMyOdfZMUGps2SAXEqS0A==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=queasysnail.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797375246; d=queasysnail.net;
-	mf=PHNkQHF1ZWFzeXNuYWlsLm5ldD4=;
-	rt=PGlwc2VjQGxpc3RzLmxpbnV4LmRldj4=;
-	s=fm2:rsa-sha256:T0DPKFULoRxsS1tZEWbCm+16diDf8b3iV8n0eo0kXC4KfaG
-	zMvt6YskznVhgZvVJ6K2DYV3ognIrZzx1YyAILVu8A8rrJ/U8TGFvh0c5b5nF/L6
-	V96QFOSsnv0DSZ5Ku1RT3aoVHIwDC7fvFIWFj2SCa9BQz46YGtHCpFYFS57cBCB0
-	ul0IUYt6H/8hTleWBR0T7zfQprcALXYUoMalr0eeW5kJnaLSbOkZzxdEGfjxS2g+
-	wWyNnMi3imV/kCMf65b9IjdA+u+19AGZsIw5jVwgQ+A5MPCfiwTglTw7F2Q9LQgH
-	h8AD7KIXCCr0gc9zPcj2noXSD6PYC4cRdWp9WuA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-disposition,content-transfer-encoding,
-	content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:m2ulumeIuY6ZVBN5TVmX0K7IyXcIMMbtU1mt4X8ZN9g=:UbACChUAcBn6DJB9ofhLzL3IbZTg4X5CgJTWXwrrx50=;
-X-ME-Sender: <xms:DsUha2jvKNIMql2EhQhYAjkjSWqSfKP4czP2loslfN21YjSg6msP3A>
-    <xme:DsUha3_dnWIj7md7Qo-67tqktEJzSMjeOL06tQe2zQQDdbmWcmatpC_VxdIdfmVfa
-    8VgGy--4NzzrTNHC2U_mTvXqmOH2TjMm9iyFciGxFvWhZN7agXyqSMT>
-X-ME-Received: <xmr:DsUha-Zu-AOAMmSZpkV5m9johL6ZfcbCbFDcZzXbYZUFM82QLCm-1wtARmw>
-X-ME-Proxy-Cause: dmFkZTFQ3UoHWExpsODPPY3YacXXqZ/gnxGlgCjntIUoXRaTHMw3z7YBEToNRtHgny7cBY
-    PYjxUqkBuAIgpibrGWuh0Z28P3PD9kTJnUnVnT/tUEKVSrf/J2upJG0FZGJlTKtyEBnHHi
-    XZ+JD7waa5oRFRzKl922u/9bdvloQDH10JK7QBH/bUTiCqidIDbCGT7zngH9dXLMxWVmYy
-    qdMZSxpnazQ8BIqQlOEE9OrsTg95W2Rb7eYThcxUGIqejpx+Tp4cC+trKepKDmN2FjzjDD
-    J8EFxSrjjYzHF5gbT6I4Zed5tA3yRDxaFvINYU8ewUYX2dj42lCVnqnhc7mPHdrqY38afc
-    2PVBC+RcnbA4N7kRiO5j2Hy9fr3fLg/Rpf0pCQD5pwmWw5T5005TcnGAIhQQhpCP4Jd3Y7
-    QsUZGK5kSD471MPtLcyjUqSTR8q0ZEoM2InEgbhhwYpHEzPFFOLA6AtmNdOFy9s7pB4gYf
-    +u/19nCtL7ZJjQiDljp8FN0NLtInG0Q6DuNObVjdcZGv5AzgA//0iUd9Q49bBWY4NZhRti
-    UfPaG5Nc2PwVu2C2BItqqzot+6nlJHli8zJb9yaViX3a5Z9UrFiMdiQYXtWTnzy01r5Gip
-    jkzPxWuTc1T6EVACVfWvCYE/QWrWwXxzgl7TJTKZrtiLPjFY/Pp/4gnVXQmQ
-X-ME-Proxy: <xmx:DsUha9ul80FnX7SQYOo3KcubYRQ-Yq0v02LLVgqaXeDPgcmdHZYSmA>
-    <xmx:DsUha6kCmoVmJ8UXMcExW-KUsm90rf9rWxWdswHYQV20NAN0pWYwkg>
-    <xmx:DsUha9y2B4wFDK3jQKnvYPJwV3RAHpDKrtRTGq6fsGLDRNueo7aBRg>
-    <xmx:DsUha-wfRKsLzOMXCrpd3pUbISGVEUIUibX0c-DtctkGwJ40onePoA>
-    <xmx:DsUha0W9fbobd3VUEN0vnOmnEPVeHQzSsH_Os1sUUBLhE1MlAsUG-ARz>
-Feedback-ID: i934648bf:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 15 Dec 2026 17:54:05 -0500 (EST)
-Date: Tue, 15 Dec 2026 23:54:04 +0100
-From: Sabrina Dubroca <sd@queasysnail.net>
-To: Nicolas Dichtel <nicolas.dichtel@6wind.com>
-Cc: Ralf Lici <ralf@mandelbit.com>,
-	Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>,
-	netdev@vger.kernel.org, ipsec@lists.linux.dev,
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Antonio Quartulli <antonio@mandelbit.com>
-Subject: Re: [PATCH ipsec v4 1/2] xfrm: advance the route generation when
- policies are removed
-Message-ID: <ayHFDLZ5x4ILfdEN@krikkit>
-References: <cover.1796810617.git.ralf@mandelbit.com>
- <6e2fa09f775662abfd36f301c1946fd8dba1ad61.1796810617.git.ralf@mandelbit.com>
- <ayFWqb2CbFa7azzv@krikkit>
- <4ebbea89-b7ea-4555-83f5-7d060961abb9@6wind.com>
+	dkim=pass (1024-bit key, unprotected) header.d=citrus-it.co.uk header.i=@citrus-it.co.uk header.a=rsa-sha256 header.s=moruga header.b=ZtRowP/p
+Authentication-Results: citrusmail; dkim=pass header.i=@citrus-it.co.uk
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=citrus-it.co.uk;
+	s=moruga; t=1797376334;
+	bh=VV5kbf1RJ5oKVaaI35bZkniVS9GE0om4xebJtDRCkfM=;
+	h=MIME-Version:Date:From:To:Cc:Subject:In-Reply-To:References:
+	 Message-ID:X-Sender:Content-Type:Content-Transfer-Encoding;
+	b=ZtRowP/p8d9aQPqQK1bZxLsAf+s/fkZlvgy/Uc+BIKpOYV8ifqY4xSdYadcVJMfvb
+	 opsN0VV3d1eZ9XpkV1zJAtPlbtfkWbERu40AJOhneqmArWInB8NQezYky9trjcI3Kr
+	 9KUn9Qt3lSD5mxrzyEFJthFmggL9B3OC2OHcbpw0=
+Received: from webmail.citrus-it.net (scorpion.citrus-it.net [141.125.147.104])
+	(authenticated)
+	by mail.citrus-it.net with ESMTPSA id 6BFNCEY3019577
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 23:12:14 GMT
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -138,83 +58,44 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <4ebbea89-b7ea-4555-83f5-7d060961abb9@6wind.com>
+Date: Tue, 15 Dec 2026 23:12:13 +0000
+From: da@citrus-it.co.uk
+To: netdev-bot+sashiko@kernel.org
+Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
+        davem@davemloft.net, chopps@labn.net, edumazet@kernel.org,
+        kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+        netdev@vger.kernel.org, ipsec@lists.linux.dev
+Subject: Re: [PATCH ipsec v2] xfrm: iptfs: don't take the sequence number's
+ upper half from skb->cb
+In-Reply-To: <179734177597.3136.17346273332485295191@kernel.org>
+References: <20261211131747.730553-1-da@citrus-it.co.uk>
+ <179734177597.3136.17346273332485295191@kernel.org>
+Message-ID: <b2e1b8c80cbcd715843814ab14ea1497@citrus-it.co.uk>
+X-Sender: da@citrus-it.co.uk
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Citrus-Version: 6.0.708f41c
+X-Citrus-ID: 106BFNCEY3019577
+X-Citrus-Virus-Scanned: Clean
+X-Citrus-Spam-Score: -3.4
+X-Citrus-Spam-Report: ALL_TRUSTED -0.01,SMTP_AUTH -3.3,TXREP -0.102
+X-Citrus-Spam: False
+X-Citrus-Trust: Trusted
 
-2026-12-15, 16:55:30 +0100, Nicolas Dichtel wrote:
-> Le 15/12/2026 à 16:03, Sabrina Dubroca a écrit :> 2026-12-09, 11:37:52 +0100,
-> Ralf Lici wrote:
-> >> Only xfrm_policy_insert and xfrm_set_default advance the IPv4 and IPv6
-> >> route generations. Deleting, flushing or expiring a policy does not, so
-> >> a route that a socket cached while an allow policy without templates
-> >> matched its flow keeps validating after that policy is removed, and the
-> >> socket keeps sending in plaintext although a policy requiring IPsec now
-> >> matches. xfrm_policy_insert also advances the generation before
-> >> unlinking the policy that the new one replaces, which can still be
-> >> matched until then, since the new policy can be linked behind it.
-> >>
-> >> Advance the generation once a policy is unlinked by a delete, once after
-> >> all policies are unlinked by a flush, and after the replaced policy is
-> >> unlinked by an insert. xfrm_policy_delete also runs from the policy
-> >> timer, in softirq context, where the IPv6 bump, a walk of the FIB, would
-> >> run once for each expiring policy, so leave it to a work item, which
-> >> coalesces the expiries into one walk in process context. Until the work
-> >> runs, an IPv6 socket can still send through a route cached while the
-> >> policy was in place. This also applies to a hard XFRM_MSG_POLEXPIRE,
-> >> which goes through xfrm_policy_delete as well. The IPv4 bump is a plain
-> >> atomic_inc, so order the unlink before it. Socket policies
-> >> only apply to their own socket and are left out.
-> > 
-> > This looks correct, but some comments:
-> > 
-> > 
-> >> @@ -1589,16 +1608,13 @@ int xfrm_policy_insert(int dir, struct xfrm_policy *policy, int excl)
-> >>  
-> >>  	__xfrm_policy_link(policy, dir);
-> >>  
-> >> -	/* After previous checking, family can either be AF_INET or AF_INET6 */
-> >> -	if (policy->family == AF_INET)
-> >> -		rt_genid_bump_ipv4(net);
-> >> -	else
-> >> -		rt_genid_bump_ipv6(net);
-> >> -
-> >>  	if (delpol) {
-> >>  		xfrm_policy_requeue(delpol, policy);
-> >>  		__xfrm_policy_unlink(delpol, dir);
-> >>  	}
-> >> +
-> >> +	/* Advance the route generation only once the replaced policy is gone */
-> >> +	xfrm_policy_bump_rt_genid(net, policy->family);
-> >>  	policy->index = delpol ? delpol->index : xfrm_gen_index(net, dir, policy->index);
-> >>  	hlist_add_head(&policy->byidx, net->xfrm.policy_byidx+idx_hash(net, policy->index));
-> >>  	policy->curlft.add_time = ktime_get_real_seconds();
-> >> @@ -1695,6 +1711,7 @@ xfrm_policy_bysel_ctx(struct net *net, const struct xfrm_mark *mark, u32 if_id,
-> >>  				return pol;
-> >>  			}
-> >>  			__xfrm_policy_unlink(pol, dir);
-> >> +			xfrm_policy_bump_rt_genid(net, pol->family);
-> > 
-> > Depending on developers to add this every time they unlink a policy is
-> > pretty fragile. We can't simply move it inside __xfrm_policy_unlink
-> > (at least not in its current form), but we at least need something to
-> > prevent us from re-introducing the bug because "oops I forgot" (yeah,
-> > sashiko would probably catch it, but ¯\_(ツ)_/¯).
-> > 
-> > It can be in a separate patch, but then there's a 50/50 chance that it
-> > never gets done.
-> I agree (I hesitated to say so).
-> 
-> Maybe a third arg (bool bump) to __xfrm_policy_unlink() would do the job, so at
-> least a new user has to ask himself which value should be put.
+> - [High] For ESN SAs the fix is incomplete, and it adds a new way to
+>   wrongly 'jump' the sequence number.
 
-Not bad. And a big comment above __xfrm_policy_unlink() to help?
+Thanks, this is right. xfrm_replay_seqhi() only gives the right answer
+for a sequence number inside the current replay window, and IP-TFS can
+process a packet it held for reordering after the window has moved
+more than replay_window past it. So on ESN SAs v2 can make the upper
+half one too high. Non-ESN SAs aren't affected (it returns 0), and
+those are the only ones we had tested.
+ 
+I reproduced it under QEMU: with v2 and ESN, an SA that loses one ESP
+packet and then more than a replay window's worth passes nothing until
+the reassembly drop timer fires. v3 keeps the value xfrm_input()
+computed and checked instead of recomputing it; it follows.
+ 
+pw-bot: cr
 
-Another idea could be something like unsafe_memcpy() [without quite
-calling it "unsafe" here, but some suffix that says "this is a special
-case"], and a dummy argument to explain why this case is special and
-doesn't need to call the "real" __xfrm_policy_unlink().
-
--- 
-Sabrina
