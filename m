@@ -1,82 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.62
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797352234;
-	b=Yg2D2rDmcfToNp6V0PO8vvL1o+Ag0U9D+jLzLwP9kBXvJBe6clvTyyiFdRBtmh/ioUk5
-	 D/tgba//nlsLmVnia0DzOR+2txwOrE5l5klGs5uJrFbDUBZz4dnS8DS4u7PAoSVw/ibZb
-	 9oZII85qFrdo7GgeMiZtCsX+dACxdbVo03KvaAdlqOYLGFaqBeU8HCpAu/5ME126BSaet
-	 OZENWZl9bsVGLVs9pQTfzwYArlIs/TC8Iye25KmWsLTqDTYOYpLvenyhO3aJIDfN0+EPL
-	 hpqmO+GasOHQUDdVflvT8qF+KRLyS0lSX24z5MKK3tCTzb9lHv6Iw4u3xv7QB+t9cwA==
+	t=1797360572;
+	b=WVHITBb2aRt5DWgtfLbbgGyWOmznNwmg4Ra8RpmLn2ZRloE2D5oYqkry9feKkxtMwoM6
+	 uWDeuoDrRkYExoGBgGrxfkOr8+9VCqh5aCBMOmNRayhHn1GmFIH858wTJKBH6uVW02aYE
+	 nQgezUrHl2yezN3m0iRMYxhdAspLH/+tT0xpFbg53wsgaMfVfGabFnLCbPhGE9rllsV7O
+	 w+1Bw/wmDop8KLTNOcoTL/4cqUk4fpZ39ujpLMMt/ZDUagzS/fKePOKppTr8xAAQby3o1
+	 pPmg4pkgVeeWklkpop41gTU9him74lHZqvIIiZOwS22rwu9MVY2hdVQbOIbnl9WrBng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797352234;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=fN3sl/tHQ8miF0uDFy2sHaHsPUoigzlOkbCcZFTb2dg=;
-	b=dhVN2/8i1X6FDnNgWROF1BW1IlpnkrFuMbd8s2hNIiW6h3pmCBiizpbshtEMpYA0T8yD
-	 UhIWAsujC05f1a/cRv+Tpg+Z7ofk5fA4TOdJdvghsf6kFJLjHQq0LkAKr+OJXB5AnWQut
-	 wzwMZbfN5H0yBYFT4Twa42lgy/41hzqDX4UVhvrq6LKqwU2KIcEAIOCdsL5c819aNr+Zq
-	 BVf7kboyTyD5QtvJdnpUagHChjj3WVwH7BYC/OA3dQBQV8wxgBlOWEDlduqzcqwlbLNKQ
-	 NvSOh+Neguw1HbwoZgwMyGJ3BinusoMG7qM9iSdI3qLktp5gGMjjzVpqx+itp9ExCcQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797360572;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=KNYtuobKdzz/xFYG/tvHY8UtHcC/zHXWNUbIUJ7pmuc=;
+	b=j5gnh61yOYVjg8SAYie5TBx7b5BVdBWtw9GsLA4GeimCcO9SwvYnF25gAS47mGFuVslI
+	 CFxwVTM4ZQBG96o3itC1ABXtIhPJhJpV+1/3Cig+cZo0oBT1GHPgFu0VpBR1lni6/WXFR
+	 wwCkXQnB4fR0M6qyKqjsMZ+qi3PHY9GSRQ1J2ZLskHui8VzC/swdhx8MvrbYAvgF2S93f
+	 VvkZbz1SJJXgRB2EMCM9g8FtoeB0AG9STEGyeh40gAlkIMoQjlnGSfL/+kVnkE+kt4LsI
+	 yoY+u7c5xHWbcFCYaGmYpNq8XcnN/BS8ImnjxgPblp0axaR7j/UJbf7vt2k7/tgTQcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=QN+6dcy7;
-	arc=none smtp.remote-ip=195.10.208.62
-Received: from mout-b-202.mailbox.org (mout-b-202.mailbox.org [195.10.208.62])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="BqT/V025";
+	arc=none smtp.remote-ip=91.218.175.136
+Received: from mta0.migadu.com (out-136.mta0.migadu.com [91.218.175.136])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02A8E606A31D
-	for <ipsec@lists.linux.dev>; Tue, 15 Dec 2026 16:30:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02A8E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5A07606A683
+	for <ipsec@lists.linux.dev>; Tue, 15 Dec 2026 18:49:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5A07606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=QN+6dcy7
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-202.mailbox.org (Postfix) with ESMTPS id 4jpjFq2MBbzKnXr;
-	Tue, 15 Dec 2026 17:30:23 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1797352223;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=fN3sl/tHQ8miF0uDFy2sHaHsPUoigzlOkbCcZFTb2dg=;
-	b=QN+6dcy7ORa44q1HK5z1ZMzVw8NZCDm0ZVu4rx1ABHHGjzwDOqzVLxYg0bmlF9EysKTCJf
-	/NL/83Tz4Vg3wmCjToqEr+YELlnd+CgKgcR8EKLhNojkX4061DVHXW/pj0q0hxZzyj82xJ
-	BHKHFfP4DGhPX8BbF6N3l660UAFMlhnSmiOeaIYmy/sfTu2BREElh6rYI7kxMiG5OQNTro
-	bOGx2evkrPNh/ei72MKE/6o/Kz7OxD2yJxMJGsqH2bsaiVSl7Wp/wue2cF85cfIOMUhyWi
-	emsXyZ83s++SFNAbSAAMSDJZnm9hDFh1ABpqa4AnEvSuj+Dzcj3D2N7AVMHHuQ==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
-From: Ralf Lici <ralf@mandelbit.com>
-To: Sabrina Dubroca <sd@queasysnail.net>
-Cc: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Nicolas Dichtel <nicolas.dichtel@6wind.com>,
-	netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Antonio Quartulli <antonio@mandelbit.com>
-Subject: Re: [PATCH ipsec v4 1/2] xfrm: advance the route generation when policies are removed
-Date: Tue, 15 Dec 2026 17:30:10 +0100
-Message-ID: <20261215163012.1029849-1-ralf@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <ayFWqb2CbFa7azzv@krikkit>
-References: <cover.1796810617.git.ralf@mandelbit.com> <6e2fa09f775662abfd36f301c1946fd8dba1ad61.1796810617.git.ralf@mandelbit.com> <ayFWqb2CbFa7azzv@krikkit>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BqT/V025
+X-Envelope-To: ipsec@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=tkPZM8jYzpETnWE+9DgaRbSF9ttsduHbTh2VB/yN0BQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797360569; v=1; x=1797965369;
+ b=BqT/V025CHrEATFaoG5ypjH237dsQlg7lCow/sTvM/tpJpzChr9ragaHfHckoxAyLd3kbmbw
+ rJrLtUuNyaRj7bW7v3WY9g37dCtaSkv+72RlYhBNCwjA8L//KgcLCeWDD8XiH00nqbHbTlg7LoS
+ tRl/emYBzaIKUBKtmm5l/src=
+X-Envelope-To: ipsec@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 62ff0bc1d206a7b8;
+	Tue, 15 Dec 2026 18:49:26 +0000
+X-Mizu-Trace-ID: 62ff0bc1d206a7b8
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <9527b084-2764-42aa-b4be-f56e62e0daef@linux.dev>
+Date: Tue, 15 Dec 2026 10:49:08 -0800
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -86,68 +58,196 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v5 01/16] ipv4: introduce CONFIG_IPV4 to decouple
+ the IPv4 stack
+To: Fernando Fernandez Mancera <fmancera@suse.de>, netdev@vger.kernel.org
+Cc: davem@davemloft.net, kuba@kernel.org, edumazet@kernel.org,
+ pabeni@redhat.com, horms@kernel.org, Chuck Lever <cel@kernel.org>,
+ Allison Henderson <achender@kernel.org>, Andy Moreton
+ <andy.moreton@amd.com>, "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+ Nagamani PV <nagamani@linux.ibm.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Leon Romanovsky <leon@kernel.org>, Zhu Yanjun <zyjzyj2000@gmail.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, Tony Nguyen
+ <anthony.l.nguyen@intel.com>, Przemek Kitszel
+ <przemyslaw.kitszel@intel.com>, Elad Nachman <eladv6@gmail.com>,
+ Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>,
+ Mark Bloch <mbloch@nvidia.com>, Ido Schimmel <idosch@nvidia.com>,
+ Petr Machata <petrm@nvidia.com>,
+ Steen Hegelund <Steen.Hegelund@microchip.com>,
+ Daniel Machon <daniel.machon@microchip.com>, UNGLinuxDriver@microchip.com,
+ Jiri Pirko <jiri@resnulli.us>, Alex Austin <alex.austin@amd.com>,
+ Maxime Chevallier <maxime.chevallier@bootlin.com>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Arend van Spriel <arend.vanspriel@broadcom.com>,
+ Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+ Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+ Chaitanya Kulkarni <kch@nvidia.com>, Alexandra Winter
+ <wintera@linux.ibm.com>, Aswin Karuvally <aswin@linux.ibm.com>,
+ Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>, Varun Prakash <varun@chelsio.com>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>,
+ Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
+ David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>,
+ Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>,
+ Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>,
+ Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>,
+ Tom Talpey <tom@talpey.com>, Willem de Bruijn <willemb@google.com>,
+ Marek Lindner <marek.lindner@mailbox.org>,
+ Simon Wunderlich <sw@simonwunderlich.de>,
+ Antonio Quartulli <antonio@mandelbit.com>,
+ Sven Eckelmann <sven@narfation.org>,
+ Nikolay Aleksandrov <razor@blackwall.org>,
+ Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
+ Phil Sutter <phil@nwl.cc>, Mat Martineau <martineau@kernel.org>,
+ Amery Hung <ameryhung@gmail.com>, Alyssa Ross <hi@alyssa.is>,
+ linux-rdma@vger.kernel.org, intel-wired-lan@lists.osuosl.org,
+ linux-arm-kernel@lists.infradead.org, linux-net-drivers@amd.com,
+ linux-stm32@st-md-mailman.stormreply.com, linux-wireless@vger.kernel.org,
+ brcm80211@lists.linux.dev, brcm80211-dev-list.pdl@broadcom.com,
+ linux-nvme@lists.infradead.org, linux-s390@vger.kernel.org,
+ linux-scsi@vger.kernel.org, target-devel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-afs@lists.infradead.org,
+ linux-nfs@vger.kernel.org, b.a.t.m.a.n@lists.open-mesh.org,
+ bridge@lists.linux.dev, netfilter-devel@vger.kernel.org,
+ coreteam@netfilter.org, mptcp@lists.linux.dev, lvs-devel@vger.kernel.org,
+ rds-devel@oss.oracle.com, linux-sctp@vger.kernel.org,
+ tipc-discussion@lists.sourceforge.net, ipsec@lists.linux.dev,
+ linux-security-module@vger.kernel.org
+References: <20261213142444.4623-1-fmancera@suse.de>
+ <20261213142444.4623-2-fmancera@suse.de>
+From: Zhu Yanjun <yanjun.zhu@linux.dev>
+In-Reply-To: <20261213142444.4623-2-fmancera@suse.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jpjFq2MBbzKnXr
 
-Hi Sabrina,
+在 2026/12/13 6:24, Fernando Fernandez Mancera 写道:
+> Historically, the IPv4 protocol has been linked to the core INET
+> subsystem. Because shared infrastructure like the TCP/UDP engine,
+> routing or INET hashtables live inside net/ipv4/, it has been impossible
+> to compile a kernel with only IPv6 support.
+> 
+> This patch introduces the CONFIG_IPV4 Kconfig symbol, which is set to
+> 'def_bool y' for now. This does not allow to completely disable the
+> IPv4 stack yet but it lays the necessary build-system work for that
+> goal.
+> 
+> In addition, multiple subsystems Kconfig symbols across networking
+> features like tunnels, drivers and filesystems have been adjusted to
+> depend on IPv4. Keep on mind that follow-up work is required to convert
+> the Kconfig symbol to bool and remove the dependency on IPv4 where it
+> makes sense.
+> 
+> Acked-by: Chuck Lever <cel@kernel.org>
+> Acked-by: Allison Henderson <achender@kernel.org> # rds
+> Acked-by: Andy Moreton <andy.moreton@amd.com> # sfc
+> Acked-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>  # mptcp
+> Reviewed-by: Nagamani PV <nagamani@linux.ibm.com> # s390
+> Signed-off-by: Fernando Fernandez Mancera <fmancera@suse.de>
+> ---
+>   drivers/infiniband/Kconfig                    |  2 +-
+>   drivers/infiniband/sw/rxe/Kconfig             |  2 +-
+>   drivers/net/Kconfig                           | 23 ++++++++++---------
+>   drivers/net/ethernet/chelsio/Kconfig          |  2 +-
+>   drivers/net/ethernet/intel/Kconfig            |  2 ++
+>   drivers/net/ethernet/marvell/prestera/Kconfig |  1 +
+>   .../net/ethernet/mellanox/mlx5/core/Kconfig   |  2 +-
+>   drivers/net/ethernet/mellanox/mlxsw/Kconfig   |  1 +
+>   drivers/net/ethernet/microchip/sparx5/Kconfig |  1 +
+>   drivers/net/ethernet/qlogic/Kconfig           |  2 ++
+>   drivers/net/ethernet/rocker/Kconfig           |  1 +
+>   drivers/net/ethernet/sfc/Kconfig              |  1 +
+>   drivers/net/ethernet/stmicro/stmmac/Kconfig   |  1 +
+>   drivers/net/ethernet/sun/Kconfig              |  2 +-
+>   drivers/net/ethernet/via/Kconfig              |  1 +
+>   drivers/net/ppp/Kconfig                       |  1 +
+>   .../broadcom/brcm80211/brcmfmac/Kconfig       |  1 +
+>   drivers/net/wireless/intel/iwlwifi/Kconfig    |  1 +
+>   drivers/nvme/host/Kconfig                     |  2 +-
+>   drivers/nvme/target/Kconfig                   |  2 +-
+>   drivers/s390/net/Kconfig                      |  1 +
+>   drivers/scsi/cxgbi/cxgb3i/Kconfig             |  2 +-
+>   drivers/scsi/cxgbi/cxgb4i/Kconfig             |  2 +-
+>   drivers/target/iscsi/Kconfig                  |  2 +-
+>   drivers/target/iscsi/cxgbit/Kconfig           |  2 +-
+>   fs/Kconfig                                    |  1 +
+>   fs/afs/Kconfig                                |  2 +-
+>   fs/nfs/Kconfig                                |  2 +-
+>   fs/nfsd/Kconfig                               |  2 +-
+>   net/Kconfig                                   | 12 ++++++----
+>   net/batman-adv/Kconfig                        |  6 ++---
+>   net/bridge/Kconfig                            |  2 +-
+>   net/bridge/netfilter/Kconfig                  |  3 ++-
+>   net/ipv4/Kconfig                              | 21 ++++++++++++++---
+>   net/ipv4/Makefile                             | 21 ++++++++---------
+>   net/ipv4/netfilter/Kconfig                    |  2 +-
+>   net/ipv6/Kconfig                              | 17 ++++++++++----
+>   net/ipv6/netfilter/Kconfig                    |  2 +-
+>   net/l2tp/Kconfig                              |  2 +-
+>   net/mptcp/Kconfig                             |  2 +-
+>   net/netfilter/Kconfig                         |  2 +-
+>   net/netfilter/ipset/Kconfig                   |  2 +-
+>   net/netfilter/ipvs/Kconfig                    |  2 +-
+>   net/rds/Kconfig                               |  1 +
+>   net/rxrpc/Kconfig                             |  2 +-
+>   net/sched/Kconfig                             |  2 +-
+>   net/sctp/Kconfig                              |  2 +-
+>   net/smc/Kconfig                               |  2 +-
+>   net/sunrpc/Kconfig                            |  2 +-
+>   net/tipc/Kconfig                              |  1 +
+>   net/xfrm/Kconfig                              | 10 ++++++--
+>   security/smack/Kconfig                        |  1 +
+>   52 files changed, 120 insertions(+), 66 deletions(-)
+> 
+> diff --git a/drivers/infiniband/Kconfig b/drivers/infiniband/Kconfig
+> index 086195758a8a..e9302002b6ea 100644
+> --- a/drivers/infiniband/Kconfig
+> +++ b/drivers/infiniband/Kconfig
+> @@ -3,7 +3,7 @@ menuconfig INFINIBAND
+>   	tristate "InfiniBand support"
+>   	depends on HAS_IOMEM && HAS_DMA
+>   	depends on NET
+> -	depends on INET
+> +	depends on INET && IPV4
+>   	depends on !ALPHA
+>   	select DMA_SHARED_BUFFER
+>   	select IRQ_POLL
+> diff --git a/drivers/infiniband/sw/rxe/Kconfig b/drivers/infiniband/sw/rxe/Kconfig
+> index 1ed5b63f8afc..e4272f863944 100644
+> --- a/drivers/infiniband/sw/rxe/Kconfig
+> +++ b/drivers/infiniband/sw/rxe/Kconfig
+> @@ -1,7 +1,7 @@
+>   # SPDX-License-Identifier: GPL-2.0-only
+>   config RDMA_RXE
+>   	tristate "Software RDMA over Ethernet (RoCE) driver"
+> -	depends on INET && PCI && INFINIBAND && 64BIT
+> +	depends on INET && IPV4 && PCI && INFINIBAND && 64BIT
+>   	depends on INFINIBAND_VIRT_DMA
+>   	select NET_UDP_TUNNEL
+>   	select CRC32
+For RDMA_RXE
 
-On Tue, 15 Dec 2026 16:03:05 +0100, Sabrina Dubroca <sd@queasysnail.net> wrote:
-> 2026-12-09, 11:37:52 +0100, Ralf Lici wrote:
-> > @@ -1695,6 +1711,7 @@ xfrm_policy_bysel_ctx(struct net *net, const struct xfrm_mark *mark, u32 if_id,
-> >  				return pol;
-> >  			}
-> >  			__xfrm_policy_unlink(pol, dir);
-> > +			xfrm_policy_bump_rt_genid(net, pol->family);
->
-> Depending on developers to add this every time they unlink a policy is
-> pretty fragile. We can't simply move it inside __xfrm_policy_unlink
-> (at least not in its current form), but we at least need something to
-> prevent us from re-introducing the bug because "oops I forgot" (yeah,
-> sashiko would probably catch it, but ¯\_(ツ)_/¯).
+Reviewed-by: Zhu Yanjun <yanjun.zhu@linux.dev>
 
-Agreed, I tried to keep the patch contained initially (given this is a
-bugfix) but it grew with revisions and now the unlink+bump pattern is
-indeed a hidden contract and is also duplicated all around.
-
-> It can be in a separate patch, but then there's a 50/50 chance that it
-> never gets done.
-
-Sure, this also lets me address some of Sashiko's findings.
-
-So for v5 my plan is: __xfrm_policy_unlink itself advances the
-generation when it unlinks an output policy, as only output policies
-decide which routes get cached. The IPv4 bump is a plain atomic
-increment, so it stays inline, and the IPv6 one always goes through the
-work item, which can be queued under the policy lock and from the timer.
-Insert does the same for the policy it links. The callers in process
-context then flush the work after dropping the lock, so that IPv6 routes
-are still invalidated by the time they return.
-
-Nicolas, with that, there is nothing left for a caller to choose, so I'd
-rather not add the bool. A caller that forgets to flush the work only
-delays the invalidation until the work runs, as for the timer, instead
-of losing it. I'll state this in the __xfrm_policy_unlink's kdoc.
-
-This also keeps the FIB walk out of xfrm_policy_lock, as Sashiko
-suggested on this version.
-
-> > @@ -4318,6 +4352,10 @@ static void __net_exit xfrm_net_pre_exit(struct net *net)
-> >  	xfrm_policy_flush(net, XFRM_POLICY_TYPE_SUB, false);
-> >  #endif
-> >  	xfrm_policy_flush(net, XFRM_POLICY_TYPE_MAIN, false);
-> > +	/* Before IPv6 goes away. A policy deleted by its timer before the
->
-> I'm not sure what "before IPv6 goes away" means, and why we should
-> care here. It's pretty obvious that we need to disable the work when
-> we kill the netns, but this comment is just confusing.
-
-The work walks the IPv6 FIB, which is freed by IPv6's pernet exit, hence
-disabling the work in pre_exit. But I agree the comment doesn't help so
-I'll drop it.
-
-Thanks for the review!
-
--- 
-Ralf Lici
-Mandelbit Srl
+ZhuYanjun
+> diff --git a/drivers/net/Kconfig b/drivers/net/Kconfig
+> index cb4d4bb87afc..cfee984cbc64 100644
+> --- a/drivers/net/Kconfig
+> +++ b/drivers/net/Kconfig
+> @@ -40,7 +40,7 @@ if NET_CORE
+>   
+>   config BONDING
+>   	tristate "Bonding driver support"
+> -	depends on INET
+> +	depends on INET && IPV4
+>   	depends on TLS || TLS_DEVICE=n
+>   	help
+>   	  Say 'Y' or 'M' if you wish to be able to 'bond' multiple Ethernet
+> @@ -73,7 +73,7 @@ config DUMMY
+>   
