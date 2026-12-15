@@ -1,132 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.150
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797346992;
-	b=XvQR+81dMJCwiC/AVgz3b04gfXgDw71XY11TgIB8gufOO+zmISMkl4ScojTsW6lr++sW
-	 vCBJgbEP8zn2yPkuvFV60hWP5OkrHvgpoqPGx3MSL8RAc9KiWj76dRUHpy/N70JoeoFfL
-	 qRRZw89cFoRtbxuZ7UOOMV1zKYZKH0Jc/XkK6zv2KOS0FzshkboMSHOYIPW0VfX9hWNfc
-	 ui0Rg/UJxmgSK7ovGfelVUsyIlXTnOhsfe1OptS4Kds+38bHpK+pnjNDbQYfOkjUS8zSw
-	 dcwHIWUJlGuaDkh88GkHmbwaTzjV/1qNORgtgMtRnz0uL6V3l70tHCIDIxsq7D+tEEg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797346992;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=FGhxLcaC7D33ro3QPpRvSmCaSSLt1OWgRqVqJYxjDvA=;
-	b=p8+qZZUFfEUunXb6xACWQj5pNgVakIRBEUNjk3pcASgsNoUeHtCZCQmnI+uYlkhkimCf
-	 kn5+YmxdFHspZt1xJwFssSbjxBXDB5DSwErgmIlsRlXaFkspX5a+ncUqk/5Nz6qBREx7Z
-	 mVT/kXCSCV9qEiHXiC7jCwhyRv0ZrTazOyc9nrzZ6mBbVzfIX0LiJ9pG27yOk8Nz24E1t
-	 pXPfk5BSCWgDIdA3NnLhNKZ68fW/SrzoeZJ3cejOohzJZtJTWepU7cBCoumhWUz7KgIy6
-	 2oEhbrzuAflAJQOSqqzwJuaIBbR1M//BRoWUKu9znlHTIcHLtDfBjYyUxC4vfBO5wcg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=queasysnail.net;
-	spf=pass smtp.mailfrom=queasysnail.net;
-	dkim=pass header.d=queasysnail.net header.i=@queasysnail.net header.a=rsa-sha256 header.s=fm2 header.b=gFdOXIuP;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=MMoUjlus;
-	arc=none smtp.remote-ip=103.168.172.150
-Received: from fout-a7-smtp.messagingengine.com (fout-a7-smtp.messagingengine.com [103.168.172.150])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.5
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797347705;
+	b=YECV85dZMZYOF7FBPqmiri7vWKJ2BKmILGCwobtn3LpASZs6/Mu49TnYxpDkpOwkZTqJ
+	 SII6DdAZv+kGSz4vrnqa/Z9g/4FLXG8nm3+1bve6IkOO1cMuhcRneJGEqatRXbXkogN/u
+	 MXvPLv0m7mWCn+A5WGYUM5P+9GfXhUOtzUpqLkNKkIKdOnzNe26TvUTGdAb8lkvrtN/al
+	 529YStPMHJty4zqyVXetYAVWGj1V8LZA9/5j+Jw4VekC5EZhSVbXtHJz+TEQxU3OOVPS4
+	 6dfP+4vTUtmk7GGBUwW/u3Kp4/CwDHTaorOnuBI48z2FwxAiXtyCwpg7URe7+SGr3AA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797347705;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-NV-OnPremToCloud:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=EOVFkm/D1VwVFjPtreHnqnhvDF1B70EUvly7DrSVhi4=;
+	b=tdzX/AZxk33c3fTYAn/ESUCdTyto1gYOkRegPbeBV7Y5Bs0XXDwdezfhhb5I+TI9CBZZ
+	 sHyxfAQweUhtsHV02sAEguzRO1suFQTh7ROJGxEL+YFKV8znul1q4p88jlmCmok0VqA49
+	 ZprJ+SZSwKFsRvpr0jzjBXK8BU7wLF3Cgy2kEB7kfBYUQ4+umJ7RPUEvTRwCZjqcL7eAn
+	 +AAoFpWSDbngyp+CUjs/I6NgDGxxSnefy83Wh1v3rwZ81v9E5uHxYf36MsJNNkucbXqh4
+	 eMvOhq0XZOdrL7s7Ppp9FUlBVfssqI8Gb09f88vsOAQoFHKTEueWot9tn5x8qDd06hg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=VRwpC86C;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.5
+Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013005.outbound.protection.outlook.com [40.107.201.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25DF0606A321
-	for <ipsec@lists.linux.dev>; Tue, 15 Dec 2026 15:03:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25DF0606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=queasysnail.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=queasysnail.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37FCD606A326
+	for <ipsec@lists.linux.dev>; Tue, 15 Dec 2026 15:15:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37FCD606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=queasysnail.net header.i=@queasysnail.net header.a=rsa-sha256 header.s=fm2 header.b=gFdOXIuP;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=MMoUjlus
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfout.phl.internal (Postfix) with ESMTP id 4B494EC02C0
-	for <ipsec@lists.linux.dev>; Tue, 15 Dec 2026 10:03:10 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-04.internal (MEProxy); Tue, 15 Dec 2026 10:03:10 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=queasysnail.net;
-	 h=cc:cc:content-transfer-encoding:content-type:content-type
-	:date:date:from:from:in-reply-to:in-reply-to:message-id
-	:mime-version:references:reply-to:subject:subject:to:to; s=fm2;
-	 t=1797346990; x=1797433390; bh=FGhxLcaC7D33ro3QPpRvSmCaSSLt1OWg
-	RqVqJYxjDvA=; b=gFdOXIuPBwUIB9CKbuNm2mr+/05xc8FD/rsg5LCJBfSTu+g7
-	5vTUeGvOSYU3KYaXkMkJHscpw524icru8ZTInCvT57HkBKyA0z7kbOfB7HwZvnd8
-	rJZdmzAzKxuvpduqd99xmbLt5gECTX5PhNss8qLD5HqmELHIQDsVYSW09cy/353t
-	u68hwWq+mcWpaZ70hHkW3FLTOr8la/Jy1TMs/hBEYn/l3o2A02+cyKE4YyRtxXGI
-	qV2hzZzg4GZNM8lBkdB6O6yAy9ZXyHiBZztRj5jCrcD5nDE96DLEUEnT1lHH7oXe
-	rGj+5tLwaWzYSK1LwM1UEmJRL+EMCCFjX27kZQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797346990; x=
-	1797433390; bh=FGhxLcaC7D33ro3QPpRvSmCaSSLt1OWgRqVqJYxjDvA=; b=M
-	MoUjlusUg20eSTdcqBV4ayuWse/2dqa5oqz0ekv0Aa0AHhT2WR1ZlMVcYe38xTd3
-	nB3hvpU+uLl5ryeTKHGH94CowNs4crqRavbcTC+D9mbASL25DWV4XJa45t+PkSg0
-	FEaMew3cglRFhOUChqMkXodjoTuPwC6vDAxikl0GygbCXhfk4igEEucuKgRvTqQI
-	E58zcc2Xaxa1gFlz5uCWZIM+Ad1GZj0dsnYvty99kB4sd06ALQP3ol48mOHBQf3D
-	t/HYhH2Hki3QSicJIYnYDiaixcov6EwrX9exw1Y8ZvavYgt1AruBXqX/gKcfXlmA
-	j1xKp18a2k7b5dJK4OUBA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=queasysnail.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797346990; d=queasysnail.net;
-	mf=PHNkQHF1ZWFzeXNuYWlsLm5ldD4=;
-	rt=PGlwc2VjQGxpc3RzLmxpbnV4LmRldj4=;
-	s=fm2:rsa-sha256:x43zwpBG3WdR6S2DMZ0q4nLrpJCnJDFwjKJK/XVp9tk7LuX
-	H03dLs22lDjpzI7hRCkH1v7cqdoB/cNfTyQg4IbO3UuEl+CqYjeHZWIOF5nuuHYs
-	T5blF0ubVZX2HjDq7cs/CConsFJewSaK6b2ZOWMcied2ehvJPzBBVCidvhd4g6la
-	It6ZgmbH5Ut4Iv/MeiF3HWkKvfQ+0Jimi/W3HTgEKsKskhQoLKSzRnoV090k0bI7
-	tteUMdMjIaUz3fvJE270RSj/zLv/ue4cDFi6hZhnums6gKaB8BEW+GWVEM5grSrw
-	K7MpyhjKBX8oAXxKIGIeizDAKj44bm6b7to9neQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-disposition,content-transfer-encoding,
-	content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:SGj6K1ONNi3A2bwO6AJicQ9j/oNr1ETSJ/FwT/WDEXI=:2//ayNO96kSiLrZp3PxsJXUAjFrtIjOrAhbpkOoT1/8=;
-X-ME-Sender: <xms:rFYha-PZB-jqYrQ5nP8drMsXG3Rwe91DqWVDMFUx-AzK7NHr1InYQw>
-    <xme:rFYha941lsybUhtD0Rb7O9FkN7vEdzE7JG3S_HrrLXikx3IFnUG1niAjbr967SjvK
-    PG3FzbnXI000C2otTjD2OTjudxMNCnBS673vKlb2mR4isV9g3N8qydW>
-X-ME-Received: <xmr:rFYha1lprxtzdIGP-Xahwg1H-7UAAddRMKp7-KgdqTR75VpzXjqdyKAp9jU>
-X-ME-Proxy-Cause: dmFkZTFDaLRA61/Mdi/zhdLIlTCzfNz2EKHHYLJLyIaM5yw284wuwVIGjmRxLO7wLzyZfY
-    qHfNVK/NrkYQwyJ/fPXFeOxeTZWM7ykv3HGkkl0yHCCkUJ1jzd02hiUY30SOaFYOu8kUMC
-    Qf+Ofbb1YClpexvEf8BkeOqSygNS+2rCTWvhx9dxCHpD4oITN1vL5tGm00LpFA5utl6DOP
-    Mtlcr3L/2irc3nYPbjvmPH3WYKvMMITHTYDosKJj78Jkkjp3KhTZuwn5ucU9xBM31M0Pwz
-    foZnoJ2sJ25IKSh5cINJPhs2bu+LAzOxyFEecx/xN3W5gNEFrw5wLyMHe2gHy7/L/sJQXS
-    XhHCG4P9ECEgp8MGrvMtf+dStZPTOu2n2lzM5UA4RTaj7JjQbGIV8vEEymb4YrqEZF/FzF
-    r7RNyhU72yJxkNgEzRDa81cd645wusTj6aq+vPn+qux8o/WGwltTslSvr2huRxcmB33inl
-    j1Z+seoYcVGWqDmozukFdAR/ZuXZlY+MVKgXgyY1wKli9lzqX9SPmSTPOZwfGvoZzKDRC3
-    hlGNbI1Mn2lwoBhJ/evrqhHFQczgAAPQsazlL4bwfC1Z0EZW0zQEGrjh5vSi6SlYBGLkw7
-    N0ZyhfzAAXaTqBE9WMOR9OV/Tts4w46+Q9AsVEjcW7I6yKiaz20lF0PaEVqA
-X-ME-Proxy: <xmx:rFYha9Ka41uRlWda43tJpsgeeKHzfcfgT4bmzAvqcvLgbcLZS0EruA>
-    <xmx:rFYha9Q5jyxjMJVFgW9SOT2WSyDNLhz3s55gwSdzPKhKWdml8k9A7A>
-    <xmx:rFYhayvWpBdzAmOUY2JT4g8rbqSugVN8xivFmJ2H3jlXD-Mbgky-IQ>
-    <xmx:rFYha49uH6ar6qsBDeA-ebItAjv4k5Q6Qd2PXJqE0zm3ukaZCfUmCQ>
-    <xmx:rlYha_ilr98zwJl5UfnE_bj_Hgj1-zmiCLo2lrrJ6-c6UH1Ydv9_TR1h>
-Feedback-ID: i934648bf:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 15 Dec 2026 10:03:07 -0500 (EST)
-Date: Tue, 15 Dec 2026 16:03:05 +0100
-From: Sabrina Dubroca <sd@queasysnail.net>
-To: Ralf Lici <ralf@mandelbit.com>
-Cc: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>,
-	Nicolas Dichtel <nicolas.dichtel@6wind.com>, netdev@vger.kernel.org,
-	ipsec@lists.linux.dev, linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Antonio Quartulli <antonio@mandelbit.com>
-Subject: Re: [PATCH ipsec v4 1/2] xfrm: advance the route generation when
- policies are removed
-Message-ID: <ayFWqb2CbFa7azzv@krikkit>
-References: <cover.1796810617.git.ralf@mandelbit.com>
- <6e2fa09f775662abfd36f301c1946fd8dba1ad61.1796810617.git.ralf@mandelbit.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=VRwpC86C
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ax3KxxlJO6HwWh6V5gcIBsCdz06qIbOWZ9bKdwjk0QBiY3yKg6NOqN47dRSQJUdXSwQDeLUtqWeAz4R2HDrSLWPSUTUrDQCi28b3n63i8aU6+gm8L+7vEhm6B2dvhUgwRWCpIK54DqGtvnSjtc6FvF0vglHRnd/NhF85kDlXP5AzdWlJQ3fqaI0jfZubjt8YRplZtPkDQuETMV5NUV57iFrIktGH0GqL+OmUTnO6dpyTThdeX9JW042ZGgRMWwhiSiyyVUrzr2JFwgd6AyPov51jaWUk2EBQYHfsTMbUn2otKPmB0AhEdepLGLq68TF4cjnZx9oAwEY27wrPXShq2w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=EOVFkm/D1VwVFjPtreHnqnhvDF1B70EUvly7DrSVhi4=;
+ b=le2yTtvX3vTcyBA7w9491iTPkyajYv5Ml6ui9RLnPXqRmHONHcsIn7gkVHseuLIOFL5pVUdla2Ui2x32XDiCLsh0z41qlhRn4N4RJqF9xam4qBiLuQuM2UOSDCqrQTmayNK7uUJWJT24nwE7YoA2501NBiRHKJ+PHA3ggZ/56tZxPKmsVaNGLvRHnCDf0KJs4F4LMkrw54exhWLcOEq2++9U92IjNO4oBBYLbSt3N6rBkZFy6ue8PIc9vBr70PXs87mcQmiICY7btTsusNAYhbOsloucTFaz1aIK1RmtEoNG1irSGKEr+VlB5y04W4jETxRfr7WaUBFzLw12RaeTpg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.118.232) smtp.rcpttodomain=secunet.com smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=EOVFkm/D1VwVFjPtreHnqnhvDF1B70EUvly7DrSVhi4=;
+ b=VRwpC86CTtPh8eqBu/wgryH2fuq2+pBEzPco9ZfGZyBRmiT/0snG3i2AlyO+nnEfPgEjKCzoBaTdB+Xptp1kapDyXxlmiLRB1My25tAQrj+AU3mSHf3xl89yts70xhdcPqaigRYMR+L+5Q2gWoMnIFFEk8jFJkYw4ZasWx0h0fwxph+CkBu2feBUTZ+r4IwhkCJyvZ69WbAPMVlWvKcXrRFUjH0b3AZ/HlLGATw8m3S4nCkiaa9Z/Li3oaQz0+of2cjNM/p2WM96um75imC/JjnQxVgdvk7/jUxUtJwJ5mYv51gf3/hV8jzxH0dK+P0laKJ8387bMJO85nbHTwHwyQ==
+Received: from DS1PR02CA0016.namprd02.prod.outlook.com (2603:10b6:8:44a::15)
+ by LV5PR12MB9804.namprd12.prod.outlook.com (2603:10b6:408:303::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
+ 2026 15:14:58 +0000
+Received: from CY6PEPF0000004B.namprd03.prod.outlook.com
+ (2603:10b6:8:44a:cafe::ae) by DS1PR02CA0016.outlook.office365.com
+ (2603:10b6:8:44a::15) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Tue,
+ 15 Dec 2026 15:14:58 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.118.232) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.118.232 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.118.232; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.118.232) by
+ CY6PEPF0000004B.mail.protection.outlook.com (10.167.247.136) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Tue, 15 Dec 2026 15:14:57 +0000
+Received: from drhqmail201.nvidia.com (10.126.190.180) by mail.nvidia.com
+ (10.127.129.5) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Tue, 15 Dec
+ 2026 07:14:23 -0800
+Received: from drhqmail202.nvidia.com (10.126.190.181) by
+ drhqmail201.nvidia.com (10.126.190.180) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 15 Dec 2026 07:14:22 -0800
+Received: from mtl-vdi-603.wap.labs.mlnx (10.127.8.12) by mail.nvidia.com
+ (10.126.190.181) with Microsoft SMTP Server id 15.2.2562.58 via Frontend
+ Transport; Tue, 15 Dec 2026 07:14:19 -0800
+From: Jianbo Liu <jianbol@nvidia.com>
+To: Steffen Klassert <steffen.klassert@secunet.com>
+CC: Jianbo Liu <jianbol@nvidia.com>, <herbert@gondor.apana.org.au>,
+	<davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
+	<pabeni@redhat.com>, <willemb@google.com>, <horms@kernel.org>,
+	<netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<antony.antony@secunet.com>, <baijiaju1990@gmail.com>, <jjzuming@gmail.com>,
+	<zzzccc427@gmail.com>, <ipsec@lists.linux.dev>
+Subject: [PATCH ipsec v3] xfrm: use cached offload ifindex when migrating an SA
+Date: Tue, 15 Dec 2026 17:14:13 +0200
+Message-ID: <20261215151413.1253082-1-jianbol@nvidia.com>
+X-Mailer: git-send-email 2.39.3
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -136,86 +116,144 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <6e2fa09f775662abfd36f301c1946fd8dba1ad61.1796810617.git.ralf@mandelbit.com>
+Content-Type: text/plain
+X-NV-OnPremToCloud: ExternallySecured
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY6PEPF0000004B:EE_|LV5PR12MB9804:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8eb716c8-603f-428a-4436-08df5abe2e36
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|36860700016|82310400026|23010399003|1800799024|7416014|18002099003|261022113327099003|10067099003|261021121427099003|261021123027099003|261102123227099003|261009223027099003|261022075727099003|261022105027099003|261026121527099003|261021135927099003|261028144727099003|261026140227099003|6133799003|11063799006|56012099006|4133799003;
+X-Microsoft-Antispam-Message-Info:
+	kNggL3PNmkvLyXRoxw80puyL/lJq4YYCH1CvIBDFpxysBdI9kda07El2p+ZOvcP4b6O8GlJhZ8RPiTKfgxx/IxdpJEWdb+e5qaUSOiJXqGPQQ9C7g6YgkiQ+dpuvwRbrqyNUHd6J1XncLCcTKqGbZodPES247Trli630ohMwdv6KOEX8ALL8N2wtCg6Mu9CwzFb25k44X9k6XNiGEojaCw2DMV2MaqDPsK91lEf+BOHvwdCw8ZHFkKZ/Ld2e49RolybnMW66pDDut01uqXopgXBGDBMqyfJl9V/HUHxZVeeVsL7DwZ+KlRawoEFdoCHnAJiPWlQkK2SPnTm2R+4ZeVIwOm8ZTXYewaKJpznK0mivs7r++ZikRzwWA+Q2KUQpK2WXmxPdKz80FVjBQnqPFkiKCUwyf5GD3juwGq30lGYhXeUIXAamXLxCyAeYQNCrHyaCm5H2nuvV7e21ymUDayGRia/ASIdfqqvlbGsyHdvWGz/3RPTSPiFff/MgUEBYiZw5Cb+Iu0meYIv52B3Ult0xljMkXODQqLs8hdwjM4xn9jPmjxEeh7aVKsxkWou1g47YYtR/BDdfV6KIFkB/mU80aONiEzbvYGpRjTqdIP+bfIpuTgsfHV9egnotgC8TEQmxhYoiboAL8SbodU6qoRl6jzO3YDGCkRmqvNAJ8WNQ/DOtFV1YPjYb+XMXIU28+YRPCzcDMc+gYb/63uoiAg==
+X-Forefront-Antispam-Report:
+	CIP:216.228.118.232;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc7edge1.nvidia.com;CAT:NONE;SFS:(13230040)(376014)(36860700016)(82310400026)(23010399003)(1800799024)(7416014)(18002099003)(261022113327099003)(10067099003)(261021121427099003)(261021123027099003)(261102123227099003)(261009223027099003)(261022075727099003)(261022105027099003)(261026121527099003)(261021135927099003)(261028144727099003)(261026140227099003)(6133799003)(11063799006)(56012099006)(4133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	fkVfHtECt/24/WyiTnQ9zlANL9k46SGMwFq+lhKTpsqky5saPhwCVBxRCkJM1Z8bWcoI5wRuM0Xo3zzC1o/xY2z6n0MF6ffPojjXQhvLYS9I6F8aw360J6a64Du4n1h3OvCWManIe1BSbpi2f8dp8KxjeXgoRfNlow1CnP/zPtgGNiVSmeBNgkYinO6uVTHdtt9ZQrgpBLN1vX86jnLmmEs6JsNKu70Xboh/dddvuR0qeCamTfzRHLElwRy6um+RoRWoohDdTDAe97Y5/39G/Qs1MNrC1dRn/HYHXHogZ0S6dKXDdSrZYQb3yObFpU8g6EXLn/3SxQIXRYPCx6BhbvOFzJLxZ2PN3/Zf8CYO4k0zVVJwKVds4l+eS+amrsUoaJ0J7nb1K+KOp52kdleRQtk7/NUmXCIhrw3GHuNpgtp8twl6PQPucLJKJoxKO2hG
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 15:14:57.4187
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8eb716c8-603f-428a-4436-08df5abe2e36
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.118.232];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	CY6PEPF0000004B.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV5PR12MB9804
 
-2026-12-09, 11:37:52 +0100, Ralf Lici wrote:
-> Only xfrm_policy_insert and xfrm_set_default advance the IPv4 and IPv6
-> route generations. Deleting, flushing or expiring a policy does not, so
-> a route that a socket cached while an allow policy without templates
-> matched its flow keeps validating after that policy is removed, and the
-> socket keeps sending in plaintext although a policy requiring IPsec now
-> matches. xfrm_policy_insert also advances the generation before
-> unlinking the policy that the new one replaces, which can still be
-> matched until then, since the new policy can be linked behind it.
-> 
-> Advance the generation once a policy is unlinked by a delete, once after
-> all policies are unlinked by a flush, and after the replaced policy is
-> unlinked by an insert. xfrm_policy_delete also runs from the policy
-> timer, in softirq context, where the IPv6 bump, a walk of the FIB, would
-> run once for each expiring policy, so leave it to a work item, which
-> coalesces the expiries into one walk in process context. Until the work
-> runs, an IPv6 socket can still send through a route cached while the
-> policy was in place. This also applies to a hard XFRM_MSG_POLEXPIRE,
-> which goes through xfrm_policy_delete as well. The IPv4 bump is a plain
-> atomic_inc, so order the unlink before it. Socket policies
-> only apply to their own socket and are left out.
+From: Cen Zhang <zzzccc427@gmail.com>
 
-This looks correct, but some comments:
+An xfrm_state reference keeps its offload record alive, but does not
+prevent xfrm_dev_state_free() from clearing xso.dev and dropping the
+device reference. xfrm_do_migrate_state() checks xso.dev before
+xso_to_xuo() dereferences it to obtain the offload ifindex.
 
+With XFRM offload and migration enabled, XFRM_MSG_MIGRATE_STATE inherits
+the old SA's offload configuration if the request omits
+XFRMA_OFFLOAD_DEV and does not set XFRM_MIGRATE_STATE_CLEAR_OFFLOAD.
+Device unregister can flush that SA between the check and the read.
+This was reproduced by delaying migration with a scheduling probe
+while unregistering a netdevsim device through sysfs.
 
-> @@ -1589,16 +1608,13 @@ int xfrm_policy_insert(int dir, struct xfrm_policy *policy, int excl)
->  
->  	__xfrm_policy_link(policy, dir);
->  
-> -	/* After previous checking, family can either be AF_INET or AF_INET6 */
-> -	if (policy->family == AF_INET)
-> -		rt_genid_bump_ipv4(net);
-> -	else
-> -		rt_genid_bump_ipv6(net);
-> -
->  	if (delpol) {
->  		xfrm_policy_requeue(delpol, policy);
->  		__xfrm_policy_unlink(delpol, dir);
->  	}
-> +
-> +	/* Advance the route generation only once the replaced policy is gone */
-> +	xfrm_policy_bump_rt_genid(net, policy->family);
->  	policy->index = delpol ? delpol->index : xfrm_gen_index(net, dir, policy->index);
->  	hlist_add_head(&policy->byidx, net->xfrm.policy_byidx+idx_hash(net, policy->index));
->  	policy->curlft.add_time = ktime_get_real_seconds();
-> @@ -1695,6 +1711,7 @@ xfrm_policy_bysel_ctx(struct net *net, const struct xfrm_mark *mark, u32 if_id,
->  				return pol;
->  			}
->  			__xfrm_policy_unlink(pol, dir);
-> +			xfrm_policy_bump_rt_genid(net, pol->family);
+    Migration (xfrm_cfg_mutex)      Device unregister (RTNL)
+    xfrm_state_lookup_exact()
+    test x->xso.dev != NULL
+                                    xfrm_dev_state_flush()
+                                      xfrm_state_delete(x)
+                                      xfrm_dev_state_free(x)
+                                        xso->dev = NULL
+                                        netdev_put(dev)
+    xso_to_xuo(&x->xso, &xuo)
+      xso->dev->ifindex: NULL deref
 
-Depending on developers to add this every time they unlink a policy is
-pretty fragile. We can't simply move it inside __xfrm_policy_unlink
-(at least not in its current form), but we at least need something to
-prevent us from re-introducing the bug because "oops I forgot" (yeah,
-sashiko would probably catch it, but ¯\_(ツ)_/¯).
+The netlink configuration mutex does not serialize with the notifier,
+and migration takes the state lock only after this read. The result is
+a NULL pointer dereference even though migration still holds the SA.
 
-It can be in a separate patch, but then there's a 50/50 chance that it
-never gets done.
+    Oops: general protection fault, probably for non-canonical address
+    0xdffffc000000001c: 0000 [#1] SMP KASAN NOPTI
+    KASAN: null-ptr-deref in range [0x00000000000000e0-0x00000000000000e7]
+    RIP: 0010:xfrm_do_migrate_state+0x1f06/0x2c50
+    Call Trace:
+     <TASK>
+     xfrm_user_rcv_msg+0x3b3/0xc20
+     netlink_rcv_skb+0x133/0x390
+     xfrm_netlink_rcv+0x76/0x90
+     netlink_unicast+0x504/0x840
+     netlink_sendmsg+0x7f7/0xcf0
+     __sys_sendto+0x425/0x470
+     __x64_sys_sendto+0xe5/0x1c0
+     do_syscall_64+0x115/0x6a0
+     entry_SYSCALL_64_after_hwframe+0x77/0x7f
+     </TASK>
 
+Use the ifindex cached in the offload record at attachment, as state
+dumps already do. The SA reference protects this snapshot throughout
+the read. Pass the cached ifindex directly to xso_to_xuo_ifindex()
+and remove the now unused xso_to_xuo() wrapper.
 
-> @@ -4318,6 +4352,10 @@ static void __net_exit xfrm_net_pre_exit(struct net *net)
->  	xfrm_policy_flush(net, XFRM_POLICY_TYPE_SUB, false);
->  #endif
->  	xfrm_policy_flush(net, XFRM_POLICY_TYPE_MAIN, false);
-> +	/* Before IPv6 goes away. A policy deleted by its timer before the
+Annotate the binding check with READ_ONCE() to match the concurrent
+WRITE_ONCE() in xfrm_dev_state_free().
 
-I'm not sure what "before IPv6 goes away" means, and why we should
-care here. It's pretty obvious that we need to disable the work when
-we kill the netns, but this comment is just confusing.
+Fixes: a9d155ea9b44 ("xfrm: add XFRM_MSG_MIGRATE_STATE for single SA migration")
+Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
+Reviewed-by: Antony Antony <antony.antony@secunet.com>
+Signed-off-by: Jianbo Liu <jianbol@nvidia.com>
+---
+I'm sending this standalone patch at Cen Zhang's request [1].
 
-> +	 * flush queued the work under the policy lock.
-> +	 */
-> +	disable_work_sync(&net->xfrm.policy_genid_ipv6_work);
->  }
+Changes in v3:
+- Send only patch 2/2 from v2. Commit bb65a0da99bf ("xfrm: Serialize
+  offload stats updates with x->lock") covers patch 1/2.
+- Call xso_to_xuo_ifindex() directly and drop xso_to_xuo(), as
+  suggested by Antony Antony.
+- Update the lookup helper name in the race description.
+- Carry Antony's Reviewed-by.
 
+v2: https://lore.kernel.org/netdev/pm-xfrm-core-objects-candidate-0050-v4-3c6b8c5369a802e9be0e-2@gmail.com/
+[1] https://lore.kernel.org/netdev/CAFRLqsX9Zxkt_hAAU1vJ-dTicb9YdjAkFk0HCB6VaRsOX77oYA@mail.gmail.com/
+
+ net/xfrm/xfrm_user.c | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
+
+diff --git a/net/xfrm/xfrm_user.c b/net/xfrm/xfrm_user.c
+index 784b2e42a0ed..54e651f692c5 100644
+--- a/net/xfrm/xfrm_user.c
++++ b/net/xfrm/xfrm_user.c
+@@ -1240,14 +1240,6 @@ static void xso_to_xuo_ifindex(const struct xfrm_dev_offload *xso, int ifindex,
+ 		xuo->flags |= XFRM_OFFLOAD_PACKET;
+ }
+ 
+-#ifdef CONFIG_XFRM_MIGRATE
+-static void xso_to_xuo(const struct xfrm_dev_offload *xso,
+-		       struct xfrm_user_offload *xuo)
+-{
+-	xso_to_xuo_ifindex(xso, xso->dev->ifindex, xuo);
+-}
+-#endif
+-
+ static int copy_user_offload_ifindex(const struct xfrm_dev_offload *xso,
+ 				     int ifindex, struct sk_buff *skb)
+ {
+@@ -3498,8 +3490,9 @@ static int xfrm_do_migrate_state(struct sk_buff *skb, struct nlmsghdr *nlh,
+ 	} else {
+ 		bool inherit_offload = !(um->flags & XFRM_MIGRATE_STATE_CLEAR_OFFLOAD);
+ 
+-		if (inherit_offload && x->xso.dev) {
+-			xso_to_xuo(&x->xso, &xuo);
++		if (inherit_offload && READ_ONCE(x->xso.dev)) {
++			xso_to_xuo_ifindex(&x->xso,
++					   READ_ONCE(x->xso.ifindex), &xuo);
+ 			m.xuo = &xuo;
+ 		}
+ 	}
+
+base-commit: bc86677763374a47d1722270f7bc5d37d586708a
 -- 
-Sabrina
+2.39.3
+
