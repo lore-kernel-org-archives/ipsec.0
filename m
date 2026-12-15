@@ -1,104 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797342190;
-	b=CCIIT21ryrd9FVinY1FXikUcICGudSSJG4w4XZ+VjLH2NZ3pnN4eNLnxF7k8GwAW+4b9
-	 MXRfW+DA7Z1rpbqnmzfmV0pZwIegf6RH2On5UjC682Sabe2TsstRr/Beg5NYYnwm9c9Uj
-	 JZzMwyN9ENiaEy3pbj2bhULJ2zOt8Tfh9Z3QlfA/JYd6nRC+BOjcdx5sMsn2ug1ebN34b
-	 zC5EWYu+VY9macSiCLFmgu5scXHnhdqR6dCxRVLbEKk9b9J3cNzNT6kukaAceTGh1a9AB
-	 J1eZmAiK1+fbCBVEt0MaApxsLrZkgrB+1FFXrC8E675G65HSNTGYwnTd3SYAmom1a7g==
+	t=1797346992;
+	b=XvQR+81dMJCwiC/AVgz3b04gfXgDw71XY11TgIB8gufOO+zmISMkl4ScojTsW6lr++sW
+	 vCBJgbEP8zn2yPkuvFV60hWP5OkrHvgpoqPGx3MSL8RAc9KiWj76dRUHpy/N70JoeoFfL
+	 qRRZw89cFoRtbxuZ7UOOMV1zKYZKH0Jc/XkK6zv2KOS0FzshkboMSHOYIPW0VfX9hWNfc
+	 ui0Rg/UJxmgSK7ovGfelVUsyIlXTnOhsfe1OptS4Kds+38bHpK+pnjNDbQYfOkjUS8zSw
+	 dcwHIWUJlGuaDkh88GkHmbwaTzjV/1qNORgtgMtRnz0uL6V3l70tHCIDIxsq7D+tEEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797342190;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ntPbOVgWidriqcYDEC7CFzSDPvypMRdy+/Gb76e7afY=;
-	b=exiVjTFvtwSftOePWwDJZJG+n+xyCnmv3qhRoJRtgECzXRdFPMR2gEN+PrFBLiWFSuzI
-	 0Hnee9D/+9TT3nnTPFucL2pezOrwYwBWcQizIvJ84y+TuVF9gQCw5XEVfJaEBxf1lTdnq
-	 ar/wR8ZU3JlzvXX505hsjANnRK9r60LLFcYUttdCFWdy/Ct3y7Od9qhClRgZwHwJu12ys
-	 e4/umgy5aR8kij/5zo35bEFHOLrUcpNjqtEnhshEIUTM00KJgpCpmxlfFysjw8xiHmZ4r
-	 9KnWRz66l0MBCF7MAWOcw8V38o3cvmPiKaIQz0oxRkM2/UaEi4C5gpbp21urVX1bOPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797346992;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=FGhxLcaC7D33ro3QPpRvSmCaSSLt1OWgRqVqJYxjDvA=;
+	b=p8+qZZUFfEUunXb6xACWQj5pNgVakIRBEUNjk3pcASgsNoUeHtCZCQmnI+uYlkhkimCf
+	 kn5+YmxdFHspZt1xJwFssSbjxBXDB5DSwErgmIlsRlXaFkspX5a+ncUqk/5Nz6qBREx7Z
+	 mVT/kXCSCV9qEiHXiC7jCwhyRv0ZrTazOyc9nrzZ6mBbVzfIX0LiJ9pG27yOk8Nz24E1t
+	 pXPfk5BSCWgDIdA3NnLhNKZ68fW/SrzoeZJ3cejOohzJZtJTWepU7cBCoumhWUz7KgIy6
+	 2oEhbrzuAflAJQOSqqzwJuaIBbR1M//BRoWUKu9znlHTIcHLtDfBjYyUxC4vfBO5wcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cloudlinux.com;
-	spf=pass smtp.mailfrom=cloudlinux.com;
-	dkim=pass header.d=cloudlinux.com header.i=@cloudlinux.com header.a=rsa-sha256 header.s=google header.b=XKIFqyww;
-	arc=none smtp.remote-ip=209.85.215.169
-Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=queasysnail.net;
+	spf=pass smtp.mailfrom=queasysnail.net;
+	dkim=pass header.d=queasysnail.net header.i=@queasysnail.net header.a=rsa-sha256 header.s=fm2 header.b=gFdOXIuP;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=MMoUjlus;
+	arc=none smtp.remote-ip=103.168.172.150
+Received: from fout-a7-smtp.messagingengine.com (fout-a7-smtp.messagingengine.com [103.168.172.150])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7379F606A327
-	for <ipsec@lists.linux.dev>; Tue, 15 Dec 2026 13:43:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7379F606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cloudlinux.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudlinux.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25DF0606A321
+	for <ipsec@lists.linux.dev>; Tue, 15 Dec 2026 15:03:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25DF0606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=queasysnail.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=queasysnail.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cloudlinux.com header.i=@cloudlinux.com header.a=rsa-sha256 header.s=google header.b=XKIFqyww
-Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-ce1b9b956ecso387723a12.2
-        for <ipsec@lists.linux.dev>; Tue, 15 Dec 2026 05:43:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cloudlinux.com; s=google; t=1797342190; x=1797946990; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ntPbOVgWidriqcYDEC7CFzSDPvypMRdy+/Gb76e7afY=;
-        b=XKIFqywwqNbbvcqPWlhdqkX2oQcmy2/eIUAvxyhVXPDmJp4oBfIHgPpS+mGEF0VQsD
-         KJhGXQZKHi+wLoTYTyb44GOcSeYgJaF+rRCwjdZtbQwT+IC98nOeZxqJTSfEgrZubC1E
-         UmyrZy9jgHlKYrJyOD0iyMl1qY/2TeB/eeemrGuIqt7WQGsuFT9+Nwb9sWC1Uxw/A2Gc
-         K7GTIsUFrH5AGo8cq76a8jvb44y2pnlvuv1A5aExTYmB0eFv5i/u6Wry2nojkOzlu2G9
-         pWPhtrSis4L5ZCB+xtIQA9vbtPCxQrne8CQI9AHIQ6ZWRHru0vOhtWu0wDL33Qvc1NQ1
-         B2Yw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797342190; x=1797946990;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ntPbOVgWidriqcYDEC7CFzSDPvypMRdy+/Gb76e7afY=;
-        b=ut2XB9TKt4hcfmXHm223MnkGDLPIOpy2xBhzWekEo47pyv5+UfZQBX/Fo+LokHmDCA
-         7fWIO/TSCr+xjxxmbpOnG5NdJQ8azcx1tkt0EWMiejL7UxqJ2YvdnLwFhoBnCuhU4R7a
-         U+a8z2FCkhDv8ioDWVCmx8oCrSOKp47Wcnw2PcVRYh4jrJ2v0BtgbFS5VBOnJAUjtc+j
-         yRyig3cVr0TfvDtwDI2SIT1P2A+IKO7AZJVdyilBdPLVfEsePNXSVkrfvwr18ZIWn88Y
-         6uVL7ifNw0vsFYpmIOTMO51jQPc7Oe7vNZixivvj0z+uR+ZNkAz27p+vx6LiXMLAU32n
-         Va+g==
-X-Forwarded-Encrypted: i=1; AL+hErGVD1c98xNh9l21KalUEQeLzmHU9CHoFUjzW4lflNKBkvrX1lC1D5H7VH9CofJIArUKuvrjPQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGJ/+I4izbyzUrODT6+tO26SREv5OsMK0VOBNKJCC6Oj2cRMOUm
-	uXZohiPFzeej07PlNh/gLmACHTgyMJSYZnGdtfKfULxtDZlfDFQkKyVp9PfoLd3vBrM=
-X-Gm-Gg: AZFdTZe4Jex6nFchAJ+U5bEL7J2h8G/08vPFddAoILZ1IDxCTaEkpKNlx7i7kbtY4SJ
-	eu/9Fbxme8PKZMeJ2qZf85YqhOpS3ynE3yueWS+Z3hYxRHaCLWX8FYoeD7ioyc61T+bwmzL8TF4
-	Lq9v8IcKC4YiTBqWzppUNf2Pz/E7OCOR8FdzWjU03r1Hn2/TW6S934cmDLfyPok47WLMXNJkuWJ
-	vqI2zbCSXAwp/4uVxAciiBIqtAeFSQNXV6jWdZYhvT6wRXBnSJJAzwVpcuKqYe0rf6veU0quV4t
-	4WJcnGV7oAtYv+lyM/xU7XSkRQ9ZubsvTjImSN+xB+IIdUWtWEeO/45JLqM698fFXAWtKiwE8Fz
-	V1L4ZpR210BhNsGHM84KitdIjJ25Yx3mvxKQ5MzhxLzhgT7S6X0j1wrs7/VbPYhOWwJonjUSJEo
-	ysw/4J2l1X1Kl7Tqw89DDAPKGSSa5d2206IMZ/zmxmlE/uFRKM9Q+fwfB0qbKQaTe/QwiFKNJpu
-	jty67WXrwZAz9Rn2X4IJtanEA+8cq9Ko07wANPIxGaNz4WOoahhp23YZ1THQzyvOEqSIorkDHTN
-	lNzs/BeI928DZnp79WYm0JJWv+hD7enV5tplxmEzPeyB
-X-Received: by 2002:a05:6300:586:20b0:3f9:9114:8029 with SMTP id adf61e73a8af0-42708b24528mr1321527637.90.1797342189773;
-        Tue, 15 Dec 2026 05:43:09 -0800 (PST)
-Received: from rmustafin-laptop ([2001:fd8:c304:de00:4b07:c31d:c6c8:dac4])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3c8462575sm1716639a12.23.2026.12.15.05.43.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 05:43:09 -0800 (PST)
-From: Rustam Mustafin <rmustafin@cloudlinux.com>
-To: Steffen Klassert <steffen.klassert@secunet.com>,
+	dkim=pass (2048-bit key, unprotected) header.d=queasysnail.net header.i=@queasysnail.net header.a=rsa-sha256 header.s=fm2 header.b=gFdOXIuP;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=MMoUjlus
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfout.phl.internal (Postfix) with ESMTP id 4B494EC02C0
+	for <ipsec@lists.linux.dev>; Tue, 15 Dec 2026 10:03:10 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-04.internal (MEProxy); Tue, 15 Dec 2026 10:03:10 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=queasysnail.net;
+	 h=cc:cc:content-transfer-encoding:content-type:content-type
+	:date:date:from:from:in-reply-to:in-reply-to:message-id
+	:mime-version:references:reply-to:subject:subject:to:to; s=fm2;
+	 t=1797346990; x=1797433390; bh=FGhxLcaC7D33ro3QPpRvSmCaSSLt1OWg
+	RqVqJYxjDvA=; b=gFdOXIuPBwUIB9CKbuNm2mr+/05xc8FD/rsg5LCJBfSTu+g7
+	5vTUeGvOSYU3KYaXkMkJHscpw524icru8ZTInCvT57HkBKyA0z7kbOfB7HwZvnd8
+	rJZdmzAzKxuvpduqd99xmbLt5gECTX5PhNss8qLD5HqmELHIQDsVYSW09cy/353t
+	u68hwWq+mcWpaZ70hHkW3FLTOr8la/Jy1TMs/hBEYn/l3o2A02+cyKE4YyRtxXGI
+	qV2hzZzg4GZNM8lBkdB6O6yAy9ZXyHiBZztRj5jCrcD5nDE96DLEUEnT1lHH7oXe
+	rGj+5tLwaWzYSK1LwM1UEmJRL+EMCCFjX27kZQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797346990; x=
+	1797433390; bh=FGhxLcaC7D33ro3QPpRvSmCaSSLt1OWgRqVqJYxjDvA=; b=M
+	MoUjlusUg20eSTdcqBV4ayuWse/2dqa5oqz0ekv0Aa0AHhT2WR1ZlMVcYe38xTd3
+	nB3hvpU+uLl5ryeTKHGH94CowNs4crqRavbcTC+D9mbASL25DWV4XJa45t+PkSg0
+	FEaMew3cglRFhOUChqMkXodjoTuPwC6vDAxikl0GygbCXhfk4igEEucuKgRvTqQI
+	E58zcc2Xaxa1gFlz5uCWZIM+Ad1GZj0dsnYvty99kB4sd06ALQP3ol48mOHBQf3D
+	t/HYhH2Hki3QSicJIYnYDiaixcov6EwrX9exw1Y8ZvavYgt1AruBXqX/gKcfXlmA
+	j1xKp18a2k7b5dJK4OUBA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=queasysnail.net a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797346990; d=queasysnail.net;
+	mf=PHNkQHF1ZWFzeXNuYWlsLm5ldD4=;
+	rt=PGlwc2VjQGxpc3RzLmxpbnV4LmRldj4=;
+	s=fm2:rsa-sha256:x43zwpBG3WdR6S2DMZ0q4nLrpJCnJDFwjKJK/XVp9tk7LuX
+	H03dLs22lDjpzI7hRCkH1v7cqdoB/cNfTyQg4IbO3UuEl+CqYjeHZWIOF5nuuHYs
+	T5blF0ubVZX2HjDq7cs/CConsFJewSaK6b2ZOWMcied2ehvJPzBBVCidvhd4g6la
+	It6ZgmbH5Ut4Iv/MeiF3HWkKvfQ+0Jimi/W3HTgEKsKskhQoLKSzRnoV090k0bI7
+	tteUMdMjIaUz3fvJE270RSj/zLv/ue4cDFi6hZhnums6gKaB8BEW+GWVEM5grSrw
+	K7MpyhjKBX8oAXxKIGIeizDAKj44bm6b7to9neQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=13;
+	hn=cc,content-disposition,content-transfer-encoding,
+	content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:SGj6K1ONNi3A2bwO6AJicQ9j/oNr1ETSJ/FwT/WDEXI=:2//ayNO96kSiLrZp3PxsJXUAjFrtIjOrAhbpkOoT1/8=;
+X-ME-Sender: <xms:rFYha-PZB-jqYrQ5nP8drMsXG3Rwe91DqWVDMFUx-AzK7NHr1InYQw>
+    <xme:rFYha941lsybUhtD0Rb7O9FkN7vEdzE7JG3S_HrrLXikx3IFnUG1niAjbr967SjvK
+    PG3FzbnXI000C2otTjD2OTjudxMNCnBS673vKlb2mR4isV9g3N8qydW>
+X-ME-Received: <xmr:rFYha1lprxtzdIGP-Xahwg1H-7UAAddRMKp7-KgdqTR75VpzXjqdyKAp9jU>
+X-ME-Proxy-Cause: dmFkZTFDaLRA61/Mdi/zhdLIlTCzfNz2EKHHYLJLyIaM5yw284wuwVIGjmRxLO7wLzyZfY
+    qHfNVK/NrkYQwyJ/fPXFeOxeTZWM7ykv3HGkkl0yHCCkUJ1jzd02hiUY30SOaFYOu8kUMC
+    Qf+Ofbb1YClpexvEf8BkeOqSygNS+2rCTWvhx9dxCHpD4oITN1vL5tGm00LpFA5utl6DOP
+    Mtlcr3L/2irc3nYPbjvmPH3WYKvMMITHTYDosKJj78Jkkjp3KhTZuwn5ucU9xBM31M0Pwz
+    foZnoJ2sJ25IKSh5cINJPhs2bu+LAzOxyFEecx/xN3W5gNEFrw5wLyMHe2gHy7/L/sJQXS
+    XhHCG4P9ECEgp8MGrvMtf+dStZPTOu2n2lzM5UA4RTaj7JjQbGIV8vEEymb4YrqEZF/FzF
+    r7RNyhU72yJxkNgEzRDa81cd645wusTj6aq+vPn+qux8o/WGwltTslSvr2huRxcmB33inl
+    j1Z+seoYcVGWqDmozukFdAR/ZuXZlY+MVKgXgyY1wKli9lzqX9SPmSTPOZwfGvoZzKDRC3
+    hlGNbI1Mn2lwoBhJ/evrqhHFQczgAAPQsazlL4bwfC1Z0EZW0zQEGrjh5vSi6SlYBGLkw7
+    N0ZyhfzAAXaTqBE9WMOR9OV/Tts4w46+Q9AsVEjcW7I6yKiaz20lF0PaEVqA
+X-ME-Proxy: <xmx:rFYha9Ka41uRlWda43tJpsgeeKHzfcfgT4bmzAvqcvLgbcLZS0EruA>
+    <xmx:rFYha9Q5jyxjMJVFgW9SOT2WSyDNLhz3s55gwSdzPKhKWdml8k9A7A>
+    <xmx:rFYhayvWpBdzAmOUY2JT4g8rbqSugVN8xivFmJ2H3jlXD-Mbgky-IQ>
+    <xmx:rFYha49uH6ar6qsBDeA-ebItAjv4k5Q6Qd2PXJqE0zm3ukaZCfUmCQ>
+    <xmx:rlYha_ilr98zwJl5UfnE_bj_Hgj1-zmiCLo2lrrJ6-c6UH1Ydv9_TR1h>
+Feedback-ID: i934648bf:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 15 Dec 2026 10:03:07 -0500 (EST)
+Date: Tue, 15 Dec 2026 16:03:05 +0100
+From: Sabrina Dubroca <sd@queasysnail.net>
+To: Ralf Lici <ralf@mandelbit.com>
+Cc: Steffen Klassert <steffen.klassert@secunet.com>,
 	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>
-Cc: Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
 	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	linux-kselftest@vger.kernel.org,
+	Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>,
+	Nicolas Dichtel <nicolas.dichtel@6wind.com>, netdev@vger.kernel.org,
+	ipsec@lists.linux.dev, linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Rustam Mustafin <rmustafin@cloudlinux.com>
-Subject: [PATCH ipsec v4 2/2] selftests: net: add vxlan over xfrm tunnel MTU exceeded test
-Date: Tue, 15 Dec 2026 20:42:56 +0700
-Message-ID: <20261215134256.1953484-2-rmustafin@cloudlinux.com>
-X-Mailer: git-send-email 2.52.0
-In-Reply-To: <20261215134256.1953484-1-rmustafin@cloudlinux.com>
-References: <20261215134256.1953484-1-rmustafin@cloudlinux.com>
+	Antonio Quartulli <antonio@mandelbit.com>
+Subject: Re: [PATCH ipsec v4 1/2] xfrm: advance the route generation when
+ policies are removed
+Message-ID: <ayFWqb2CbFa7azzv@krikkit>
+References: <cover.1796810617.git.ralf@mandelbit.com>
+ <6e2fa09f775662abfd36f301c1946fd8dba1ad61.1796810617.git.ralf@mandelbit.com>
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -108,142 +136,86 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <6e2fa09f775662abfd36f301c1946fd8dba1ad61.1796810617.git.ralf@mandelbit.com>
 
-Forward an oversized IPv6 packet into a vxlan device whose UDP traffic
-goes through an ESP tunnel, and check that the gateway sends a Packet
-Too Big.
+2026-12-09, 11:37:52 +0100, Ralf Lici wrote:
+> Only xfrm_policy_insert and xfrm_set_default advance the IPv4 and IPv6
+> route generations. Deleting, flushing or expiring a policy does not, so
+> a route that a socket cached while an allow policy without templates
+> matched its flow keeps validating after that policy is removed, and the
+> socket keeps sending in plaintext although a policy requiring IPsec now
+> matches. xfrm_policy_insert also advances the generation before
+> unlinking the policy that the new one replaces, which can still be
+> matched until then, since the new policy can be linked behind it.
+> 
+> Advance the generation once a policy is unlinked by a delete, once after
+> all policies are unlinked by a flush, and after the replaced policy is
+> unlinked by an insert. xfrm_policy_delete also runs from the policy
+> timer, in softirq context, where the IPv6 bump, a walk of the FIB, would
+> run once for each expiring policy, so leave it to a work item, which
+> coalesces the expiries into one walk in process context. Until the work
+> runs, an IPv6 socket can still send through a route cached while the
+> policy was in place. This also applies to a hard XFRM_MSG_POLEXPIRE,
+> which goes through xfrm_policy_delete as well. The IPv4 bump is a plain
+> atomic_inc, so order the unlink before it. Socket policies
+> only apply to their own socket and are left out.
 
-Without "xfrm: use the frame's own socket in the too big checks" the
-kernel oopses in xfrm_local_error().
+This looks correct, but some comments:
 
-Signed-off-by: Rustam Mustafin <rmustafin@cloudlinux.com>
----
 
-Notes:
-    Assisted by Claude Opus 5.5 (claude-opus-5-5).
-    
-    v4: new, the reproducer of 1/2 as a selftest.
+> @@ -1589,16 +1608,13 @@ int xfrm_policy_insert(int dir, struct xfrm_policy *policy, int excl)
+>  
+>  	__xfrm_policy_link(policy, dir);
+>  
+> -	/* After previous checking, family can either be AF_INET or AF_INET6 */
+> -	if (policy->family == AF_INET)
+> -		rt_genid_bump_ipv4(net);
+> -	else
+> -		rt_genid_bump_ipv6(net);
+> -
+>  	if (delpol) {
+>  		xfrm_policy_requeue(delpol, policy);
+>  		__xfrm_policy_unlink(delpol, dir);
+>  	}
+> +
+> +	/* Advance the route generation only once the replaced policy is gone */
+> +	xfrm_policy_bump_rt_genid(net, policy->family);
+>  	policy->index = delpol ? delpol->index : xfrm_gen_index(net, dir, policy->index);
+>  	hlist_add_head(&policy->byidx, net->xfrm.policy_byidx+idx_hash(net, policy->index));
+>  	policy->curlft.add_time = ktime_get_real_seconds();
+> @@ -1695,6 +1711,7 @@ xfrm_policy_bysel_ctx(struct net *net, const struct xfrm_mark *mark, u32 if_id,
+>  				return pol;
+>  			}
+>  			__xfrm_policy_unlink(pol, dir);
+> +			xfrm_policy_bump_rt_genid(net, pol->family);
 
- tools/testing/selftests/net/xfrm_state.sh | 63 ++++++++++++++++++++++-
- 1 file changed, 61 insertions(+), 2 deletions(-)
+Depending on developers to add this every time they unlink a policy is
+pretty fragile. We can't simply move it inside __xfrm_policy_unlink
+(at least not in its current form), but we at least need something to
+prevent us from re-introducing the bug because "oops I forgot" (yeah,
+sashiko would probably catch it, but ¯\_(ツ)_/¯).
 
-diff --git a/tools/testing/selftests/net/xfrm_state.sh b/tools/testing/selftests/net/xfrm_state.sh
-index f6c54a6496d7..f6dda22f020a 100755
---- a/tools/testing/selftests/net/xfrm_state.sh
-+++ b/tools/testing/selftests/net/xfrm_state.sh
-@@ -24,6 +24,9 @@
- #  eth0  eth1  eth0  eth1  eth0  eth1  eth0  eth1  eth0  eth1
- # a -------- r1 -------- s1 -------- r2 -------- s2 -------- b
- 
-+# Network topology x with vxlan over IPsec: ns_set_v6x and vxlan_xfrm
-+# vx0 is 7.1 on s1 and 7.2 on s2; its outer addresses are 3.1 and 4.2.
-+
- . lib.sh
- 
- EXIT_ON_TEST_FAIL=no
-@@ -42,7 +45,8 @@ tests="
- 	mtu_ipv4_r2			IPv4 MTU exceeded from ESP router r2
- 	mtu_ipv6_r2			IPv6 MTU exceeded from ESP router r2
- 	mtu_ipv4_r3			IPv4 MTU exceeded from router r3
--	mtu_ipv6_r3			IPv6 MTU exceeded from router r3"
-+	mtu_ipv6_r3			IPv6 MTU exceeded from router r3
-+	mtu_ipv6_vxlan_s1		IPv6 MTU exceeded by vxlan over IPsec on gateway s1"
- 
- prefix4="10.1"
- prefix6="fc00"
-@@ -101,6 +105,7 @@ run_test() {
- 		mtu_ipv6_r2)         test_mtu_ipv6_r2 ;;
- 		mtu_ipv4_r3)         test_mtu_ipv4_r3 ;;
- 		mtu_ipv6_r3)         test_mtu_ipv6_r3 ;;
-+		mtu_ipv6_vxlan_s1)   test_mtu_ipv6_vxlan_s1 ;;
- 		esac
- 		ret=$?
- 
-@@ -161,7 +166,7 @@ setup_namespaces() {
- 	ns_active= #ordered list of namespaces for this test.
- 
- 	[ -n "${NS_A}" ] && ns_a=(ip netns exec "${NS_A}") && ns_active="${ns_active} $NS_A"
--	[ -n "${NS_R1}" ] && ns_active="${ns_active} $NS_R1"
-+	[ -n "${NS_R1}" ] && ns_r1=(ip netns exec "${NS_R1}") && ns_active="${ns_active} $NS_R1"
- 	[ -n "${NS_S1}" ] && ns_s1=(ip netns exec "${NS_S1}") && ns_active="${ns_active} $NS_S1"
- 	[ -n "${NS_R2}" ] && ns_r2=(ip netns exec "${NS_R2}") && ns_active="${ns_active} $NS_R2"
- 	[ -n "${NS_S2}" ] && ns_s2=(ip netns exec "${NS_S2}") && ns_active="${ns_active} $NS_S2"
-@@ -394,6 +399,49 @@ setup_xfrm() {
- 	setup_xfrm_mode tunnel
- }
- 
-+setup_vxlan_xfrm() {
-+	run_cmd "${ns_s1[@]}" ip link add vx0 type vxlan id 1 \
-+		local "${s1_src}" remote "${s1_dst}" dstport 4789
-+	[ "$rc" -ne 0 ] && echo "  vxlan not supported" && return 1
-+
-+	addr_add "${NS_S1}" fc00:7::1/64 vx0
-+	run_cmd "${ns_s2[@]}" ip link add vx0 type vxlan id 1 \
-+		local "${s1_dst}" remote "${s1_src}" dstport 4789
-+	addr_add "${NS_S2}" fc00:7::2/64 vx0
-+
-+	run_cmd "${ns_a[@]}" ip -6 route replace fc00:7::/64 via fc00:1::2
-+	run_cmd "${ns_r1[@]}" ip -6 route replace fc00:7::/64 via fc00:2::2
-+	run_cmd "${ns_s2[@]}" ip -6 route replace fc00:1::/64 via fc00:7::1
-+
-+	run_cmd "${ns_s1[@]}" ip xfrm state add src "${s1_src}" dst "${s1_dst}" proto esp spi 3 \
-+		reqid 3 mode tunnel aead 'rfc4106(gcm(aes))' \
-+		0x3333333333333333333333333333333333333333 96
-+
-+	run_cmd "${ns_s1[@]}" ip xfrm state add src "${s1_dst}" dst "${s1_src}" proto esp spi 4 \
-+		reqid 4 mode tunnel aead 'rfc4106(gcm(aes))' \
-+		0x4444444444444444444444444444444444444444 96
-+
-+	run_cmd "${ns_s1[@]}" ip xfrm policy add src "${s1_src}" dst "${s1_dst}" dir out \
-+		tmpl src "${s1_src}" dst "${s1_dst}" proto esp reqid 3 mode tunnel
-+
-+	run_cmd "${ns_s1[@]}" ip xfrm policy add src "${s1_dst}" dst "${s1_src}" dir in \
-+		tmpl src "${s1_dst}" dst "${s1_src}" proto esp reqid 4 mode tunnel
-+
-+	run_cmd "${ns_s2[@]}" ip xfrm state add src "${s1_dst}" dst "${s1_src}" proto esp spi 4 \
-+		reqid 4 mode tunnel aead 'rfc4106(gcm(aes))' \
-+		0x4444444444444444444444444444444444444444 96
-+
-+	run_cmd "${ns_s2[@]}" ip xfrm state add src "${s1_src}" dst "${s1_dst}" proto esp spi 3 \
-+		reqid 3 mode tunnel aead 'rfc4106(gcm(aes))' \
-+		0x3333333333333333333333333333333333333333 96
-+
-+	run_cmd "${ns_s2[@]}" ip xfrm policy add src "${s1_dst}" dst "${s1_src}" dir out \
-+		tmpl src "${s1_dst}" dst "${s1_src}" proto esp reqid 4 mode tunnel
-+
-+	run_cmd "${ns_s2[@]}" ip xfrm policy add src "${s1_src}" dst "${s1_dst}" dir in \
-+		tmpl src "${s1_src}" dst "${s1_dst}" proto esp reqid 3 mode tunnel
-+}
-+
- setup() {
- 	[ "$(id -u)" -ne 0 ] && echo "  need to run as root" && return "$ksft_skip"
- 
-@@ -408,6 +456,7 @@ setup() {
- 		xfrm)          setup_xfrm ;;
- 		icmp_filter)   setup_icmp_filter ;;
- 		icmpv6_filter) setup_icmpv6_filter ;;
-+		vxlan_xfrm)    setup_vxlan_xfrm ;;
- 		*) echo "  ${arg} not supported"; return 1 ;;
- 		esac || return 1
- 	done
-@@ -548,6 +597,16 @@ test_mtu_ipv6_r3() {
- 	return "${rc}"
- }
- 
-+test_mtu_ipv6_vxlan_s1() {
-+	setup ns_set_v6x namespaces network icmpv6_filter vxlan_xfrm || return "$ksft_skip"
-+	run_cmd "${ns_a[@]}" ping -W 5 -w 4 -c 1 fc00:7::2
-+	# shellcheck disable=SC1010 # -M do: do = dont-fragment, not shell keyword
-+	run_cmd "${ns_a[@]}" ping -M do -s 1400 -W 5 -w 4 -c 3 fc00:7::2 || true
-+	rc=0
-+	echo -e "$out" | grep -q -E "From fc00:2::2 icmp_seq=.* Packet too big: mtu=1360" || rc=1
-+	return "${rc}"
-+}
-+
- ################################################################################
- #
- usage() {
+It can be in a separate patch, but then there's a 50/50 chance that it
+never gets done.
+
+
+> @@ -4318,6 +4352,10 @@ static void __net_exit xfrm_net_pre_exit(struct net *net)
+>  	xfrm_policy_flush(net, XFRM_POLICY_TYPE_SUB, false);
+>  #endif
+>  	xfrm_policy_flush(net, XFRM_POLICY_TYPE_MAIN, false);
+> +	/* Before IPv6 goes away. A policy deleted by its timer before the
+
+I'm not sure what "before IPv6 goes away" means, and why we should
+care here. It's pretty obvious that we need to disable the work when
+we kill the netns, but this comment is just confusing.
+
+> +	 * flush queued the work under the policy lock.
+> +	 */
+> +	disable_work_sync(&net->xfrm.policy_genid_ipv6_work);
+>  }
+
 -- 
-2.52.0
-
+Sabrina
