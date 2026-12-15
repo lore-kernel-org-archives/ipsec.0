@@ -1,60 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797341777;
-	b=EQRK3/5G7dEt1OLsdVgvKgzYv70UQSY5EUXDxuWfR94sN7lnsS4C8wyPS5pjzwAUImTr
-	 VaA2nxKlJmtZgYqV2ZO6ytkWWg1mOI+bpVLCbgsG0ES/xC7WdjQkWGyCdsnsm8mfyY6k1
-	 ORQNqe/DmVvMpsnB/Heh6qUvMwMmhqfEUNg7FMUrBx7L5K8EwIWNYl06OahzMjLiGlc/W
-	 fIlrC9sb3Ni+8IzkXChctdhcQhQ1zyMK6FXWF22/Vly+ZA0JHfsOnpSoyH130yvMkb+K3
-	 ScKjAK61eXXTNSrJnHvfK4RzHX5IgqYvo/+7leALNGUaw8rY+4nbZKy/63Pg4bqs+uw==
+	t=1797342185;
+	b=hi+ePnZBxSI+0voRVKSpL7fnz8N9FNSsCXOtECqEHvF0pRNwmwfim4i4HMszsycAAbZs
+	 ffzxdHFCRWLRHBJjyEwVRqHnUY0EjuM2WWgAxe4WDmrcc72+rszwZQQ2hYHTVCfxaRxNA
+	 qL3Shmz9epPwaJzmtLfYEpePvjOGqtJf/HGUYBqfTcx4mD9URv5sAjMKArrG/M6iPnvPw
+	 1SBMltRxzC/ZuexVSCE5UbszWu8+qHvDuOYOrobRHZznrb8bTnv3ckhLoU+cO1azV845x
+	 DhNbDaDs75yi8jZUY17DsGkabbJAYioJXqLhg/l+Rj56zScdKG6f2aXQHEugIFTKQxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797341777;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=+vCMd60cYRgn1qkg3pE1AgKdpCoHLXGhnnKbl12KqtA=;
-	b=wndqYhRszENAWiNVQwtnPUfwB3L0Y/c/X2rQs1z241cDkdYNM4i0cJ6P9e8QHGxiQ0uP
-	 y90Aw6FMoDrrQRnBUUgd41ykSrvkAYj1/4eo/tprm0TvqlrrDLUQmUPtgXdYvHSfLjCLh
-	 Dhu1HBSGF4toX/nffEAyqET9HtLoPrOrRhSU+C3GJ84sMz4YwQOQEix/jJoMYAYcMvEHO
-	 JgtVubL1dHhz2OxCbL2PX9qV43lRxZZNZHga28Nu9rw+9jGvHGMH0GvdEzgp/5Dsq5KBJ
-	 3cM3R90Tsfey+8pwkYi3FbuywxnmvsWHnTwr3NaOsNfgg2jv9TNMCvYXRuVn6P3bnRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797342185;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=0Iq7JK20rgrLZ02Vopnv0TnxDR572FmcT2voiPjjofI=;
+	b=jQPsu6szeEqWYGDgmO9rEjL6qwkagQfWMzwioHS7E1m3JM0ZXspvZJQ4UhYdvCqWordQ
+	 A+9bdzdXxYeEC7BGWhydW/53rxyal4Ze/5G/alkOYhX3T6owLbp0ecP/GWP5RePLWa6Y8
+	 z4OKWU16nkx1zYnDxSETS7b7uv1+uudhSpJDxH20y0rIJ+P9BcShtosRG1iCpu6UoRbfY
+	 E4hgWXE565e4bZ7wWsga6TyQIX/wXH4uuOKxF6AHarlfiPIxHz7XSiTvQRL2yLgSTVlNN
+	 SbmBVQRwY+v9DuQyhTrgUIUJWVWQe9fHzCSAww4ss5YgEMieDJsdVG6UQWUA9P53uiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DyuYrIWy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=cloudlinux.com;
+	spf=pass smtp.mailfrom=cloudlinux.com;
+	dkim=pass header.d=cloudlinux.com header.i=@cloudlinux.com header.a=rsa-sha256 header.s=google header.b=AxIuNjD1;
+	arc=none smtp.remote-ip=209.85.215.171
+Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CB80606A31D;
-	Tue, 15 Dec 2026 13:36:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B263D606A327
+	for <ipsec@lists.linux.dev>; Tue, 15 Dec 2026 13:43:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B263D606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cloudlinux.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudlinux.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DyuYrIWy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6686E1F01565;
-	Tue, 15 Dec 2026 13:36:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797341777;
-	bh=+vCMd60cYRgn1qkg3pE1AgKdpCoHLXGhnnKbl12KqtA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=DyuYrIWyEXnR2QBtPwIEkU8d05C6RjNf1b2DBBJLaE8UQaIZL58eurpcNtCfXKsBD
-	 2ftjTzmOc9e/ADqbTmuLao+F2Cgl6zGlf5MNwGVotag3Lauv8X4h13+U9s8VKBS9Hm
-	 leQ3MUn5Fn4ZNNFt8KI2FoZZftIj/uFWTOwOZRiRgBKL+hL0CS3WEzofHV9+d4op3l
-	 +G4REx05kiJnimMNrfNM/gCGkhod5+NNItTDG9vDv/hikQclGD8kODu6BSBHnTHNE+
-	 i7FWua0BXvNVsYu1/7RGcH3EO1Zogo60h94aVL9dVdcKTbAyUxPxWz6jMol4qXosCM
-	 fNU2N/nDCsRUQ==
-Subject: Re: [PATCH ipsec v2] xfrm: iptfs: don't take the sequence number's
- upper half from skb->cb
-From: netdev-bot+sashiko@kernel.org
-To: da@citrus-it.co.uk
-Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
- davem@davemloft.net, chopps@labn.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, horms@kernel.org, netdev@vger.kernel.org,
- ipsec@lists.linux.dev
-Date: Tue, 15 Dec 2026 13:36:15 +0000
-Message-ID: <179734177597.3136.17346273332485295191@kernel.org>
-In-Reply-To: <20261211131747.730553-1-da@citrus-it.co.uk>
-References: <20261211131747.730553-1-da@citrus-it.co.uk>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=cloudlinux.com header.i=@cloudlinux.com header.a=rsa-sha256 header.s=google header.b=AxIuNjD1
+Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-cd6028ff33fso440906a12.0
+        for <ipsec@lists.linux.dev>; Tue, 15 Dec 2026 05:43:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=cloudlinux.com; s=google; t=1797342184; x=1797946984; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0Iq7JK20rgrLZ02Vopnv0TnxDR572FmcT2voiPjjofI=;
+        b=AxIuNjD1eh0LueseZtnjQLPgP3AOBNlPgZsQfDm3kZnuZI9XUv72fclq7qyhXQI+eA
+         NdLcWDSc/yT/xHzFLLjQKWgA3kTeeUCXQt5G2zR+9xcMQplom3nUgPE4e4IV+rLG45N/
+         1puoY5SklELC7CHEFpapNhGnguwklBZYhXsuCRuaTzm3E6KupN84C+UYX+meKX8m65RQ
+         BzWHHjFpFbrb2ixK9xnHkjf8/duSM7NSQKpD/XImE14DWzArj09I7sm3VPE4/BgA8svC
+         I+59Cw7xqblFQ538RXJnovoK12Tv14e80aN9k1MQkLTzKKTeIghDKb+iE/Dd2LCudS3S
+         dTwA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797342184; x=1797946984;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0Iq7JK20rgrLZ02Vopnv0TnxDR572FmcT2voiPjjofI=;
+        b=mJcp4jRNfMhAtlqeM2jVFbBp1AVyJ6k1459m77aMPEGJtT2mHo2R+/C6/FuQpVXNd9
+         TXpkc9mtErPxQ2wclB7ggW6kWx+d7NJKYdeCriJavoWqhk11ruYST6dbq8E1rrc5siBp
+         lkB+8Dr9mo68lMs8+oLhHf1g0Nv3StvWek4LLr21Yxu3h+LjfK5vtkhnjb3Q6dz0HuDH
+         V6LWp2b3wFJ5PyIm6WTDSBq8g6HJ4diYMMSBW0QRukH1JsbmJ1nlX0enOBlIIwPP9I40
+         abQgA6VH5bj1Mxr5RV8EKCa0YC4Vxo6cGRS605gG5IJKs9G9G/p1P4EkY4N26+4vhvhO
+         7IKA==
+X-Forwarded-Encrypted: i=1; AL+hErHpxv33BSPX+xgjkm/0MyZPxi3U7xBQ5umfhymAKnozpjEBr5S/IbnrcXIgkANpXJ7OKm6R4g==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGNhEAZrNAa/ZAeHzJkVZ+h7nHAhvym+6Idv3jEoocwYZCnlY3b
+	5/EX1y5O2TFoBKbE83hbLXz1l/wgy2hXrBmMRxbcSwGjMgwt847xk9FRRoZ0yZUjha8=
+X-Gm-Gg: AZFdTZeaXN9O6YFs/GZAUr5A5e5lxJaZBLnjIsWgs2mevT1QLHy8IYZLo10ZQqBBGde
+	hL3dIdN0gWHtGyTEWuY97rYEpRU0uX9zvactyidPY4FNK9GSR+uZ50AafZGhNAOlVGYfAdOx9j5
+	Vz0BIZgyTWOyeS5daInOR7qh0hp4eXZDO7Y70tvu+/xNfyLVxdO5VDkW7iNOJZwzWJAEPSW/Xtx
+	bGGkKxWV9GGWVghMFocXzwJZKi4+Rlj0BjxCIsXxIUfFb2SsUgRqD4iES69rDh7U7ewbDlpkhoL
+	Z1ortIkj/lL2iXrKYhcpEvUy5FdyDmPc1yVQCo9z7ZkSDBSquWf4Vfi07OoC1bMbXTc4g3Ql7Gd
+	u/bLrlXiaT3ELsLkT4ctJlIs+kVUddgQvV/NxLAXShgM4EPDAn4/vkXzkhDyapQfM7SVz/OcJKY
+	3khSC05IW94HxoTs7V+Izybe/SN0wnb5H1Z9pglaMUUTrZ/1vmpPCct/3WSXfeYzOjVm+Ste0pM
+	IhDsPAErPiRoDow6gLiiY1LUXwQxM2I0TYvH+xAkbt1xj6hvar3PDe2rordbMpfetDjvnyrTfUX
+	qJMw5xxBuJ/89kjfXClbAhJ0MgJOOFcZvpN3TsEBWdjN
+X-Received: by 2002:a05:6a21:ed13:b0:3e1:9071:acb6 with SMTP id adf61e73a8af0-42341a253f9mr9329704637.46.1797342184067;
+        Tue, 15 Dec 2026 05:43:04 -0800 (PST)
+Received: from rmustafin-laptop ([2001:fd8:c304:de00:4b07:c31d:c6c8:dac4])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3c8462575sm1716639a12.23.2026.12.15.05.43.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 05:43:03 -0800 (PST)
+From: Rustam Mustafin <rmustafin@cloudlinux.com>
+To: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>
+Cc: Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Rustam Mustafin <rmustafin@cloudlinux.com>,
+	stable@vger.kernel.org
+Subject: [PATCH ipsec v4 1/2] xfrm: use the frame's own socket in the too big checks
+Date: Tue, 15 Dec 2026 20:42:55 +0700
+Message-ID: <20261215134256.1953484-1-rmustafin@cloudlinux.com>
+X-Mailer: git-send-email 2.52.0
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -64,162 +106,104 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+When a frame is too big for an IPv6 tunnel mode bundle, __xfrm6_output()
+checks sk, but xfrm_local_error() then dereferences skb->sk. A UDP tunnel
+such as vxlan passes its own socket as sk, while a frame it forwards has
+no skb->sk:
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+  Oops: general protection fault, probably for non-canonical address
+  0xdffffc0000000002: 0000 [#1] SMP KASAN NOPTI
+  KASAN: null-ptr-deref in range [0x0000000000000010-0x0000000000000017]
+  RIP: 0010:xfrm_local_error+0x92/0x190
+  Call Trace:
+   <IRQ>
+   xfrm6_output+0x599/0xae0
+   udp_tunnel6_xmit_skb+0x713/0xd90
+   vxlan_xmit_one+0x1ebc/0x3490
+   vxlan_xmit+0x1369/0x6540
+   dev_hard_start_xmit+0xe3/0x5b0
+   __dev_queue_xmit+0x18e7/0x3550
+   ip6_output+0x360/0xec0
+   ip6_forward+0x1573/0x35c0
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Call xfrm_local_error() only when the frame has its own socket. A
+forwarded frame then reaches ip6_fragment(), which sends an ICMPv6 Packet
+Too Big. Callers that pass a NULL sk, such as ip6_tunnel, are not
+affected.
 
-- [High] For ESN SAs the fix is incomplete, and it adds a new way to
-  wrongly 'jump' the sequence number.
+Call xfrm6_local_rxpmtu() only when sk is the frame's own socket. Before,
+if the tunnel socket had IPV6_DONTFRAG set, a forwarded frame was silently
+dropped, and a local sender could get the tunnel endpoint address.
 
---
+Found by an AI code review agent. Reproduced with KASAN on an unmodified
+kernel by forwarding a frame through vxlan over an IPv6 ESP tunnel. With
+the fix the reproducer no longer oopses and the xfrm selftests pass.
 
-xfrm: iptfs: don't take the sequence number's upper half from skb->cb
+Fixes: 1620c88887b1 ("xfrm: Fix the usage of skb->sk")
+Cc: stable@vger.kernel.org
+Signed-off-by: Rustam Mustafin <rmustafin@cloudlinux.com>
+---
 
-__esp_seq() used to read the upper half of the 64-bit ESP sequence
-number from XFRM_SKB_CB(skb)->seq.input.hi. Those cb bytes overlap
-XFRM_MODE_SKB_CB() fields that are written before IP-TFS input runs. The
-patch now recomputes the upper half on each call with xfrm_replay_seqhi(),
-and every caller now passes the xfrm_state.
+Notes:
+    Assisted by Claude Opus 5.5 (claude-opus-5-5).
+    
+    v4:
+    - take the IPV6_DONTFRAG path only when sk is the frame's own socket. The
+      skb_to_full_sk(skb) check in v3 could report the tunnel endpoint address
+      to the sender.
+    - keep the sk check before xfrm_local_error(). Without it, as in v3, a
+      sender through ip6_tunnel could get no error at all.
+    - add a selftest for the vxlan case (2/2)
+    v3: https://lore.kernel.org/all/20261207141707.927138-1-rmustafin@cloudlinux.com/
+    v3: add how the bug was found
+    v2: https://lore.kernel.org/all/20261123104236.4179425-1-rmustafin@cloudlinux.com/
+    v2: also use skb_to_full_sk(skb) for the IPV6_DONTFRAG test, as the
+    review of v1 suggested; drop the code comment.
+    v1: https://lore.kernel.org/all/20261114125552.1319352-1-rmustafin@cloudlinux.com/
+    
+    Tested with KASAN on 36727e33dc6a: a frame forwarded through vxlan over
+    IPv6 ESP oopses without the patch and not with it. A too big frame sent
+    through ip6ip6 over an IPv6 ESP tunnel gets the same ICMPv6 Packet Too Big
+    with and without the patch.
+    
+    Not touched here:
+    - xfrm6_local_error() reports the outer destination when the inner checksum
+      was done in software, for example for a UDP sender with MSG_MORE through
+      vxlan; the same without the patch.
+    - iptfs_is_too_big() has the same mismatch (IPv6 oops, IPv4 silent drop);
+      it was pointed out in two reviews:
+      https://lore.kernel.org/all/20260908224856.1591189-1-kuba@kernel.org/
+      https://lore.kernel.org/all/179369310739.488856.16665150928122536725@kernel.org/
+    - skb_to_full_sk() can read a freed listener when a bpf syncookie request
+      socket is redirected and queued; the bpf_sk_assign series handles it:
+      https://lore.kernel.org/all/20261119142231.2612515-2-razor@blackwall.org/
 
-> diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
-> index b5957d013ebdf..b6d821a0ccc4e 100644
-> --- a/net/xfrm/xfrm_iptfs.c
-> +++ b/net/xfrm/xfrm_iptfs.c
-> @@ -219,11 +219,17 @@ static u32 __trace_ip_proto_seq(struct iphdr *iph)
->  }
->  #endif /*TRACEPOINTS_ENABLED*/
->  
-> -static u64 __esp_seq(struct sk_buff *skb)
-> +/* The 64-bit ESP sequence number of an input skb. The upper half is not
-> + * taken from XFRM_SKB_CB(skb)->seq.input.hi: those cb bytes are shared with
-> + * XFRM_MODE_SKB_CB()'s ihl/tos/ttl/protocol, and xfrm_input() has stored the
-> + * ESP next header in ->protocol before calling the mode's input. Recompute
-> + * it from the replay state instead (0 without ESN).
-> + */
-> +static u64 __esp_seq(struct xfrm_state *x, struct sk_buff *skb)
->  {
-> -	u64 seq = ntohl(XFRM_SKB_CB(skb)->seq.input.low);
-> +	__be32 low = XFRM_SKB_CB(skb)->seq.input.low;
->  
-> -	return seq | (u64)ntohl(XFRM_SKB_CB(skb)->seq.input.hi) << 32;
-> +	return (u64)xfrm_replay_seqhi(x, low) << 32 | ntohl(low);
->  }
+ net/ipv6/xfrm6_output.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-[Severity: High]
-
-On ESN SAs, can this return an upper half that is 2^32 too high for skbs
-that IP-TFS handles late?
-
-xfrm_replay_seqhi() reads the live replay_esn->seq, ->seq_hi and
-->replay_window without x->lock. Its result is only correct while the
-packet is still inside the current replay window.
-
-xfrm_input() computes the value once, before the replay state advances.
-It checks it under x->lock with xfrm_replay_check() and
-xfrm_replay_recheck(), and drops the lock before the mode input runs:
-
-net/xfrm/xfrm_input.c:xfrm_input() {
-    ...
-	seq_hi = htonl(xfrm_replay_seqhi(x, seq));
-    ...
-	xfrm_replay_advance(x, seq);
-    ...
-	spin_unlock(&x->lock);
-
-	XFRM_MODE_SKB_CB(skb)->protocol = nexthdr;
-
-	err = xfrm_inner_mode_input(x, skb);
-    ...
-}
-
-IP-TFS calls __esp_seq() again, much later, for skbs held in the reorder
-window. Take an ESN SA with the default reorder window (nslots = 4) and
-an ESN replay window W:
-
-  1. packet w_wantseq is lost
-  2. packet P > w_wantseq is saved by __reorder_future_fits()
-  3. packets w_wantseq + nslots through P + W - 1 are lost
-  4. packet Q arrives with Q - P >= W, and xfrm_input() advances
-     replay_esn->seq to Q
-
-Then:
-
-iptfs_input()
-  iptfs_input_reorder(Q)
-    __reorder_future_shifts()     <- P is put on list
-  iptfs_input_ordered(x, P)
-    __esp_seq(x, P)
-      xfrm_replay_seqhi()
-
-With the top at Q, bottom = Q - W + 1 > P, so this branch in
-xfrm_replay_seqhi() is taken:
-
-	if (likely(replay_esn->seq >= replay_esn->replay_window - 1)) {
-		/* A. same subspace */
-		if (unlikely(seq < bottom))
-			seq_hi++;
-
-P's 64-bit sequence then comes out 2^32 too high.
-
-If reorder_win_size >= W, a single lost packet looks like enough. In that
-case __reorder_drop() or a shift can release saved packets after more
-than W later packets have advanced the replay state.
-
-If P ends with a partial inner packet or a runt, __input_process_payload()
-or iptfs_input_save_runt() sets ra_wantseq = seq + 1 from the inflated
-value. Every later, correctly numbered packet then takes this early return
-in iptfs_reassem_cont(), and its whole payload is dropped:
-
-	if (seq < xtfs->ra_wantseq)
-		return data + remaining;
-
-iptfs_drop_timer() only clears ra_newskb, never ra_runtlen or ra_wantseq.
-In the runt case, would the SA then drop all traffic until it is
-replaced? That is the failure the commit message sets out to fix.
-
-There also seems to be a racy variant. Another CPU (multi-queue RX or
-async crypto completion) could advance the SA by >= W between this skb's
-spin_unlock(&x->lock) and iptfs_input_reorder(). inseq is then inflated
-and goes to __reorder_future_shifts().
-
-There the u32 beyond wraps, and this moves w_wantseq about 2^32 ahead:
-
-	xtfs->w_wantseq += beyond;
-
-After that, every later packet goes to __reorder_past() and is freed.
-
-The unlocked read can also see seq and seq_hi half updated by
-xfrm_replay_advance_esn(), which stores replay_esn->seq and then
-increments seq_hi.
-
-Before this patch the ESN upper half came from the cb bytes, not from the
-live replay state. So this delayed-release path did not produce an
-inflated sequence number.
-
-The commit message says:
-
-    With ESN, the low byte of the upper half is replaced
-    in the same way.
-
-    Recompute the upper half with xfrm_replay_seqhi(), as xfrm_input()
-    does before it stores it (it returns 0 without ESN).
-
-xfrm_input(), though, computes the value before the advance and checks it
-under x->lock.
-
-Could the value xfrm_input() computed be kept once per skb instead, in a
-place XFRM_MODE_SKB_CB() does not overwrite, rather than recomputing it
-from mutable replay state on each use?
-
-[ ... ]
-
+diff --git a/net/ipv6/xfrm6_output.c b/net/ipv6/xfrm6_output.c
+index 44b221a09a0c..0c1359155599 100644
+--- a/net/ipv6/xfrm6_output.c
++++ b/net/ipv6/xfrm6_output.c
+@@ -88,14 +88,14 @@ static int __xfrm6_output(struct net *net, struct sock *sk, struct sk_buff *skb)
+ 
+ 	toobig = skb->len > mtu && !skb_is_gso(skb);
+ 
+-	if (toobig && xfrm6_local_dontfrag(sk)) {
++	if (toobig && sk == skb_to_full_sk(skb) && xfrm6_local_dontfrag(sk)) {
+ 		xfrm6_local_rxpmtu(skb, mtu);
+ 		kfree_skb(skb);
+ 		return -EMSGSIZE;
+ 	} else if (toobig && xfrm6_noneed_fragment(skb)) {
+ 		skb->ignore_df = 1;
+ 		goto skip_frag;
+-	} else if (!skb->ignore_df && toobig && sk) {
++	} else if (!skb->ignore_df && toobig && sk && skb_to_full_sk(skb)) {
+ 		xfrm_local_error(skb, mtu);
+ 		kfree_skb(skb);
+ 		return -EMSGSIZE;
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211131747.730553-1-da%40citrus-it.co.uk
+2.52.0
+
