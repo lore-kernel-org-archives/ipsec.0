@@ -1,142 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797332853;
-	b=P6pqAsMdAhpt32L0VJX3uLM0lgHa6jhpIW7f3ALuN1ERU7z27GCxAzCbIC/MLL/VXRv1
-	 fK67zKGvtLBRRmmnaNF8QG6ChnDXLg71xYnMlAnczHhO6wag/xi56gSCaUxL+q7IQvTGG
-	 1ksSu8cd4omqlgdUxavX1S3xmSwM/9YNOd1B8DX6aMo0jbrSfskUCKAbuHaIeEO4vHgUL
-	 zNeZIyUUf8YqSY9MUnseS8VWbYjrajaht1hfhkZbrO81vZMUh81oWsZ3YwF1dzAOVnOup
-	 hVQIYx2cEKDoW/X8gukTP740RVU/+qZZ+Uf17Ek3COfsy9o9ANExme/QSzWcHXLUqLw==
+	t=1797341777;
+	b=EQRK3/5G7dEt1OLsdVgvKgzYv70UQSY5EUXDxuWfR94sN7lnsS4C8wyPS5pjzwAUImTr
+	 VaA2nxKlJmtZgYqV2ZO6ytkWWg1mOI+bpVLCbgsG0ES/xC7WdjQkWGyCdsnsm8mfyY6k1
+	 ORQNqe/DmVvMpsnB/Heh6qUvMwMmhqfEUNg7FMUrBx7L5K8EwIWNYl06OahzMjLiGlc/W
+	 fIlrC9sb3Ni+8IzkXChctdhcQhQ1zyMK6FXWF22/Vly+ZA0JHfsOnpSoyH130yvMkb+K3
+	 ScKjAK61eXXTNSrJnHvfK4RzHX5IgqYvo/+7leALNGUaw8rY+4nbZKy/63Pg4bqs+uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797332853;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:Date:From:To:CC:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=hsfYVVb1KMiUI5Vy1r/QI0lPEGaTL3ffWxzc4fNQF18=;
-	b=0vQm97XToiekL/592chtGekTUuQ+FWVXcwLW6Xsmys4fJk/A+jiaW7azwkppcymC3OWV
-	 1SH4evwfKEJFuSV9iX4ZuJHItYzRnuaWiVK0CmCXoFHILrONU82syUIyK6ZWltIYwP6/c
-	 4ysWQo81eMFYdMkUgUHTJpXhdEo4sU0N3UxFjb3yH1wM4P8ow5hLJ2gl2euW8T4q9E6+e
-	 TUgiDH9kl/yvvjCN9qmIlN8x8zL7bIS9sINDVNZnL+nG+8Q2xG25n8szmWM918RyLDXUu
-	 xmxo5maDRL6OPRvLd0tfewGuSIip5FoZNkOF8Cdu1LA5lZR7+aReAjcIA+Xz64XwyGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797341777;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=+vCMd60cYRgn1qkg3pE1AgKdpCoHLXGhnnKbl12KqtA=;
+	b=wndqYhRszENAWiNVQwtnPUfwB3L0Y/c/X2rQs1z241cDkdYNM4i0cJ6P9e8QHGxiQ0uP
+	 y90Aw6FMoDrrQRnBUUgd41ykSrvkAYj1/4eo/tprm0TvqlrrDLUQmUPtgXdYvHSfLjCLh
+	 Dhu1HBSGF4toX/nffEAyqET9HtLoPrOrRhSU+C3GJ84sMz4YwQOQEix/jJoMYAYcMvEHO
+	 JgtVubL1dHhz2OxCbL2PX9qV43lRxZZNZHga28Nu9rw+9jGvHGMH0GvdEzgp/5Dsq5KBJ
+	 3cM3R90Tsfey+8pwkYi3FbuywxnmvsWHnTwr3NaOsNfgg2jv9TNMCvYXRuVn6P3bnRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=wI1ENSci;
-	arc=none smtp.remote-ip=68.232.153.233
-Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DyuYrIWy;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D32B606A31F;
-	Tue, 15 Dec 2026 11:07:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D32B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CB80606A31D;
+	Tue, 15 Dec 2026 13:36:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=wI1ENSci
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1797332862; x=1828868862;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=1sdVqwMppmg4W+WTKQmIlSxQgUwpNJSqwij64oyyCyA=;
-  b=wI1ENSci+Iyscw/HfgOHAzZi9Rpt2wP5RR7kIJ2b2/Ai9ncid5nwAgRD
-   dnutKUgV8IuVvdPAYSSpgDAkAYw1ndWt7u3KopqAky+DfxCN0TVgXswiR
-   +ExbjDxgZyCbyJt5DYrQVIYzjcslM9UHHVXlsvTGPo4TtsEK71gsAZc6U
-   +Pe0OUbB2cQyFZffhqlqsG+QiGXXM9StIjSoPIRhHSk+90ft3HepjS/0Y
-   6JeYugkb1S+asUE986ObnINMrBmGyt1qAkxBHz0DnzKK5xaYa6E4ix1GC
-   J4jt9OWnontH4r+tKMv1qPFHyUqYz2XtBXMhNY0LOva2t10IzjWqm6mdr
-   g==;
-X-CSE-ConnectionGUID: SWwYkNJpSJiNbrtXfX3wiA==
-X-CSE-MsgGUID: u2WfkEN+RH+HJjZjkpY3dw==
-X-IronPort-AV: E=Sophos;i="6.29,103,1794898800"; 
-   d="scan'208";a="67927066"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa3.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 15 Dec 2026 04:07:38 -0700
-Received: from chn-vm-ex03.mchp-main.com (10.10.85.151) by
- chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58; Tue, 15 Dec 2026 04:07:28 -0700
-Received: from DEN-DL-M70577 (10.10.85.11) by chn-vm-ex03.mchp-main.com
- (10.10.85.151) with Microsoft SMTP Server id 15.1.2507.58 via Frontend
- Transport; Tue, 15 Dec 2026 04:07:08 -0700
-Date: Tue, 15 Dec 2026 12:07:08 +0100
-From: Daniel Machon <daniel.machon@microchip.com>
-To: Fernando Fernandez Mancera <fmancera@suse.de>
-CC: <netdev@vger.kernel.org>, <davem@davemloft.net>, <kuba@kernel.org>,
-	<edumazet@kernel.org>, <pabeni@redhat.com>, <horms@kernel.org>, Chuck Lever
-	<cel@kernel.org>, Allison Henderson <achender@kernel.org>, Andy Moreton
-	<andy.moreton@amd.com>, "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Nagamani PV <nagamani@linux.ibm.com>, Jason Gunthorpe <jgg@ziepe.ca>, "Leon
- Romanovsky" <leon@kernel.org>, Zhu Yanjun <zyjzyj2000@gmail.com>, Andrew Lunn
-	<andrew+netdev@lunn.ch>, Tony Nguyen <anthony.l.nguyen@intel.com>, "Przemek
- Kitszel" <przemyslaw.kitszel@intel.com>, Elad Nachman <eladv6@gmail.com>,
-	Saeed Mahameed <saeedm@nvidia.com>, Tariq Toukan <tariqt@nvidia.com>, "Mark
- Bloch" <mbloch@nvidia.com>, Ido Schimmel <idosch@nvidia.com>, Petr Machata
-	<petrm@nvidia.com>, Steen Hegelund <Steen.Hegelund@microchip.com>,
-	<UNGLinuxDriver@microchip.com>, Jiri Pirko <jiri@resnulli.us>, Alex Austin
-	<alex.austin@amd.com>, Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue
-	<alexandre.torgue@foss.st.com>, Arend van Spriel
-	<arend.vanspriel@broadcom.com>, Miri Korenblit
-	<miriam.rachel.korenblit@intel.com>, Keith Busch <kbusch@kernel.org>, "Jens
- Axboe" <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>, Sagi Grimberg
-	<sagi@grimberg.me>, Chaitanya Kulkarni <kch@nvidia.com>, Alexandra Winter
-	<wintera@linux.ibm.com>, Aswin Karuvally <aswin@linux.ibm.com>, "Heiko
- Carstens" <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, "Alexander
- Gordeev" <agordeev@linux.ibm.com>, Christian Borntraeger
-	<borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, "Varun
- Prakash" <varun@chelsio.com>, "James E.J. Bottomley"
-	<James.Bottomley@HansenPartnership.com>, "Martin K. Petersen"
-	<mkp@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner
-	<brauner@kernel.org>, Jan Kara <jack@suse.cz>, David Howells
-	<dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>, "Trond
- Myklebust" <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>, Jeff
- Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>, Olga Kornievskaia
-	<okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey
-	<tom@talpey.com>, Willem de Bruijn <willemb@google.com>, Marek Lindner
-	<marek.lindner@mailbox.org>, Simon Wunderlich <sw@simonwunderlich.de>,
-	Antonio Quartulli <antonio@mandelbit.com>, Sven Eckelmann
-	<sven@narfation.org>, Nikolay Aleksandrov <razor@blackwall.org>, "Pablo Neira
- Ayuso" <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>, Phil Sutter
-	<phil@nwl.cc>, Mat Martineau <martineau@kernel.org>, Geliang Tang
-	<geliang@kernel.org>, Julian Anastasov <ja@ssi.bg>, Jamal Hadi Salim
-	<jhs@mojatatu.com>, Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, "Xin
- Long" <lucien.xin@gmail.com>, "D. Wythe" <alibuda@linux.alibaba.com>, Dust Li
-	<dust.li@linux.alibaba.com>, Sidraya Jayagond <sidraya@linux.ibm.com>,
-	Mahanta Jambigi <mjambigi@linux.ibm.com>, Tony Lu <tonylu@linux.alibaba.com>,
-	Wen Gu <guwen@linux.alibaba.com>, Jon Maloy <jmaloy@redhat.com>, "Tung Quang
- Nguyen" <tung.quang.nguyen@est.tech>, Steffen Klassert
-	<steffen.klassert@secunet.com>, Herbert Xu <herbert@gondor.apana.org.au>,
-	Casey Schaufler <casey@schaufler-ca.com>, Paul Moore <paul@paul-moore.com>,
-	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>, Qingfang Deng
-	<qingfang.deng@linux.dev>, Julian Braha <julianbraha@gmail.com>, "Ethan
- Nelson-Moore" <enelsonmoore@gmail.com>, Greg Kroah-Hartman
-	<gregkh@linuxfoundation.org>, David Disseldorp <ddiss@suse.de>, Eric Biggers
-	<ebiggers@kernel.org>, Ard Biesheuvel <ardb@kernel.org>, Tim Fuechsel
-	<t.fuechsel@gmx.de>, Martin KaFai Lau <martin.lau@kernel.org>, "Kuniyuki
- Iwashima" <kuniyu@google.com>, Amery Hung <ameryhung@gmail.com>, Alyssa Ross
-	<hi@alyssa.is>, <linux-rdma@vger.kernel.org>,
-	<intel-wired-lan@lists.osuosl.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-net-drivers@amd.com>, <linux-stm32@st-md-mailman.stormreply.com>,
-	<linux-wireless@vger.kernel.org>, <brcm80211@lists.linux.dev>,
-	<brcm80211-dev-list.pdl@broadcom.com>, <linux-nvme@lists.infradead.org>,
-	<linux-s390@vger.kernel.org>, <linux-scsi@vger.kernel.org>,
-	<target-devel@vger.kernel.org>, <linux-fsdevel@vger.kernel.org>,
-	<linux-afs@lists.infradead.org>, <linux-nfs@vger.kernel.org>,
-	<b.a.t.m.a.n@lists.open-mesh.org>, <bridge@lists.linux.dev>,
-	<netfilter-devel@vger.kernel.org>, <coreteam@netfilter.org>,
-	<mptcp@lists.linux.dev>, <lvs-devel@vger.kernel.org>,
-	<rds-devel@oss.oracle.com>, <linux-sctp@vger.kernel.org>,
-	<tipc-discussion@lists.sourceforge.net>, <ipsec@lists.linux.dev>,
-	<linux-security-module@vger.kernel.org>
-Subject: Re: [PATCH net-next v5 01/16] ipv4: introduce CONFIG_IPV4 to
- decouple the IPv4 stack
-Message-ID: <20261215110708.oos2kjh4jsl7okur@DEN-DL-M70577>
-References: <20261213142444.4623-1-fmancera@suse.de>
- <20261213142444.4623-2-fmancera@suse.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DyuYrIWy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6686E1F01565;
+	Tue, 15 Dec 2026 13:36:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797341777;
+	bh=+vCMd60cYRgn1qkg3pE1AgKdpCoHLXGhnnKbl12KqtA=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=DyuYrIWyEXnR2QBtPwIEkU8d05C6RjNf1b2DBBJLaE8UQaIZL58eurpcNtCfXKsBD
+	 2ftjTzmOc9e/ADqbTmuLao+F2Cgl6zGlf5MNwGVotag3Lauv8X4h13+U9s8VKBS9Hm
+	 leQ3MUn5Fn4ZNNFt8KI2FoZZftIj/uFWTOwOZRiRgBKL+hL0CS3WEzofHV9+d4op3l
+	 +G4REx05kiJnimMNrfNM/gCGkhod5+NNItTDG9vDv/hikQclGD8kODu6BSBHnTHNE+
+	 i7FWua0BXvNVsYu1/7RGcH3EO1Zogo60h94aVL9dVdcKTbAyUxPxWz6jMol4qXosCM
+	 fNU2N/nDCsRUQ==
+Subject: Re: [PATCH ipsec v2] xfrm: iptfs: don't take the sequence number's
+ upper half from skb->cb
+From: netdev-bot+sashiko@kernel.org
+To: da@citrus-it.co.uk
+Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
+ davem@davemloft.net, chopps@labn.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, horms@kernel.org, netdev@vger.kernel.org,
+ ipsec@lists.linux.dev
+Date: Tue, 15 Dec 2026 13:36:15 +0000
+Message-ID: <179734177597.3136.17346273332485295191@kernel.org>
+In-Reply-To: <20261211131747.730553-1-da@citrus-it.co.uk>
+References: <20261211131747.730553-1-da@citrus-it.co.uk>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -146,44 +64,162 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <20261213142444.4623-2-fmancera@suse.de>
 
-> Historically, the IPv4 protocol has been linked to the core INET
-> subsystem. Because shared infrastructure like the TCP/UDP engine,
-> routing or INET hashtables live inside net/ipv4/, it has been impossible
-> to compile a kernel with only IPv6 support.
-> 
-> This patch introduces the CONFIG_IPV4 Kconfig symbol, which is set to
-> 'def_bool y' for now. This does not allow to completely disable the
-> IPv4 stack yet but it lays the necessary build-system work for that
-> goal.
-> 
-> In addition, multiple subsystems Kconfig symbols across networking
-> features like tunnels, drivers and filesystems have been adjusted to
-> depend on IPv4. Keep on mind that follow-up work is required to convert
-> the Kconfig symbol to bool and remove the dependency on IPv4 where it
-> makes sense.
-> 
-> Acked-by: Chuck Lever <cel@kernel.org>
-> Acked-by: Allison Henderson <achender@kernel.org> # rds
-> Acked-by: Andy Moreton <andy.moreton@amd.com> # sfc
-> Acked-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>  # mptcp
-> Reviewed-by: Nagamani PV <nagamani@linux.ibm.com> # s390
-> Signed-off-by: Fernando Fernandez Mancera <fmancera@suse.de>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-[..]
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
 
-> --- a/drivers/net/ethernet/microchip/sparx5/Kconfig
-> +++ b/drivers/net/ethernet/microchip/sparx5/Kconfig
-> @@ -6,6 +6,7 @@ config SPARX5_SWITCH
->  	depends on ARCH_SPARX5 || ARCH_LAN969X || COMPILE_TEST
->  	depends on PTP_1588_CLOCK_OPTIONAL
->  	depends on BRIDGE || BRIDGE=n
-> +	depends on IPV4 || !INET
->  	select PHYLINK
->  	select PHY_SPARX5_SERDES
->  	select RESET_CONTROLLER
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Acked-by: Daniel Machon <daniel.machon@microchip.com>
+- [High] For ESN SAs the fix is incomplete, and it adds a new way to
+  wrongly 'jump' the sequence number.
+
+--
+
+xfrm: iptfs: don't take the sequence number's upper half from skb->cb
+
+__esp_seq() used to read the upper half of the 64-bit ESP sequence
+number from XFRM_SKB_CB(skb)->seq.input.hi. Those cb bytes overlap
+XFRM_MODE_SKB_CB() fields that are written before IP-TFS input runs. The
+patch now recomputes the upper half on each call with xfrm_replay_seqhi(),
+and every caller now passes the xfrm_state.
+
+> diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
+> index b5957d013ebdf..b6d821a0ccc4e 100644
+> --- a/net/xfrm/xfrm_iptfs.c
+> +++ b/net/xfrm/xfrm_iptfs.c
+> @@ -219,11 +219,17 @@ static u32 __trace_ip_proto_seq(struct iphdr *iph)
+>  }
+>  #endif /*TRACEPOINTS_ENABLED*/
+>  
+> -static u64 __esp_seq(struct sk_buff *skb)
+> +/* The 64-bit ESP sequence number of an input skb. The upper half is not
+> + * taken from XFRM_SKB_CB(skb)->seq.input.hi: those cb bytes are shared with
+> + * XFRM_MODE_SKB_CB()'s ihl/tos/ttl/protocol, and xfrm_input() has stored the
+> + * ESP next header in ->protocol before calling the mode's input. Recompute
+> + * it from the replay state instead (0 without ESN).
+> + */
+> +static u64 __esp_seq(struct xfrm_state *x, struct sk_buff *skb)
+>  {
+> -	u64 seq = ntohl(XFRM_SKB_CB(skb)->seq.input.low);
+> +	__be32 low = XFRM_SKB_CB(skb)->seq.input.low;
+>  
+> -	return seq | (u64)ntohl(XFRM_SKB_CB(skb)->seq.input.hi) << 32;
+> +	return (u64)xfrm_replay_seqhi(x, low) << 32 | ntohl(low);
+>  }
+
+[Severity: High]
+
+On ESN SAs, can this return an upper half that is 2^32 too high for skbs
+that IP-TFS handles late?
+
+xfrm_replay_seqhi() reads the live replay_esn->seq, ->seq_hi and
+->replay_window without x->lock. Its result is only correct while the
+packet is still inside the current replay window.
+
+xfrm_input() computes the value once, before the replay state advances.
+It checks it under x->lock with xfrm_replay_check() and
+xfrm_replay_recheck(), and drops the lock before the mode input runs:
+
+net/xfrm/xfrm_input.c:xfrm_input() {
+    ...
+	seq_hi = htonl(xfrm_replay_seqhi(x, seq));
+    ...
+	xfrm_replay_advance(x, seq);
+    ...
+	spin_unlock(&x->lock);
+
+	XFRM_MODE_SKB_CB(skb)->protocol = nexthdr;
+
+	err = xfrm_inner_mode_input(x, skb);
+    ...
+}
+
+IP-TFS calls __esp_seq() again, much later, for skbs held in the reorder
+window. Take an ESN SA with the default reorder window (nslots = 4) and
+an ESN replay window W:
+
+  1. packet w_wantseq is lost
+  2. packet P > w_wantseq is saved by __reorder_future_fits()
+  3. packets w_wantseq + nslots through P + W - 1 are lost
+  4. packet Q arrives with Q - P >= W, and xfrm_input() advances
+     replay_esn->seq to Q
+
+Then:
+
+iptfs_input()
+  iptfs_input_reorder(Q)
+    __reorder_future_shifts()     <- P is put on list
+  iptfs_input_ordered(x, P)
+    __esp_seq(x, P)
+      xfrm_replay_seqhi()
+
+With the top at Q, bottom = Q - W + 1 > P, so this branch in
+xfrm_replay_seqhi() is taken:
+
+	if (likely(replay_esn->seq >= replay_esn->replay_window - 1)) {
+		/* A. same subspace */
+		if (unlikely(seq < bottom))
+			seq_hi++;
+
+P's 64-bit sequence then comes out 2^32 too high.
+
+If reorder_win_size >= W, a single lost packet looks like enough. In that
+case __reorder_drop() or a shift can release saved packets after more
+than W later packets have advanced the replay state.
+
+If P ends with a partial inner packet or a runt, __input_process_payload()
+or iptfs_input_save_runt() sets ra_wantseq = seq + 1 from the inflated
+value. Every later, correctly numbered packet then takes this early return
+in iptfs_reassem_cont(), and its whole payload is dropped:
+
+	if (seq < xtfs->ra_wantseq)
+		return data + remaining;
+
+iptfs_drop_timer() only clears ra_newskb, never ra_runtlen or ra_wantseq.
+In the runt case, would the SA then drop all traffic until it is
+replaced? That is the failure the commit message sets out to fix.
+
+There also seems to be a racy variant. Another CPU (multi-queue RX or
+async crypto completion) could advance the SA by >= W between this skb's
+spin_unlock(&x->lock) and iptfs_input_reorder(). inseq is then inflated
+and goes to __reorder_future_shifts().
+
+There the u32 beyond wraps, and this moves w_wantseq about 2^32 ahead:
+
+	xtfs->w_wantseq += beyond;
+
+After that, every later packet goes to __reorder_past() and is freed.
+
+The unlocked read can also see seq and seq_hi half updated by
+xfrm_replay_advance_esn(), which stores replay_esn->seq and then
+increments seq_hi.
+
+Before this patch the ESN upper half came from the cb bytes, not from the
+live replay state. So this delayed-release path did not produce an
+inflated sequence number.
+
+The commit message says:
+
+    With ESN, the low byte of the upper half is replaced
+    in the same way.
+
+    Recompute the upper half with xfrm_replay_seqhi(), as xfrm_input()
+    does before it stores it (it returns 0 without ESN).
+
+xfrm_input(), though, computes the value before the advance and checks it
+under x->lock.
+
+Could the value xfrm_input() computed be kept once per skb instead, in a
+place XFRM_MODE_SKB_CB() does not overwrite, rather than recomputing it
+from mutable replay state on each use?
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211131747.730553-1-da%40citrus-it.co.uk
