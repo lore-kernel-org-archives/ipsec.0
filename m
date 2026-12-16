@@ -1,120 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434339;
-	b=t3Z3WXeoesI/TxzPjm1lEVVy+rBp+ExQk/bUN2oomSNzQWKpoVm8KU5kDWDd7Vs4Tg3x
-	 KTbf2i5uXLx21R9FC4w49CFHg9NbHhKdw46CsoSPDjL86PF2uUlrFt1wC7szB0FpSMaNN
-	 /zKREFgWu4R3dfGqwxJqyFMtjk4dQqLH5b0afGl8+rWpou9x+egn8vhm6oqDysdfQ0bMW
-	 9HNdJQTcZ5BaikZvsl1syD9/B2qfBe2x3CS2PJAABgFOTl1fZcKAv61B24YawEqucLA06
-	 zq5uzOWKzTZXeatyhnw3cH6h7Bew7dAzfH3js7v2vX0uegchHG7W4XeUgjJlktvqKmg==
+	t=1797436533;
+	b=qF5arQoT35gkrBUGiR0NmtCwxl4Nb5gsQfUB4ElJPTKXSOGdJEZjE7CidG9GdhChCD47
+	 aOln0QcG50TIJvGbgsB/VyucRctRuNAmI5oob/Nd9xO6Y+QNEcYVTOzI96S42InApOcoc
+	 ry6ka1l98GysxMppTPOfTgvQtPCjKZ0FPYhMuaGmQ8nfs/6gexV8GMmhxT/zMD8xFQsiC
+	 Bh68Yd3GPYKe4AtTaa+vwGul0+o9h7Uf/s550rXkTdxxARCFQTycqgBpayZBd4Lkmx6en
+	 9Bf0OSH9f6PblpFHvuK4YVr/l+0OZ171oEAmD4CRhgm98dgSm3toGjohHIMohJVO8Tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434339;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=WPucNp3uVCGu5PHyzV7TBlMkAr9onxgSphN5U6uC1yY=;
-	b=0beyFbomRAfsK7bNCwop8/iMpYEsYfpl7XW5QgBkTHEKXRpMph5OyUCXvvsplqf6M4tF
-	 xFEL3b/+nPk3ZFJe4uGi8RYGnimwzgsnx6P6+ZW2Hj1wWMuhjvYKP6+RtvwoNqpid4Wjk
-	 CR1kCUm/jhkRk9heIM1Mqo8Fm8eZd7q8Gy3onIQ1wTGPFppPSA2wgrsjdHPdY4IPWvoPE
-	 wybsxKyKXB3Hf229eylegbqTYpitNm89gtCeBwUt1z694jMkkEFlaBMrT+lgZYpKBlgTe
-	 kNO7BPHk53htpTd5A0owBY5EAQFcV3jjmPGJmYCH6cbiiWcEUZk0QI0d5/4f+9PK4KQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436533;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=HkKVgTNvJV+k/62PA1y/FCUfShLfHdZRQxOSr2Tskwg=;
+	b=P0DHHC8xhyCVjMBTgxlEe+p8ufhrg5G/vhQwpCybsIdUbJ/DlUc/6fChuaVR8n/LiJqa
+	 TvCRGRfBOk7B6wsq8dXRLZyfrvRJX3TyGOirghXYWtI09Ldx9vTXLZ8ruM1pg07bxS8v8
+	 BnLARDQhXuzaeBQ3V5c2RUMO6iQ/zxWxozIXyymi22Pc9AT8djHmMs/8V+L0/QMP4z2v7
+	 nEDjhZQ7AtmIUlicPU3UfODC2dI5qXwG2hE1pggVGJ7ikt7kz3IwRdxREudA1Je4gNMsn
+	 WMlmV/vMjnnjioUbOL5srYLQmjRzdAHvNgvjG8RA+Yid2vSXKSRVsTMEYjT91QEwh9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zIZhK2hD;
-	arc=none smtp.remote-ip=209.85.215.172
-Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K4DJntiv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DECBC606A31D
-	for <ipsec@lists.linux.dev>; Wed, 16 Dec 2026 15:18:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DECBC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6580606A32D;
+	Wed, 16 Dec 2026 15:55:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zIZhK2hD
-Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-cd61cef87f1so939370a12.0
-        for <ipsec@lists.linux.dev>; Wed, 16 Dec 2026 07:18:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797434338; x=1798039138; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WPucNp3uVCGu5PHyzV7TBlMkAr9onxgSphN5U6uC1yY=;
-        b=zIZhK2hDHXYLcc4LPjuNCaxPQIQjf9RLqyhU6FB/qT9nrvCyNPs9Y1fKw55qtvm5AT
-         MAfqiVVl8Eb6lutMd/mdBJ0uI6l1XlxYhMD68+JRP+fBBMITguahYWmzSV9xbZ6HgRY1
-         DU2p4em9KRys4tLpR32oqDTNEh1MynWMZqHr+5Ah8y+EB1yWQjN7R+Zp2IF3ZOdepc2s
-         9FvEPya3frrsmbnHgLHq0aluMTJc11Q3HKd0sIPwJ71bKj54gOJMh3qLS0OMcni6Fa/3
-         cU2R9y/+wY+tce18ugN+93ihN5UR09P2vuH+jJrJlinV9JMdhg1KrKP6eZx7sgu/H/CY
-         pU1w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797434338; x=1798039138;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WPucNp3uVCGu5PHyzV7TBlMkAr9onxgSphN5U6uC1yY=;
-        b=MLq1HxS9zm4yuq9m8VCKR53+CplSaX/wKJPPYrWHrOLN8PdIE6UH6z9j0t9QZ0E0E8
-         HcbS74qEIKbI/4QYh1MNggdf/HkXWK7gSx8tJDC5xHhNI+RHDWBC63BJit1QoD0UPjLj
-         aCyBC7PSb3mJIhlGHPISit8G/zVYGroG3ff5rlwtRC3UiYwWU35ojTUnrRnUF0syZFi/
-         i88gFnVKDMCYuQprjB9qII4/0AL+1ceE7uFpypCslsK/80mA4WRAFrfaI8/7cnjKgI1n
-         t0ODBlGRWgQn1Vk+hCeaiM4XWRavDZoLmT0MedU8BAqts9OxaMzBqcYIfxnFqd9c4L+T
-         oqEg==
-X-Forwarded-Encrypted: i=1; AL+hErERIrPs3jVXXZ9uiWkpjTafzAKCoV+P+3EBPZOqBuOZ6DmwukpQTI/lQ4jEWA7rhWpFU7pj9g==@lists.linux.dev
-X-Gm-Message-State: AB4q+uG2qpHHk3TTNGGFX1tAmUcHx7iBxNYpBHEmykMzHrPMf/yNYyLL
-	qKYjmt+5pNaf19dpTKDOHA8V86c5Tnqx64fb8ukNQm8Fd6mZ0jKfUBRB
-X-Gm-Gg: AZFdTZc5EmoVexHe74jiG6jz0sE+IY7qq/EQ9le8OX1gohnBwB2tun8iHIwoqyhCCnu
-	wmiJ9jpr+ghcjpAf1wi+DANhveY6nJxaJ4GgPRIxrxgVZvofL3WJTDCQdpD8tjHAjFalfqYAELL
-	FWYjt053V36xrnTFnpg4PnO0ObwFY3EJAGKbMy+YMCFuCaC1AO+9XHoTrB81ECxm7bW26pyUb+n
-	CpS3raHcS5hNQxxd9zzrgjWI+yKcXwcPkXKphsZ1TRPFVTm2GhtqFY0wmMLl0BCn1p3s1fn7+M+
-	zuMSP303DuLseVoX9libYDslVYzcdSuN8tKH8zyA/t+UHtpVBrUK7cuNYcV8wA602joc3+DWrs4
-	226cO7uWXx2ZPwJXFLPWMGPtizpeFhh72UJ/QZ3AUlqC240+yUctjBojKdpLhISDO6X16TYS+rD
-	nDgH5/2oGOTesHdIm9GAmEiAZqgmYCHk719AcyQ6i2D4AuQnf6Wc4jS5MhGK8ndMg30G7jqbx3S
-	8re904sojOxCZ/lgmzALfgcWltLvclRs94Nmy/Kj+d6z0/AS3KCHyKNlkCcHipEgPSJ5Heip7cs
-	My6MU3LWvxLnOXk+IbN25nvkQbE9TLENE3LAFv2NOm568QJFXVtYrdBrzLQ6xmJ50XSJBfK/fS7
-	xoHyzBvm+s5LxC+KUmbDWNHqqVA==
-X-Received: by 2002:a05:6a21:3282:b0:426:a12c:c3b9 with SMTP id adf61e73a8af0-4282da30cc9mr2653868637.9.1797434338187;
-        Wed, 16 Dec 2026 07:18:58 -0800 (PST)
-Received: from gmail.com ([2409:8900:1a44:8071:f8c7:cfd6:8daa:4d87])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3dae6372esm3016257a12.7.2026.12.16.07.18.51
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 16 Dec 2026 07:18:57 -0800 (PST)
-From: Yue Sun <samsun1006219@gmail.com>
-To: davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	andrew+netdev@lunn.ch
-Cc: netdev@vger.kernel.org,
-	linux-rdma@vger.kernel.org,
-	linux-can@vger.kernel.org,
-	bpf@vger.kernel.org,
-	bridge@lists.linux.dev,
-	ipsec@lists.linux.dev,
-	jgg@ziepe.ca,
-	leon@kernel.org,
-	jv@jvosburgh.net,
-	mkl@pengutronix.de,
-	mailhol@kernel.org,
-	subash.a.kasiviswanathan@oss.qualcomm.com,
-	sean.tranchetti@oss.qualcomm.com,
-	sd@queasysnail.net,
-	daniel@iogearbox.net,
-	razor@blackwall.org,
-	idosch@nvidia.com,
-	olteanv@gmail.com,
-	dsahern@kernel.org,
-	steffen.klassert@secunet.com,
-	herbert@gondor.apana.org.au,
-	maoyixie.tju@gmail.com,
-	xmei5@asu.edu
-Subject: [RFC net 4/4] net: macvlan: Check netlink credentials for bc_queue_len
-Date: Wed, 16 Dec 2026 23:18:16 +0800
-Message-ID: <20261216151816.29692-5-samsun1006219@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261216151816.29692-1-samsun1006219@gmail.com>
-References: <20261216151816.29692-1-samsun1006219@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K4DJntiv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 829A71F00936;
+	Wed, 16 Dec 2026 15:55:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797436533;
+	bh=HkKVgTNvJV+k/62PA1y/FCUfShLfHdZRQxOSr2Tskwg=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=K4DJntivMiFbV21y2yASobiZbcde9RYlZkA2O4zkvmRUXnql8akeSbSnUt+kcw8SA
+	 EaQRCEgkNaMMbbQgG+O0ThuCMuCg6lin+Q5H3pAh8O4AhwX9v/ic3CTxqTj7WqhXEv
+	 MCOtQuGlj+xSDviUSOoW26ZLdm4EkYmLA/cWacOkM7Y7iSz2I+FLVSrMnxAwtBiAvU
+	 L923M4Twcn9U7/mqx25BKp77v7+FxlxPscNOYKmmi5tDOVjW0Q6Xl7ysR067SrAD47
+	 enUPbMf2bpTNdBC+KEyW+k+3W1n63uBbQe3FlL0L70qUjRudJlmavyUnnWwGZGayv6
+	 q9B5dmMu3w7eQ==
+Subject: Re: [PATCH net 1/2] udp_tunnel: do not cache sport-dependent xfrm dst
+ in dst_cache
+From: netdev-bot+sashiko@kernel.org
+To: enno@nerdworks.de
+Cc: netdev@vger.kernel.org, ipsec@lists.linux.dev, pabeni@redhat.com,
+ kuba@kernel.org, edumazet@kernel.org, davem@davemloft.net,
+ andrew+netdev@lunn.ch, steffen.klassert@secunet.com,
+ herbert@gondor.apana.org.au, horms@kernel.org, dsahern@kernel.org,
+ idosch@nvidia.com, willemb@google.com
+Date: Wed, 16 Dec 2026 15:55:32 +0000
+Message-ID: <179743653205.3136.4025826860560223407@kernel.org>
+In-Reply-To: <20261215154733.45018-2-enno@nerdworks.de>
+References: <20261215154733.45018-2-enno@nerdworks.de>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -124,101 +65,156 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-macvlan_validate() rejects an IFLA_MACVLAN_BC_QUEUE_LEN above the
-default unless capable(CAP_NET_ADMIN) in the initial user namespace.
-The validate callback has no request skb parameter, and
-capable() only tests the sender and does not check the socket
-creator's credentials.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Move the check into the newlink and changelink paths, where the request
-skb is available. Use netlink_capable() to check the socket creator
-for implicit-destination messages. In-kernel creation without an
-skb keeps the capable() fallback.
+Critical: 0 · High: 1 · Medium: 1 · Low: 0
 
-The rtnetlink entry points have the request skb, although validate()
-does not receive it. Invalid attributes are rejected by validate()
-before the new permission check, so a malformed request can now
-return -EINVAL instead of -EPERM. This patch depends on the
-preceding rtnetlink patches.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-AI-assisted review identified the discrepancy. In QEMU, targeted
-tests reproduced the issue on Linux 7.4-rc7 and confirmed rejection
-with the series applied alongside other fixes. Ordinary link
-operations passed. These were targeted tests on virtual devices.
-No upstream networking selftest or physical hardware result is claimed.
-Reproducers are available privately to maintainers.
+- [High] The fix only covers part of the bug class it claims to close.
+- [Medium] The Fixes: tags (72fc68c6356b "ipv4: add new arguments to
+  udp_tunnel_dst_lookup()" and 946fcfdbc5b9 "ipv6: add new arguments to…
 
-Fixes: 1a930d5734b7 ("macvlan: require init-userns CAP_NET_ADMIN to raise bc_queue_len")
-Signed-off-by: Yue Sun <samsun1006219@gmail.com>
----
- drivers/net/macvlan.c | 34 +++++++++++++++++++++++++---------
- 1 file changed, 25 insertions(+), 9 deletions(-)
+--
 
-diff --git a/drivers/net/macvlan.c b/drivers/net/macvlan.c
-index b0509b352d32..76165c8be4b7 100644
---- a/drivers/net/macvlan.c
-+++ b/drivers/net/macvlan.c
-@@ -1353,15 +1353,6 @@ static int macvlan_validate(struct nlattr *tb[], struct nlattr *data[],
- 	if (!data)
- 		return 0;
- 
--	if (data[IFLA_MACVLAN_BC_QUEUE_LEN] &&
--	    nla_get_u32(data[IFLA_MACVLAN_BC_QUEUE_LEN]) >
--			MACVLAN_DEFAULT_BC_QUEUE_LEN &&
--	    !capable(CAP_NET_ADMIN)) {
--		NL_SET_ERR_MSG_ATTR(extack, data[IFLA_MACVLAN_BC_QUEUE_LEN],
--				    "bc_queue_len above the default requires CAP_NET_ADMIN in the initial user namespace");
--		return -EPERM;
--	}
--
- 	if (data[IFLA_MACVLAN_FLAGS] &&
- 	    nla_get_u16(data[IFLA_MACVLAN_FLAGS]) & ~(MACVLAN_FLAG_NOPROMISC |
- 						      MACVLAN_FLAG_NODST))
-@@ -1482,6 +1473,23 @@ static int macvlan_changelink_sources(struct macvlan_dev *vlan, u32 mode,
- 	return 0;
- }
- 
-+static int macvlan_check_bc_queue_len(const struct sk_buff *skb,
-+				      struct nlattr *data[],
-+				      struct netlink_ext_ack *extack)
-+{
-+	struct nlattr *attr = data ? data[IFLA_MACVLAN_BC_QUEUE_LEN] : NULL;
-+
-+	if (!attr || nla_get_u32(attr) <= MACVLAN_DEFAULT_BC_QUEUE_LEN)
-+		return 0;
-+
-+	if (skb ? netlink_capable(skb, CAP_NET_ADMIN) : capable(CAP_NET_ADMIN))
-+		return 0;
-+
-+	NL_SET_ERR_MSG_ATTR(extack, attr,
-+			    "bc_queue_len above the default requires CAP_NET_ADMIN in the initial user namespace");
-+	return -EPERM;
-+}
-+
- int macvlan_common_newlink(struct net_device *dev,
- 			   struct rtnl_newlink_params *params,
- 			   struct netlink_ext_ack *extack)
-@@ -1496,6 +1504,10 @@ int macvlan_common_newlink(struct net_device *dev,
- 	int macmode;
- 	int err;
- 
-+	err = macvlan_check_bc_queue_len(params->skb, data, extack);
-+	if (err)
-+		return err;
-+
- 	if (!tb[IFLA_LINK])
- 		return -EINVAL;
- 
-@@ -1653,6 +1665,10 @@ static int macvlan_changelink(const struct sk_buff *skb,
- 	enum macvlan_macaddr_mode macmode;
- 	int ret;
- 
-+	ret = macvlan_check_bc_queue_len(skb, data, extack);
-+	if (ret)
-+		return ret;
-+
- 	if (data &&
- 	    (data[IFLA_MACVLAN_BC_QUEUE_LEN] || data[IFLA_MACVLAN_BC_CUTOFF]) &&
- 	    !rtnl_dev_link_net_capable(skb, dev, dev_net(vlan->lowerdev))) {
+udp_tunnel: do not cache sport-dependent xfrm dst in dst_cache
+
+This patch skips dst_cache_set_ip{4,6}() in udp_tunnel_dst_lookup() and
+udp_tunnel6_dst_lookup() when the returned xfrm_dst bundle has a transform
+or matched policy whose selector constrains sport_mask. To walk the bundle,
+it adds a new helper, xfrm_dst_has_sport_selector(), in include/net/xfrm.h.
+
+> Fixes: 72fc68c6356b ("ipv4: add new arguments to udp_tunnel_dst_lookup()")
+> Fixes: 946fcfdbc5b9 ("ipv6: add new arguments to udp_tunnel6_dst_lookup()")
+
+[Severity: Medium]
+Are these the right commits for the Fixes: tags?
+
+Both commits only added the sport/dport (and related) parameters to the
+generic helpers, so that geneve and vxlan could be converted to use them.
+They carried the existing behaviour over unchanged.
+
+Passing the per-flow sport to the lookup and then caching the result in
+the port-agnostic dst_cache seems to come from 34beb2159451 ("geneve: add
+transport ports in route lookup for geneve"). That commit added this to
+geneve_get_v4_rt() and geneve_get_v6_dst() in drivers/net/geneve.c:
+
+    fl4->fl4_sport = sport;
+    ...
+    fl6->fl6_sport = sport;
+
+Both functions were already caching the result:
+
+    if (use_cache)
+        dst_cache_set_ip4(dst_cache, &rt->dst, fl4->saddr);
+    ...
+    if (use_cache)
+        dst_cache_set_ip6(dst_cache, dst, &fl6->saddr);
+
+With the current tags, stable trees older than v6.7 that carry
+34beb2159451 will look unaffected. The Geneve IPsec setups described in
+the commit message would then not get a backport.
+
+Would Fixes: 34beb2159451 be more accurate here?
+
+> diff --git a/include/net/xfrm.h b/include/net/xfrm.h
+> index 47aae21ea1cb1..4a87be552a3a5 100644
+> --- a/include/net/xfrm.h
+> +++ b/include/net/xfrm.h
+> @@ -1120,6 +1120,28 @@ static inline struct dst_entry *xfrm_dst_child(const struct dst_entry *dst)
+>  	return NULL;
+>  }
+>  
+> +static inline bool xfrm_dst_has_sport_selector(const struct dst_entry *dst)
+> +{
+> +#ifdef CONFIG_XFRM
+> +	const struct dst_entry *iter;
+> +
+> +	for (iter = dst; iter && (iter->xfrm || (iter->flags & DST_XFRM_QUEUE));
+> +	     iter = xfrm_dst_child(iter)) {
+
+[Severity: High]
+Can sport-dependent lookup results still end up in the port-agnostic
+dst_cache?
+
+This loop only runs while iter->xfrm or DST_XFRM_QUEUE is set. For a
+plain rtable or rt6_info the helper returns false right away, and the
+caller caches the route.
+
+xfrm_lookup_with_ifid() in net/xfrm/xfrm_policy.c returns a plain dst in
+two cases. The first is when no policy matched this sport:
+
+	if (!(flags & XFRM_LOOKUP_ICMP)) {
+		dst = dst_orig;
+		goto ok;
+	}
+
+The second is when the matched policy has no templates (allow/bypass):
+
+	} else {
+		/* Flow passes untransformed */
+		dst_release(dst);
+		dst = dst_orig;
+	}
+
+In the second case, the bundle that held the matched policy (which may be
+sport-constrained) is released before the function returns.
+
+How can the helper see that matched policy, as the commit message
+describes?
+
+The helper also can't see sport policies that didn't match this packet
+but would match other sports.
+
+These configurations still seem reachable:
+
+A) The SPD only has "udp sport P -> ESP". The first packet on a CPU has
+sport != P, so udp_tunnel_dst_lookup() caches the plain route. Later
+packets with sport == P hit the cache and go out in cleartext.
+
+B) A higher-priority "sport P allow" policy sits above "dport 6081 ESP".
+One packet with sport P caches the bypass route. Until the entry is
+invalidated, every later packet on that CPU skips ESP, whatever its
+sport.
+
+C) A dport-only bundle (sport_mask == 0) is cached. Later packets whose
+sport should select a higher-priority sport-specific block policy, or a
+policy with a different SA, reuse that bundle instead.
+
+On a cache hit, neither function redoes the lookup for the current
+sport:
+
+udp_tunnel_dst_lookup() {
+	...
+		rt = dst_cache_get_ip4(dst_cache, saddr);
+		if (rt)
+			return rt;
+	...
+}
+
+dst_cache_get_ip6() in udp_tunnel6_dst_lookup() has the same pattern.
+
+Geneve, vxlan and bareudp derive the outer sport with udp_flow_src_port()
+from the inner flow. Whoever controls the inner flows can therefore pick
+which result gets cached.
+
+Would a different approach work better? Some options:
+
+  - include sport in the cache key
+  - skip caching when the netns has any sport-selective output policy
+  - stop passing the per-flow sport to a cached lookup
+
+The second patch in the series (geneve: avoid emitting outer source port
+equal to destination port) doesn't touch the caching logic. Does this gap
+remain at the end of the series?
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215154733.45018-1-enno%40nerdworks.de
