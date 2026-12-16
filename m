@@ -1,100 +1,131 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797439691;
-	b=yp4eXV/1Lhjgcy7w9OIbiLseR1tXi0WwtLx/VrGl+429zcFk32iBWCYntp2qx6lMTbKH
-	 M7TOIvNG4f6vvl1Cj7ajNI3Ip9AazammjNrkucf+Ujr7q/Qq897ifNHuRlz27AfsuZuQ4
-	 /rbGqVkrE9yCDQ+9B2nYl0TilE8fX0CHAEx+qU2e4wW8SB9+fpIOJOIoJYNdPuklnCR92
-	 ymH0AKCccQpVYVP6nPPgNtGyCLZsbOToGzxnW583pAdWa1uJlEMEsOUBrdWjdoS6d75sR
-	 1GnQf++m0l5Vfg9MzTTj9vehJYs4PTBVxaoM+/QWBvjW5/urUCN0Sp3j83jMO+aZLTw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439691;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=2l/Ta+DkXF1Mkz0K79qdfVOpQGP8k6BEJj/YNqteGqU=;
-	b=mGfT6YM+FiqgEj5SxstiUfLZmnrIpUJQ0TrqVST9xnWaHb4gzBbcguzhJxZS38+F0V4I
-	 s1Q5XAD6Rlvihb1rNSqIgEQ+rY2aIkyPOC1X0Rx45NruAFBlVZrtY0KLCiH27H6RhJepJ
-	 CgEXSiA921+TvZJjFarRORDtkwOW34UVuLfraNGJtvaAa7ueKza1j9v6pXdTB66Wr9+sX
-	 nUKPaXtgHEDimxJkKCpBj7699/y3zWqsKz7kWl4iv907CILcoRirQxVQ8hRNjSSIGfw2d
-	 57sBELNFijOmQ+P4x0awpMuPt23Z+aAfjs799vAtHn09ih7QlACMbg/qUWgQfAOCp4Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cloudlinux.com;
-	spf=pass smtp.mailfrom=cloudlinux.com;
-	dkim=pass header.d=cloudlinux.com header.i=@cloudlinux.com header.a=rsa-sha256 header.s=google header.b=L5c1VR7l;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.45
-Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.150
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797441209;
+	b=b3mK0rx0LO29emsKqV7SEI+7VhO5SdqNvbwYMnc2DoXw5DNWP+tBSg1fP1j5i54Y2got
+	 MTVnECG40hfJZjdCwJddRiACM1xibHzcLHgyL2kdnaGpe6I14OnvBYCJkweQ0H1l9+I1q
+	 0epHe7fcc4qw2pIS9cNG8JSSXwmNZFcn0YPslgEzhbg+RXF14+oOOXVx2LC0k7k5oAV13
+	 l9fGn2abD2moghlflXfvOiyJi6SExdjZbhgxs1XHy5KeScHZev5Y9YFXqhcL0hRYToVqX
+	 upaxPmOj0HmBwc4kHEhr/H0pdRzuo7pDEcqRXL9dBH9iQ/2bMj6vn6wcM8Q4swCYRkw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441209;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=02HSuGKOZEivkPfHPTGJQXGj7sstjULZfbwVKronvDI=;
+	b=1x3hrf5y4eKB9OzHElirkL5ESzplwlbMpdm1TR6P7lQC2BqQ1sVDn/jECKdCSgxFC8TQ
+	 j/ieU//mIHPGQR/8o9suzQpV+nPIkm+ExtaPRF256wdx/bknsivUhHTQl7hqYou0xujuF
+	 vtaEFmf9ZukGNTGabEEuSLRRMj2+7DG8k4W/vL6nuLiBnVSCc391uLaLdrMejD8CU6FPj
+	 jQqQYUBwklLSS8Cz8C9YSF/8lusChiC1opxUIbL7DMvye3omfV5cDNjHmh5O/Dv/ZDs8/
+	 UD4EbphH6r0Jc5fLxTRh399pD14PkaSjo17uwWXTAofoIIegVnLl70U8S3pC+z5eJ+g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=queasysnail.net;
+	spf=pass smtp.mailfrom=queasysnail.net;
+	dkim=pass header.d=queasysnail.net header.i=@queasysnail.net header.a=rsa-sha256 header.s=fm2 header.b=SosBjilp;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=CjuQsT4l;
+	arc=none smtp.remote-ip=103.168.172.150
+Received: from fout-a7-smtp.messagingengine.com (fout-a7-smtp.messagingengine.com [103.168.172.150])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AC63606A321
-	for <ipsec@lists.linux.dev>; Wed, 16 Dec 2026 16:48:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AC63606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cloudlinux.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudlinux.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E260606A324
+	for <ipsec@lists.linux.dev>; Wed, 16 Dec 2026 17:13:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E260606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=queasysnail.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=queasysnail.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cloudlinux.com header.i=@cloudlinux.com header.a=rsa-sha256 header.s=google header.b=L5c1VR7l
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c530a7692bcso320705266b.2
-        for <ipsec@lists.linux.dev>; Wed, 16 Dec 2026 08:48:10 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797439689; cv=none;
-        d=google.com; s=arc-20260327;
-        b=KSIThs1d0ZSSUHmta+8cJeWUjUxPyKs2LtfLjax5accQjJIt4+i6IwuJL2PdcDX7GV
-         jd8G4uRd+Fgflt+o14RhKHtnAQvcLIQyngdw6iIu6H61gsTJwWIxBNuawOHfMSTtwPZd
-         HPGNHoAF7k3xxOfXzSyTOZF8CAAS095tTgVLLAZGKN1WC60qrpHzfS88Kp6TjubmNtE5
-         8NMXCLFnSbJvMXDknqGMiusk4HRxRWgpzebLfq9uVXeqSKroNL8SLUAg++OHgwUItx3y
-         suL2xCKByuhW1V77HI+5QLbWdOH0DGoNloDkDFaZYQfAc13iNVXF/bEBw1vQ1M/ISPh+
-         HR2w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=2l/Ta+DkXF1Mkz0K79qdfVOpQGP8k6BEJj/YNqteGqU=;
-        fh=ZlIx5MHBqcdj0MuohU8cUY3bjTZgKsGbx8x31tzkJAA=;
-        b=gIE/Krt1O8NsuhthGfd0+YceKW2fMOBkFgSIrYHIhRCUPC1VlsidzH3ZHyalb6/kqb
-         kzi/AqxiihWu0xECOOCUrMFHWfR9TnvrA83i/xyzmBuck0gN6WK5X7+eGr6hdP9L1Tp3
-         mlOD11JXf/gEPwS+bj+61K724VDw6Vea1szpNBzg0+dg1H/V7ghFX9PwWCu5XZlsFv/+
-         Pm4MzzhYY1DPqKcOurvX9DXAf7kabWwkrzZfG5PoRwI67sOfT3Wb/2PNcElsrbc35Dq1
-         iPgK09VvKpapo3Kea5ae4KY5cYbmsFAU5TCHtRO4S3jN4UdQqgYKXSSaurcflabL/2tV
-         +BUw==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cloudlinux.com; s=google; t=1797439689; x=1798044489; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2l/Ta+DkXF1Mkz0K79qdfVOpQGP8k6BEJj/YNqteGqU=;
-        b=L5c1VR7lxxrY7SZ2P9Ko0V0Gs2LZNdhVCW+Z11w5pgp0baEFw+88srReIgvLsv5WSt
-         j71IaXQQrRwgvV8yIgWv2szXXdeHszPVXnw0CNW3k5ii2Wx+Vw0D/UBYx0BFWcTrhcYA
-         /eeD66w9OlPPeNPZJJS27Yf1FWnvI0oGYuF0V7RQBwNeb8Wq1C04x93pV0SSOa6tY9Jm
-         QJRUfUzMUdZ4mNQuWN8+m+xN2jjHKKEsfnoXqEdJ5k6GVyxS9fGdLlxqJByoqClt1u0C
-         a3MxPad7LBhf2vPA6Y/3dew5dA5AwhNcYbQW1K20vtrba0c0Im3ArHizB9GlhKzyGvBF
-         XtDA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797439689; x=1798044489;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=2l/Ta+DkXF1Mkz0K79qdfVOpQGP8k6BEJj/YNqteGqU=;
-        b=gcN1WTFlXgapmur/ZhUH8J3UA/YKTu9A+6FxJv5LGUXZdWzSNSYGbsDFeR9Zh8LZtv
-         k5xsezY/V1NzNIUppankOnWAOFltNZv42tEcGuCz9UuAPfuMge7T/I9bq6T3PXKh0k+y
-         a1rmktn8dNzFV//5Id8eW9Bx662lel5mwvLBleCvEvMYhpIqCYYZ1K3/BI6J09JPQu3Z
-         siBX8NbMHj5yFMWgxQS4VOMdnAxAtceufPaukKtzonXr5OgUX6/aEgpHXP23Sb5GZupt
-         egH1YaHdOn6dac+m/VCIYtDfg1tYCXOKdYQa1W9qMeNoMKsTBsO2X7xLaQpzrRLhExT8
-         K5Gw==
-X-Forwarded-Encrypted: i=1; AL+hErELWh1CiTwWPpj9cIkanU3OTKj8W6oTKAlyVjd9NoZu2oJloZaeVHAskHIcsqJ9QjGqt1354w==@lists.linux.dev
-X-Gm-Message-State: AB4q+uE+K8/RKQ8Ozik8/LXoiTZALjqdkkm9wCgxgqFnCzmoc88qotpc
-	njW1dUNsBOiv9x0rDZ8OdQ13Gg4MmsSqGn1CkVmhT2sJqS0SCMQNMv6iyqMS/xPhtX7+1tFN6+e
-	aUrvj+aeb9Y+L4SrMTlnq+4WyeBxhUUmYV6ntYX1qjg==
-X-Gm-Gg: AZFdTZdGXmr3Wp8nItztRdIIELqR4Y+g1iNYObkowxrnCOH5eEDepBoV6kcuL0ybojX
-	Bdp2pvvGfBktSQUf0rn1EP7OgxaArc7NnKCS8dzmnhLubbRWy1g4NZ8D3bWZ7T8x1b2VszrByA0
-	Dkc6SNHp9rv+RMKo9LW5WjdeQraqTjf7V9ymqNPDoT2TOqG4X72RB9oLRRA0FfVr89sO8Ir2Tzr
-	dxXrW16rcAMDTci7iYS9LZpOgTb6dpvw2kPpToiQ+t55Sdr28cSSwB4ZdIQDUDRx/rBMh6OhBzo
-	98TkM8LaAbXbizvhidFhuqA+Aqwo9pusTUi8IYB4pjdk+/DiYW8BY9C0Ey91pqe0/0DTv5osRAB
-	Drqne8PoBpkw5AzNxkjFcTc9Xg35+HB5r4yqu2x6l5n06si7Qhn3TX4gZjF2s58TqleFOHkMJ/N
-	a2LPWqTbNlO3xw6ih/
-X-Received: by 2002:a17:907:7b85:b0:c53:8d44:8acf with SMTP id
- a640c23a62f3a-c5675029b0dmr237664566b.27.1797439689467; Wed, 16 Dec 2026
- 08:48:09 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=queasysnail.net header.i=@queasysnail.net header.a=rsa-sha256 header.s=fm2 header.b=SosBjilp;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=CjuQsT4l
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfout.phl.internal (Postfix) with ESMTP id 620F3EC04DA
+	for <ipsec@lists.linux.dev>; Wed, 16 Dec 2026 12:13:28 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-10.internal (MEProxy); Wed, 16 Dec 2026 12:13:28 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=queasysnail.net;
+	 h=cc:cc:content-type:content-type:date:date:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm2; t=1797441207; x=
+	1797527607; bh=02HSuGKOZEivkPfHPTGJQXGj7sstjULZfbwVKronvDI=; b=S
+	osBjilpxU9jtX/OXMhw6lLHnJL/9F9vRU2hQkS+uLrQLMSRP0GEvYIshonCARW/2
+	3C+6QuuhaHn96ojjzStllRj/MxIkLl14NzOwkmFeM+0M+Fchx5W6qXuF2ywo5kfB
+	QYp2w4+yCIg+KX8DGYJ+kp6gLO4GJtILjaQALEDsdNPq81B+LfuPikipRHJZsJ4h
+	TSwyjTt+ewYiiYOr71NEbYTiI+aSAWk1b4lvr/P/eJRObe9FLVHPUR1K/dHwVqXu
+	yltHZitYgWGchfa9AGQuIp7xargrf6pkjqIZ545jkbLlXrGg8EmZoNrtKtZDRmlx
+	RfUCgWcx3/5SQN7Lvhqrw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797441207; x=1797527607; bh=02HSuGKOZEivkPfHPTGJQXGj7sstjULZfbw
+	VKronvDI=; b=CjuQsT4lXOCXHSwKcDfIPqQOQ63nvz1YiVhnCHKJR+rKa9VJiHK
+	fWcUcvgDJiL72A2jabudQ8159eG2d+4YkdScM0QzYHeGVoWKzfbXJ0oCeTyQMjUL
+	6DLDWeG1deoK/vDULp68ORPFtyKYKa53sF6DomzQ8uPNyXVm3Ht/JiDJEkKqWAk6
+	7Dk1bvKJer40LPZUA5NfseCZRpcn1NM7UJv8Dq7lYPflThnzUwMEg5zT7w1cY7Ls
+	1Q3OoyXK22e8OMVDkuazJU6vi1p8Mapd/EoGNbb/Tlaepf5jnPr9sa95dJMtrWLN
+	MjhZRED8qntwyVYlYfGX9+QX4qnwaMGj69w==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=queasysnail.net a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797441207; d=queasysnail.net;
+	mf=PHNkQHF1ZWFzeXNuYWlsLm5ldD4=;
+	rt=PGlwc2VjQGxpc3RzLmxpbnV4LmRldj4=;
+	s=fm2:rsa-sha256:mFCok9rVLZqnosAx0JRAXDXX2DesVBSDv4CDYyDneCwGKRW
+	AiXTfr2HigzCMCsArndinEtsodGWRJXzbN+4lnHf5OrA4U7eq+DpeP8hCl2tpxOO
+	P1Qbc3PR69Tv0sACQz16SdJB7X/aVqtuxBcu3JU+knMXpPAJ29Nn5lPgt64qhVk5
+	QwFWFfOqxA4YOb8faiVslemntVbP6wNGXi2PdtqIfTE4vipS+fxhX9bQgt9eVqve
+	fvIUMQC2v1ASfPUNQ1szmNoHaaA8C00l08286GXubAf/1OIlD5QRqzgyJTnoYkth
+	q+rDzcX+T7/zZoiarl3aiEFuV1Us8z1Y3CSNQIw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:Lp6lLllR7ERwEnPmF2ij3slU2LaYbO5jSHUVYwd6h30=:WuOgU36hHY1MfxKSP4wJdY8FCyLDz4vcjRFKouLHMMk=;
+X-ME-Sender: <xms:tsYia5OJeEf9BdOdH01hd81W7i-u_0XPG29xQy6gU--WOg430ussBg>
+    <xme:tsYia84jqUPL1juLp47Yu5kRueMMPY6XNvBIYcbDs84TnWTfRKmcZ21_ADJmDglC2
+    ig8LhQse6otdroTeQ4e-48isooB3Zj_927dHye2PaBiQL4-_0Rm7A>
+X-ME-Received: <xmr:tsYia4lYxEn69xA3gLyxRRZduMeahxF13LxXfL0Yn0cGhaWTIxaWIT7fp44>
+X-ME-Proxy-Cause: dmFkZTE9Mn5Gyi+RGnlPGHdXuTeBbGTtbUAtaEcXXSydBRfAo0qDU7m7GYx4gOz9u3D3Ir
+    qKXSu6IYynMG2N4bn/a5cTsxG/8CCY7zvii2MTZrK8IUp3MQR9FYJ6JpV3RPgKlKV1MG6O
+    EbWX3RvezzUZpGZTuCqJ4uSyKjlQRhAq4JHAZJd5dKqSZcieQ66Be6Qhv6pe2mqVwHSruU
+    Eo9V5UlkpxiFzKT8YOvYlJEyK0Qvv6CiQNGpw2F4Z88DNVsVuEcwxVh7GB2t9WmMYZtqew
+    8iERGSXv6I++fdh2zUGP7zMmgfjoB9//FTXaSWmA3tcKLH8mK5zhIFvAy2WM0bFemrqnTg
+    2Yw2r4sGvEkt6a+KBb/cTMlAIBRgDBGBHd8KyF9NjedYCV0/wmX59SXK7bcQ/OyeSc8KmU
+    SxqOfphU+qr2VLqZ02Ku6Ek3oZfq582An3dnC8viMD58yYXUGVDMzUPOf/HKNxTBf54v3J
+    E9+Un7c0AovImMfGA1jU/fNIyEOHw4IogLBTLWzng4Sead0aoYXuZdpFP97O7rvDvZC+ro
+    NdPJGWn4JNxEiYgLHQ8a/1pZEI86v+Xgp1nqhGUWZ9N1Mf6QMJN1pwh+7kc6Pdx0+FwlU1
+    gpkNHKwxAiMfs11jz/iuPAblH46I7HfoXvVykJpbIx2e8ACtdoCLePnnGp/Q
+X-ME-Proxy: <xmx:tsYia0KS8umnnfdPLJ9agb7n5qovHJhIrMQY-Cyvb9ZIjCJWpaOUHw>
+    <xmx:tsYia4Q0fVYj2d9-XEjBX92V9M0Kcbdq8fgD-6XO--nTo34LWgMXGg>
+    <xmx:tsYiaxuzcnv6rCq-MgDl8BC4eu8b14afe_R_Mcc4nCjU_m8i2_WnvQ>
+    <xmx:tsYia78ghuaNJ-wInbSRBB3UFyd5-nuwPLFBgRRd-ZFfU7VsQZyj8g>
+    <xmx:t8Yiayh5qV-1AeuEhn0qNqltxU46-ZdcJeKhtYSbEpnxQRLRVfmQhEbO>
+Feedback-ID: i934648bf:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 16 Dec 2026 12:13:26 -0500 (EST)
+Date: Wed, 16 Dec 2026 18:13:24 +0100
+From: Sabrina Dubroca <sd@queasysnail.net>
+To: Ralf Lici <ralf@mandelbit.com>
+Cc: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>,
+	Nicolas Dichtel <nicolas.dichtel@6wind.com>, netdev@vger.kernel.org,
+	ipsec@lists.linux.dev, linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Antonio Quartulli <antonio@mandelbit.com>
+Subject: Re: [PATCH ipsec v4 2/2] selftests: net: add a test for xfrm policy
+ removal
+Message-ID: <ayLGtDLTHCuzw-b9@krikkit>
+References: <cover.1796810617.git.ralf@mandelbit.com>
+ <d0446c928d1257025f200b2e71bf8cb5566518da.1796810617.git.ralf@mandelbit.com>
+ <ayHEtP5eeny1Qrsr@krikkit>
+ <20261216082544.161614-1-ralf@mandelbit.com>
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -104,79 +135,80 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215134256.1953484-1-rmustafin@cloudlinux.com> <179743181323.3136.10687788406212516070@kernel.org>
-In-Reply-To: <179743181323.3136.10687788406212516070@kernel.org>
-From: Rustam Mustafin <rmustafin@cloudlinux.com>
-Date: Wed, 16 Dec 2026 23:47:57 +0700
-X-Gm-Features: Aa3M54r_1I96tCiSjF3dDVOfHY6BRrDQVGVrPYTt46yNP89ZgJpZ3IkEhV8v0Tw
-Message-ID: <CAG6=z5u4YS+yYdPZKgHA49iCtQ7sertAM7HgqBzFEcu9c9Pcew@mail.gmail.com>
-Subject: Re: [PATCH ipsec v4 1/2] xfrm: use the frame's own socket in the too
- big checks
-To: netdev-bot+sashiko@kernel.org
-Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au, 
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
-	willemb@google.com, horms@kernel.org, shuah@kernel.org, 
-	netdev@vger.kernel.org, ipsec@lists.linux.dev, 
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261216082544.161614-1-ralf@mandelbit.com>
 
-On Wed, Dec 16, 2026 at 9:36 PM <netdev-bot+sashiko@kernel.org> wrote:
-> > -     if (toobig && xfrm6_local_dontfrag(sk)) {
-> > +     if (toobig && sk == skb_to_full_sk(skb) && xfrm6_local_dontfrag(sk)) {
-> >               xfrm6_local_rxpmtu(skb, mtu);
-> >               kfree_skb(skb);
-> >               return -EMSGSIZE;
->
-> [Severity: Medium]
-> The v4 notes say that keying DONTFRAG on skb_to_full_sk(skb) alone could
-> report the tunnel endpoint address to the sender. Doesn't
-> xfrm6_tunnel_check_size(), on the same output path, still use that rule?
-> [ ... ]
-> If a segment is larger than the bundle's dst_mtu, the sender gets
-> IPV6_PATHMTU with the vxlan outer daddr (the tunnel endpoint) and the
-> outer xfrm MTU. Is this the same leak the patch says it closes?
+2026-12-16, 09:25:43 +0100, Ralf Lici wrote:
+> On Tue, 15 Dec 2026 23:52:36 +0100, Sabrina Dubroca <sd@queasysnail.net> wrote:
+> > It also makes it sound like only UDP would be affected (is that so?).
+> 
+> No, any socket that caches its route is affected, as are users of a
+> dst_cache such as tunnels. The test uses a connected UDP socket simply
+> because it needs no peer.
 
-This is pre-existing, and this patch does not change
-xfrm6_tunnel_check_size(). A UDP_SEGMENT sender through vxlan gets the
-same IPV6_PATHMTU with and without this patch. The commit message is
-about the xfrm6_local_rxpmtu() call in __xfrm6_output(). The GSO case
-needs a separate look.
+Alright, I thought so, thanks for confirming. Yeah, using UDP for that
+makes sense.
 
-> > -     } else if (!skb->ignore_df && toobig && sk) {
-> > +     } else if (!skb->ignore_df && toobig && sk && skb_to_full_sk(skb)) {
-> >               xfrm_local_error(skb, mtu);
-> >               kfree_skb(skb);
-> >               return -EMSGSIZE;
->
-> [Severity: High]
-> Can the same oops still happen through IPTFS? The subject says this
-> fixes "the too big checks", but only __xfrm6_output() changes.
-> [ ... ]
-> The v4 notes say this was raised in two earlier reviews. Would it be
-> simpler to add a NULL check for skb->sk in xfrm_local_error() itself, or
-> to add the same skb_to_full_sk(skb) check in iptfs_is_too_big()?
+> > [...]
+> > > +sender() {
+> > > +	local fails
+> > > +	local n
+> > > +	local i
+> > > +
+> > > +	exec 3>"/dev/udp/$1/$2" || exit 1
+> > [...]
+> > > +start_sender() {
+> > > +	coproc SENDER {
+> > > +		ip netns exec "$NS" bash -c \
+> > > +			"$(declare -f sender); sender $DST $PORT"
+> > > +	}
+> > > +}
+> > [...]
+> > > +send_datagrams() {
+> > > +	local fails
+> > > +
+> > > +	# Ask the sender for $1 datagrams
+> > > +	echo "$1" >&"${SENDER[1]}" || return 1
+> > > +	# and print how many of its sends failed.
+> > > +	read -r -t 5 fails <&"${SENDER[0]}" || return 1
+> >
+> > That's a lot of obscure bash syntax for a simple test...
+> >
+> > Is that really the "right" way to write this test?
+> 
+> Well, the test needs one socket that stays connected in the namespace
+> while the policy is removed, since a new socket would look up a fresh
+> route. And that socket must send on demand. That is, the test asks for 1
+> datagram first, validates that it went out as plaintext, and then asks
+> for 10 more and validate those too. In bash, a coprocess running in the
+> namespace is the simplest way I found to keep it open and get the result
+> of each send back. If you can identify a simpler way of setting this up,
+> I'd be happy to adapt the test accordingly.
+> 
+> Some other tests use socat to keep the socket open in bg and look at
+> counters but that wouldn't be reliable here because I can't tell socat
+> when to send and when to stop based on the test's steps and reading the
+> counters would then become racy.
 
-IP-TFS has its own output path. A separate patch adds the
-skb_to_full_sk(skb) check to iptfs_is_too_big():
-https://lore.kernel.org/all/20261127142550.66326-1-rmustafin@cloudlinux.com/
+Split the test into a small C program (one send, sleep 10s while the
+script does what it needs to do, another send) + the shell script?
+It's not great, but still less ugly and more maintainable than the
+current script IMO.
 
-A NULL check in xfrm_local_error() would stop the oops, but a forwarded
-frame would be dropped without an ICMP error.
+> TBH a better solution exists: a python version using the net selftest
+> library, which opens the socket in the netns directly and avoids coproc
+> and obscure bashisms. The test would probably shrink to half of its size
+> and become much more readable IMHO.
 
-> [Severity: Medium]
-> The commit message says that before the patch "a local sender could get
-> the tunnel endpoint address". When sk (the tunnel socket) differs from
-> the frame's owner, the frame now reaches this xfrm_local_error() branch
-> instead of the rxpmtu one. Can it leak the same address here?
-> [ ... ]
-> The v4 notes list this case as unchanged, but the commit log reads as if
-> the leak is closed. Could the log say that this patch only closes the
-> rxpmtu side of it?
+Yeah, I think that's the best solution.
 
-The sentence is in the paragraph about xfrm6_local_rxpmtu() and covers
-only that call. The outer address in xfrm6_local_error() is pre-existing
-and listed in the notes: a UDP sender with MSG_MORE through vxlan gets
-it with and without this patch.
+> But no other xfrm test is in python
+> so I'd keep bash for v5 unless you prefer the python version.
 
-Br,
-Rustam
+Why would it be a problem? I don't think there's any reason against
+having xfrm tests in python. Currently there isn't any because it
+hasn't been necessary for the set of tests that have been committed.
+
+-- 
+Sabrina
