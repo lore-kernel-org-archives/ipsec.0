@@ -1,72 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797391532;
-	b=O/+k14o58Ho3eSJev2QZxQ19kxIOJXCC/ZeouQdI3MfV8dxT6E61R/zS/XUQ0Z6JRs51
-	 1E/afYFxRv1AkU6XIY8Q+299aY6xjhgfC7wJ2nqgAGAAvWABy0TvX9OybSq4oxM4UJMCT
-	 01Ejts+XVa6ufcTIYgIPS9CnRFccI85wbFnQCadh3sGJ0bnYbbmy/Bze5GU/jmq5PtTPZ
-	 Ck5bDJ8V4SBSLpLMQl6EdTbP00SZt9z/avbObpRuOBr35hRinvmnGpJlSJK6nJAAe4aED
-	 ROLlpPePPSZzOY7aCC+8Fm+VNa8Io3eFPHxrbDSBenrt/RqFQXce+osys/S48IohTYA==
+	t=1797409313;
+	b=ehCLNkYnYxggKw3kz66tpOTDP4Cu4mOaNCJ8AC6pSHmdQEuRDeo/k62P2s9AGmZR2ZMj
+	 ysaAcZQMfsYZVUo3ukQycw8R7P8NKTSlKvmPm7/yHW3NrCYCWkhgM65gpXTxhnbDYdJ6Q
+	 I/2ilDp+enNE6u2vXq4fCvq+LGJxOWtqevHiDjhaneWHQCm7dZ9o9aIwzdnHNw0Fwz8lL
+	 V41eD7vhcUsOS8KEtUQGPusBiwJdMYZgS9op0KO3d54yYgqZT4q5hysWfevDnY0h2b8im
+	 T5F2m02cGwa0Xzo8KynaEMGDOjfCYnra9zug3pSGEvNL1kiZnFZY74vY0guVyISSNJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797391532;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=cmnTcV+tz5ObASqTleW3y3haWEEVJ4nJC85Eip8NrHg=;
-	b=xgOQl5mKUhInIApV5H7Ja/l84bqhpmarJQdBhBygBPTmNFMKnnOcjpiHz2lRum6KS81u
-	 8YVUz2eMdCfONdy9j1TGanhCuI53v77tIpugBat43bq4kFUZTvLAF/dy+XUMBZAOWUmV8
-	 L3UBG4K0qEVVQ6iIEJRBh7w2YB0lMwxMmVL5EAMUElMbOjXdHTebZFF1fd2eBeylpxQMQ
-	 DdiCPPMDlaWuxlAZ/yyv58WEBMRUpHHgRFyzii+LwWPHIHgAF3QZm/mGtKNc1psV5aQYR
-	 loAHq233nFPuCiRYjIHWkPTmK/kfO1qLwsKv45DrrVLrgpeIsgDUXPIG/rM+Ao5nkYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797409313;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
+	 DKIM-Signature:Received:Received:From:To:CC:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy;
+	bh=dHWDFEC4AYAsEeovqhd6pWXtVRlyxEWrb5R+YKVRevs=;
+	b=rop/YgZZjccUn4I3SnyLQ7uKhGMtJe2RWBzM6eXkkPoSzLTFUTt515NDmEdmBQBfr5uh
+	 1rmbLM+OEKdXf2Z+AoOWLzyjuN3iks0MQTYx9OD1QvuRSQ62z5WenyuUF+5iqdFApGgTU
+	 ALpk9kGYLiQp9/210vBBOtg8oO+tl+iGxU5KCegHVuFQckHKwoPGumC4GHBj8A8yNjPqB
+	 oTxjWuLhkauZaDZP8k6TPbz6H7bHjTkCqL/a1ijIIakSzuE9JUkODqGjZ+qSdZtpJCeCB
+	 Lerjj5CIvroFtZfOR4rAsceokzwejYTbg3anVklupKe97BeEDYLISa3GJustmZLo1GQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UKmgO2Tt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=secunet.com;
+	spf=pass smtp.mailfrom=secunet.com;
+	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=qOUl4j0A;
+	arc=none smtp.remote-ip=62.96.220.36
+Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0CE2606A329;
-	Wed, 16 Dec 2026 03:25:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0116B606A320
+	for <ipsec@lists.linux.dev>; Wed, 16 Dec 2026 08:21:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0116B606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UKmgO2Tt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8227B1F00936;
-	Wed, 16 Dec 2026 03:25:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797391532;
-	bh=cmnTcV+tz5ObASqTleW3y3haWEEVJ4nJC85Eip8NrHg=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=UKmgO2Tt1lzqr87/AOtf0B9RfNIsIj0kRM69JB2c+dCGjmckJrFQmCeAgN5Tsb5bC
-	 Qjp6ORwpHJ9aLg0SKaWP0XrqJsmhSIoi6a9hQKYO4bZmH1Mu/BHP1in+IICbx2mhwk
-	 hB5IA/svNHaCXQsqAO+epJIG6HmS3nCfbYSggiFTe1Mv50EkNxya3FdaPAESETml13
-	 Umpx6MJcdN4bUEx7/crxwqwQATiRXUjEr75mjEG3+PxZWbCtTY0YbPec4XLXTZ0juc
-	 pnNULVpWzroHWVbsusl/RMmfeqmp5N0rRFUHSv9sEB6PeTLpGMwfoxWmEyOMrUNNhD
-	 3YDEmyPwv0crw==
-Subject: Re: [PATCH net-next v7 2/3] net: keep the TCP fixed-ID flags on the
- header they describe
-From: netdev-bot+sashiko@kernel.org
-To: julius@bairaktaris.de
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- andrew+netdev@lunn.ch, dsahern@kernel.org, idosch@nvidia.com,
- ncardwell@google.com, kuniyu@google.com, steffen.klassert@secunet.com,
- herbert@gondor.apana.org.au, ecree.xilinx@gmail.com, andy.moreton@amd.com,
- alex.austin@amd.com, linux-net-drivers@amd.com, saeedm@nvidia.com,
- tariqt@nvidia.com, mbloch@nvidia.com, leon@kernel.org,
- linux-rdma@vger.kernel.org, alexei.starovoitov@gmail.com, ast@kernel.org,
- daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com,
- martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev,
- jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
- john.fastabend@gmail.com, sdf@fomichev.me, nhudson@akamai.com,
- mboone@akamai.com, izaiahsun@gmail.com, zirajs7@gmail.com, corbet@lwn.net,
- skhan@linuxfoundation.org, rdunlap@infradead.org, shuah@kernel.org,
- bpf@vger.kernel.org, ipsec@lists.linux.dev, linux-doc@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Wed, 16 Dec 2026 03:25:29 +0000
-Message-ID: <179739152911.3136.6735889943982619117@kernel.org>
-In-Reply-To: <20261212162501.3576906-3-julius@bairaktaris.de>
-References: <20261212162501.3576906-3-julius@bairaktaris.de>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=qOUl4j0A
+Received: from localhost (localhost [127.0.0.1])
+	by mx1.secunet.com (Postfix) with ESMTP id A6E6D20842;
+	Wed, 16 Dec 2026 09:21:44 +0100 (CET)
+X-Virus-Scanned: by secunet
+Received: from mx1.secunet.com ([127.0.0.1])
+ by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
+ with ESMTP id RyYUXW6IocOt; Wed, 16 Dec 2026 09:21:44 +0100 (CET)
+Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by mx1.secunet.com (Postfix) with ESMTPS id 2529E201A7;
+	Wed, 16 Dec 2026 09:21:44 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com 2529E201A7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
+	s=202301; t=1797409304;
+	bh=dHWDFEC4AYAsEeovqhd6pWXtVRlyxEWrb5R+YKVRevs=;
+	h=From:To:CC:Subject:Date:From;
+	b=qOUl4j0AN19QnGD/NUXV309vXxGIJ5kLrcXTSn+oRvKJdiIVDUNpQA3wXnenH6yzl
+	 Uy3edbk8tJb9VJ/6oqZLt0lzMv+jDW6OxinTHYhnvWegSh3cosF5thkRUMHIm3rq6r
+	 AQSwMo0Zy4xCe7E5C5WSQ1Y8wD4CxePvMDgb6EHVyoHTHx5JmGaba9ZYyO8MqKr9+9
+	 gvM53xjX168hxBeh4BU2b8K+8uaBK3cGIjSIQqqNCvdmf/dGx4CnQbmFJIfwLhm8Qp
+	 UcvqCojLJnyM6QefO66HKp1NEZXEivP5Hsd9eSsVI4iTe+03ESDk5ih9BvlfAlkh6w
+	 g0AvfOAVYF7PQ==
+Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Wed, 16 Dec
+ 2026 09:21:43 +0100
+Received: (nullmailer pid 3558297 invoked by uid 1000);
+	Wed, 16 Dec 2026 08:21:42 -0000
+From: Steffen Klassert <steffen.klassert@secunet.com>
+To: David Miller <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+CC: Herbert Xu <herbert@gondor.apana.org.au>, Steffen Klassert
+	<steffen.klassert@secunet.com>, <netdev@vger.kernel.org>,
+	<ipsec@lists.linux.dev>
+Subject: pull request (net-next): ipsec-next 2026-12-16
+Date: Wed, 16 Dec 2026 09:21:22 +0100
+Message-ID: <20261216082134.3557581-1-steffen.klassert@secunet.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -76,237 +81,56 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EXCH-04.secunet.de (10.32.0.184) To EXCH-01.secunet.de
+ (10.32.0.171)
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+1) docs: xfrm: Fix the two aevent sysctl paths
+   Fix the sysctl names in the async event documentation, so the
+   documented paths match the ones the kernel registers.
+   From Karl Mehltretter.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 1
+2) xfrm: check state validity under lock in xfrm_state_find()
+   Move the state validity check under the lock in the state lookup,
+   so an invalid state can't slip into the output cache.
+   From Tristan Madani.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+3) xfrm: remove three registration spinlocks
+   Drop the dedicated registration spinlocks, as the objects they
+   guard are already RCU protected and only change rarely.
+   From Eric Dumazet.
 
-- [Medium] ESP BEET mode loses fixed IP IDs.
-- [Medium] geneve: wrong SKB_GSO_TCP_FIXEDID_OUTER logic in
-  geneve_post_decap_hint()
-- [Low] In bpf_skb_net_shrink() (net/core/filter.c), the BPF_ADJ_ROOM_NET
-  flag move (`gso_type &= ~(SKB_GSO_TCP_FIXEDID |…
 
---
+Please pull or let me know if there are problems.
 
-net: keep the TCP fixed-ID flags on the header they describe
+Thanks!
 
-This changes SKB_GSO_TCP_FIXEDID back to describing the innermost IPv4
-header and replaces SKB_GSO_TCP_FIXEDID_INNER with
-SKB_GSO_TCP_FIXEDID_OUTER for the outermost header. The paths that add or
-remove a header (ip tunnels, BPF LWT, bpf_skb_adjust_room(), xfrm crypto
-offload, geneve GRO hints) are updated to move or clear the outer flag. The
-mlx5 and sfc drivers are converted to the new flag.
+The following changes since commit 66726ba54a01a2951688a56f5eb4d13d063acbea:
 
-> diff --git a/net/core/filter.c b/net/core/filter.c
-> index 0b53d44f6f26d..1d9b271cc3a01 100644
-> --- a/net/core/filter.c
-> +++ b/net/core/filter.c
+  Merge branch 'net-hinic3-bugfix-for-later-patch-set' (2026-11-18 18:09:28 -0800)
 
-[ ... ]
+are available in the Git repository at:
 
-> @@ -3866,14 +3866,34 @@ static int bpf_skb_net_shrink(struct sk_buff *skb, u32 off, u32 len_diff,
->  		/* Clear encapsulation flag only when no tunnel GSO flags remain */
->  		if (flags & (BPF_F_ADJ_ROOM_DECAP_L4_MASK |
->  			     BPF_F_ADJ_ROOM_DECAP_IPXIP_MASK)) {
-> +			bool outer_fixedid = shinfo->gso_type &
-> +					     SKB_GSO_TCP_FIXEDID_OUTER;
-> +
-> +			/*
-> +			 * The outer flag describes the outer header, which
-> +			 * only BPF_ADJ_ROOM_MAC removes. BPF_ADJ_ROOM_NET keeps
-> +			 * it, and it is the header SKB_GSO_TCP_FIXEDID
-> +			 * describes once the packet is no longer encapsulated.
-> +			 */
-> +			if (mode == BPF_ADJ_ROOM_MAC)
-> +				shinfo->gso_type &= ~SKB_GSO_TCP_FIXEDID_OUTER;
->  			if (!(shinfo->gso_type & (SKB_GSO_UDP_TUNNEL |
->  						  SKB_GSO_UDP_TUNNEL_CSUM |
->  						  SKB_GSO_GRE |
->  						  SKB_GSO_GRE_CSUM |
->  						  SKB_GSO_IPXIP4 |
->  						  SKB_GSO_IPXIP6 |
-> -						  SKB_GSO_ESP)))
-> +						  SKB_GSO_ESP))) {
->  				bpf_skb_clear_encap(skb, off);
-> +				if (mode == BPF_ADJ_ROOM_NET) {
-> +					shinfo->gso_type &=
-> +						~(SKB_GSO_TCP_FIXEDID |
-> +						  SKB_GSO_TCP_FIXEDID_OUTER);
-> +					if (outer_fixedid)
-> +						shinfo->gso_type |=
-> +							SKB_GSO_TCP_FIXEDID;
-> +				}
+  git://git.kernel.org/pub/scm/linux/kernel/git/klassert/ipsec-next.git tags/ipsec-next-2026-12-16
 
-[Severity: Low]
-Should this flag move depend on skb->encapsulation having been set before
-bpf_skb_clear_encap() was called?
+for you to fetch changes up to 4d12fa4df5c15cebc587644e84b8f972874e66f1:
 
-bpf_skb_clear_encap() returns early for a packet that is not encapsulated:
+  xfrm: remove three registration spinlocks (2026-11-24 08:09:38 +0100)
 
-net/core/filter.c:bpf_skb_clear_encap() {
-	if (!skb->encapsulation)
-		return;
-	...
-}
+----------------------------------------------------------------
+ipsec-next-2026-12-16
 
-Take a TCP GSO skb that was never encapsulated, with SKB_GSO_TCP_FIXEDID
-set. A tc program calls bpf_skb_adjust_room() on it with BPF_ADJ_ROOM_NET
-and a BPF_F_ADJ_ROOM_DECAP_L4_* or BPF_F_ADJ_ROOM_DECAP_IPXIP* flag, for
-example after an earlier opaque NET mode grow. No tunnel GSO bits are set,
-so this block runs. outer_fixedid is false, and SKB_GSO_TCP_FIXEDID is
-cleared from the only IPv4 header, which the helper keeps.
+----------------------------------------------------------------
+Eric Dumazet (1):
+      xfrm: remove three registration spinlocks
 
-inet_gso_segment() later reads SKB_GSO_TCP_FIXEDID in its
-!skb->encapsulation branch, so that header now gets incrementing IDs.
-Before this patch, this path did not touch SKB_GSO_TCP_FIXEDID.
+Karl Mehltretter (1):
+      docs: xfrm: Fix the two aevent sysctl paths
 
-The new uAPI text says the move only happens "once skb->encapsulation is
-cleared", and the skbuff.h comment says "once the packet is no longer
-encapsulated". Would it work to save skb->encapsulation before calling
-bpf_skb_clear_encap() and only move the flag if it was set?
+Tristan Madani (1):
+      xfrm: check state validity under lock in xfrm_state_find()
 
-> +			}
->  		}
->  
->  		/* Header must be checked, and gso_segs recomputed. */
-
-[ ... ]
-
-> diff --git a/net/xfrm/xfrm_output.c b/net/xfrm/xfrm_output.c
-> index 318a4873bbe65..2f5618112624b 100644
-> --- a/net/xfrm/xfrm_output.c
-> +++ b/net/xfrm/xfrm_output.c
-
-[ ... ]
-
-> @@ -819,6 +829,15 @@ int xfrm_output(struct sock *sk, struct sk_buff *skb)
->  			err = skb_header_unclone(skb, GFP_ATOMIC);
->  			if (err)
->  				goto error;
-> +			/*
-> +			 * Transport mode keeps the IPv4 header and its ID, so
-> +			 * the header that SKB_GSO_TCP_FIXEDID describes is the
-> +			 * outer one as well.
-> +			 */
-> +			if (!encap && x->props.mode == XFRM_MODE_TRANSPORT &&
-> +			    (skb_shinfo(skb)->gso_type & SKB_GSO_TCP_FIXEDID))
-> +				skb_shinfo(skb)->gso_type |=
-> +					SKB_GSO_TCP_FIXEDID_OUTER;
-
-[Severity: Medium]
-Does BEET mode need the same treatment here? BEET keeps the original IPv4
-ID in its outer header too:
-
-net/xfrm/xfrm_inout.h:xfrm4_beet_make_header() {
-	...
-	iph->id = XFRM_MODE_SKB_CB(skb)->id;
-	...
-}
-
-Consider a forwarded IPv4 TCP GSO packet that tcp4_gro_complete() marked
-SKB_GSO_TCP_FIXEDID, going out through an ESP BEET SA on the
-xfrm_dev_offload_ok() path. xfrm_output() sets skb->encapsulation = 1 and
-adds SKB_GSO_ESP, but does not set SKB_GSO_TCP_FIXEDID_OUTER.
-
-Segmentation then goes through inet_gso_segment() at encap_level 0 with
-skb->encapsulation set. That case now reads only the outer flag:
-
-	} else {
-		fixedid = !!(skb_shinfo(skb)->gso_type &
-			     SKB_GSO_TCP_FIXEDID_OUTER);
-	}
-
-esp4_gso_segment()->xfrm4_beet_gso_segment() then goes straight to the TCP
-offload for an IPv4 selector, so no IPv4 header reads SKB_GSO_TCP_FIXEDID.
-The BEET outer header gets incrementing IDs, where before this patch it
-read SKB_GSO_TCP_FIXEDID << 0 and kept them fixed.
-
-The v7 notes say BEET was left out because "BEET mode records no inner
-headers". Isn't the relevant question here whether the outer header keeps
-the original ID, which BEET does?
-
->  			skb_shinfo(skb)->gso_type |= SKB_GSO_ESP;
->  			goto out;
->  		}
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/sfc/ef100_tx.c b/drivers/net/ethernet/sfc/ef100_tx.c
-> --- a/drivers/net/ethernet/sfc/ef100_tx.c
-> +++ b/drivers/net/ethernet/sfc/ef100_tx.c
-> @@ -201,16 +201,10 @@ static void ef100_make_tso_desc(struct efx_nic *efx,
->  	bool outer_csum;
->  	u32 paylen;
->  
-> -	if (encap) {
-> -		if (skb_shinfo(skb)->gso_type & SKB_GSO_TCP_FIXEDID_INNER)
-> -			mangleid = ESE_GZ_TX_DESC_IP4_ID_NO_OP;
-> -		if (skb_shinfo(skb)->gso_type & SKB_GSO_TCP_FIXEDID)
-> -			mangleid_outer = ESE_GZ_TX_DESC_IP4_ID_NO_OP;
-> -	} else {
-> -		if (skb_shinfo(skb)->gso_type & SKB_GSO_TCP_FIXEDID)
-> -			mangleid = ESE_GZ_TX_DESC_IP4_ID_NO_OP;
-> +	if (skb_shinfo(skb)->gso_type & SKB_GSO_TCP_FIXEDID)
-> +		mangleid = ESE_GZ_TX_DESC_IP4_ID_NO_OP;
-> +	if (!encap || (skb_shinfo(skb)->gso_type & SKB_GSO_TCP_FIXEDID_OUTER))
->  		mangleid_outer = ESE_GZ_TX_DESC_IP4_ID_NO_OP;
-> -	}
->  
->  	if (efx->net_dev->features & NETIF_F_HW_VLAN_CTAG_TX)
->  		vlan_enable = skb_vlan_tag_present(skb);
-
-[Severity: Medium]
-Does the premise in this comment hold for packets that geneve GRO with
-hints merged?
-
-On that path, geneve_gro_complete() adds nested_hdr_len to gh_len. The
-inner headers then point past the nested IPv4, nested UDP and nested
-tunnel headers to the innermost frame. If such a packet is segmented in
-software before decapsulation, __skb_udp_tunnel_segment() computes
-tnl_hlen from skb_inner_mac_header() and pulls all of the nested headers
-as part of the tunnel header. inet_gso_segment() never runs on the
-nested IPv4 header. It is copied verbatim into every segment with the
-same ID, and it does not get the IDs of SKB_GSO_TCP_FIXEDID.
-
-geneve_hdr_match() also only coalesces packets whose whole nested
-header, nested iph->id included, is byte-identical (the memcmp over
-nested_hdr_len). Otherwise it flushes. So every packet that geneve GRO
-merged carried a fixed nested IPv4 ID on the wire, whatever the
-innermost header did.
-
-SKB_GSO_TCP_FIXEDID only describes the innermost header here. Take an
-IPv6 TCP stream, or an IPv4 TCP stream with incrementing IDs, behind a
-nested IPv4 UDP tunnel. tcp6_gro_complete() never sets
-SKB_GSO_TCP_FIXEDID, and tcp4_gro_complete() does not set it for
-incrementing IDs. iptunnel_pull_offloads() has already cleared
-SKB_GSO_TCP_FIXEDID_OUTER, so this check is false.
-
-When the decapsulated packet is segmented again, inet_gso_segment()
-reads the cleared outer flag for the now outermost nested header, at
-encap_level 0 with skb->encapsulation set. It gives that header
-incrementing IDs, while the wire carried a fixed one.
-
-The opposite also happens. Take a double encapsulated GSO packet that
-reaches geneve_udp_encap_recv() without going through geneve GRO, for
-example over a veth pair or as an SKB_GSO_DODGY packet. It gets the
-innermost header's flag copied onto a nested header that may have been
-built with incrementing IDs, possibly with DF clear.
-
-The v7 notes say setting the outer flag for every TCP GSO packet was
-dropped because it reached packets that geneve GRO never merged. Is
-there a way to record at GRO time that the nested header had a fixed
-ID, and to set SKB_GSO_TCP_FIXEDID_OUTER here from that instead of from
-the innermost header? The text about middle headers in this comment, in
-skbuff.h and in the commit message also seems to describe segmentation
-behaviour that does not apply to this path.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212162501.3576906-1-julius%40bairaktaris.de
+ Documentation/networking/xfrm/xfrm_sync.rst |  4 +-
+ net/xfrm/xfrm_state.c                       | 65 ++++++++++-------------------
+ 2 files changed, 24 insertions(+), 45 deletions(-)
