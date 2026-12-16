@@ -1,83 +1,83 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797429033;
-	b=aOc8cw1uJNJ80opHPN0+ZLzEb8FyO4OiulA/m0BXjFQnRdhpwYwxrhuoSuG0gAUs0iR8
-	 E9rijq76m32SJI1+TTx2Bw58SU+MZ1IHLtzq9pojj1j/Euo2W2xZ8Ea7jTkMDJlgZtJcz
-	 GyehKOEqrzz8poIH3pwzthDK7GnSOLq1U2M2cxeN27lB4fgzSlPkPt53ZsNUam113tqte
-	 snSXE0ShtbWakYM7M2b6erpjSowkj2axkioffj3IJuK18Smre/OoW52UQ87C7O/fICwBq
-	 c9f5JoP8RxNq38we5P9B+s0/xfnWRkMOSkf/FPjE0ZTrAfbFV6BeTL9iCq425dT6VVA==
+	t=1797429038;
+	b=cQK+q6QlKuUgAUPSF6VRZkHrFoZHgRKFAaXSjLWXe7TMvpFfU0rOL4ead02hlok9Oghc
+	 /hTmW0MqTtMOaAMg9Kj9fElX9xbpDouhCLfnfEUvf7AYWjSitgNS1QEf2z9rbM3r//Hiv
+	 8kQEDRR5YHYdi/YwjCrJE1nxs8E1CzzCyOWypzJKZFLA/pQltE1kNf2eN372QSwuNBN55
+	 8DWZL287OnxavasBqqnYryIR2AzY5i9jiwsaSHpN/rLN69+kNbu1rk0i2lPIV5PpkriGj
+	 7ZWKhGQsHt/vht87GX5nM8t6aMd7ttw3Ho9Fue04PhVkfhGevrnhMy+4RsVm1kQIJhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429033;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429038;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=QXQtbyG3g54am+SQcQzHA8dSWIYlKfZMIRWbYy7uBZg=;
-	b=h014cVy9XPYTxcVzKb+LQTmTDyjSujvURN5bPT+wqbtlVAQa0qOUHQqCgceWNu+RJxuA
-	 G8zjvKcQRiph5hepoBZvHcT8ZngX4VVE5ix9/hM9T01KtNes0K5FVi+4/ChJH4YFkgnV2
-	 YKqc/Y98lpQcT7bTTlrR1wx9jDtqSipjsP/gxVPxJH+z0PNFPXn6EwQUOlfpVKqAOyEJA
-	 GoRb2XYZ6zxGrNyN7XJibB8Xp00GGk4UpMH5H8G6VymEOV+bV4l0gfJ9m121+lfJ2o3ug
-	 WL87ymt7cg2BbaYMxLTvIN7C2DuCZhGguC8+KzQHNUGcKsRSQmgiEkCEpkLnPp+IwoQ==
+	bh=fFRyQSKgMKmqcJp4d/Fq/8s/o1EntY1Bxq0XNAvvJgI=;
+	b=ALdWEny0Si7qq8Z5O0nut1bESAr6dtTUASGvIUqf5xqlynLjqMFisG6HDyIVQMJzfK6v
+	 uzNmVmEDmG7eBvnHXY1xlU8WvZrNI4i7kDbpX1G3oSAOPpIWccw5skFMgK7JbSU0L/LIS
+	 17CMIq3ubRXaH4wd0ODgLzVPwgeay/Vt+ZWpn6P1bPgds0I2O9jLl0cLcjExziQxcbScl
+	 eca1Ja44cYI6s2e9gQsW/pEQmA5dgx/kj4lgFhNOSauKI/+iqsyA+yuXRDkgxCWf5Yohy
+	 GIYXNryxq0H/BTVO/9js6jL1wM8DRZQn07NJUyUnU4kJJVxJ1T9SeTN3GgdbZ2azTzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0ZW4VKBN;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BbC8ErIZ;
 	arc=none smtp.remote-ip=74.125.229.4
 Received: from mail-dy2-f4.google.com (mail-dy2-f4.google.com [74.125.229.4])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AE04606A326
-	for <ipsec@lists.linux.dev>; Wed, 16 Dec 2026 13:50:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AE04606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CBC5606A320
+	for <ipsec@lists.linux.dev>; Wed, 16 Dec 2026 13:50:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CBC5606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0ZW4VKBN
-Received: by mail-dy2-f4.google.com with SMTP id 5a478bee46e88-38754910f39so180002eec.1
-        for <ipsec@lists.linux.dev>; Wed, 16 Dec 2026 05:50:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BbC8ErIZ
+Received: by mail-dy2-f4.google.com with SMTP id 5a478bee46e88-38754910f39so180015eec.1
+        for <ipsec@lists.linux.dev>; Wed, 16 Dec 2026 05:50:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797429032; x=1798033832; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797429037; x=1798033837; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=QXQtbyG3g54am+SQcQzHA8dSWIYlKfZMIRWbYy7uBZg=;
-        b=0ZW4VKBNFGvyYMDNc4ky/txcNTRRf8O9ynkeTs05DIwm1q0WTHiqKy+e3BcZWuepH3
-         bEmc7ekLszAsFD/9UvJ2CemIaLwm4sDL4QS3kELWDusbmbdVlx9blUHzrZqXWavfzPeI
-         q/wgwBQmwmneuQh7wPsXvGmM9rzeASA8wTjwCIVSrinm1fgT+pCHA8m+370JwP+i4a95
-         j1Tv7R76Xu1GZM8DsDqdOyGFN+4KD7JqjsemtQBLA+dVcsWryuBapBuM81PCm+eQ6Zqh
-         6zqfiWLQTk++F+2gmgAUsuggF8IYgNJqmNDC5qLVGOMETu4tYGImBrXanAMUCAD3bDD3
-         JifQ==
+        bh=fFRyQSKgMKmqcJp4d/Fq/8s/o1EntY1Bxq0XNAvvJgI=;
+        b=BbC8ErIZ1OsE7D6TNNRR+jFTno8jNn51yRAP2jHC5alcMFIWCtw2UNrqruXSJ1CmfD
+         Mpc5SDFtmTBuwR05n5+O89rCUkV6WNhsrA2oQKs9xyvlTA/5Yzo3m28HgFjt5DU5mdyr
+         s8QfOBgyrTe2FqwREH8sm6Ajeh0okG7/GBBXQtK+vQg08KIMp3apBmtc8QoXErXczVLM
+         zysYz4Xcxc60mCe8xG18WsLAoPAGEdLlijBS3wu0iNa2WqVqlVhLTW1rTdUKjdJdjQE+
+         EcKntRqnBz3SCDCHdLEuUeC8CkRKbiRR65NYh9mptQ68FQ8C19GDq8e+oZ/RZh9KDHXB
+         47WQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797429033; x=1798033833;
+        d=1e100.net; s=20260707; t=1797429037; x=1798033837;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QXQtbyG3g54am+SQcQzHA8dSWIYlKfZMIRWbYy7uBZg=;
-        b=l5Tv/SBpt0pIJs3DAeVAbPpGXsIX5jhr56ehQldzpiZCEg96W3BT3TkhECvvp0KgiV
-         s9qlTEab08lDdZERa22MFOXIfnE4Ov/wprAh6ycxWhZOOi7pkw94CgQiwrJYWetSI1cU
-         btKU8RNZU7vS7Ye7zgUg6Mh1PbbJpotOqkyk615ABsOPQrDnMey9HpTVLK5TkzD/aS1Y
-         yBtGHQZFtSm47dhLH44k+qb/jqup4q4a7rgaHL0bFCzBH8n+Aq5HGEB6VlFU7RufOXhH
-         daorjDjVC+hbvLH2QjYNKeElkR/Qn2UDJS4wC9u+obP8/CW7vrBGI/we0BEE2zVHIRum
-         zZvQ==
-X-Forwarded-Encrypted: i=1; AL+hErEKLoehi2M7EPn/YRN1kwyjGtdA2WI4TBCQy4XKOr72txkIJfRnFBPRRdsOiCa0iCP+qNf5uA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEhs84ih9rCWZi1WFXaCZCNjMefA/HqYTYHey34/It6akICS7Ft
-	xjvZTfoWUWki9Luso08pKnTICkkDsbxmrcTrfDTdG30+liuGlCo3HiXM
-X-Gm-Gg: AZFdTZdeFrVBd1AbMdOrl9M6jnVgu9U8lcsB6pYai/cdEVxvtwMtpmhWrDcub6jqtHn
-	4UrwW4tdgnseT3CJe8HBoNba4EFjNuUc757iqdnwqMQpGMadCQvqq25aHVZXhVzqByprTBcKNzG
-	BFTGsb/fzSeANN5haZXSHrn3iiQk6mGEy8fj0u1L/vlYQ98XjI8CIlPEkwRQ/SsvNyZJnAuKImT
-	iQIIfW11ngNSBfwQT3AXSWeA3Y3I6oQwr1YalAt5xFKB8SSq8kmNHfp7hrHPWLnOpeEFXLpSqJW
-	CYy7tnQ0SYcL/w71Aod4+UmyTBDWNOcSSlsnyY6SIazO0iQriaaGXtFK3UtlCkcEQg4Nme8ilY1
-	E0oAftSq0xTcPzEOpeKlB3Kh0kAoZxjH4tXiQVJMJqDTTvbwdnO67i7wHUz0DVwxRiZJuYQn/AR
-	FM6cj8GLzpyMcASOsbRvkcH9Bl7y4LIBQFjJ2CfP3bOuDKwoPzlUvjwYao5AyONh4U/v+BwjAt3
-	E5WVrS6Z4pI4qtXW0mwpz2DVeaTL2Jx90OrNZXDbHh3OqvxZ/MsyI801v0Rf4U6GHvwWCAn9mBX
-	RHH6N7ZEoizL2yI9wPeLyyWDwvSlGQSjRJscdBFlbolld330aGhuaw==
-X-Received: by 2002:a05:693c:2296:b0:387:db0:ed7d with SMTP id 5a478bee46e88-38a57661c32mr2906481eec.15.1797429032399;
-        Wed, 16 Dec 2026 05:50:32 -0800 (PST)
+        bh=fFRyQSKgMKmqcJp4d/Fq/8s/o1EntY1Bxq0XNAvvJgI=;
+        b=FV4SsIvRHajUPBtQtZHA22V+7aJBfHU1Ft+uKL1lEdv+tVmasIkVgutfcy/oZyFnce
+         VnULeztfVcId6NUcrlh0K0G2++8h+IGZDlp8BUwYQujUkXz/EFRoq8KUX0k3CTF2WaWl
+         qGukCqvMmE/0cH/HygCzAR1elkclMXkL5vABpAhuY0iHfEr4zKXQoJ9aTmSsxX4vj4Nz
+         sfEYvKoKOZ0OfB1sjX0f3xiOEWfvm9owxrL5R5D7ScElrMTIFaNGMnlQJgy70VxPYftX
+         Pr05Lt7tj6dSJ8aWF2Qon/8kmeSHvhdFQGztfpp/SWl5WMtDozQbO7MWfewJjOblGFJU
+         WrQQ==
+X-Forwarded-Encrypted: i=1; AL+hErG6dM+4nVU4RzhyQ+gjroq2HNEs19UokToQartlfrGGomDrOQFbaEiD9IQxI3rTBCWiBAjTRA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGW6GWlLsXNC6U38JbdC/LgJpC/kUDY3EUzslI4Wor306bphdBN
+	kdKLw/9lZ3WnukUd76Yz10WPiOdadCd02vqUdcQWdQy30rMCE8sRDkB4
+X-Gm-Gg: AZFdTZevsk/akAykI4ihzwCQIFk7xdOCFosGjSQh+iF4d/88S2cgRhfT4C55Bo5arFp
+	rY360SWAYQszZlzaNzjT/g7CJdIQ/dyaZoizO7IjCfPTCRMe26Vif2C/u0gcrQooSAZl7krQXVw
+	lj2SLvePDoQSfsrA7ztGmrXWuVa5EVgH//bQipiZbYszqXUmRc4TUgpisvLkNNBJ4OLnM6zD9lW
+	9NnhIwSTOJBYLqJUo8TdXEQmAhROqLVmKWtm0kGI+MIXXoFs7V1+eDddBlMjxCgcUo7mg2k44hY
+	D3K5wZYrovzMnTtLMHqZPHnnXFi7+ynhxORgykd7/KPMqwa3cAWYObc8o7a769VyRtFFcDMv61w
+	+1UB9Pr27XdiMaCsZl4pSWsBZf6DXGwDvAW/BVX29bJtqDo/urnNpGp1DiFNo9+1udPcymaD/2l
+	TDqMswUHTSZX+HmYZ3DHqp2osqdek7hopBzKE8tVqqq8Q8h9Zd/CxlAEGChWL4DAU6i7T5HsK8q
+	B+rlSOTQjlHrBBlAiRuFBTEVGHAI9yNbgXtzOoq29JCygV3JfucNlksQE5beW0m2R+UYDOtPSbB
+	r0sjrroXMrBNFvn2SGep1Y9/y3XrkOcEYcVuJ1hs4mELlYMz0FCIBA==
+X-Received: by 2002:a05:693c:8801:10b0:386:b429:fe0 with SMTP id 5a478bee46e88-38a57663656mr2033017eec.16.1797429036478;
+        Wed, 16 Dec 2026 05:50:36 -0800 (PST)
 Received: from DESKTOP-6D59KGG ([2605:52c0:2:6740:be24:11ff:fed5:81ea])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a4d8e370csm11785499eec.24.2026.12.16.05.50.28
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a4d8e370csm11785499eec.24.2026.12.16.05.50.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 05:50:31 -0800 (PST)
+        Wed, 16 Dec 2026 05:50:36 -0800 (PST)
 From: Zhou Qiuyue <n0ps1edzz@gmail.com>
 To: netdev@vger.kernel.org
 Cc: David Ahern <dsahern@kernel.org>,
@@ -93,9 +93,9 @@ Cc: David Ahern <dsahern@kernel.org>,
 	Kuniyuki Iwashima <kuniyu@google.com>,
 	Hangbin Liu <hangbin.liu@linux.dev>,
 	ipsec@lists.linux.dev
-Subject: [PATCH net v3 2/5] ipv4: route: protect confirm_neigh device access
-Date: Wed, 16 Dec 2026 21:50:14 +0800
-Message-ID: <20261216135017.742-3-n0ps1edzz@gmail.com>
+Subject: [PATCH net v3 3/5] ipv6: route: protect confirm_neigh device access
+Date: Wed, 16 Dec 2026 21:50:15 +0800
+Message-ID: <20261216135017.742-4-n0ps1edzz@gmail.com>
 X-Mailer: git-send-email 2.56.1.windows.2
 In-Reply-To: <20261216135017.742-1-n0ps1edzz@gmail.com>
 References: <20261216135017.742-1-n0ps1edzz@gmail.com>
@@ -111,10 +111,9 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
 Route teardown can replace dst->dev and release the old net_device while
-ipv4_confirm_neigh() is using it.  Read the device through dst_dev_rcu()
-and keep the RCU read-side critical section across all uses.
-
-This pairs the reader with the late grace period in netdev_run_todo().
+ip6_confirm_neigh() is checking its flags or confirming a neighbour.  Use
+dst_dev_rcu() and cover every device access with an RCU read-side critical
+section.
 
 OpenAI Codex analyzed the public v2 feedback and helped prepare this v3
 revision.  The author directed that their DCO sign-off be added.
@@ -122,46 +121,42 @@ revision.  The author directed that their DCO sign-off be added.
 The five-patch series builds in a W=1 kernel.  A targeted QEMU test passed
 100 iterations of IPv4, IPv6, XFRM, and device-unregister churn paths.
 
-Fixes: ca6854799069 ("ipv4: Batch rt_flush_dev() in netdev_run_todo().")
-Link: https://lore-kernel.gnuweeb.org/netdev/179584815806.3135.2658352587378278244@kernel.org/
+Fixes: f12d2907992d ("ipv6: Batch rt6_uncached_list_flush_dev() in netdev_run_todo().")
+Link: https://lore-kernel.gnuweeb.org/netdev/cover.1795754281.git.n0ps1edzz@gmail.com/
 Signed-off-by: Zhou Qiuyue <n0ps1edzz@gmail.com>
 ---
- net/ipv4/route.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ net/ipv6/route.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/net/ipv4/route.c b/net/ipv4/route.c
-index cd69242..5ceea01 100644
---- a/net/ipv4/route.c
-+++ b/net/ipv4/route.c
-@@ -441,19 +441,25 @@ static struct neighbour *ipv4_dst_neigh_lookup(const struct dst_entry *dst,
- static void ipv4_confirm_neigh(const struct dst_entry *dst, const void *daddr)
+diff --git a/net/ipv6/route.c b/net/ipv6/route.c
+index 824f73e..8e1d155 100644
+--- a/net/ipv6/route.c
++++ b/net/ipv6/route.c
+@@ -257,16 +257,20 @@ static struct neighbour *ip6_dst_neigh_lookup(const struct dst_entry *dst,
+ static void ip6_confirm_neigh(const struct dst_entry *dst, const void *daddr)
  {
- 	const struct rtable *rt = container_of(dst, struct rtable, dst);
+ 	const struct rt6_info *rt = dst_rt6_info(dst);
 -	struct net_device *dev = dst_dev(dst);
 +	struct net_device *dev;
- 	const __be32 *pkey = daddr;
  
 +	rcu_read_lock();
 +	dev = dst_dev_rcu(dst);
-+
- 	if (rt->rt_gw_family == AF_INET) {
- 		pkey = (const __be32 *)&rt->rt_gw4;
- 	} else if (IS_ENABLED(CONFIG_IPV6) && rt->rt_gw_family == AF_INET6) {
--		return __ipv6_confirm_neigh(dev, &rt->rt_gw6);
-+		__ipv6_confirm_neigh(dev, &rt->rt_gw6);
-+		goto out;
- 	} else if (!daddr ||
- 		 (rt->rt_flags &
- 		  (RTCF_MULTICAST | RTCF_BROADCAST | RTCF_LOCAL))) {
+ 	daddr = choose_neigh_daddr(rt6_nexthop(rt, &in6addr_any), NULL, daddr);
+ 	if (!daddr)
 -		return;
 +		goto out;
- 	}
- 	__ipv4_confirm_neigh(dev, *(__force u32 *)pkey);
+ 	if (dev->flags & (IFF_NOARP | IFF_LOOPBACK))
+-		return;
++		goto out;
+ 	if (ipv6_addr_is_multicast((const struct in6_addr *)daddr))
+-		return;
++		goto out;
+ 	__ipv6_confirm_neigh(dev, daddr);
 +out:
 +	rcu_read_unlock();
  }
  
- /* Hash tables of size 2048..262144 depending on RAM size.
+ static struct dst_ops ip6_dst_ops_template = {
 -- 
 2.56.1.windows.1
 
