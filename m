@@ -1,61 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436533;
-	b=qF5arQoT35gkrBUGiR0NmtCwxl4Nb5gsQfUB4ElJPTKXSOGdJEZjE7CidG9GdhChCD47
-	 aOln0QcG50TIJvGbgsB/VyucRctRuNAmI5oob/Nd9xO6Y+QNEcYVTOzI96S42InApOcoc
-	 ry6ka1l98GysxMppTPOfTgvQtPCjKZ0FPYhMuaGmQ8nfs/6gexV8GMmhxT/zMD8xFQsiC
-	 Bh68Yd3GPYKe4AtTaa+vwGul0+o9h7Uf/s550rXkTdxxARCFQTycqgBpayZBd4Lkmx6en
-	 9Bf0OSH9f6PblpFHvuK4YVr/l+0OZ171oEAmD4CRhgm98dgSm3toGjohHIMohJVO8Tg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436533;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=HkKVgTNvJV+k/62PA1y/FCUfShLfHdZRQxOSr2Tskwg=;
-	b=P0DHHC8xhyCVjMBTgxlEe+p8ufhrg5G/vhQwpCybsIdUbJ/DlUc/6fChuaVR8n/LiJqa
-	 TvCRGRfBOk7B6wsq8dXRLZyfrvRJX3TyGOirghXYWtI09Ldx9vTXLZ8ruM1pg07bxS8v8
-	 BnLARDQhXuzaeBQ3V5c2RUMO6iQ/zxWxozIXyymi22Pc9AT8djHmMs/8V+L0/QMP4z2v7
-	 nEDjhZQ7AtmIUlicPU3UfODC2dI5qXwG2hE1pggVGJ7ikt7kz3IwRdxREudA1Je4gNMsn
-	 WMlmV/vMjnnjioUbOL5srYLQmjRzdAHvNgvjG8RA+Yid2vSXKSRVsTMEYjT91QEwh9w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K4DJntiv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797439691;
+	b=yp4eXV/1Lhjgcy7w9OIbiLseR1tXi0WwtLx/VrGl+429zcFk32iBWCYntp2qx6lMTbKH
+	 M7TOIvNG4f6vvl1Cj7ajNI3Ip9AazammjNrkucf+Ujr7q/Qq897ifNHuRlz27AfsuZuQ4
+	 /rbGqVkrE9yCDQ+9B2nYl0TilE8fX0CHAEx+qU2e4wW8SB9+fpIOJOIoJYNdPuklnCR92
+	 ymH0AKCccQpVYVP6nPPgNtGyCLZsbOToGzxnW583pAdWa1uJlEMEsOUBrdWjdoS6d75sR
+	 1GnQf++m0l5Vfg9MzTTj9vehJYs4PTBVxaoM+/QWBvjW5/urUCN0Sp3j83jMO+aZLTw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439691;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=2l/Ta+DkXF1Mkz0K79qdfVOpQGP8k6BEJj/YNqteGqU=;
+	b=mGfT6YM+FiqgEj5SxstiUfLZmnrIpUJQ0TrqVST9xnWaHb4gzBbcguzhJxZS38+F0V4I
+	 s1Q5XAD6Rlvihb1rNSqIgEQ+rY2aIkyPOC1X0Rx45NruAFBlVZrtY0KLCiH27H6RhJepJ
+	 CgEXSiA921+TvZJjFarRORDtkwOW34UVuLfraNGJtvaAa7ueKza1j9v6pXdTB66Wr9+sX
+	 nUKPaXtgHEDimxJkKCpBj7699/y3zWqsKz7kWl4iv907CILcoRirQxVQ8hRNjSSIGfw2d
+	 57sBELNFijOmQ+P4x0awpMuPt23Z+aAfjs799vAtHn09ih7QlACMbg/qUWgQfAOCp4Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=cloudlinux.com;
+	spf=pass smtp.mailfrom=cloudlinux.com;
+	dkim=pass header.d=cloudlinux.com header.i=@cloudlinux.com header.a=rsa-sha256 header.s=google header.b=L5c1VR7l;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.45
+Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6580606A32D;
-	Wed, 16 Dec 2026 15:55:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AC63606A321
+	for <ipsec@lists.linux.dev>; Wed, 16 Dec 2026 16:48:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AC63606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cloudlinux.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudlinux.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K4DJntiv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 829A71F00936;
-	Wed, 16 Dec 2026 15:55:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797436533;
-	bh=HkKVgTNvJV+k/62PA1y/FCUfShLfHdZRQxOSr2Tskwg=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=K4DJntivMiFbV21y2yASobiZbcde9RYlZkA2O4zkvmRUXnql8akeSbSnUt+kcw8SA
-	 EaQRCEgkNaMMbbQgG+O0ThuCMuCg6lin+Q5H3pAh8O4AhwX9v/ic3CTxqTj7WqhXEv
-	 MCOtQuGlj+xSDviUSOoW26ZLdm4EkYmLA/cWacOkM7Y7iSz2I+FLVSrMnxAwtBiAvU
-	 L923M4Twcn9U7/mqx25BKp77v7+FxlxPscNOYKmmi5tDOVjW0Q6Xl7ysR067SrAD47
-	 enUPbMf2bpTNdBC+KEyW+k+3W1n63uBbQe3FlL0L70qUjRudJlmavyUnnWwGZGayv6
-	 q9B5dmMu3w7eQ==
-Subject: Re: [PATCH net 1/2] udp_tunnel: do not cache sport-dependent xfrm dst
- in dst_cache
-From: netdev-bot+sashiko@kernel.org
-To: enno@nerdworks.de
-Cc: netdev@vger.kernel.org, ipsec@lists.linux.dev, pabeni@redhat.com,
- kuba@kernel.org, edumazet@kernel.org, davem@davemloft.net,
- andrew+netdev@lunn.ch, steffen.klassert@secunet.com,
- herbert@gondor.apana.org.au, horms@kernel.org, dsahern@kernel.org,
- idosch@nvidia.com, willemb@google.com
-Date: Wed, 16 Dec 2026 15:55:32 +0000
-Message-ID: <179743653205.3136.4025826860560223407@kernel.org>
-In-Reply-To: <20261215154733.45018-2-enno@nerdworks.de>
-References: <20261215154733.45018-2-enno@nerdworks.de>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=cloudlinux.com header.i=@cloudlinux.com header.a=rsa-sha256 header.s=google header.b=L5c1VR7l
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c530a7692bcso320705266b.2
+        for <ipsec@lists.linux.dev>; Wed, 16 Dec 2026 08:48:10 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797439689; cv=none;
+        d=google.com; s=arc-20260327;
+        b=KSIThs1d0ZSSUHmta+8cJeWUjUxPyKs2LtfLjax5accQjJIt4+i6IwuJL2PdcDX7GV
+         jd8G4uRd+Fgflt+o14RhKHtnAQvcLIQyngdw6iIu6H61gsTJwWIxBNuawOHfMSTtwPZd
+         HPGNHoAF7k3xxOfXzSyTOZF8CAAS095tTgVLLAZGKN1WC60qrpHzfS88Kp6TjubmNtE5
+         8NMXCLFnSbJvMXDknqGMiusk4HRxRWgpzebLfq9uVXeqSKroNL8SLUAg++OHgwUItx3y
+         suL2xCKByuhW1V77HI+5QLbWdOH0DGoNloDkDFaZYQfAc13iNVXF/bEBw1vQ1M/ISPh+
+         HR2w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=2l/Ta+DkXF1Mkz0K79qdfVOpQGP8k6BEJj/YNqteGqU=;
+        fh=ZlIx5MHBqcdj0MuohU8cUY3bjTZgKsGbx8x31tzkJAA=;
+        b=gIE/Krt1O8NsuhthGfd0+YceKW2fMOBkFgSIrYHIhRCUPC1VlsidzH3ZHyalb6/kqb
+         kzi/AqxiihWu0xECOOCUrMFHWfR9TnvrA83i/xyzmBuck0gN6WK5X7+eGr6hdP9L1Tp3
+         mlOD11JXf/gEPwS+bj+61K724VDw6Vea1szpNBzg0+dg1H/V7ghFX9PwWCu5XZlsFv/+
+         Pm4MzzhYY1DPqKcOurvX9DXAf7kabWwkrzZfG5PoRwI67sOfT3Wb/2PNcElsrbc35Dq1
+         iPgK09VvKpapo3Kea5ae4KY5cYbmsFAU5TCHtRO4S3jN4UdQqgYKXSSaurcflabL/2tV
+         +BUw==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=cloudlinux.com; s=google; t=1797439689; x=1798044489; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2l/Ta+DkXF1Mkz0K79qdfVOpQGP8k6BEJj/YNqteGqU=;
+        b=L5c1VR7lxxrY7SZ2P9Ko0V0Gs2LZNdhVCW+Z11w5pgp0baEFw+88srReIgvLsv5WSt
+         j71IaXQQrRwgvV8yIgWv2szXXdeHszPVXnw0CNW3k5ii2Wx+Vw0D/UBYx0BFWcTrhcYA
+         /eeD66w9OlPPeNPZJJS27Yf1FWnvI0oGYuF0V7RQBwNeb8Wq1C04x93pV0SSOa6tY9Jm
+         QJRUfUzMUdZ4mNQuWN8+m+xN2jjHKKEsfnoXqEdJ5k6GVyxS9fGdLlxqJByoqClt1u0C
+         a3MxPad7LBhf2vPA6Y/3dew5dA5AwhNcYbQW1K20vtrba0c0Im3ArHizB9GlhKzyGvBF
+         XtDA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797439689; x=1798044489;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=2l/Ta+DkXF1Mkz0K79qdfVOpQGP8k6BEJj/YNqteGqU=;
+        b=gcN1WTFlXgapmur/ZhUH8J3UA/YKTu9A+6FxJv5LGUXZdWzSNSYGbsDFeR9Zh8LZtv
+         k5xsezY/V1NzNIUppankOnWAOFltNZv42tEcGuCz9UuAPfuMge7T/I9bq6T3PXKh0k+y
+         a1rmktn8dNzFV//5Id8eW9Bx662lel5mwvLBleCvEvMYhpIqCYYZ1K3/BI6J09JPQu3Z
+         siBX8NbMHj5yFMWgxQS4VOMdnAxAtceufPaukKtzonXr5OgUX6/aEgpHXP23Sb5GZupt
+         egH1YaHdOn6dac+m/VCIYtDfg1tYCXOKdYQa1W9qMeNoMKsTBsO2X7xLaQpzrRLhExT8
+         K5Gw==
+X-Forwarded-Encrypted: i=1; AL+hErELWh1CiTwWPpj9cIkanU3OTKj8W6oTKAlyVjd9NoZu2oJloZaeVHAskHIcsqJ9QjGqt1354w==@lists.linux.dev
+X-Gm-Message-State: AB4q+uE+K8/RKQ8Ozik8/LXoiTZALjqdkkm9wCgxgqFnCzmoc88qotpc
+	njW1dUNsBOiv9x0rDZ8OdQ13Gg4MmsSqGn1CkVmhT2sJqS0SCMQNMv6iyqMS/xPhtX7+1tFN6+e
+	aUrvj+aeb9Y+L4SrMTlnq+4WyeBxhUUmYV6ntYX1qjg==
+X-Gm-Gg: AZFdTZdGXmr3Wp8nItztRdIIELqR4Y+g1iNYObkowxrnCOH5eEDepBoV6kcuL0ybojX
+	Bdp2pvvGfBktSQUf0rn1EP7OgxaArc7NnKCS8dzmnhLubbRWy1g4NZ8D3bWZ7T8x1b2VszrByA0
+	Dkc6SNHp9rv+RMKo9LW5WjdeQraqTjf7V9ymqNPDoT2TOqG4X72RB9oLRRA0FfVr89sO8Ir2Tzr
+	dxXrW16rcAMDTci7iYS9LZpOgTb6dpvw2kPpToiQ+t55Sdr28cSSwB4ZdIQDUDRx/rBMh6OhBzo
+	98TkM8LaAbXbizvhidFhuqA+Aqwo9pusTUi8IYB4pjdk+/DiYW8BY9C0Ey91pqe0/0DTv5osRAB
+	Drqne8PoBpkw5AzNxkjFcTc9Xg35+HB5r4yqu2x6l5n06si7Qhn3TX4gZjF2s58TqleFOHkMJ/N
+	a2LPWqTbNlO3xw6ih/
+X-Received: by 2002:a17:907:7b85:b0:c53:8d44:8acf with SMTP id
+ a640c23a62f3a-c5675029b0dmr237664566b.27.1797439689467; Wed, 16 Dec 2026
+ 08:48:09 -0800 (PST)
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -65,156 +104,79 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+References: <20261215134256.1953484-1-rmustafin@cloudlinux.com> <179743181323.3136.10687788406212516070@kernel.org>
+In-Reply-To: <179743181323.3136.10687788406212516070@kernel.org>
+From: Rustam Mustafin <rmustafin@cloudlinux.com>
+Date: Wed, 16 Dec 2026 23:47:57 +0700
+X-Gm-Features: Aa3M54r_1I96tCiSjF3dDVOfHY6BRrDQVGVrPYTt46yNP89ZgJpZ3IkEhV8v0Tw
+Message-ID: <CAG6=z5u4YS+yYdPZKgHA49iCtQ7sertAM7HgqBzFEcu9c9Pcew@mail.gmail.com>
+Subject: Re: [PATCH ipsec v4 1/2] xfrm: use the frame's own socket in the too
+ big checks
+To: netdev-bot+sashiko@kernel.org
+Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au, 
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
+	willemb@google.com, horms@kernel.org, shuah@kernel.org, 
+	netdev@vger.kernel.org, ipsec@lists.linux.dev, 
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+On Wed, Dec 16, 2026 at 9:36 PM <netdev-bot+sashiko@kernel.org> wrote:
+> > -     if (toobig && xfrm6_local_dontfrag(sk)) {
+> > +     if (toobig && sk == skb_to_full_sk(skb) && xfrm6_local_dontfrag(sk)) {
+> >               xfrm6_local_rxpmtu(skb, mtu);
+> >               kfree_skb(skb);
+> >               return -EMSGSIZE;
+>
+> [Severity: Medium]
+> The v4 notes say that keying DONTFRAG on skb_to_full_sk(skb) alone could
+> report the tunnel endpoint address to the sender. Doesn't
+> xfrm6_tunnel_check_size(), on the same output path, still use that rule?
+> [ ... ]
+> If a segment is larger than the bundle's dst_mtu, the sender gets
+> IPV6_PATHMTU with the vxlan outer daddr (the tunnel endpoint) and the
+> outer xfrm MTU. Is this the same leak the patch says it closes?
 
-Critical: 0 · High: 1 · Medium: 1 · Low: 0
+This is pre-existing, and this patch does not change
+xfrm6_tunnel_check_size(). A UDP_SEGMENT sender through vxlan gets the
+same IPV6_PATHMTU with and without this patch. The commit message is
+about the xfrm6_local_rxpmtu() call in __xfrm6_output(). The GSO case
+needs a separate look.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+> > -     } else if (!skb->ignore_df && toobig && sk) {
+> > +     } else if (!skb->ignore_df && toobig && sk && skb_to_full_sk(skb)) {
+> >               xfrm_local_error(skb, mtu);
+> >               kfree_skb(skb);
+> >               return -EMSGSIZE;
+>
+> [Severity: High]
+> Can the same oops still happen through IPTFS? The subject says this
+> fixes "the too big checks", but only __xfrm6_output() changes.
+> [ ... ]
+> The v4 notes say this was raised in two earlier reviews. Would it be
+> simpler to add a NULL check for skb->sk in xfrm_local_error() itself, or
+> to add the same skb_to_full_sk(skb) check in iptfs_is_too_big()?
 
-- [High] The fix only covers part of the bug class it claims to close.
-- [Medium] The Fixes: tags (72fc68c6356b "ipv4: add new arguments to
-  udp_tunnel_dst_lookup()" and 946fcfdbc5b9 "ipv6: add new arguments to…
+IP-TFS has its own output path. A separate patch adds the
+skb_to_full_sk(skb) check to iptfs_is_too_big():
+https://lore.kernel.org/all/20261127142550.66326-1-rmustafin@cloudlinux.com/
 
---
+A NULL check in xfrm_local_error() would stop the oops, but a forwarded
+frame would be dropped without an ICMP error.
 
-udp_tunnel: do not cache sport-dependent xfrm dst in dst_cache
+> [Severity: Medium]
+> The commit message says that before the patch "a local sender could get
+> the tunnel endpoint address". When sk (the tunnel socket) differs from
+> the frame's owner, the frame now reaches this xfrm_local_error() branch
+> instead of the rxpmtu one. Can it leak the same address here?
+> [ ... ]
+> The v4 notes list this case as unchanged, but the commit log reads as if
+> the leak is closed. Could the log say that this patch only closes the
+> rxpmtu side of it?
 
-This patch skips dst_cache_set_ip{4,6}() in udp_tunnel_dst_lookup() and
-udp_tunnel6_dst_lookup() when the returned xfrm_dst bundle has a transform
-or matched policy whose selector constrains sport_mask. To walk the bundle,
-it adds a new helper, xfrm_dst_has_sport_selector(), in include/net/xfrm.h.
+The sentence is in the paragraph about xfrm6_local_rxpmtu() and covers
+only that call. The outer address in xfrm6_local_error() is pre-existing
+and listed in the notes: a UDP sender with MSG_MORE through vxlan gets
+it with and without this patch.
 
-> Fixes: 72fc68c6356b ("ipv4: add new arguments to udp_tunnel_dst_lookup()")
-> Fixes: 946fcfdbc5b9 ("ipv6: add new arguments to udp_tunnel6_dst_lookup()")
-
-[Severity: Medium]
-Are these the right commits for the Fixes: tags?
-
-Both commits only added the sport/dport (and related) parameters to the
-generic helpers, so that geneve and vxlan could be converted to use them.
-They carried the existing behaviour over unchanged.
-
-Passing the per-flow sport to the lookup and then caching the result in
-the port-agnostic dst_cache seems to come from 34beb2159451 ("geneve: add
-transport ports in route lookup for geneve"). That commit added this to
-geneve_get_v4_rt() and geneve_get_v6_dst() in drivers/net/geneve.c:
-
-    fl4->fl4_sport = sport;
-    ...
-    fl6->fl6_sport = sport;
-
-Both functions were already caching the result:
-
-    if (use_cache)
-        dst_cache_set_ip4(dst_cache, &rt->dst, fl4->saddr);
-    ...
-    if (use_cache)
-        dst_cache_set_ip6(dst_cache, dst, &fl6->saddr);
-
-With the current tags, stable trees older than v6.7 that carry
-34beb2159451 will look unaffected. The Geneve IPsec setups described in
-the commit message would then not get a backport.
-
-Would Fixes: 34beb2159451 be more accurate here?
-
-> diff --git a/include/net/xfrm.h b/include/net/xfrm.h
-> index 47aae21ea1cb1..4a87be552a3a5 100644
-> --- a/include/net/xfrm.h
-> +++ b/include/net/xfrm.h
-> @@ -1120,6 +1120,28 @@ static inline struct dst_entry *xfrm_dst_child(const struct dst_entry *dst)
->  	return NULL;
->  }
->  
-> +static inline bool xfrm_dst_has_sport_selector(const struct dst_entry *dst)
-> +{
-> +#ifdef CONFIG_XFRM
-> +	const struct dst_entry *iter;
-> +
-> +	for (iter = dst; iter && (iter->xfrm || (iter->flags & DST_XFRM_QUEUE));
-> +	     iter = xfrm_dst_child(iter)) {
-
-[Severity: High]
-Can sport-dependent lookup results still end up in the port-agnostic
-dst_cache?
-
-This loop only runs while iter->xfrm or DST_XFRM_QUEUE is set. For a
-plain rtable or rt6_info the helper returns false right away, and the
-caller caches the route.
-
-xfrm_lookup_with_ifid() in net/xfrm/xfrm_policy.c returns a plain dst in
-two cases. The first is when no policy matched this sport:
-
-	if (!(flags & XFRM_LOOKUP_ICMP)) {
-		dst = dst_orig;
-		goto ok;
-	}
-
-The second is when the matched policy has no templates (allow/bypass):
-
-	} else {
-		/* Flow passes untransformed */
-		dst_release(dst);
-		dst = dst_orig;
-	}
-
-In the second case, the bundle that held the matched policy (which may be
-sport-constrained) is released before the function returns.
-
-How can the helper see that matched policy, as the commit message
-describes?
-
-The helper also can't see sport policies that didn't match this packet
-but would match other sports.
-
-These configurations still seem reachable:
-
-A) The SPD only has "udp sport P -> ESP". The first packet on a CPU has
-sport != P, so udp_tunnel_dst_lookup() caches the plain route. Later
-packets with sport == P hit the cache and go out in cleartext.
-
-B) A higher-priority "sport P allow" policy sits above "dport 6081 ESP".
-One packet with sport P caches the bypass route. Until the entry is
-invalidated, every later packet on that CPU skips ESP, whatever its
-sport.
-
-C) A dport-only bundle (sport_mask == 0) is cached. Later packets whose
-sport should select a higher-priority sport-specific block policy, or a
-policy with a different SA, reuse that bundle instead.
-
-On a cache hit, neither function redoes the lookup for the current
-sport:
-
-udp_tunnel_dst_lookup() {
-	...
-		rt = dst_cache_get_ip4(dst_cache, saddr);
-		if (rt)
-			return rt;
-	...
-}
-
-dst_cache_get_ip6() in udp_tunnel6_dst_lookup() has the same pattern.
-
-Geneve, vxlan and bareudp derive the outer sport with udp_flow_src_port()
-from the inner flow. Whoever controls the inner flows can therefore pick
-which result gets cached.
-
-Would a different approach work better? Some options:
-
-  - include sport in the cache key
-  - skip caching when the netns has any sport-selective output policy
-  - stop passing the per-flow sport to a cached lookup
-
-The second patch in the series (geneve: avoid emitting outer source port
-equal to destination port) doesn't touch the caching logic. Does this gap
-remain at the end of the series?
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215154733.45018-1-enno%40nerdworks.de
+Br,
+Rustam
