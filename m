@@ -1,82 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797409556;
-	b=U2R+vcl/SG4N5drPPNVUQ0ge1vKXoA6C+Jr/hdCVl704WrGGA2REjqqoDVpWXCKs+qgV
-	 0Uz126s97l1oUm7JXHxaxhMyRlfZN3EXZHGwzqAY/ZJXT36z/Qv47kJGqcJykNIY75Hkn
-	 BQFeooSFQIE3nfLrPjoxS69KpvWOPcwH7If7kgPejFuy7049XGU6wsj2ZwFYjpELLrG84
-	 7qOxz50ok4bnUe/MlJO77YQ+JB+oy5BwQvk/vpIF97us9C3ntNLc29cHrf/aYrZ0SBk1r
-	 Llp2aImcJ6nVDPth8gANv8emJD6nFPVqp29kTgSw2LoOatBpi1A1lUYyMLD2t4Xs98A==
+	t=1797429026;
+	b=miPR8mw3Q77uRlHRByKVLmTk5P/2m1uNN7HNbvKzLCtbEAN2psYEHRc9UXkzYYc/bUCP
+	 CaeMV+DOH1+xuA9hC51YkLuebUAYlP66mTfdOoD324WhXPeWAdaeMV1gq3je0fgoax70F
+	 zpet3xGS2v8Ym+/rAYCxrye3sZPNVXZUty51jjSPRf7LwQqLc+OXA9WUQ8dfb8XcTrJnS
+	 7Jo5zcH/VWREuDZKMA2jPRCwDeiEKG5S8wVW9cOO2lSdpPYjsSeQ7YVHzFE+w+/p5/XNb
+	 qc02EO0Z8suoaCmTrY42btrE0BvGSAzsO+PyEijRUTL37weqG1UaSgpP1GVK7eUnJkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797409556;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=d5r4Mi98eutCmUE0NFnhqctHma2agLq0qbjaCEF91HY=;
-	b=bcewoXJM4D7p+uDRwuB/I9b2764SF3UHTlsozofytoJ05kL5noCxHLpuIc+GVQBPBHpz
-	 wwQY3k2CRPSjY2WWPxF0qD4+wgEeY5YBuwtHMbF8XHD7i40cpvDh0gryELKPlxJi5GQ5U
-	 qUGqvsUE+e5vMZ1zYMepyP9wb6tiuCprHhgLg25miYyGFum3fsLZCYgF/puOCseYdFjG5
-	 Vnr6sXYRv0mgMnijUBBHZKX5GvPVsKwwATqHhB6N3mn01iUhshZwxSTel8P14P7/9IABI
-	 ALrHrptiSyu9WTKPSoAGYAeR/IhUj6xxW8onE+JgyNVc24GWBUpHa/mZwTV7p+ok/+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429026;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=byAQlsupzlBLEzx6E5+PZpo67y83KE0yDTfS6e11GWI=;
+	b=aA1zDmwiLpfxd74UtofpKBHv+d7aBKVIyPcLeejdZHnXv8NGgB2b+UGKao+SNTvzV+AA
+	 PnOOVNnlM2HQ04Qn84gy0qT4Tq9oGVQzRk6luLHpKonD84OTx4QOH5JW+qWIWcEo6Za//
+	 P7Frlee9VbhmZXtyqTa28X0yVO9EXGW6Q9Q43oUEzZ4vmP67t/uYJf3emUcJqovq13jwu
+	 vemG2AWjncvRN/N0iYN6dxgtNzIiyYOKE29RuMqchLMFy6h+VugT0enV87TuOa8MIk3TF
+	 2ZulBFjbNVDJNcKdSp1cfFl9MvnzoXDZ9p09x6LFcsSPptdxIv+dDVIhe5cGbWCC/Kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=EUgGY8wF;
-	arc=none smtp.remote-ip=195.10.208.55
-Received: from mout-b-110.mailbox.org (mout-b-110.mailbox.org [195.10.208.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GSb6IzsP;
+	arc=none smtp.remote-ip=74.125.229.2
+Received: from mail-dy2-f2.google.com (mail-dy2-f2.google.com [74.125.229.2])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02CA4606A320
-	for <ipsec@lists.linux.dev>; Wed, 16 Dec 2026 08:25:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02CA4606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EA35606A320
+	for <ipsec@lists.linux.dev>; Wed, 16 Dec 2026 13:50:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EA35606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=EUgGY8wF
-Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-110.mailbox.org (Postfix) with ESMTPS id 4jq6SH5yc0zNlDh;
-	Wed, 16 Dec 2026 09:25:51 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1797409551;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=d5r4Mi98eutCmUE0NFnhqctHma2agLq0qbjaCEF91HY=;
-	b=EUgGY8wFVyo9lvZQxIJGSzBqFNesTM14kfGL5HsDI18+D1LoJ6AxNEP2lp2UqbDdLwolIX
-	mP1y2kqnlux9jrbZcbfMgaTWQ2rcSvJqeWN3uXZutY0sxCPHnqgpqMkPq36pBFP+zw7V8T
-	dzBTzRGKIwhA5EbICyT887SW+T1H9jQH2lNL0prUNPDbUIdigO2Xk3EPM2Y2E5rplxEhcW
-	6rvBUYQVxeB5PRkL7e2p43DNzcJ7fPKLHn0JrP6oULVOoZP2QQ4ixREPMNtTebCyYs8aJg
-	Bh3Ha92GTwW0Qpn5K9MaYE7MbrAvY+FFwyng7MaBUOjWdguP1OVXijgF6Esmnw==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
-From: Ralf Lici <ralf@mandelbit.com>
-To: Sabrina Dubroca <sd@queasysnail.net>
-Cc: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GSb6IzsP
+Received: by mail-dy2-f2.google.com with SMTP id 5a478bee46e88-327b1d5824fso818537eec.1
+        for <ipsec@lists.linux.dev>; Wed, 16 Dec 2026 05:50:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797429024; x=1798033824; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=byAQlsupzlBLEzx6E5+PZpo67y83KE0yDTfS6e11GWI=;
+        b=GSb6IzsP0cfyWqYbcEIe93/iNZxLKYIpyBvAeFEuCYCqMsrWrfAahvh3LmhojF21TH
+         moUp4KcoRWQRXJGJCDQISOBqBNVWOuvTqNGcstxvANmR+qYWIviYirkDRZDKux2Qk8bS
+         N4TPFdTDGU5BnJs8us0TgEJksuiISl7gi2LgtD5DyPvw8j4tH2iZFW8X6DJ9YwmPAL6r
+         GM3LFujsOorw1nzOFdSoPtbRIqlupuRxGobUCfolmbp1cAAtT47+X7ZSPuIqBxOWzPPN
+         4ADIwKM56aWr6kQVOVBY/wxTSp61vRLThgGdIAnlF3/PlKPIBOuYtGE6qyZ+rJPva6wM
+         jjrw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797429024; x=1798033824;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=byAQlsupzlBLEzx6E5+PZpo67y83KE0yDTfS6e11GWI=;
+        b=InzgqiR1JhCkvuJ1UpyoBL4niipwe2OvZGzIZgPNgCSKQPbee+IQhBywvfHt3iYlyW
+         F92ZPNGMhFs3O1D/L/MwBOxSX4T83laKzUidOHju2DGtDz8rXiBKWeNrW2UH4E1yUn1D
+         m4m1cZx0+IpiPakBTON0JP2oTmM0fuaIrmzxFal0XPrd0sgQVsQUz6kmAwhvC5ro8P2D
+         LQONT6DR/X5S6NlcB7Jxu7Hy10lQu1werEx2xgHNCBGJliETu2W5KuG6vBNmzw+jNefh
+         Ci3L9+epcniU+bJ/mJSwaCurRynT9LVy+G3RRNZfMWQSNc9rWOqdqTi0QOZxgb71d2nW
+         HAkA==
+X-Forwarded-Encrypted: i=1; AL+hErHqE4UIe9DRBUUJWU626Huf11gBKY44WmbCdeotz2AlPNkY80VgnLrkr6yv8IYQperrcHwSkQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHui4rRZxXWdYtGEDTBGxBlqPZPDbjh0463A7AuOuSElkMrCZIO
+	t9dFgsbknru4U0ZSo6YRYi5QC5gJLQIIsjnwcU73hiM0DIEOkFN854vj
+X-Gm-Gg: AZFdTZciSzZMv386ZCVWiD13fPAHwjni0Hyoq4ybtfsYj1hHnA57wP5ZyqNirVf2mn+
+	OVk+g0+ix2FDiav5sEhFf+HMX+GmEIERndkv/kv3SVZ94dIYmxInaXaNfWmNWc+cjPZaKBnkJye
+	F8N0BcglF9eNEKu7z0V/EZdgj6c/BsrYs+pEuLr6GcsWXFBjB9MOT+O56oE4WqA8GJT4/BlI+/V
+	j6anXdWbgoktllhtQ3QqCZ4LhUNS/tWtfdUItrNZLFbAZXgXEBfsz/WQijosXIU/KcECCXT5E/2
+	H++NXmPotAxL5lIT8zDGZ+bk1EIs+h52IIokbpWIkLbsDLpAYr3ydIjTithLpthdjnzc6F8/4Ck
+	PPVjg8U/kCEhFefMEKMmTc2pJpTN7aYzsoYNTayEeSP49oE9DiBYKwUb0qJEz+NIhQq9bw0UjrS
+	CqpMvfbYHQRVrXkBluJG/6ulq7VJx1wd8PVV28+B/p7gbdVYqlNoVqJ+mkp0lITWDtOxl54livC
+	ts50eWYlAl7yCAXxvX2Cbiv1mxzmGqXDN4HGT2GazOK/sBaQckI14fxIuu47xo1soxpky76QVtf
+	ckFX9cZl8HTdtioZpWnPfhFoe+3vQS22V8rdo6DB5qX6GCTwA5W0FAU=
+X-Received: by 2002:a05:7301:5f85:b0:386:b089:3520 with SMTP id 5a478bee46e88-38a546493b9mr3848480eec.19.1797429023968;
+        Wed, 16 Dec 2026 05:50:23 -0800 (PST)
+Received: from DESKTOP-6D59KGG ([2605:52c0:2:6740:be24:11ff:fed5:81ea])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a4d8e370csm11785499eec.24.2026.12.16.05.50.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 05:50:23 -0800 (PST)
+From: Zhou Qiuyue <n0ps1edzz@gmail.com>
+To: netdev@vger.kernel.org
+Cc: David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	davem@davemloft.net,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Simon Horman <horms@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Nicolas Dichtel <nicolas.dichtel@6wind.com>,
-	netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Antonio Quartulli <antonio@mandelbit.com>
-Subject: Re: [PATCH ipsec v4 2/2] selftests: net: add a test for xfrm policy removal
-Date: Wed, 16 Dec 2026 09:25:43 +0100
-Message-ID: <20261216082544.161614-1-ralf@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <ayHEtP5eeny1Qrsr@krikkit>
-References: <cover.1796810617.git.ralf@mandelbit.com> <d0446c928d1257025f200b2e71bf8cb5566518da.1796810617.git.ralf@mandelbit.com> <ayHEtP5eeny1Qrsr@krikkit>
+	Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Hangbin Liu <hangbin.liu@linux.dev>,
+	ipsec@lists.linux.dev
+Subject: [PATCH net v3 0/5] net: close dst device lifetime gaps during unregister
+Date: Wed, 16 Dec 2026 21:50:12 +0800
+Message-ID: <20261216135017.742-1-n0ps1edzz@gmail.com>
+X-Mailer: git-send-email 2.56.1.windows.2
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -87,89 +106,46 @@ List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jq6SH5yc0zNlDh
 
-On Tue, 15 Dec 2026 23:52:36 +0100, Sabrina Dubroca <sd@queasysnail.net> wrote:
-> 2026-12-09, 11:37:53 +0100, Ralf Lici wrote:
-> > diff --git a/tools/testing/selftests/net/xfrm_policy_removal.sh b/tools/testing/selftests/net/xfrm_policy_removal.sh
-> > new file mode 100755
-> > index 000000000000..bbd8e67d57ff
-> > --- /dev/null
-> > +++ b/tools/testing/selftests/net/xfrm_policy_removal.sh
-> > @@ -0,0 +1,236 @@
-> > +#!/bin/bash
-> > +# SPDX-License-Identifier: GPL-2.0
-> > +#
-> > +# Test that removing an xfrm policy invalidates the routes that sockets
-> > +# cached while it was in place.
-> > +#
-> > +# An allow policy without templates exempts UDP to one port from an ESP
-> > +# policy with a lower priority. A connected UDP socket sends a datagram
-> > +# through the allow policy, caching a plain route, then the allow policy is
-> > +# deleted, deleted by index, expires or is flushed, and the socket sends
-> > +# again. The datagrams sent after the removal must be encrypted, as counted
-> > +# by the SA. For the flush, the output default is block instead of the ESP
-> > +# policy, so these sends must fail.
->
-> nit: Here again (and multiple times in the script), a not-so-helpful
-> comment (a pretty verbose description of what the test does and how it
-> checks for the correct behavior, ie an implementation detail).
+Route flushing replaces dst device pointers and releases the old net_device,
+but several readers can retain the old pointer until after the device's final
+reference is observed. v2 placed the grace period too early, before those late
+callbacks and readers were guaranteed to finish.
 
-Ok, will drop most of the comments.
+Move the grace period to immediately after netdev_wait_allrefs_any() observes
+the final reference, recheck the count, and make the identified IPv4, IPv6,
+and XFRM accessors participate in that grace period with RCU read-side
+critical sections.
 
-> It also makes it sound like only UDP would be affected (is that so?).
+Changes in v3:
+ - move synchronize_net() after the final-reference wait
+ - recheck the device refcount after the grace period
+ - include the XFRM reader in the same series
+ - leave the incomplete IPv4 output-interface patch out of the series
+ - rebase on d74658b96e25068f71203c4be3d2c2c827f8b10c
 
-No, any socket that caches its route is affected, as are users of a
-dst_cache such as tunnels. The test uses a connected UDP socket simply
-because it needs no peer.
+The five patches apply sequentially to the recorded base, pass strict
+checkpatch with no warnings or errors, and build in a W=1 kernel. A targeted
+QEMU test passed 100 iterations of the IPv4, IPv6, XFRM, and device-unregister
+churn paths without a kernel fault signature. This is an AI-assisted revision.
+The author directed that their DCO sign-off be added. Submission recipients
+were refreshed against current MAINTAINERS data and the prior public threads.
 
-> [...]
-> > +sender() {
-> > +	local fails
-> > +	local n
-> > +	local i
-> > +
-> > +	exec 3>"/dev/udp/$1/$2" || exit 1
-> [...]
-> > +start_sender() {
-> > +	coproc SENDER {
-> > +		ip netns exec "$NS" bash -c \
-> > +			"$(declare -f sender); sender $DST $PORT"
-> > +	}
-> > +}
-> [...]
-> > +send_datagrams() {
-> > +	local fails
-> > +
-> > +	# Ask the sender for $1 datagrams
-> > +	echo "$1" >&"${SENDER[1]}" || return 1
-> > +	# and print how many of its sends failed.
-> > +	read -r -t 5 fails <&"${SENDER[0]}" || return 1
->
-> That's a lot of obscure bash syntax for a simple test...
->
-> Is that really the "right" way to write this test?
+Zhou Qiuyue (5):
+  net: core: wait for late dst device RCU readers
+  ipv4: route: protect confirm_neigh device access
+  ipv6: route: protect confirm_neigh device access
+  ipv6: route: protect neighbour lookup device access
+  xfrm: use RCU when reading the original dst device
 
-Well, the test needs one socket that stays connected in the namespace
-while the policy is removed, since a new socket would look up a fresh
-route. And that socket must send on demand. That is, the test asks for 1
-datagram first, validates that it went out as plaintext, and then asks
-for 10 more and validate those too. In bash, a coprocess running in the
-namespace is the simplest way I found to keep it open and get the result
-of each send back. If you can identify a simpler way of setting this up,
-I'd be happy to adapt the test accordingly.
+ net/core/dev.c         |  3 +++
+ net/ipv4/route.c       | 12 +++++++++---
+ net/ipv6/route.c       | 21 +++++++++++++++------
+ net/xfrm/xfrm_policy.c | 11 +++++++++--
+ 4 files changed, 36 insertions(+), 11 deletions(-)
 
-Some other tests use socat to keep the socket open in bg and look at
-counters but that wouldn't be reliable here because I can't tell socat
-when to send and when to stop based on the test's steps and reading the
-counters would then become racy.
 
-TBH a better solution exists: a python version using the net selftest
-library, which opens the socket in the netns directly and avoids coproc
-and obscure bashisms. The test would probably shrink to half of its size
-and become much more readable IMHO. But no other xfrm test is in python
-so I'd keep bash for v5 unless you prefer the python version.
-
+base-commit: d74658b96e25068f71203c4be3d2c2c827f8b10c
 -- 
-Ralf Lici
-Mandelbit Srl
+2.56.1.windows.1
+
