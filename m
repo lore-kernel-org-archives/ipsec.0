@@ -1,89 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797431444;
-	b=3riCPTxKiT8EB1UAMB1FloY3FkMe/ugBhxdntB753ituFkbSzdeKQpeZI9sKa3jWN0A8
-	 DqDj5Dh+HTnpBC0vsWFBTHKmZh1p0k4jJwJjjgYb7XINwBwJ0wWbpuRpSnJ24h6NehgaN
-	 b72PVIPnOCbbj4D+jNy65eNNVzTPo3/68cGSSN3f57gPQOODr/Q6Ym1huFQm4ppsocPfI
-	 MsKc/8q/I0DzsVpBtkaIKjZH4faEO9VcBcdjbxoIsstkoMnZhMMU4pnyi3J+hGnh1jzC2
-	 luXdoFZvCFYD8biwL1i0I5hbNcu0+yxbTvDN8ndmNGOiFRhs5IjzhVOOXFIvMO/GIeg==
+	t=1797431814;
+	b=0Gr4nCNx+p4emoQrGxWjkgrBMAIylZkT/14XKc+0KKy6mBorc4UJ1Rl43XpgVrhyb0AP
+	 mYoPO4Uth1txiYu5lSPHHsgftGnREOmGFP1X6ba2vYbg2vueDBvq8Onn5mHhOp/l66pF6
+	 YGWuwUfkovzPfDCcWIkeAVP96gVa3Q2VoV2vzUxrL6LgFEP+3p38ZWOZ8qETJxnDQkBlL
+	 C94zqgeIUpuGKZDkfuXVorLrFwPOoohW7srnM4obcFRRBE5zw9NSejLQr/c73t7pVZuzO
+	 ctWvU/OeMT4JrYHap3IY+itCYo3LnMQ2R3NMB0X93VYJHFs0B4RsEFOdoL7JRV59mdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797431444;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Reply-To:Subject:To:Cc:
-	 References:From:Content-Language:Organization:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=wAhQwQkVgvy13vNvhm35smTsu8IY5QQEbsfpGdxSYYQ=;
-	b=LDhUhIMUj/D/PzkvQGwDBqevuFFQEUZmRZZc+EhxXS+8my7LchqHMKFVYnPExXD6mYDc
-	 T44WjWBDX3b3qTel9yh3RprAhdoBmLojU3UOsDvj5zdyZlukKqeHHjmKiiPvisXo3F/0Z
-	 v/2dwxynwTeLDij0lrLUROOKKWKaexkSTHiVQBSuSoptr4QKdeFPcFVZ6gxDWNnoOCpQg
-	 zsGeRZ/BRARg3SG4ImvlXSEe4/dqjuKbVK35U7WupR848q/ixHgweQcRNk89y7QMe0ZCD
-	 68yrAycClUCWvOoUprIwztNKOCeoJzKUdXVvSFXzjPwzHvj61XWUVZjgOta1b99dC6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797431814;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=nsJZSjGbcq7hvkYKbd+OQs9zX0ltkq1DFpy/u9BwLv0=;
+	b=vbEZoqjuSH0nTgcn4wJf/tKsKvC/vaDfyKSq2aiD5ePhcLwogQpouHGa8rY+foy2uSM7
+	 BS0Liqtf1AyKuX6sjsOrd1rAj4V2dv9nnvwExb0x2tCh8wCz5RcvjeS3nGeP5hs1ROjCJ
+	 RnZljQYDrr8xPQcri1XVKss7NBKJwLaE3nm73w9wu9gP1GnwIvpG1RjdvIxmoY2+IuJcG
+	 72X6Nvj1+kzKwb/vc1YWicIY0rg4xtwDZSYmh3T3lZBEuyOPfyrXBsRz2ljRR15zF9hZy
+	 4mTw1fzfPdmbhcCLVnyFjKgiM82VygQKvFEpBDlD07A+/UeoGMGH6DdMJB/g39oZJOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=6wind.com;
-	spf=pass smtp.mailfrom=6wind.com;
-	dkim=pass header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=CQMpxnih;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MpH9VWkJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35D09606A324
-	for <ipsec@lists.linux.dev>; Wed, 16 Dec 2026 14:30:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35D09606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=6wind.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=6wind.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8216E606A334;
+	Wed, 16 Dec 2026 14:36:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=CQMpxnih
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4e4b1b79cbcso120281f8f.3
-        for <ipsec@lists.linux.dev>; Wed, 16 Dec 2026 06:30:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=6wind.com; s=google; t=1797431442; x=1798036242; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :content-language:from:references:cc:to:subject:reply-to:user-agent
-         :mime-version:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=wAhQwQkVgvy13vNvhm35smTsu8IY5QQEbsfpGdxSYYQ=;
-        b=CQMpxnihRf3O3pM+xAtCEzBkQRNg7FRJ7XBKbyoom3K+XgZn6H0H0n7+b98qYEWlCE
-         dg+klj+/USD/yECelyrhaBy0JGnVpW5PcjGpD31qbmElHZ1mncDz151khOEgIDqDC7/w
-         78oVg+2Shlw1+O5xuxtJhA9VA0K1q/vtcG6goptaKT+i6VfyKCusByJ7MvbLQjdG0Zro
-         QHJbZHA29UoV6AYTGD8wdBxpX4+1W+nFndXDoSJN4cHLTvoPtSg2dC1Pf3moiiq6f5KX
-         1K5Jr9nsyUdtTYESa1MZNepdbysaKeb4NfkHuXqCqfrpiMZ+klkYIPcIQsqUQpkE5iLF
-         bt9g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797431442; x=1798036242;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :content-language:from:references:cc:to:subject:reply-to:user-agent
-         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=wAhQwQkVgvy13vNvhm35smTsu8IY5QQEbsfpGdxSYYQ=;
-        b=0j12TVpM5q8CqQY14oGJyZ9Yg6ETJly0uopom96Gl7ok2M9Ojav+hHfW3SlvM35OyN
-         tFEaTuEyHLbQqkH8SLZr76r6pweGr/fqdo8xiO7p6Z6A0Y57RAXnEzwpUzxdD5jx8cnZ
-         0zHni1NNE6PO9R1gZ3JiX7aoOHy7rHe4Gt6FP/0mP4wtWoYmD8608Wgho06xVEkKBfRq
-         cVdgEHfENRWs7Ca89KjUunJG1AvNuRR51nQqqLE1lPOuCYFpNwEqfFP/i2XA/LTWrWXu
-         /4eQ2I6g/quRfLsKLF/4gOg2xsq60XSmtk24qIXtlAqaMbDnixFCn9aceP3jUdV8qUF/
-         okpw==
-X-Forwarded-Encrypted: i=1; AL+hErHRDhJgmkGX/YDTDCCAoa28OFeSt+yD399cjCGWy1P5O4O/KiH0OWijQtOYUuFrQhJvv4qkPQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEesZW+bHErREi21dTOvjf8y+ZlYegaLfvcVibuAb0K1NybMRhu
-	7fJjPrJGm02OZcCBHfTF/oWWoJRV8PyL6gXClaxABha9/B/yHaBptdXsBAjQPvhBMAc=
-X-Gm-Gg: AZFdTZcgsFtaKj1YtiDSQhiPBTvCP9K5AkrnQw8DQi3voHg7JCMr8y0R7I2ZSoZKhdY
-	2FFGR92Kb/77gbRzwj52MpE5dT6nbkx3XnQmozj8Kns2OCUYSXZ94LY46OiM+jKLwexF5tkgkpn
-	uFBx5kUMy2MiaLiY0hzrFJEhQmpr0b4cNVUQwqwHEvtDgcOftPpDUgwhSMSJO6BJV1kaKwSfhZO
-	mXvO72YUT8YjVk+BPzi/7Wkm/TWqKjiYPuzV6HFQebWDUAH/76imcgaaGnw2JnMbGkEKTXaQNjI
-	p5zv3+HdL1cUrWDF7zYwczXDJ7dJoNwCmOpQF7n7iopVhBSy3ud9QZ1Fckivhl0T0ejjH08nI8G
-	Y5I2BtPWoWFBdgST9vATRVnEM3CkoeoSiA+Gcu/VOVeL7LmuvHTIQvg8FImfB+bdP0KzfPInZ/M
-	0doohXwRnw/JQgTYxFC6CUWSoNR4bFKQ8O0sPrT0neF3N7pe7Ed44phuU0Il3t22JzcG2IJfGjN
-	+SpyOqROJliR4GUBPTyMbM9HwlpFMyAowuowswtIFR0EJ+2v0CBlKgQ3ur8yAcQ/kxODF60LnF+
-	yWQYK4WCG4BNc1nwlGBvkSLIRNBzOL8NDqXVcVS19ygf/up3cHmfNeqpd95tGLJYnzRe4vkD+6O
-	BI0FXOit/I0yO3LAYxZgATUUVLpk=
-X-Received: by 2002:a05:600c:c096:b0:4bd:9169:cfd4 with SMTP id 5b1f17b1804b1-4bd92bfdae0mr43224485e9.0.1797431442426;
-        Wed, 16 Dec 2026 06:30:42 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:ab7:2110:6a1d:efff:fe52:1959? ([2a01:e0a:ab7:2110:6a1d:efff:fe52:1959])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897b546fsm169213565e9.12.2026.12.16.06.30.41
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 06:30:42 -0800 (PST)
-Message-ID: <a0f49fc1-8d80-41ba-a6e5-4e998bfc541b@6wind.com>
-Date: Wed, 16 Dec 2026 15:30:41 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MpH9VWkJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9B851F01566;
+	Wed, 16 Dec 2026 14:36:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797431814;
+	bh=nsJZSjGbcq7hvkYKbd+OQs9zX0ltkq1DFpy/u9BwLv0=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=MpH9VWkJTCBE2/V2zmz9NRMkEMYXHIiruvC4ovkCwzYYYCOMAetDEJKC2x6GcfRuo
+	 QvhdNgCNfI5dDgxtA66tg/eNgREgq2pC7hsZ8Nn3hZOAD8kJGTwmEk9bkqurF/680z
+	 YpYCm8dmpLwKwO168tKZp6lmbND263WIcf2XcXIl+ZA5WqJvzzNhHj/+T6IsectHP+
+	 9sPPNUuwH6hxAGJ1yqq0aDCpyvc/tiZ2+2EnHrDlatjJIgxyMV6rO9/uia5SfpxfkG
+	 eDsZk4Srzy4iF3gp3ovGuGxR04JNaccHIajpCjrSl9RicO3tQG2VxsjqlO25BHoG7D
+	 dpYOM0JBKc66Q==
+Subject: Re: [PATCH ipsec v4 1/2] xfrm: use the frame's own socket in the too
+ big checks
+From: netdev-bot+sashiko@kernel.org
+To: rmustafin@cloudlinux.com
+Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, shuah@kernel.org,
+ netdev@vger.kernel.org, ipsec@lists.linux.dev,
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Wed, 16 Dec 2026 14:36:53 +0000
+Message-ID: <179743181323.3136.10687788406212516070@kernel.org>
+In-Reply-To: <20261215134256.1953484-1-rmustafin@cloudlinux.com>
+References: <20261215134256.1953484-1-rmustafin@cloudlinux.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -93,71 +65,220 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Reply-To: nicolas.dichtel@6wind.com
-Subject: Re: [PATCH ipsec v4 1/2] xfrm: advance the route generation when
- policies are removed
-To: Ralf Lici <ralf@mandelbit.com>, Sabrina Dubroca <sd@queasysnail.net>
-Cc: Steffen Klassert <steffen.klassert@secunet.com>,
- Herbert Xu <herbert@gondor.apana.org.au>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
- Shuah Khan <shuah@kernel.org>, netdev@vger.kernel.org,
- ipsec@lists.linux.dev, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org, Antonio Quartulli <antonio@mandelbit.com>
-References: <cover.1796810617.git.ralf@mandelbit.com>
- <6e2fa09f775662abfd36f301c1946fd8dba1ad61.1796810617.git.ralf@mandelbit.com>
- <ayFWqb2CbFa7azzv@krikkit> <20261215163012.1029849-1-ralf@mandelbit.com>
-From: Nicolas Dichtel <nicolas.dichtel@6wind.com>
-Content-Language: en-US
-Organization: 6WIND
-In-Reply-To: <20261215163012.1029849-1-ralf@mandelbit.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
+Critical: 0 · High: 1 · Medium: 2 · Low: 1
 
-Le 15/12/2026 à 17:30, Ralf Lici a écrit :
-> Hi Sabrina,
-> 
-> On Tue, 15 Dec 2026 16:03:05 +0100, Sabrina Dubroca <sd@queasysnail.net> wrote:
->> 2026-12-09, 11:37:52 +0100, Ralf Lici wrote:
->>> @@ -1695,6 +1711,7 @@ xfrm_policy_bysel_ctx(struct net *net, const struct xfrm_mark *mark, u32 if_id,
->>>  				return pol;
->>>  			}
->>>  			__xfrm_policy_unlink(pol, dir);
->>> +			xfrm_policy_bump_rt_genid(net, pol->family);
->>
->> Depending on developers to add this every time they unlink a policy is
->> pretty fragile. We can't simply move it inside __xfrm_policy_unlink
->> (at least not in its current form), but we at least need something to
->> prevent us from re-introducing the bug because "oops I forgot" (yeah,
->> sashiko would probably catch it, but ¯\_(ツ)_/¯).
-> 
-> Agreed, I tried to keep the patch contained initially (given this is a
-> bugfix) but it grew with revisions and now the unlink+bump pattern is
-> indeed a hidden contract and is also duplicated all around.
-> 
->> It can be in a separate patch, but then there's a 50/50 chance that it
->> never gets done.
-> 
-> Sure, this also lets me address some of Sashiko's findings.
-> 
-> So for v5 my plan is: __xfrm_policy_unlink itself advances the
-> generation when it unlinks an output policy, as only output policies
-> decide which routes get cached. The IPv4 bump is a plain atomic
-> increment, so it stays inline, and the IPv6 one always goes through the
-> work item, which can be queued under the policy lock and from the timer.
-> Insert does the same for the policy it links. The callers in process
-> context then flush the work after dropping the lock, so that IPv6 routes
-> are still invalidated by the time they return.
-> 
-> Nicolas, with that, there is nothing left for a caller to choose, so I'd
-> rather not add the bool. A caller that forgets to flush the work only
-> delays the invalidation until the work runs, as for the timer, instead
-> of losing it. I'll state this in the __xfrm_policy_unlink's kdoc.
-That seems good to me.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Thanks,
-Nicolas
+- [High] The fix leaves the same NULL dereference reachable in xfrm.
+- [Medium] The patch says xfrm6_local_rxpmtu() should be called only when
+  sk is the frame's own socket.
+- [Medium] The commit says that before the patch 'a local sender could
+  get the tunnel endpoint address'.
+- [Low] The commit message understates what the change to the
+  IPV6_DONTFRAG branch fixes.
+
+--
+
+xfrm: use the frame's own socket in the too big checks
+
+This changes __xfrm6_output() so that xfrm_local_error() is only called
+when the frame has its own socket. That avoids a NULL dereference of
+skb->sk for frames forwarded through a UDP tunnel such as vxlan. It also
+limits the IPV6_DONTFRAG / xfrm6_local_rxpmtu() path to the case where
+the passed-in sk is the frame's own socket.
+
+> Call xfrm6_local_rxpmtu() only when sk is the frame's own socket. Before,
+> if the tunnel socket had IPV6_DONTFRAG set, a forwarded frame was silently
+> dropped, and a local sender could get the tunnel endpoint address.
+
+[Severity: Low]
+Is this description complete? It looks like the old code could also go
+through an invalid ipv6_pinfo here.
+
+The old first branch tested xfrm6_local_dontfrag() on the tunnel socket.
+xfrm6_local_rxpmtu() then uses the frame's own socket:
+
+net/ipv6/xfrm6_output.c:xfrm6_local_rxpmtu() {
+	struct sock *sk = skb_to_full_sk(skb);
+	...
+	ipv6_local_rxpmtu(sk, &fl6, mtu);
+}
+
+ipv6_local_rxpmtu() then uses inet6_sk(sk) without a family check:
+
+net/ipv6/datagram.c:ipv6_local_rxpmtu() {
+	struct ipv6_pinfo *np = inet6_sk(sk);
+	...
+	if (!np->rxopt.bits.rxpmtu)
+	...
+	skb = xchg(&np->rxpmtu, skb);
+}
+
+Take L2TP over a user-supplied UDPv6 socket that has IPV6_DONTFRAG set.
+An IPv4 application sending through an l2tpeth device keeps skb->sk, and
+l2tp_xmit_queue() calls inet6_csk_xmit() with the tunnel socket. That
+reaches __xfrm6_output() with sk set to the tunnel socket.
+
+If the owner is an AF_INET socket, pinet6 is NULL, so this is a NULL
+dereference. If the owner is a PPPoL2TP socket, it has no inet_sock
+layout, so the read and the xchg() land in an unrelated structure.
+
+The new sk == skb_to_full_sk(skb) check closes this. Could the commit
+message say so, so stable triage doesn't treat this half of the change
+as only an address leak?
+
+> diff --git a/net/ipv6/xfrm6_output.c b/net/ipv6/xfrm6_output.c
+> index 44b221a09a0c8..0c13591555997 100644
+> --- a/net/ipv6/xfrm6_output.c
+> +++ b/net/ipv6/xfrm6_output.c
+> @@ -88,14 +88,14 @@ static int __xfrm6_output(struct net *net, struct sock *sk, struct sk_buff *skb)
+>  
+>  	toobig = skb->len > mtu && !skb_is_gso(skb);
+>  
+> -	if (toobig && xfrm6_local_dontfrag(sk)) {
+> +	if (toobig && sk == skb_to_full_sk(skb) && xfrm6_local_dontfrag(sk)) {
+>  		xfrm6_local_rxpmtu(skb, mtu);
+>  		kfree_skb(skb);
+>  		return -EMSGSIZE;
+
+[Severity: Medium]
+The v4 notes say that keying DONTFRAG on skb_to_full_sk(skb) alone could
+report the tunnel endpoint address to the sender. Doesn't
+xfrm6_tunnel_check_size(), on the same output path, still use that rule?
+
+net/xfrm/xfrm_output.c:xfrm6_tunnel_check_size() {
+	struct sock *sk = skb_to_full_sk(skb);
+	...
+		if (xfrm6_local_dontfrag(sk))
+			xfrm6_local_rxpmtu(skb, mtu);
+		else if (sk)
+			xfrm_local_error(skb, mtu);
+	...
+}
+
+xfrm6_local_rxpmtu() always reports ipv6_hdr(skb)->daddr. Unlike
+xfrm6_local_error(), it never looks at inner_ipv6_hdr().
+
+Because GSO frames skip the toobig check in __xfrm6_output(), consider a
+local AF_INET6 UDP sender that uses IPV6_DONTFRAG and UDP_SEGMENT,
+sending through vxlan over an IPv6 ESP tunnel mode SA. vxlan keeps GSO,
+and skb_scrub_packet() keeps skb->sk. The segments then go through:
+
+xfrm_output()
+  xfrm_output_gso()     (segments keep sk via __udp_gso_segment())
+    ...
+      xfrm6_prepare_output()
+        ...
+          xfrm6_extract_output()
+            xfrm6_tunnel_check_size()
+              xfrm6_local_rxpmtu()
+
+If a segment is larger than the bundle's dst_mtu, the sender gets
+IPV6_PATHMTU with the vxlan outer daddr (the tunnel endpoint) and the
+outer xfrm MTU. Is this the same leak the patch says it closes?
+
+>  	} else if (toobig && xfrm6_noneed_fragment(skb)) {
+>  		skb->ignore_df = 1;
+>  		goto skip_frag;
+> -	} else if (!skb->ignore_df && toobig && sk) {
+> +	} else if (!skb->ignore_df && toobig && sk && skb_to_full_sk(skb)) {
+>  		xfrm_local_error(skb, mtu);
+>  		kfree_skb(skb);
+>  		return -EMSGSIZE;
+
+[Severity: High]
+Can the same oops still happen through IPTFS? The subject says this
+fixes "the too big checks", but only __xfrm6_output() changes.
+
+For IPTFS SAs, xfrm_bundle_create() sends output straight to the mode
+callback and skips __xfrm6_output():
+
+net/xfrm/xfrm_policy.c:xfrm_bundle_create() {
+	...
+	dst1->output = xfrm[i]->mode_cbs->output;
+	...
+}
+
+iptfs_output_collect() passes the dst_output() sk into
+iptfs_is_too_big(), and that function only checks the caller's sk:
+
+net/xfrm/xfrm_iptfs.c:iptfs_is_too_big() {
+	...
+	if (sk)
+		xfrm_local_error(skb, pmtu);
+	...
+}
+
+xfrm_local_error() still dereferences skb->sk for IPv6 frames:
+
+	else if (skb->protocol == htons(ETH_P_IPV6) &&
+		 skb->sk->sk_family == AF_INET6)
+
+A forwarded frame (skb->sk == NULL) sent through vxlan over an IPTFS SA
+with dont-frag configured would follow this path:
+
+vxlan_xmit_one()
+  udp_tunnel6_xmit_skb(..., sock6->sk, ...)
+    ip6tunnel_xmit()
+      ip6_local_out()     (sets skb->protocol = ETH_P_IPV6)
+        dst_output()
+          iptfs_output_collect(net, vxlan_sk, skb)
+            iptfs_is_too_big()
+              xfrm_local_error()
+
+If skb->len is larger than pmtu, this looks like the same NULL
+dereference shown in the commit message. With an IPv4 vxlan underlay,
+xfrm4_local_error() returns early because skb_to_full_sk() is NULL, so
+the frame is dropped without any ICMP.
+
+The v4 notes say this was raised in two earlier reviews. Would it be
+simpler to add a NULL check for skb->sk in xfrm_local_error() itself, or
+to add the same skb_to_full_sk(skb) check in iptfs_is_too_big()?
+
+[Severity: Medium]
+The commit message says that before the patch "a local sender could get
+the tunnel endpoint address". When sk (the tunnel socket) differs from
+the frame's owner, the frame now reaches this xfrm_local_error() branch
+instead of the rxpmtu one. Can it leak the same address here?
+
+xfrm6_local_error() picks the header based on skb->encapsulation:
+
+net/ipv6/xfrm6_output.c:xfrm6_local_error() {
+	...
+	hdr = skb->encapsulation ? inner_ipv6_hdr(skb) : ipv6_hdr(skb);
+	...
+}
+
+iptunnel_handle_offloads() clears skb->encapsulation for non-GSO frames
+that are not CHECKSUM_PARTIAL. That covers corked or MSG_MORE UDP, raw
+sockets, and devices without checksum offload:
+
+net/ipv4/ip_tunnel_core.c:iptunnel_handle_offloads() {
+	...
+	if (skb->ip_summed != CHECKSUM_PARTIAL) {
+		skb->ip_summed = CHECKSUM_NONE;
+		...
+		skb->encapsulation = 0;
+	}
+	...
+}
+
+vxlan's skb_scrub_packet() also clears ignore_df. For such a frame, the
+condition above is true and ipv6_local_error() queues EMSGSIZE to the
+AF_INET6 sender. The offender address is the outer tunnel destination,
+and ee_info is the outer xfrm MTU.
+
+The v4 notes list this case as unchanged, but the commit log reads as if
+the leak is closed. Could the log say that this patch only closes the
+rxpmtu side of it?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215134256.1953484-1-rmustafin%40cloudlinux.com
