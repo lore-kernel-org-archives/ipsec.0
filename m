@@ -1,55 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797429943;
-	b=UZ0wABaIQDNId+031LEbi7YNwwl52ZU2Ivq+u3wvgJoinV58M69drdoa8XcRdMwlWQla
-	 5I3bhLuuaCMbN/Yd/2WKBsquah/1ZDqUt/Wb/saIRhZeVe9ggxgTF83yNSj/b396CsXZB
-	 E4vp5i92FE6wEuUnh6RMrL18o6iEakcvpvBgQgxTq8SydgmDygeQBeAu3qeLgS9gyCki3
-	 OGD9WZsUqSzTum0knoUdDBtbcmeA+jCBcqEbv7dLWbxsvmSSRmrTU8crLWTHBP4TVQF/p
-	 PmitN42EL17Wz7/QqNIb6rUNAKAOqAX+JTbEeODYx5IVgKDr4RAT3iNQVvIe9eYKwXA==
+	t=1797431444;
+	b=3riCPTxKiT8EB1UAMB1FloY3FkMe/ugBhxdntB753ituFkbSzdeKQpeZI9sKa3jWN0A8
+	 DqDj5Dh+HTnpBC0vsWFBTHKmZh1p0k4jJwJjjgYb7XINwBwJ0wWbpuRpSnJ24h6NehgaN
+	 b72PVIPnOCbbj4D+jNy65eNNVzTPo3/68cGSSN3f57gPQOODr/Q6Ym1huFQm4ppsocPfI
+	 MsKc/8q/I0DzsVpBtkaIKjZH4faEO9VcBcdjbxoIsstkoMnZhMMU4pnyi3J+hGnh1jzC2
+	 luXdoFZvCFYD8biwL1i0I5hbNcu0+yxbTvDN8ndmNGOiFRhs5IjzhVOOXFIvMO/GIeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429943;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=7AgJqgQvGVKi9erStaJkjUaCqWB5CHZuWIme6YXQ1G4=;
-	b=NqV6EOzkAq7KRhem/p89uYJBoq3q1h07RNaPdPB6kOEv0Ej0xgtCMhrHo205id7v+U9o
-	 IanC+IDiAoa0WKxr+x+CyRaxllSyxjdaAClpva02xod3kjeGKTsPJ39dxq+0yHeqj9Icg
-	 TpRJ4NLHVCdJUBzbb1Ig7DQr1xy+VNB9JyI/9wDMtrQLiGc/AXcLZo1wnG0PN1YYC0vlJ
-	 eVX1gL59NU2oufvtYAMODQBWrtU3JDBAz5UB7GmE68e+2j1WCvatgV2GJEUw1CsGI+Kc0
-	 wsOp2Jpyjmc/aVI/60lr7oxEoRHNjIXNDsS39StkSDaTJhHusJWRwx+LzO//Srqn+qA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797431444;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Reply-To:Subject:To:Cc:
+	 References:From:Content-Language:Organization:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=wAhQwQkVgvy13vNvhm35smTsu8IY5QQEbsfpGdxSYYQ=;
+	b=LDhUhIMUj/D/PzkvQGwDBqevuFFQEUZmRZZc+EhxXS+8my7LchqHMKFVYnPExXD6mYDc
+	 T44WjWBDX3b3qTel9yh3RprAhdoBmLojU3UOsDvj5zdyZlukKqeHHjmKiiPvisXo3F/0Z
+	 v/2dwxynwTeLDij0lrLUROOKKWKaexkSTHiVQBSuSoptr4QKdeFPcFVZ6gxDWNnoOCpQg
+	 zsGeRZ/BRARg3SG4ImvlXSEe4/dqjuKbVK35U7WupR848q/ixHgweQcRNk89y7QMe0ZCD
+	 68yrAycClUCWvOoUprIwztNKOCeoJzKUdXVvSFXzjPwzHvj61XWUVZjgOta1b99dC6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DWIHufV4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=6wind.com;
+	spf=pass smtp.mailfrom=6wind.com;
+	dkim=pass header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=CQMpxnih;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDC7560A3802
-	for <ipsec@lists.linux.dev>; Wed, 16 Dec 2026 14:05:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35D09606A324
+	for <ipsec@lists.linux.dev>; Wed, 16 Dec 2026 14:30:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35D09606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=6wind.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=6wind.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DWIHufV4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 822E51F0156C
-	for <ipsec@lists.linux.dev>; Wed, 16 Dec 2026 14:05:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797429943;
-	bh=7AgJqgQvGVKi9erStaJkjUaCqWB5CHZuWIme6YXQ1G4=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=DWIHufV4cRCAWwGSMRGI1mNVzk/J2bvHcz8RUc7adJeslPnPFKyWPRkVjJQBOEes7
-	 seCYKsdquBoVmq1PEdfYvE697gTR6sfDvBTxsNLDK3y5FOGrCNqkt7YmuFuS8LNJ60
-	 yCwyMnp+lbre9OZIAM/lBp8mbTcwi/I0kDv1y9vnv7GwDy0nYFw6ugWqH2r670rTC7
-	 Hw5OKXAtfx5WcGO0J0N3uXLhXjpULxH3Q9kpfB5HKHoeCBnj0PG9mxxUiVUgMlfF3C
-	 briPq+cCdpOA/EbMBrBQMjXzQBX/aWU6BaPEHPC/DC53XEc7bpAnlcqcNc1bcSMptS
-	 opzLBqobzOQpw==
-Received: by mail-oa1-f43.google.com with SMTP id 586e51a60fabf-50a68a295c2so262199fac.1
-        for <ipsec@lists.linux.dev>; Wed, 16 Dec 2026 06:05:43 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGFYqHJKhjz8bXnKL+PqAuC2dwE9vxYpFXqKEL6qUthfygWfbws78rsyj+1MBTibuV1X831zw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEdfo54nTGhGtYtE8ndJLEGXOMZ5b/HGgO+Uu/9zgluIhZuWKy8
-	A5wiK8CyTKWdp0nmXIjp2OKS/yVx6GGxGilBhS2XHf+z9j3uQITv/no6xukJhD4Vp2i6Y/xLKEX
-	Kh9nuH4kQdXi0GhT9WWqVwIjEBXzrkwI=
-X-Received: by 2002:a05:6870:1426:b0:4a7:2342:e65f with SMTP id
- 586e51a60fabf-50929a7a652mr1876185fac.61.1797429942718; Wed, 16 Dec 2026
- 06:05:42 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=6wind.com header.i=@6wind.com header.a=rsa-sha256 header.s=google header.b=CQMpxnih
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4e4b1b79cbcso120281f8f.3
+        for <ipsec@lists.linux.dev>; Wed, 16 Dec 2026 06:30:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=6wind.com; s=google; t=1797431442; x=1798036242; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :content-language:from:references:cc:to:subject:reply-to:user-agent
+         :mime-version:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=wAhQwQkVgvy13vNvhm35smTsu8IY5QQEbsfpGdxSYYQ=;
+        b=CQMpxnihRf3O3pM+xAtCEzBkQRNg7FRJ7XBKbyoom3K+XgZn6H0H0n7+b98qYEWlCE
+         dg+klj+/USD/yECelyrhaBy0JGnVpW5PcjGpD31qbmElHZ1mncDz151khOEgIDqDC7/w
+         78oVg+2Shlw1+O5xuxtJhA9VA0K1q/vtcG6goptaKT+i6VfyKCusByJ7MvbLQjdG0Zro
+         QHJbZHA29UoV6AYTGD8wdBxpX4+1W+nFndXDoSJN4cHLTvoPtSg2dC1Pf3moiiq6f5KX
+         1K5Jr9nsyUdtTYESa1MZNepdbysaKeb4NfkHuXqCqfrpiMZ+klkYIPcIQsqUQpkE5iLF
+         bt9g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797431442; x=1798036242;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :content-language:from:references:cc:to:subject:reply-to:user-agent
+         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=wAhQwQkVgvy13vNvhm35smTsu8IY5QQEbsfpGdxSYYQ=;
+        b=0j12TVpM5q8CqQY14oGJyZ9Yg6ETJly0uopom96Gl7ok2M9Ojav+hHfW3SlvM35OyN
+         tFEaTuEyHLbQqkH8SLZr76r6pweGr/fqdo8xiO7p6Z6A0Y57RAXnEzwpUzxdD5jx8cnZ
+         0zHni1NNE6PO9R1gZ3JiX7aoOHy7rHe4Gt6FP/0mP4wtWoYmD8608Wgho06xVEkKBfRq
+         cVdgEHfENRWs7Ca89KjUunJG1AvNuRR51nQqqLE1lPOuCYFpNwEqfFP/i2XA/LTWrWXu
+         /4eQ2I6g/quRfLsKLF/4gOg2xsq60XSmtk24qIXtlAqaMbDnixFCn9aceP3jUdV8qUF/
+         okpw==
+X-Forwarded-Encrypted: i=1; AL+hErHRDhJgmkGX/YDTDCCAoa28OFeSt+yD399cjCGWy1P5O4O/KiH0OWijQtOYUuFrQhJvv4qkPQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uEesZW+bHErREi21dTOvjf8y+ZlYegaLfvcVibuAb0K1NybMRhu
+	7fJjPrJGm02OZcCBHfTF/oWWoJRV8PyL6gXClaxABha9/B/yHaBptdXsBAjQPvhBMAc=
+X-Gm-Gg: AZFdTZcgsFtaKj1YtiDSQhiPBTvCP9K5AkrnQw8DQi3voHg7JCMr8y0R7I2ZSoZKhdY
+	2FFGR92Kb/77gbRzwj52MpE5dT6nbkx3XnQmozj8Kns2OCUYSXZ94LY46OiM+jKLwexF5tkgkpn
+	uFBx5kUMy2MiaLiY0hzrFJEhQmpr0b4cNVUQwqwHEvtDgcOftPpDUgwhSMSJO6BJV1kaKwSfhZO
+	mXvO72YUT8YjVk+BPzi/7Wkm/TWqKjiYPuzV6HFQebWDUAH/76imcgaaGnw2JnMbGkEKTXaQNjI
+	p5zv3+HdL1cUrWDF7zYwczXDJ7dJoNwCmOpQF7n7iopVhBSy3ud9QZ1Fckivhl0T0ejjH08nI8G
+	Y5I2BtPWoWFBdgST9vATRVnEM3CkoeoSiA+Gcu/VOVeL7LmuvHTIQvg8FImfB+bdP0KzfPInZ/M
+	0doohXwRnw/JQgTYxFC6CUWSoNR4bFKQ8O0sPrT0neF3N7pe7Ed44phuU0Il3t22JzcG2IJfGjN
+	+SpyOqROJliR4GUBPTyMbM9HwlpFMyAowuowswtIFR0EJ+2v0CBlKgQ3ur8yAcQ/kxODF60LnF+
+	yWQYK4WCG4BNc1nwlGBvkSLIRNBzOL8NDqXVcVS19ygf/up3cHmfNeqpd95tGLJYnzRe4vkD+6O
+	BI0FXOit/I0yO3LAYxZgATUUVLpk=
+X-Received: by 2002:a05:600c:c096:b0:4bd:9169:cfd4 with SMTP id 5b1f17b1804b1-4bd92bfdae0mr43224485e9.0.1797431442426;
+        Wed, 16 Dec 2026 06:30:42 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:ab7:2110:6a1d:efff:fe52:1959? ([2a01:e0a:ab7:2110:6a1d:efff:fe52:1959])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897b546fsm169213565e9.12.2026.12.16.06.30.41
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 06:30:42 -0800 (PST)
+Message-ID: <a0f49fc1-8d80-41ba-a6e5-4e998bfc541b@6wind.com>
+Date: Wed, 16 Dec 2026 15:30:41 +0100
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -59,138 +93,71 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216135017.742-1-n0ps1edzz@gmail.com> <20261216135017.742-2-n0ps1edzz@gmail.com>
-In-Reply-To: <20261216135017.742-2-n0ps1edzz@gmail.com>
-From: Eric Dumazet <edumazet@kernel.org>
-Date: Wed, 16 Dec 2026 15:05:31 +0100
-X-Gmail-Original-Message-ID: <CAL4WiipbUTsKV-NrD9YUg9kD_wnjOnzpt66H-7noO-pyvJuUeQ@mail.gmail.com>
-X-Gm-Features: Aa3M54rmAtxdRI-cHnJhQId8xsDW9MaRVXJELh2XlTXSfDEq3QVeSlKaHZVv5LA
-Message-ID: <CAL4WiipbUTsKV-NrD9YUg9kD_wnjOnzpt66H-7noO-pyvJuUeQ@mail.gmail.com>
-Subject: Re: [PATCH net v3 1/5] net: core: wait for late dst device RCU readers
-To: Zhou Qiuyue <n0ps1edzz@gmail.com>
-Cc: netdev@vger.kernel.org, David Ahern <dsahern@kernel.org>, 
-	Ido Schimmel <idosch@nvidia.com>, davem@davemloft.net, Jakub Kicinski <kuba@kernel.org>, 
-	Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
-	Steffen Klassert <steffen.klassert@secunet.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
-	Kuniyuki Iwashima <kuniyu@google.com>, Hangbin Liu <hangbin.liu@linux.dev>, ipsec@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Reply-To: nicolas.dichtel@6wind.com
+Subject: Re: [PATCH ipsec v4 1/2] xfrm: advance the route generation when
+ policies are removed
+To: Ralf Lici <ralf@mandelbit.com>, Sabrina Dubroca <sd@queasysnail.net>
+Cc: Steffen Klassert <steffen.klassert@secunet.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
+ Shuah Khan <shuah@kernel.org>, netdev@vger.kernel.org,
+ ipsec@lists.linux.dev, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Antonio Quartulli <antonio@mandelbit.com>
+References: <cover.1796810617.git.ralf@mandelbit.com>
+ <6e2fa09f775662abfd36f301c1946fd8dba1ad61.1796810617.git.ralf@mandelbit.com>
+ <ayFWqb2CbFa7azzv@krikkit> <20261215163012.1029849-1-ralf@mandelbit.com>
+From: Nicolas Dichtel <nicolas.dichtel@6wind.com>
+Content-Language: en-US
+Organization: 6WIND
+In-Reply-To: <20261215163012.1029849-1-ralf@mandelbit.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Le mer. 16 d=C3=A9c. 2026 =C3=A0 14:50, Zhou Qiuyue <n0ps1edzz@gmail.com> a=
- =C3=A9crit :
->
-> Route flushing replaces each dst device pointer with the blackhole device
-> and drops the old device reference.  Readers which started before that
-> replacement can still be using the old pointer when
-> netdev_wait_allrefs_any() observes the unregistering device's final
-> reference.
->
-> Wait for those readers after the reference count reaches one and before
-> removing the device from the todo list.  Recheck the reference count
-> because a reference can be acquired while the grace period runs.
->
-> This placement addresses the v2 review: the earlier grace period ran befo=
-re
-> the final dst callbacks and therefore could not cover these readers.
->
-> OpenAI Codex analyzed the public v2 feedback and helped prepare this v3
-> revision.  The author directed that their DCO sign-off be added.
->
-> The five-patch series builds in a W=3D1 kernel.  A targeted QEMU test pas=
-sed
-> 100 iterations of IPv4, IPv6, XFRM, and device-unregister churn paths.
->
-> Fixes: ca6854799069 ("ipv4: Batch rt_flush_dev() in netdev_run_todo().")
-> Fixes: f12d2907992d ("ipv6: Batch rt6_uncached_list_flush_dev() in netdev=
-_run_todo().")
-> Link: https://lore-kernel.gnuweeb.org/netdev/179584815675.3135.5910244068=
-046256837@kernel.org/
-> Signed-off-by: Zhou Qiuyue <n0ps1edzz@gmail.com>
-> ---
->  net/core/dev.c | 3 +++
->  1 file changed, 3 insertions(+)
->
-> diff --git a/net/core/dev.c b/net/core/dev.c
-> index 4697b81..7c40554 100644
-> --- a/net/core/dev.c
-> +++ b/net/core/dev.c
-> @@ -12064,6 +12064,9 @@ void netdev_run_todo(void)
->                 struct net *net;
->
->                 dev =3D netdev_wait_allrefs_any(&list);
-> +               synchronize_net();
-> +               if (unlikely(netdev_refcnt_read(dev) !=3D 1))
-> +                       continue;
->                 list_del(&dev->todo_list);
->                 net =3D dev_net(dev);
->
 
-Nope.
 
-This adds one synchronize_net() per device, and RTNL is not held here,
-so these are not expedited.
+Le 15/12/2026 à 17:30, Ralf Lici a écrit :
+> Hi Sabrina,
+> 
+> On Tue, 15 Dec 2026 16:03:05 +0100, Sabrina Dubroca <sd@queasysnail.net> wrote:
+>> 2026-12-09, 11:37:52 +0100, Ralf Lici wrote:
+>>> @@ -1695,6 +1711,7 @@ xfrm_policy_bysel_ctx(struct net *net, const struct xfrm_mark *mark, u32 if_id,
+>>>  				return pol;
+>>>  			}
+>>>  			__xfrm_policy_unlink(pol, dir);
+>>> +			xfrm_policy_bump_rt_genid(net, pol->family);
+>>
+>> Depending on developers to add this every time they unlink a policy is
+>> pretty fragile. We can't simply move it inside __xfrm_policy_unlink
+>> (at least not in its current form), but we at least need something to
+>> prevent us from re-introducing the bug because "oops I forgot" (yeah,
+>> sashiko would probably catch it, but ¯\_(ツ)_/¯).
+> 
+> Agreed, I tried to keep the patch contained initially (given this is a
+> bugfix) but it grew with revisions and now the unlink+bump pattern is
+> indeed a hidden contract and is also duplicated all around.
+> 
+>> It can be in a separate patch, but then there's a 50/50 chance that it
+>> never gets done.
+> 
+> Sure, this also lets me address some of Sashiko's findings.
+> 
+> So for v5 my plan is: __xfrm_policy_unlink itself advances the
+> generation when it unlinks an output policy, as only output policies
+> decide which routes get cached. The IPv4 bump is a plain atomic
+> increment, so it stays inline, and the IPv6 one always goes through the
+> work item, which can be queued under the policy lock and from the timer.
+> Insert does the same for the policy it links. The callers in process
+> context then flush the work after dropping the lock, so that IPv6 routes
+> are still invalidated by the time they return.
+> 
+> Nicolas, with that, there is nothing left for a caller to choose, so I'd
+> rather not add the bool. A caller that forgets to flush the work only
+> delays the invalidation until the work runs, as for the timer, instead
+> of losing it. I'll state this in the __xfrm_policy_unlink's kdoc.
+That seems good to me.
 
-Dismantling a netns with thousands of devices would wait for thousands
-of consecutive grace periods. This defeats the purpose of the commits
-you list in the Fixes: tags.
-
-We need one grace period per batch, not per device. Something like
-(untested):
-
-LIST_HEAD(done);
-...
-while (!list_empty(&list)) {
-dev =3D netdev_wait_allrefs_any(&list);
-list_move_tail(&dev->todo_list, &done);
-}
-
-/* Wait for dst_dev_rcu() users. */
-if (!list_empty(&done))
-synchronize_net();
-
-cnt =3D 0;
-list_for_each_entry_safe(dev, tmp, &done, todo_list) {
-struct net *net =3D dev_net(dev);
-
-list_del(&dev->todo_list);
-
-/* paranoia */
-BUG_ON(netdev_refcnt_read(dev) !=3D 1);
-...
-}
-
-About the changelog and tags:
-
-The two Fixes: tags only cover the uncached lists flushes, which used to
-run from the NETDEV_UNREGISTER notifiers, before the synchronize_net()
-in unregister_netdevice_many_notify().
-
-dst_dev_put() calls from RCU callbacks (rt_fibinfo_free_cpus(),
-fib6_nh_release_dsts()) are older than that. Please describe the two
-cases separately.
-
-Same remark for patches 2-5: these readers were not in an RCU read-side
-critical section at all, so they were not protected before the batching
-either. The Fixes: tags you had in v2 were closer.
-
-Please also:
-
-- Keep in the changelogs how each issue was found, and the KASAN
-  reports you had in v2, stating clearly which ones needed an added
-  delay to trigger. netdev-bot already asked for this.
-
-- Move the "addresses the v2 review" and other revision notes after
-  the --- marker, and do not repeat the same paragraphs in every patch.
-
-- Use lore.kernel.org for Link: tags.
-
-"100 iterations without a fault" does not tell us much, given that you
-needed an artificial delay to trigger the reports in the first place.
-Please test with the same instrumentation, before and after the series.
-
-Also note that many dst->dev readers in the same paths (ip_setup_cork(),
-__ip_append_data(), raw_send_hdrinc(), ...) still run without RCU
-protection. Please state in the cover letter what the series does not
-cover.
-
-pw-bot: cr
+Thanks,
+Nicolas
