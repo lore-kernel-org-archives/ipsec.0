@@ -1,77 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797409313;
-	b=ehCLNkYnYxggKw3kz66tpOTDP4Cu4mOaNCJ8AC6pSHmdQEuRDeo/k62P2s9AGmZR2ZMj
-	 ysaAcZQMfsYZVUo3ukQycw8R7P8NKTSlKvmPm7/yHW3NrCYCWkhgM65gpXTxhnbDYdJ6Q
-	 I/2ilDp+enNE6u2vXq4fCvq+LGJxOWtqevHiDjhaneWHQCm7dZ9o9aIwzdnHNw0Fwz8lL
-	 V41eD7vhcUsOS8KEtUQGPusBiwJdMYZgS9op0KO3d54yYgqZT4q5hysWfevDnY0h2b8im
-	 T5F2m02cGwa0Xzo8KynaEMGDOjfCYnra9zug3pSGEvNL1kiZnFZY74vY0guVyISSNJQ==
+	t=1797409556;
+	b=U2R+vcl/SG4N5drPPNVUQ0ge1vKXoA6C+Jr/hdCVl704WrGGA2REjqqoDVpWXCKs+qgV
+	 0Uz126s97l1oUm7JXHxaxhMyRlfZN3EXZHGwzqAY/ZJXT36z/Qv47kJGqcJykNIY75Hkn
+	 BQFeooSFQIE3nfLrPjoxS69KpvWOPcwH7If7kgPejFuy7049XGU6wsj2ZwFYjpELLrG84
+	 7qOxz50ok4bnUe/MlJO77YQ+JB+oy5BwQvk/vpIF97us9C3ntNLc29cHrf/aYrZ0SBk1r
+	 Llp2aImcJ6nVDPth8gANv8emJD6nFPVqp29kTgSw2LoOatBpi1A1lUYyMLD2t4Xs98A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797409313;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
-	 DKIM-Signature:Received:Received:From:To:CC:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-ClientProxiedBy;
-	bh=dHWDFEC4AYAsEeovqhd6pWXtVRlyxEWrb5R+YKVRevs=;
-	b=rop/YgZZjccUn4I3SnyLQ7uKhGMtJe2RWBzM6eXkkPoSzLTFUTt515NDmEdmBQBfr5uh
-	 1rmbLM+OEKdXf2Z+AoOWLzyjuN3iks0MQTYx9OD1QvuRSQ62z5WenyuUF+5iqdFApGgTU
-	 ALpk9kGYLiQp9/210vBBOtg8oO+tl+iGxU5KCegHVuFQckHKwoPGumC4GHBj8A8yNjPqB
-	 oTxjWuLhkauZaDZP8k6TPbz6H7bHjTkCqL/a1ijIIakSzuE9JUkODqGjZ+qSdZtpJCeCB
-	 Lerjj5CIvroFtZfOR4rAsceokzwejYTbg3anVklupKe97BeEDYLISa3GJustmZLo1GQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797409556;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=d5r4Mi98eutCmUE0NFnhqctHma2agLq0qbjaCEF91HY=;
+	b=bcewoXJM4D7p+uDRwuB/I9b2764SF3UHTlsozofytoJ05kL5noCxHLpuIc+GVQBPBHpz
+	 wwQY3k2CRPSjY2WWPxF0qD4+wgEeY5YBuwtHMbF8XHD7i40cpvDh0gryELKPlxJi5GQ5U
+	 qUGqvsUE+e5vMZ1zYMepyP9wb6tiuCprHhgLg25miYyGFum3fsLZCYgF/puOCseYdFjG5
+	 Vnr6sXYRv0mgMnijUBBHZKX5GvPVsKwwATqHhB6N3mn01iUhshZwxSTel8P14P7/9IABI
+	 ALrHrptiSyu9WTKPSoAGYAeR/IhUj6xxW8onE+JgyNVc24GWBUpHa/mZwTV7p+ok/+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=secunet.com;
-	spf=pass smtp.mailfrom=secunet.com;
-	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=qOUl4j0A;
-	arc=none smtp.remote-ip=62.96.220.36
-Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=EUgGY8wF;
+	arc=none smtp.remote-ip=195.10.208.55
+Received: from mout-b-110.mailbox.org (mout-b-110.mailbox.org [195.10.208.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0116B606A320
-	for <ipsec@lists.linux.dev>; Wed, 16 Dec 2026 08:21:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0116B606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02CA4606A320
+	for <ipsec@lists.linux.dev>; Wed, 16 Dec 2026 08:25:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02CA4606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=qOUl4j0A
-Received: from localhost (localhost [127.0.0.1])
-	by mx1.secunet.com (Postfix) with ESMTP id A6E6D20842;
-	Wed, 16 Dec 2026 09:21:44 +0100 (CET)
-X-Virus-Scanned: by secunet
-Received: from mx1.secunet.com ([127.0.0.1])
- by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
- with ESMTP id RyYUXW6IocOt; Wed, 16 Dec 2026 09:21:44 +0100 (CET)
-Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=EUgGY8wF
+Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx1.secunet.com (Postfix) with ESMTPS id 2529E201A7;
-	Wed, 16 Dec 2026 09:21:44 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com 2529E201A7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
-	s=202301; t=1797409304;
-	bh=dHWDFEC4AYAsEeovqhd6pWXtVRlyxEWrb5R+YKVRevs=;
-	h=From:To:CC:Subject:Date:From;
-	b=qOUl4j0AN19QnGD/NUXV309vXxGIJ5kLrcXTSn+oRvKJdiIVDUNpQA3wXnenH6yzl
-	 Uy3edbk8tJb9VJ/6oqZLt0lzMv+jDW6OxinTHYhnvWegSh3cosF5thkRUMHIm3rq6r
-	 AQSwMo0Zy4xCe7E5C5WSQ1Y8wD4CxePvMDgb6EHVyoHTHx5JmGaba9ZYyO8MqKr9+9
-	 gvM53xjX168hxBeh4BU2b8K+8uaBK3cGIjSIQqqNCvdmf/dGx4CnQbmFJIfwLhm8Qp
-	 UcvqCojLJnyM6QefO66HKp1NEZXEivP5Hsd9eSsVI4iTe+03ESDk5ih9BvlfAlkh6w
-	 g0AvfOAVYF7PQ==
-Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Wed, 16 Dec
- 2026 09:21:43 +0100
-Received: (nullmailer pid 3558297 invoked by uid 1000);
-	Wed, 16 Dec 2026 08:21:42 -0000
-From: Steffen Klassert <steffen.klassert@secunet.com>
-To: David Miller <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-CC: Herbert Xu <herbert@gondor.apana.org.au>, Steffen Klassert
-	<steffen.klassert@secunet.com>, <netdev@vger.kernel.org>,
-	<ipsec@lists.linux.dev>
-Subject: pull request (net-next): ipsec-next 2026-12-16
-Date: Wed, 16 Dec 2026 09:21:22 +0100
-Message-ID: <20261216082134.3557581-1-steffen.klassert@secunet.com>
-X-Mailer: git-send-email 2.53.0
+	by mout-b-110.mailbox.org (Postfix) with ESMTPS id 4jq6SH5yc0zNlDh;
+	Wed, 16 Dec 2026 09:25:51 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1797409551;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=d5r4Mi98eutCmUE0NFnhqctHma2agLq0qbjaCEF91HY=;
+	b=EUgGY8wFVyo9lvZQxIJGSzBqFNesTM14kfGL5HsDI18+D1LoJ6AxNEP2lp2UqbDdLwolIX
+	mP1y2kqnlux9jrbZcbfMgaTWQ2rcSvJqeWN3uXZutY0sxCPHnqgpqMkPq36pBFP+zw7V8T
+	dzBTzRGKIwhA5EbICyT887SW+T1H9jQH2lNL0prUNPDbUIdigO2Xk3EPM2Y2E5rplxEhcW
+	6rvBUYQVxeB5PRkL7e2p43DNzcJ7fPKLHn0JrP6oULVOoZP2QQ4ixREPMNtTebCyYs8aJg
+	Bh3Ha92GTwW0Qpn5K9MaYE7MbrAvY+FFwyng7MaBUOjWdguP1OVXijgF6Esmnw==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
+From: Ralf Lici <ralf@mandelbit.com>
+To: Sabrina Dubroca <sd@queasysnail.net>
+Cc: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
+	Nicolas Dichtel <nicolas.dichtel@6wind.com>,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Antonio Quartulli <antonio@mandelbit.com>
+Subject: Re: [PATCH ipsec v4 2/2] selftests: net: add a test for xfrm policy removal
+Date: Wed, 16 Dec 2026 09:25:43 +0100
+Message-ID: <20261216082544.161614-1-ralf@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <ayHEtP5eeny1Qrsr@krikkit>
+References: <cover.1796810617.git.ralf@mandelbit.com> <d0446c928d1257025f200b2e71bf8cb5566518da.1796810617.git.ralf@mandelbit.com> <ayHEtP5eeny1Qrsr@krikkit>
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -82,55 +87,89 @@ List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EXCH-04.secunet.de (10.32.0.184) To EXCH-01.secunet.de
- (10.32.0.171)
+X-Rspamd-Queue-Id: 4jq6SH5yc0zNlDh
 
-1) docs: xfrm: Fix the two aevent sysctl paths
-   Fix the sysctl names in the async event documentation, so the
-   documented paths match the ones the kernel registers.
-   From Karl Mehltretter.
+On Tue, 15 Dec 2026 23:52:36 +0100, Sabrina Dubroca <sd@queasysnail.net> wrote:
+> 2026-12-09, 11:37:53 +0100, Ralf Lici wrote:
+> > diff --git a/tools/testing/selftests/net/xfrm_policy_removal.sh b/tools/testing/selftests/net/xfrm_policy_removal.sh
+> > new file mode 100755
+> > index 000000000000..bbd8e67d57ff
+> > --- /dev/null
+> > +++ b/tools/testing/selftests/net/xfrm_policy_removal.sh
+> > @@ -0,0 +1,236 @@
+> > +#!/bin/bash
+> > +# SPDX-License-Identifier: GPL-2.0
+> > +#
+> > +# Test that removing an xfrm policy invalidates the routes that sockets
+> > +# cached while it was in place.
+> > +#
+> > +# An allow policy without templates exempts UDP to one port from an ESP
+> > +# policy with a lower priority. A connected UDP socket sends a datagram
+> > +# through the allow policy, caching a plain route, then the allow policy is
+> > +# deleted, deleted by index, expires or is flushed, and the socket sends
+> > +# again. The datagrams sent after the removal must be encrypted, as counted
+> > +# by the SA. For the flush, the output default is block instead of the ESP
+> > +# policy, so these sends must fail.
+>
+> nit: Here again (and multiple times in the script), a not-so-helpful
+> comment (a pretty verbose description of what the test does and how it
+> checks for the correct behavior, ie an implementation detail).
 
-2) xfrm: check state validity under lock in xfrm_state_find()
-   Move the state validity check under the lock in the state lookup,
-   so an invalid state can't slip into the output cache.
-   From Tristan Madani.
+Ok, will drop most of the comments.
 
-3) xfrm: remove three registration spinlocks
-   Drop the dedicated registration spinlocks, as the objects they
-   guard are already RCU protected and only change rarely.
-   From Eric Dumazet.
+> It also makes it sound like only UDP would be affected (is that so?).
 
+No, any socket that caches its route is affected, as are users of a
+dst_cache such as tunnels. The test uses a connected UDP socket simply
+because it needs no peer.
 
-Please pull or let me know if there are problems.
+> [...]
+> > +sender() {
+> > +	local fails
+> > +	local n
+> > +	local i
+> > +
+> > +	exec 3>"/dev/udp/$1/$2" || exit 1
+> [...]
+> > +start_sender() {
+> > +	coproc SENDER {
+> > +		ip netns exec "$NS" bash -c \
+> > +			"$(declare -f sender); sender $DST $PORT"
+> > +	}
+> > +}
+> [...]
+> > +send_datagrams() {
+> > +	local fails
+> > +
+> > +	# Ask the sender for $1 datagrams
+> > +	echo "$1" >&"${SENDER[1]}" || return 1
+> > +	# and print how many of its sends failed.
+> > +	read -r -t 5 fails <&"${SENDER[0]}" || return 1
+>
+> That's a lot of obscure bash syntax for a simple test...
+>
+> Is that really the "right" way to write this test?
 
-Thanks!
+Well, the test needs one socket that stays connected in the namespace
+while the policy is removed, since a new socket would look up a fresh
+route. And that socket must send on demand. That is, the test asks for 1
+datagram first, validates that it went out as plaintext, and then asks
+for 10 more and validate those too. In bash, a coprocess running in the
+namespace is the simplest way I found to keep it open and get the result
+of each send back. If you can identify a simpler way of setting this up,
+I'd be happy to adapt the test accordingly.
 
-The following changes since commit 66726ba54a01a2951688a56f5eb4d13d063acbea:
+Some other tests use socat to keep the socket open in bg and look at
+counters but that wouldn't be reliable here because I can't tell socat
+when to send and when to stop based on the test's steps and reading the
+counters would then become racy.
 
-  Merge branch 'net-hinic3-bugfix-for-later-patch-set' (2026-11-18 18:09:28 -0800)
+TBH a better solution exists: a python version using the net selftest
+library, which opens the socket in the netns directly and avoids coproc
+and obscure bashisms. The test would probably shrink to half of its size
+and become much more readable IMHO. But no other xfrm test is in python
+so I'd keep bash for v5 unless you prefer the python version.
 
-are available in the Git repository at:
-
-  git://git.kernel.org/pub/scm/linux/kernel/git/klassert/ipsec-next.git tags/ipsec-next-2026-12-16
-
-for you to fetch changes up to 4d12fa4df5c15cebc587644e84b8f972874e66f1:
-
-  xfrm: remove three registration spinlocks (2026-11-24 08:09:38 +0100)
-
-----------------------------------------------------------------
-ipsec-next-2026-12-16
-
-----------------------------------------------------------------
-Eric Dumazet (1):
-      xfrm: remove three registration spinlocks
-
-Karl Mehltretter (1):
-      docs: xfrm: Fix the two aevent sysctl paths
-
-Tristan Madani (1):
-      xfrm: check state validity under lock in xfrm_state_find()
-
- Documentation/networking/xfrm/xfrm_sync.rst |  4 +-
- net/xfrm/xfrm_state.c                       | 65 ++++++++++-------------------
- 2 files changed, 24 insertions(+), 45 deletions(-)
+-- 
+Ralf Lici
+Mandelbit Srl
