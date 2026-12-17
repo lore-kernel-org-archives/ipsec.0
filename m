@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797480404;
-	b=TELDSYjekUuSXtxgGBY+UsWmlzwkDovTtbuOQPBCdXNtmE+s5S2pGLTvYShMrvSJJ5Xq
-	 WWT1/I24XGHcw64vXO+nLQwVDBrsb5BPlDXQXrkDEkMkPlTiFM8WnFOi8rqOnA08pRJ5b
-	 5aymja4Bak65At/8qPTyoeCTYIEoMAweLbWu3dFbvfW1cvx50k0zLuh9g3Y3Eo7QyQldh
-	 MbPFj0vstWcpIpf+J1MV/PPzLruvH7xLfQE07+c4BzY+C1jVWE89qIh3/UDy1WHVXwVp6
-	 HalIvseoRUIFoeq/JAv7yy/feQkyKj1BowRof+rVP7BT1pUex5WmZ2h7yUlLeNj+LtA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797480404;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797489039;
+	b=W6MszlLxl3lsf0NWeA+KErWPdEyjR+/dOI0TnBbY6JHDYIQTLjwZv0NJKfuLcFL/AzXf
+	 XE43nfl0JvQJyyrsGg7yazZmQ2XBRg86rl5V3X1hOfYqlYUJgZZBb4/f5ObRkG/deupAq
+	 AU/oJ2+aRMj2fVidLgTSIVwlEnI5EZXrAaBuwMkdb5OAyxDhjKQwIjTurV34xxIEmhE08
+	 sBLqZtPuJCnxyjjUnBb8QK6f9KQiOPSkPAVYtN4E6Vj84hiyjshh9WK9gGzlhIEi6qbhq
+	 7PfYFjxiW2IP6enOzXtYGuQVn/QoPPH1PuVuEV6s7zjlgPK0xh3X2+bFPLgB20gdBGA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797489039;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=MFZ5g6ePWck4RnftCAKBYaj5N3MJY/Pg8EMG4OP6CPw=;
-	b=uNDWx3TVkCrySxp2JJZaze/EMEOZ0uG+2CqGtHxDzs89YeEkcOeRmS2ld9zPsOYbEy0A
-	 IPjwX5b94sFZqkNdpONFAtwynRzFHbEXfVDa6BWfla3TcY8N/RM+gcAc/hAu0/qaZmEbN
-	 GCOmGkCXTFPxbO656J3Agzb7mEfKJa9UrjSvi13g/bSKZaqMJAFudK3gEVsyp3dUdGhd/
-	 f0DEWqFlwpj6w+HypkkzQ4uavfjZz/pkFrZeqw7Rh51XDvBZe214GWSIFx2VKGbnElvDj
-	 SBh/yim7nMIDpsYrZ3sktyzK/7NSMILuNVP1wByvautw4X/ImtRiDIbiTIhygI4kbtQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cloudlinux.com;
-	spf=pass smtp.mailfrom=cloudlinux.com;
-	dkim=pass header.d=cloudlinux.com header.i=@cloudlinux.com header.a=rsa-sha256 header.s=google header.b=FNv50XH3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.48
-Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ceMOJpnJicSaJtGrsIzK4iMYDjMaTzUpyse3VeBjHGU=;
+	b=iEvFlLdH7Qlyun14KCRdu58MkYndj1D5WCWrVhX7KWKwalaj28ahZJJfNpVVkC6ojxdm
+	 PAuIhujMr9/AIJuizF0e4Oo/iIO1tzO/T2ujWvdthFG1pnLajfsFsfyAOHnTNYqClJAOX
+	 MvuabeZ6U6eqQ7sos5ValUFw92OoXQZcwEXsWV8qhdGfS2IAygwUBOWgVixIWuNYpllVw
+	 LVeES5zecs8h3sm0QzO91UTPlUTmrNhJHyftury2xhioeReGv2hX9xPrFX93/Wcr6xafi
+	 HdlzYUQ05Up7vDgybQ4y1nk4quBzVqVVK2ZUGwhweN/+6SAxX3BOyg3Jtz7j27g3HZA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=presceralabs.ai;
+	spf=pass smtp.mailfrom=presceralabs.ai;
+	dkim=pass header.d=presceralabs.ai header.i=@presceralabs.ai header.a=rsa-sha256 header.s=google header.b=FPOY5Twy;
+	arc=none smtp.remote-ip=209.85.216.47
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56A72606A322
-	for <ipsec@lists.linux.dev>; Thu, 17 Dec 2026 04:06:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56A72606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cloudlinux.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudlinux.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07CDA606A31D
+	for <ipsec@lists.linux.dev>; Thu, 17 Dec 2026 06:30:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07CDA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=presceralabs.ai
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=presceralabs.ai
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cloudlinux.com header.i=@cloudlinux.com header.a=rsa-sha256 header.s=google header.b=FNv50XH3
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c560b2eaa55so52198266b.2
-        for <ipsec@lists.linux.dev>; Wed, 16 Dec 2026 20:06:44 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797480403; cv=none;
-        d=google.com; s=arc-20260327;
-        b=I/xxk+zV1AsApnUYZt9rx3YYOV1yzAqR44Q4C5aSQBji5EfNi/UECtxuSbEU30kn9J
-         MEq+plbEoS6KVNxu2Kwg8XSOojrCPyYNd+RAuX0acDV6gNzcX20Sl/9WDkkZTcn0GjGL
-         DgnxsGQPZg0yoxC2OE4HsIMcEtOPRfWrMtWeoDKhOdY2JBhv9gd1u6erP3AnaYfl+LmQ
-         vNVVK6meEBDMvGvzc6WlYnImfmc1qe9LTx77pHoCqCep4jF24tT9Yd5dDSufr17l/qHO
-         LCViGCfVaJKya6KmCoQFim4PDu1KO6Tj9Rx2WpLXSqW7adwpLyySl8x6r51AtmCeBZRN
-         Gafw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=MFZ5g6ePWck4RnftCAKBYaj5N3MJY/Pg8EMG4OP6CPw=;
-        fh=X96P9V816lqnpSmwysBzjvPjr1JaY2UIySEl0yXPR7o=;
-        b=LrYXaCSW0L6G9ghGvAASyXnqavsKapQHAIDKxsetQSv8pitW3OosOn/0jCDKX3JZ35
-         e7N7VA2xb4w21CItCamk2DMAiirotQMEjKQDctcOGJVqqfRXH0/yuOvtx3+6Ao7oYPoD
-         DtVEuSV1lt2ZfAU2IvukPRbWP3hcaCnICdkaqJO/cvp4KmzKjJ5ZvLUBji0MIy4KTnMn
-         kuEbKvyFVsCoMMGU6Dv2NEsb/4mm1YUQ2SGTVMvPqiP9WgPxQ3ZJwdTbiA3cXfMd2fSJ
-         dTLnIZ0/D6+u9W0XfBbuMDQFAHHTUCESmh3Jfz7jJjdOqtu8icFH8zYm32syOnJxrl6v
-         yJkw==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=presceralabs.ai header.i=@presceralabs.ai header.a=rsa-sha256 header.s=google header.b=FPOY5Twy
+Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b5e015ce05so270527a91.0
+        for <ipsec@lists.linux.dev>; Wed, 16 Dec 2026 22:30:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cloudlinux.com; s=google; t=1797480403; x=1798085203; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MFZ5g6ePWck4RnftCAKBYaj5N3MJY/Pg8EMG4OP6CPw=;
-        b=FNv50XH3DaML7sOrWg44nU2QCWz3e+clFcIP4uymRNtMB7ZBswehIU8UZRlUoCb7el
-         krEMrP+FIHk0ENFUuFYTSkDM1VKVin50HdvAI2zLgBe0+EU3kd3khADgcVPfWNdcoOA6
-         lGW/ovA5ZAGaROLS56WqeMPDmV5qFUJTMM17szuATsJrOLmZNz+qMSMLlzGeT9MSbSpf
-         0j+f+UC9gc9k8DZk+UndHsI6/19VURQ/FGLxeAKZa3LoO7CQXvbT82Hag/yZdIeohBit
-         G8wwXjkBsP770JAIf0HudjV3taBrn/qYAZo2sjl+5xviDo/ZPoVtkDfGlTppRAuOPkBh
-         UGzw==
+        d=presceralabs.ai; s=google; t=1797489038; x=1798093838; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ceMOJpnJicSaJtGrsIzK4iMYDjMaTzUpyse3VeBjHGU=;
+        b=FPOY5TwyCXRrJW+u44LZ9FGLAjN2wuGmy0C7uhJtbVYXQhUEZBG2h2yh9q8pgpoPr2
+         KeUCLiKfbUYQnfNMsKOrcP5/UB04KEvXEV47ifeTFko4E9iGbZbxMeTxy3DwUoRc2T82
+         gok0wg14p4VFGlKpHK3uraqqO213NM53kjIxlTMS8RwzWM7LIy0815ebxid4STP987Dd
+         RTqCucbHPZfwlm3fZ5YhvSSHSizzw8sVKWlzw92kp9rkb0cI91VTbH/pnbhBh+8Q0YRv
+         XUw+8HBdYlRTnd3aTrOj4Gw4LuNEt848fndnvVZHENtFUs729d3KpJ37mo9qj7USZGRK
+         4E0g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797480403; x=1798085203;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=MFZ5g6ePWck4RnftCAKBYaj5N3MJY/Pg8EMG4OP6CPw=;
-        b=nwXyDNZ42RijGQPcI0lxs3u2+AjL+iPXa9z4f8INrIuLZkqpc56HFzyHb2Ym4SdJwr
-         TECfPT1FM9hqfKPYXzOcmBKi+EaieWb1adiY6pWMzVOm/ZdBFkfM1hIkz+ztPh0bVPBx
-         t4O9eFTzyD8SLQQoTJsqqqdtmG9nr/c41Hjzs585EkL6HyawvJg58Sk0cnr06aDQRFsf
-         qd1cZji+G8eCoXJu74osCj529vmBDfc6gMmbU1hOtS5TReiDz3X7TJhjZfEiKvTXB8wQ
-         VeTp/hfQcnPQOwUxmvYNz0TArGjtSgBLM5dm9wxlrs1TRuf0kIzwBUgml6qKE6DusHGC
-         wkmw==
-X-Forwarded-Encrypted: i=1; AL+hErE3Lfr6baQgC3ACaUeSP0GXRJrFliRQFcoVYFzyMuk0FdC4PAVk27inqRX3q1IpPdPUOvaquw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFLr9XDT+CzBqgdhSF/cEgKCGg+Z9Fw48jQj2BgmankUK+d1keS
-	QupfvOIePKJv+jdvlNYliUB/lIIh33UdGzOe5w6SPhLkDELBmJr2TR9WKl4H1FiZ64umwiQhNb+
-	9D0D6v31mlD3lp/pP0K+PBwTKTdQyejxBomHwug2sTA==
-X-Gm-Gg: AZFdTZfnnsafARS9l1D2XaudqO4holIwy4crIKmcrk8zEUUMY9ycD/JE2BiReiJYRlI
-	syDG9MLpYxP25LCmdrJeafo0ESntT0FjEQwDW4MpK/FpaUIBgTRD3iI8d8Qcyfw4lV0os1h+tp7
-	zoB0xpd4YFs19o6BUP2BF9yqTQCrBoTYk1U3TJ5AagCNl4hG8IT5FybbUoAjPUdxPqW3UGFmLRH
-	8GSdKoOAOLI9difJB1Yn6QBlc4Tjd8P/16c1Ihka+1dk2F4dBp93YTjl/hZpE2+H6TjmuXATwee
-	7IpCRcT6zUPtI1bEdp8X+hFegWIkG3QgGniqzd1PAm7h3grkPMUwNNbCG+JIKyCSHt5QYKp8SOw
-	8R5sxNYEsE0ArG3WRbCPvrgNegbx5ohLozlbEuzvMfnBmjribipW1Fci0Z2bE2GSe/nFRimTD9A
-	G1Xjl/p4LSwGb/oUo=
-X-Received: by 2002:a17:907:c17:b0:c51:3b09:f7f8 with SMTP id
- a640c23a62f3a-c56a35bcdcemr33209966b.25.1797480402761; Wed, 16 Dec 2026
- 20:06:42 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797489038; x=1798093838;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ceMOJpnJicSaJtGrsIzK4iMYDjMaTzUpyse3VeBjHGU=;
+        b=bYD87zbx0OCOnfh/+AaRw6u+q5lgoKJSp7mDeQU53fP61nKx9fwL1qSouZswxI3a8t
+         kOm3HO0GdERs0j5vs7MMiSbFVpOLnXLP6b9uvk/InvqvBP7kPT2ZQZ/1+wRJRVhdecip
+         XtQWp7IDdmNOxKEaaej+szqnXynMFQJGBm2Yq/z904GWAbnT77tmEBCNsGlCT3V9fXUA
+         uvLlpjXMBA+ZQp355CnB8hdnyytgSyF/Ux5BmKQjWb6/d7vdz9EZk9NxteTE8wBTvM4I
+         EGbqlSyoAMi1Mi9dUdnF37XriZU3F6ELGZBn48jsMtowpJmZ66YU+2cvCGZ4yHAnEsZ3
+         5j6Q==
+X-Forwarded-Encrypted: i=1; AL+hErE6I9tIF0uW7dgWME3wGTD6M4dSr/iLhdza/fCm/8OEoFX/Lox6nzX33y3yROkbH+0GqwJ2aQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uG9Pfrmd9IxxkGvPlJx7+g6sUHYaBaLNX4cZdQ36FxruUfmhPKY
+	BhquJ3QBeSElPn4kY0khqGeWNVNQMtk09S1urZboY+Iu3MH1BXn6a1bjkBIA8X5HL0Vq
+X-Gm-Gg: AZFdTZfi8PVknrQZK8D5hc0XZjLLCDI46qxFWJGDmaO24YnPP5JN1SC0cKpqaqWX3nU
+	ujZare2c0RJCrR/gCGRjZUvZrnlMaQFU2IwGSYaXs0xIPxAQI1n/Bn5lklCEou10GnEt/i0Uy5o
+	hn962Y+JCKAXFcK1f+3Tx+0Hmm77nsw0lHJFZZqAlofKLNf5KKMM+zekf/wtC+/21BBFmVAtRSS
+	ywzLG7tZjBu5PPgfLkg+TTuWFgKa1SnIcLsJZZRmliT4+0aVaN3Lc4zBXwBzXiVSIUJqR/WgAFN
+	NbnTc98CO4ZOt54aQZq2KWS3SQtkE5HMSlHa4/zPn+16AN4dkQ16Zo6ZJt2AnoBzZ8uXnbHzUJr
+	suFjYKlUqwz0+YVUn7oUJGDgZ9UGaP9C42e3uO5GkmDOKknwHdgFBnkRjpQxhBEmcKuwmTtFsam
+	LoOxSCWuyhYWW/YLcPDYpITE+ISi3GadY/RmHSqYAHjSGsB0Yo+iBdsFdwOBMcrV4T9tWXPt/Kv
+	sYL0tydbnZXs6w/MBoufNQYes9LTz+cb5V45NUubni5hkvsaE8mVEAYgwEBVUMvRYphkV8ZHaU8
+	AoI/wTh23rff9ZDizRiMjTb30y7bUu5JbDSRDoPZegbjSw==
+X-Received: by 2002:a17:90a:e7cc:b0:3b8:6e3f:5911 with SMTP id 98e67ed59e1d1-3b9701cc361mr676248a91.10.1797489038268;
+        Wed, 16 Dec 2026 22:30:38 -0800 (PST)
+Received: from sparc01 ([106.51.126.61])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934ba4c75sm16978109a91.9.2026.12.16.22.30.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 22:30:37 -0800 (PST)
+From: Piyus Kedia <piyus@presceralabs.ai>
+To: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev
+Cc: Simon Horman <horms@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	Kapil Vaswani <kapil@presceralabs.ai>,
+	Christian Hopps <chopps@labn.net>
+Subject: [PATCH ipsec] xfrm: iptfs: fix KASAN use-after-free read of a saved skb's device
+Date: Thu, 17 Dec 2026 06:28:33 +0000
+Message-ID: <20261217062833.3978601-1-piyus@presceralabs.ai>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -104,44 +104,138 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215134256.1953484-2-rmustafin@cloudlinux.com> <179743181455.3136.16247710532776431380@kernel.org>
-In-Reply-To: <179743181455.3136.16247710532776431380@kernel.org>
-From: Rustam Mustafin <rmustafin@cloudlinux.com>
-Date: Thu, 17 Dec 2026 11:06:31 +0700
-X-Gm-Features: Aa3M54qsGsiRDEBhrW40Co3jtFWmxNWXjVrAtGp1G5AmaB1gWawUY8IRNn2hFrc
-Message-ID: <CAG6=z5v6XYZaDaTEY9OdeDfYLycEk1DWn8w74YN=-6X_hxA+bQ@mail.gmail.com>
-Subject: Re: [PATCH ipsec v4 2/2] selftests: net: add vxlan over xfrm tunnel
- MTU exceeded test
-To: netdev-bot+sashiko@kernel.org
-Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au, 
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
-	willemb@google.com, horms@kernel.org, shuah@kernel.org, 
-	netdev@vger.kernel.org, ipsec@lists.linux.dev, 
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 9:36 PM <netdev-bot+sashiko@kernel.org> wrote:
-> > +     echo -e "$out" | grep -q -E "From fc00:2::2 icmp_seq=.* Packet too big: mtu=1360" || rc=1
->
-> Does this grep see the Packet Too Big from the __xfrm6_output() branch
-> that the companion fix changes?
-> [ ... ]
-> The test does reproduce the oops on an unfixed kernel. Could the commit
-> message say what the test actually verifies? Alternatively, could the
-> test check the PTB produced by the fixed path?
+With a reorder window, iptfs_input() keeps an out-of-order packet in
+xtfs->w_saved until the packets before it arrive or the drop timer
+fires.  The saved skb keeps skb->dev without a reference.  If the
+device is unregistered in the meantime, iptfs_drop_timer() later hands
+the skb to iptfs_input_ordered(), and xfrm_input() reads dev_net() of
+the freed device:
 
-The test sends three oversized packets. Without the fix, the first one
-triggers the oops. With the fix, it is dropped in ip6_fragment(), and the
-Packet Too Big goes to s1 itself, the source of the vxlan packet. vxlan
-does not notify host a on a routed interface, it only updates the MTU of
-the route. The second packet exceeds that MTU, so s1 sends a Packet Too
-Big to host a. This is the one the grep sees.
+  BUG: KASAN: use-after-free in xfrm_input+0xb4/0x4090
+  Read of size 8 at addr ff11000023150108 by task swapper/0/0
+   xfrm_input (net/xfrm/xfrm_input.c:469)
+   __input_process_payload (net/xfrm/xfrm_iptfs.c:1222)
+   iptfs_input_ordered (net/xfrm/xfrm_iptfs.c:1321)
+   iptfs_drop_timer (net/xfrm/xfrm_iptfs.c:1729)
+  page last free pid 9434 tgid 9434 ts 58132791230 stack trace:
+   device_release+0x7a/0x130
+   netdev_run_todo+0x77a/0xe70
+   tun_chr_close+0xa1/0x1c0
 
-So the test verifies that s1 survives the first oversized packet and that
-host a then gets the correct MTU.
+Nothing stops the timer first: each saved skb holds the state through
+its secpath, so iptfs_destroy_state() does not run while packets wait.
 
-The IPV6_DONTFRAG half of the fix is not covered, because vxlan does not
-set this option on its socket.
+A user in a user namespace can trigger this with a tap device and an
+IP-TFS SA with a reorder window.  Once the freed page is reused,
+xfrm_input() goes on with a bogus struct net; we have seen it fault in
+XFRM_INC_STATS().
 
-Br,
-Rustam
+Hold the device from the time iptfs_input() passes a packet to the
+reorder window until the packet is processed or freed, as xfrm_input()
+does across asynchronous crypto.  Unregistering the device then waits
+for the saved packets, at most the drop time (one second by default).
+
+This was found with syzkaller driven by an AI agent; the fix and this
+changelog were drafted with Claude Code and reviewed and tested by us.
+
+Fixes: 6be02e3e4f37 ("xfrm: iptfs: handle reordering of received packets")
+Cc: stable@vger.kernel.org
+Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
+Signed-off-by: Piyus Kedia <piyus@presceralabs.ai>
+---
+Tested on ipsec/master bc8667776337 with KASAN.  Our fuzzer's program
+(window 5, drop time 3 s, fed from a tap it then closes) reported in 9
+of 9 runs before the fix, 2 of them as uid 65534, and in none of 14
+after; with a 2 ms drop time it is quiet on both kernels.  ra_newskb
+also keeps skb->dev without a reference; this patch leaves it alone.
+Reproducer available on request.
+
+ net/xfrm/xfrm_iptfs.c | 20 +++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
+
+diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
+index b5957d013ebd..ec29fe9bb720 100644
+--- a/net/xfrm/xfrm_iptfs.c
++++ b/net/xfrm/xfrm_iptfs.c
+@@ -1701,6 +1701,7 @@ static enum hrtimer_restart iptfs_drop_timer(struct hrtimer *me)
+ 	struct sk_buff *skb, *next;
+ 	struct list_head list;
+ 	struct xfrm_iptfs_data *xtfs;
++	struct net_device *dev;
+ 	struct xfrm_state *x;
+ 	u32 count;
+ 
+@@ -1727,8 +1728,10 @@ static enum hrtimer_restart iptfs_drop_timer(struct hrtimer *me)
+ 
+ 	if (count) {
+ 		list_for_each_entry_safe(skb, next, &list, list) {
++			dev = skb->dev;
+ 			skb_list_del_init(skb);
+ 			iptfs_input_ordered(x, skb);
++			dev_put(dev);
+ 		}
+ 	}
+ 
+@@ -1749,6 +1752,7 @@ static int iptfs_input(struct xfrm_state *x, struct sk_buff *skb)
+ {
+ 	struct list_head freelist, list;
+ 	struct xfrm_iptfs_data *xtfs = x->mode_data;
++	struct net_device *dev;
+ 	struct sk_buff *next;
+ 
+ 	/* Fast path for no reorder window. */
+@@ -1763,18 +1767,28 @@ static int iptfs_input(struct xfrm_state *x, struct sk_buff *skb)
+ 	INIT_LIST_HEAD(&list);
+ 	INIT_LIST_HEAD(&freelist);
+ 
++	/* A packet saved in the window can be processed after its device is
++	 * unregistered, so hold the device until the packet is processed or
++	 * freed.
++	 */
++	dev_hold(skb->dev);
++
+ 	spin_lock(&xtfs->drop_lock);
+ 	iptfs_input_reorder(xtfs, skb, &list, &freelist);
+ 	spin_unlock(&xtfs->drop_lock);
+ 
+ 	list_for_each_entry_safe(skb, next, &list, list) {
++		dev = skb->dev;
+ 		skb_list_del_init(skb);
+ 		iptfs_input_ordered(x, skb);
++		dev_put(dev);
+ 	}
+ 
+ 	list_for_each_entry_safe(skb, next, &freelist, list) {
++		dev = skb->dev;
+ 		skb_list_del_init(skb);
+ 		kfree_skb(skb);
++		dev_put(dev);
+ 	}
+ done:
+ 	/* We always have dealt with the input SKB, either we are re-using it,
+@@ -2758,6 +2772,7 @@ static void iptfs_destroy_state(struct xfrm_state *x)
+ 	struct xfrm_iptfs_data *xtfs = x->mode_data;
+ 	struct sk_buff_head list;
+ 	struct skb_wseq *s, *se;
++	struct net_device *dev;
+ 	struct sk_buff *skb;
+ 
+ 	if (!xtfs)
+@@ -2779,8 +2794,11 @@ static void iptfs_destroy_state(struct xfrm_state *x)
+ 		kfree_skb(xtfs->ra_newskb);
+ 
+ 	for (s = xtfs->w_saved, se = s + xtfs->w_savedlen; s < se; s++) {
+-		if (s->skb)
++		if (s->skb) {
++			dev = s->skb->dev;
+ 			kfree_skb(s->skb);
++			dev_put(dev);
++		}
+ 	}
+ 
+ 	kfree_sensitive(xtfs->w_saved);
+-- 
+2.53.0
+
