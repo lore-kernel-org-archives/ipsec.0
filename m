@@ -1,79 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797501716;
-	b=1rCw0Doq0KQA2OzTT9HxTKuwLs+JzqTgp2tE+ZDKHyLb86U5RGnX76XbvBKMQhlT7krD
-	 CE//46uYKkXBKqpH+cv9FJ17c4dA87kagrLPjv3ljbLxJrEYJpTZcCaduun6XmVMsDFzP
-	 +RzR99F/lvaDJPnFa/MbHv97JS2yRcof4M2k50zbJbj7NFXOsgqDlU7mresxJvQRnAF6x
-	 xiXcfSfShQT46MIkBBSaJxRi318pVsxKZlKRML4PVJb1SSszj2EkJHsraUFMXG5Ls7g56
-	 mYKO3bgaRQ5/zsz1cbHZo+Z9yaGrvmP/ZYdd10tMMNOFNlvckBJmu7dbEw76pPi6E8w==
+	t=1797546571;
+	b=gUxgXgabizHMX5LDpoIRIJWBom0RHow8dv0N9siroThuFULdMGMnAM2wqOmMT+ypqXut
+	 CDWIHs+/oqhoJVBS1Y7gW+jBcYFNHH2EL5vhSSCj76iTCo6HeDx5pKpxmNINVPuEmEccS
+	 i/cXrk1D0jpU08TQ2UCvoA0n07wtA2skCGtOYqaAC087NOZHhuX2Msk4K19z5UcBt90V1
+	 Uf1MaxYu2FwS5X/zI0Jjl1V7zw26dJHPqNn2hZvkSEUz8Ci2Mw1QxEEx1BD8G56uL4n0z
+	 RQybGJY9yjRg/dAfGdhAJp1gQDFdCHDq4KiPnXHSW19XaEAYUOokj7cYYSm9ROBMonA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797501716;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Rspamd-Queue-Id;
-	bh=QcreMeF+HRdZGNkXQmtOEFTWc27Wu+UpTi4ev54+NOs=;
-	b=a++3nqTUqEQcJVHvkOx3SnLN/o1PC9oQvPR3NWkFYMDBzW0ZrammtE5ccc/NPcKkM0Q6
-	 qpoKr5fU0HUeIbRTUqFFm2sW0cpXy2Zdady8m4cJMq8KwbJC+x/7BfVvMFff0kshttyxh
-	 eU2vNZ9F8A6yQbXkDPO7rJ/cvOVd4NPGSVTYwzT3AI5AY+T1CnSkoHhbASvPoDRDme9c+
-	 z65pBZuUOHdbwohWRYbLpWbp2su8cGA+dHDt7qdUv5YMA22IoWsZ4FjAx5Ka8Zcvjfj1E
-	 V1KD8u1ftqgnFZLg0WcvTGE/cA7DrWqOq5E4CsC5EDzco+UO/F4ADLZJCxOz3pBkpwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797546571;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=+e1kPIieSJ2UlOsWxNSNvIrTlmPEZs7D1vHXfQ/yTOQ=;
+	b=cGhXx3ZcfQdMBKNVME5tX0p4COkRRJs8XeUq8HDPpp3jMYopH4tVukxSm9Yb07BPaMOk
+	 gbQshn4oSxlbwXZfY3ubhApzJWp+12Ug4e0wSCp0scetCBOJzdF1IP/pRtm73M+BniNPL
+	 SIQhzV3QeJ4pmQjTjdTE6hIdk7NWvClz7corM0CthpwROehvkX/EkIzCYm8YfxlnUkdYH
+	 6D6vInCv1mFKOYW6EK8FuEJirMxzH5H3YLzFozTEAHTDNdTjt53LJAhkNcHGaL6agymQ7
+	 tiSkLaugAhXN7RiW051l3G9bmKF4t1CnAjxTwBGnoig5W99jXHm0mq1CdOSRsGCV5iQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=l0dqIQCq;
-	arc=none smtp.remote-ip=195.10.208.42
-Received: from mout-b-112.mailbox.org (mout-b-112.mailbox.org [195.10.208.42])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sJ1bFNWA;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6122B606A32D
-	for <ipsec@lists.linux.dev>; Thu, 17 Dec 2026 10:01:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6122B606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27D0B606A31D
+	for <ipsec@lists.linux.dev>; Thu, 17 Dec 2026 22:29:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27D0B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=l0dqIQCq
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-112.mailbox.org (Postfix) with ESMTPS id 4jqmXY07f7z5vvT;
-	Thu, 17 Dec 2026 11:01:49 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1797501709;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=QcreMeF+HRdZGNkXQmtOEFTWc27Wu+UpTi4ev54+NOs=;
-	b=l0dqIQCqE2jSn00HtCQgGGsjARjbrwTkTB/v3Y1G6Y0KvXT5uMwjj4Q/BNlmcOy6jpSVg6
-	QdObyIJ8u+V0sEoxnjFriNnPwBXWk8qRPHFiCtXkNwXbzkiWUbvFUGei9CO24D5EdB1N9J
-	YCSrvCm6DogJkz0xtdSVJ2nH+/dJc7Bzmkr2XHyrujpCVoTOCHOhhZfzgFjSG9j9icxj3r
-	9JQvtSPYkj7ogPA49Uae+ei57tZ0vTnzUANq8utb0Nl8uuO+JdyPZULKL8cOithqLJQ653
-	VE8ep9Kvh4Zkcxpjv4ODtWvkRhORMlw/mLja03D/KKX4+4V5b83v14B+u7qr0Q==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
-From: Ralf Lici <ralf@mandelbit.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sJ1bFNWA
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38751528506so158719eec.2
+        for <ipsec@lists.linux.dev>; Thu, 17 Dec 2026 14:29:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797546570; x=1798151370; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+e1kPIieSJ2UlOsWxNSNvIrTlmPEZs7D1vHXfQ/yTOQ=;
+        b=sJ1bFNWAc1Z2LqvaVW+mo6rGk+Hup4jYRu4ZVIRYwHZAe+l8JWwh7qCCYtrrpCss7Z
+         WkE2iLukuyB8uMRWNRM5atHFWucGke5c6uZjOnMBhb30Db2Cd6sLfce3Illp9Mdk+DS7
+         B1g/Ec/hh57jrbnY31f0b9K+nHG2eVO2i2E6xBz+o0Zla8xZw7GIbLfBLjA7ARaPc05Y
+         MDyvJxUFooWPiOTz3ThyjXsZ2lp+uoPmbj9mXduifVejma5M2LOGRhmLlhR8LFNNV/Z5
+         TzuQ2OO7rDrVH56ltPcLbnXHejryRrFEZVFKHesTE1inzQJbtzhn46+VKEAKOmy6oQuu
+         pUww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797546570; x=1798151370;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+e1kPIieSJ2UlOsWxNSNvIrTlmPEZs7D1vHXfQ/yTOQ=;
+        b=0ud/Z0qAvzA3z/UQgF+fkXy6xPS/uCSyqG6inkSbTBwBd9F3sM9Tfs+mPFC6f9ZMnl
+         y5V+dtzTrOT0MxqPMGkYF306XozFSWr5GAcsHnu6O6RLRq7eDGhT6e/T0vfyYgde6iAg
+         KQsEFH3VezNY0WjB38rDCb9ronjebY8PlVaGmscWV+XBLZRYMzHlw0emgdRHiVaLt44D
+         UtDBoLzJOl5FLds7R3JOHi7WUoebACSeZHbY5VDfDf9uUghbacxwfV2nVDA42wOkkbYC
+         dXJGrNknVWWFAHlAWfuFC6XBI9WX8sFnfIezwxMrKQNSkRhmYMFXMEAeqBBL3ai06pjO
+         rnaA==
+X-Forwarded-Encrypted: i=1; AL+hErFlAOZfv9dwSw4r5+NO2HaldhmzoP2XUS5HVDveHIKFOrpyeSQ1e+/uceNYF87ZOqPfSmVulg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGNWGb+MFquQ83C7Ksueb3/IltqDB2osh+Y2V/tzUk5MtOkgsqF
+	BxhsWOUHDVFA9QEo68Pt+MS5md9WWJ9+18i3CCEGaws21u/Z6a9zTKS/
+X-Gm-Gg: AZFdTZdPk7k2O1Cm5fVTSNN+evlSNRP1l75ji/sUJtGLcErWDi2mj2epQd4n7oHFfbk
+	iC66YzMpfjB4TvwrQP70sT3RZX0C2uBKnetPcBo2qheuY/KQc1suQ4W/nGqCVyO3A+oFlEpnLJb
+	1GX4XQT2Svqe8esz1zo1IKO7LNUymz3uyg+jlvmf+zAQWLJBKD4VYPFArI+6a9DUQrVJ5SQzIgA
+	UEBPXvdjYyzwkWpy4TFIjGNkhoeCkEOWJkrjq2c8J/+Wvy09UeWagPrIk5H+XuA+/zBaz24PsIA
+	M4DxFLv0W3WP/g8vHxUqbWxoTk5F6YLxhSzCP75c2x4RlQHAIQixQWVz0nwnC3Z7EJsILLXq14Q
+	d2B89vEsVCTJaxDsc2bhPtr5CzpjJ8uCmx2r9UEYo0dl3zjnKmXmfpD7btoSkJ8Z0c7viJd7pda
+	TIt1a6kRA8eQo3K4JXWP7sc04dTDMr3onK9ILhmEl2OMFc9rOmqLdT/BI2L+xOrn1AkYxf9rdum
+	9PGFi3JD9JMgIFRmGHBNysMH07gXZUbCjdJae33USFbqa7gcvD6OlAqADDCXaSHVAdXudkuVqpB
+	48hS2ib9Oi+DiOCdxClN9FhohSV8FBbP9rAmNIRq1vg1HKL+T/KESztDxPasKcOQkILXVyrxx9Q
+	6p05vxe4JP/QV3lRiyd3E4fMkVhxgMdZ7o5aPvQRxl59OrpyrIE4r7c+a
+X-Received: by 2002:a05:7301:618b:10b0:35f:ea17:d171 with SMTP id 5a478bee46e88-38a72596e6cmr3673052eec.2.1797546569993;
+        Thu, 17 Dec 2026 14:29:29 -0800 (PST)
+Received: from localhost.localdomain ([114.205.61.184])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a417b1d4fsm24283382eec.1.2026.12.17.14.29.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 14:29:29 -0800 (PST)
+From: Sanghyun Park <z2ad0nam@gmail.com>
 To: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>
-Cc: "David S. Miller" <davem@davemloft.net>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Nicolas Dichtel <nicolas.dichtel@6wind.com>,
-	Sabrina Dubroca <sd@queasysnail.net>,
-	netdev@vger.kernel.org,
+	Simon Horman <horms@kernel.org>
+Cc: netdev@vger.kernel.org,
 	ipsec@lists.linux.dev,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Antonio Quartulli <antonio@mandelbit.com>
-Subject: [PATCH ipsec-next v5] selftests: net: add a test for xfrm policy removal
-Date: Thu, 17 Dec 2026 11:01:31 +0100
-Message-ID: <20261217100133.209580-1-ralf@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
+	Patrick McHardy <kaber@trash.net>,
+	Joakim Koskela <jookos@gmail.com>
+Subject: Re: [PATCH ipsec 0/2] xfrm: fix BEET mode output writing past skb->tail
+Date: Fri, 18 Dec 2026 07:29:14 +0900
+Message-ID: <20261217222914.131286-1-z2ad0nam@gmail.com>
+X-Mailer: git-send-email 2.52.0.windows.1
+In-Reply-To: <20261210001648.1707-1-z2ad0nam@gmail.com>
+References: <20261210001648.1707-1-z2ad0nam@gmail.com>
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -84,220 +108,11 @@ List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jqmXY07f7z5vvT
 
-Check that a socket that cached its route while an allow policy matched
-its flow stops sending in plaintext once that policy is deleted, deleted
-by index, expires or is flushed.
+Hi Steffen, Herbert,
 
-Signed-off-by: Ralf Lici <ralf@mandelbit.com>
----
-Without "xfrm: advance the route generation when policies are removed",
-posted to ipsec, all eight cases fail:
-https://lore.kernel.org/netdev/20261217094054.175616-1-ralf@mandelbit.com/
+Gentle ping on this series. Could you take a look when you have a
+chance, and let me know if anything needs to change?
 
-Changes since v4 https://lore.kernel.org/netdev/cover.1796810617.git.ralf@mandelbit.com/
-- Split from the fix and sent to ipsec-next. (Steffen)
-- Rewrite the test in Python with the net selftest library, which opens
-  the socket in the namespace directly. (Sabrina)
-- Drop Nicolas's Reviewed-by, since the test was rewritten.
-
-Changes since v3 https://lore.kernel.org/netdev/cover.1796200887.git.ralf@mandelbit.com/
-- Add Nicolas's Reviewed-by.
-
-Changes since v2 https://lore.kernel.org/netdev/cover.1795797791.git.ralf@mandelbit.com/
-- Pass nodad for IPv6 only and give the expiring policy a longer
-  lifetime. (Nicolas)
-- Fail rather than skip when a policy is rejected or the first datagram
-  fails, and wait for the deferred invalidation after an expiry.
-  (Sashiko)
-
-v1 had no selftest.
-
- tools/testing/selftests/net/Makefile          |   1 +
- tools/testing/selftests/net/config            |   1 +
- .../selftests/net/xfrm_policy_removal.py      | 146 ++++++++++++++++++
- 3 files changed, 148 insertions(+)
- create mode 100755 tools/testing/selftests/net/xfrm_policy_removal.py
-
-diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
-index c80dabbcc907..3ab9c5247dab 100644
---- a/tools/testing/selftests/net/Makefile
-+++ b/tools/testing/selftests/net/Makefile
-@@ -138,6 +138,7 @@ TEST_PROGS := \
- 	vrf_route_leaking.sh \
- 	vrf_strict_mode_test.sh \
- 	xfrm_policy.sh \
-+	xfrm_policy_removal.py \
- 	xfrm_state.sh \
- # end of TEST_PROGS
- 
-diff --git a/tools/testing/selftests/net/config b/tools/testing/selftests/net/config
-index dab62cdfa27b..a9db5294a365 100644
---- a/tools/testing/selftests/net/config
-+++ b/tools/testing/selftests/net/config
-@@ -19,6 +19,7 @@ CONFIG_DUMMY=y
- CONFIG_GENEVE=m
- CONFIG_GTP=m
- CONFIG_IFB=y
-+CONFIG_INET6_ESP=y
- CONFIG_INET_DIAG=y
- CONFIG_INET_ESP=y
- CONFIG_INET_ESP_OFFLOAD=y
-diff --git a/tools/testing/selftests/net/xfrm_policy_removal.py b/tools/testing/selftests/net/xfrm_policy_removal.py
-new file mode 100755
-index 000000000000..7dd087e66973
---- /dev/null
-+++ b/tools/testing/selftests/net/xfrm_policy_removal.py
-@@ -0,0 +1,146 @@
-+#!/usr/bin/env python3
-+# SPDX-License-Identifier: GPL-2.0
-+
-+"""Test that removing an xfrm policy invalidates the routes cached under it."""
-+
-+import re
-+import socket
-+
-+from lib.py import (
-+    CmdExitFailure,
-+    KsftNamedVariant,
-+    KsftSkipEx,
-+    NetNS,
-+    NetNSEnter,
-+    ip,
-+    ksft_busy_wait,
-+    ksft_eq,
-+    ksft_exit,
-+    ksft_run,
-+    ksft_variants,
-+)
-+
-+KEY = "0x0102030405060708090a0b0c0d0e0f1011121314"
-+PORT = 5002
-+COUNT = 10
-+
-+ADDRS = {
-+    4: (socket.AF_INET, "10.0.0.1", "10.0.0.2", "24"),
-+    6: (socket.AF_INET6, "2001:db8::1", "2001:db8::2", "64 nodad"),
-+}
-+
-+
-+def setup(ns, family, mode):
-+    """Set up a dummy device with an ESP state and the policies.
-+
-+    The allow policy lets UDP to PORT out in plaintext. Everything else
-+    needs ESP, or for the flush, is blocked by the output default.
-+    """
-+    _, src, dst, plen = ADDRS[family]
-+
-+    ip("link add dummy0 type dummy", ns=ns)
-+    # Adding link-local routes would advance the route generation
-+    ip("link set dummy0 addrgenmode none", ns=ns)
-+    ip("link set dummy0 up", ns=ns)
-+    ip(f"addr add {src}/{plen} dev dummy0", ns=ns)
-+
-+    try:
-+        ip(f"xfrm state add src {src} dst {dst} proto esp spi 0x1000 reqid 1 "
-+           f"mode transport aead rfc4106(gcm(aes)) {KEY} 128", ns=ns)
-+    except CmdExitFailure as e:
-+        raise KsftSkipEx("no ESP support") from e
-+
-+    if mode == "flush":
-+        # The flush also removes the ESP policy
-+        ip("xfrm policy setdefault out block", ns=ns)
-+    else:
-+        ip(f"xfrm policy add src {src} dst {dst} dir out priority 100 "
-+           f"tmpl src {src} dst {dst} proto esp reqid 1 mode transport", ns=ns)
-+
-+    limit = "limit time-hard 3" if mode == "expire" else ""
-+    ip(f"xfrm policy add src {src} dst {dst} proto udp dport {PORT} "
-+       f"dir out priority 10 action allow {limit}", ns=ns)
-+
-+
-+def esp_packets(ns):
-+    """Return how many packets the SA has encrypted."""
-+    out = ip("-s xfrm state", ns=ns).stdout
-+    return int(re.search(r", (\d+)\(packets\)$", out, re.M).group(1))
-+
-+
-+def allow_policy_gone(ns):
-+    """Return whether the allow policy is no longer listed."""
-+    return f"dport {PORT}" not in ip("xfrm policy list dir out", ns=ns).stdout
-+
-+
-+def remove_allow_policy(ns, family, mode):
-+    """Remove the allow policy as mode says and wait until it is gone."""
-+    _, src, dst, _ = ADDRS[family]
-+
-+    if mode == "delete":
-+        ip(f"xfrm policy delete src {src} dst {dst} proto udp dport {PORT} "
-+           "dir out", ns=ns)
-+    elif mode == "index":
-+        out = ip("-s xfrm policy list dir out", ns=ns).stdout
-+        index = re.search(rf"dport {PORT} .*\n.* index (\d+) ", out).group(1)
-+        ip(f"xfrm policy delete dir out index {index}", ns=ns)
-+    elif mode == "flush":
-+        ip("xfrm policy flush", ns=ns)
-+
-+    # An expiring policy is removed by its timer
-+    ksft_busy_wait(lambda: allow_policy_gone(ns), sleep=0.1, deadline=10,
-+                   comment="the allow policy was not removed")
-+
-+
-+def try_send(sock):
-+    """Send a datagram on sock and return whether the send succeeded."""
-+    try:
-+        sock.send(b"x")
-+    except OSError:
-+        return False
-+    return True
-+
-+
-+@ksft_variants([
-+    KsftNamedVariant(f"ipv{family}_{mode}", family, mode)
-+    for family in (4, 6)
-+    for mode in ("delete", "index", "expire", "flush")
-+])
-+def test_removal(family, mode):
-+    """Check that removing the allow policy stops plaintext on a socket."""
-+    af, _, dst, _ = ADDRS[family]
-+
-+    with NetNS() as ns:
-+        setup(ns, family, mode)
-+        with NetNSEnter(ns), socket.socket(af, socket.SOCK_DGRAM) as sock:
-+            # Cache the plain route in the socket
-+            sock.connect((dst, PORT))
-+            sock.send(b"x")
-+            ksft_eq(esp_packets(ns), 0, "the allow policy did not apply")
-+
-+            remove_allow_policy(ns, family, mode)
-+            if mode == "expire" and family == 6:
-+                # On expiry, the IPv6 routes are only invalidated once a
-+                # work item has run, so send until a datagram is encrypted
-+                ksft_busy_wait(lambda: try_send(sock) and esp_packets(ns),
-+                               deadline=5,
-+                               comment="the datagrams were not encrypted")
-+
-+            esp = esp_packets(ns)
-+            sent = sum(try_send(sock) for _ in range(COUNT))
-+            if mode == "flush":
-+                ksft_eq(sent, 0, "datagrams were not blocked")
-+            else:
-+                ksft_eq(sent, COUNT, "sends failed")
-+                ksft_eq(esp_packets(ns) - esp, COUNT,
-+                        "datagrams were sent in plaintext")
-+
-+
-+def main():
-+    """Run the policy removal tests."""
-+    ksft_run([test_removal])
-+    ksft_exit()
-+
-+
-+if __name__ == "__main__":
-+    main()
-
-base-commit: 4d12fa4df5c15cebc587644e84b8f972874e66f1
--- 
-2.56.1
-
+Thanks,
+Sanghyun
