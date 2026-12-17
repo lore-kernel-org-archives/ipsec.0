@@ -1,68 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797476994;
-	b=HJbn0dWzOzz17nlwn7usjluPMr+/pBJZZiW3TcMumcbcocbcg+AIjhoPRiXbUC08YFNH
-	 9zw9y62T+CecOIO/6E1aA5BmPfLMCYorRJjOfzx8ewcyyu0R6AOy4OGXaFgnMEGJYfvPh
-	 t95YVS+zBbr/qJh5RcxGiKiWr/Q3KGatPBn174jByaodJEXRvyOKYdbt5c2diFOJa9dOJ
-	 eS0pkWAO1kIAeRpc+IumcTDySfn+m18EyVzlKSTuWy4hjBdYQGfZkb82xUC4MAg4VkPzJ
-	 zIep+KxMOENhLHMVir9DUSwEOAaE2pSdrNUkWPSkel3F0c14BLIA8ebu66qm+r9iZKg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797476994;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=gKFN3UF7Yj0eOV3G05lHZDRyH6C3yXLurVpYJVT9rMY=;
-	b=f2Dn4jQVZwLLJXlOv4vJe7630BQ/AYATCghWDyYAWZ7y16NLqMIQSNkodFMI7zuMfP0X
-	 Q6lGh5mJk3oTtQNXcvsYs3Trt3c9g/eqDptANZTCumrK8mC1AF44nAZGjr2GUTWyUpMlr
-	 VJ1L2ZITqewBs3QkljVOrDhCidzc4t+abx1crQZf/ZHq0ofM4U4YGS7gKjmpP9OxZvW2I
-	 ydRxT5gBcmjP2ZIqO4/krq7R204EkYm4UcojMnEeLyF7B33BshlkIKeppfqgUWCf4v2G3
-	 8RnsZyo1wlLGi+FCHvOLYEaZwYUaa8FNlm9300ZeOIG6W9UeXbUtQX2DV8Xx00aDKzQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gondor.apana.org.au;
-	spf=pass smtp.mailfrom=gondor.apana.org.au;
-	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=duLsJ7cI;
-	arc=none smtp.remote-ip=180.181.231.80
-Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797480404;
+	b=TELDSYjekUuSXtxgGBY+UsWmlzwkDovTtbuOQPBCdXNtmE+s5S2pGLTvYShMrvSJJ5Xq
+	 WWT1/I24XGHcw64vXO+nLQwVDBrsb5BPlDXQXrkDEkMkPlTiFM8WnFOi8rqOnA08pRJ5b
+	 5aymja4Bak65At/8qPTyoeCTYIEoMAweLbWu3dFbvfW1cvx50k0zLuh9g3Y3Eo7QyQldh
+	 MbPFj0vstWcpIpf+J1MV/PPzLruvH7xLfQE07+c4BzY+C1jVWE89qIh3/UDy1WHVXwVp6
+	 HalIvseoRUIFoeq/JAv7yy/feQkyKj1BowRof+rVP7BT1pUex5WmZ2h7yUlLeNj+LtA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797480404;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=MFZ5g6ePWck4RnftCAKBYaj5N3MJY/Pg8EMG4OP6CPw=;
+	b=uNDWx3TVkCrySxp2JJZaze/EMEOZ0uG+2CqGtHxDzs89YeEkcOeRmS2ld9zPsOYbEy0A
+	 IPjwX5b94sFZqkNdpONFAtwynRzFHbEXfVDa6BWfla3TcY8N/RM+gcAc/hAu0/qaZmEbN
+	 GCOmGkCXTFPxbO656J3Agzb7mEfKJa9UrjSvi13g/bSKZaqMJAFudK3gEVsyp3dUdGhd/
+	 f0DEWqFlwpj6w+HypkkzQ4uavfjZz/pkFrZeqw7Rh51XDvBZe214GWSIFx2VKGbnElvDj
+	 SBh/yim7nMIDpsYrZ3sktyzK/7NSMILuNVP1wByvautw4X/ImtRiDIbiTIhygI4kbtQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=cloudlinux.com;
+	spf=pass smtp.mailfrom=cloudlinux.com;
+	dkim=pass header.d=cloudlinux.com header.i=@cloudlinux.com header.a=rsa-sha256 header.s=google header.b=FNv50XH3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.48
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DB08606A31D;
-	Thu, 17 Dec 2026 03:09:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DB08606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56A72606A322
+	for <ipsec@lists.linux.dev>; Thu, 17 Dec 2026 04:06:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56A72606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cloudlinux.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudlinux.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=duLsJ7cI
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
-	from:content-type:reply-to; bh=gKFN3UF7Yj0eOV3G05lHZDRyH6C3yXLurVpYJVT9rMY=; 
-	b=duLsJ7cIveE1OrUhFLMxfqG/flUHB4Db1TyDiacgvb4lrPec9juh9DF5vPbv15IvSM3ndWuAmOO
-	qz943Dk56H46t9/WEf2BR2ToVCdevSr82W/8ob/+EWIWQsCkmVQiuzxaQcGnS/3artvvUZ4iJwh1H
-	fpvlpSlOaVCPH2RxAyX5TB3cfGKewnLcyc0r8HIqSmb2FkMUdunATOGHz9Y7gUsQhjD1/2Y60u/XV
-	Z0LEv28GGuJu0eLaaqr7ZcW9vmToXQuu8GTro+ltaDx/x+NjnWpPZbpIW3xnPWRiVVyXGC4erpPoO
-	u9KKK1eu0uSKnc2P8mo78jzJf7G9jqhAguiA==;
-Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
-	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
-	id 1xe1sD-0000000AAPH-304q;
-	Thu, 17 Dec 2026 11:09:42 +0800
-Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Thu, 17 Dec 2026 11:09:41 +0800
-Date: Thu, 17 Dec 2026 11:09:41 +0800
-From: Herbert Xu <herbert@gondor.apana.org.au>
-To: Sanghyun Park <z2ad0nam@gmail.com>
-Cc: Steffen Klassert <steffen.klassert@secunet.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
-	ipsec@lists.linux.dev, Miika Komu <miika@iki.fi>,
-	Kazunori Miyazawa <miyazawa@linux-ipv6.org>,
-	Diego Beltrami <Diego.Beltrami@hiit.fi>
-Subject: Re: [PATCH ipsec] xfrm: refuse a transport state that does not match
- the packet family
-Message-ID: <ayNSdVFI-oS50MVs@gondor.apana.org.au>
-References: <20261217011304.102904-1-z2ad0nam@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=cloudlinux.com header.i=@cloudlinux.com header.a=rsa-sha256 header.s=google header.b=FNv50XH3
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c560b2eaa55so52198266b.2
+        for <ipsec@lists.linux.dev>; Wed, 16 Dec 2026 20:06:44 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797480403; cv=none;
+        d=google.com; s=arc-20260327;
+        b=I/xxk+zV1AsApnUYZt9rx3YYOV1yzAqR44Q4C5aSQBji5EfNi/UECtxuSbEU30kn9J
+         MEq+plbEoS6KVNxu2Kwg8XSOojrCPyYNd+RAuX0acDV6gNzcX20Sl/9WDkkZTcn0GjGL
+         DgnxsGQPZg0yoxC2OE4HsIMcEtOPRfWrMtWeoDKhOdY2JBhv9gd1u6erP3AnaYfl+LmQ
+         vNVVK6meEBDMvGvzc6WlYnImfmc1qe9LTx77pHoCqCep4jF24tT9Yd5dDSufr17l/qHO
+         LCViGCfVaJKya6KmCoQFim4PDu1KO6Tj9Rx2WpLXSqW7adwpLyySl8x6r51AtmCeBZRN
+         Gafw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=MFZ5g6ePWck4RnftCAKBYaj5N3MJY/Pg8EMG4OP6CPw=;
+        fh=X96P9V816lqnpSmwysBzjvPjr1JaY2UIySEl0yXPR7o=;
+        b=LrYXaCSW0L6G9ghGvAASyXnqavsKapQHAIDKxsetQSv8pitW3OosOn/0jCDKX3JZ35
+         e7N7VA2xb4w21CItCamk2DMAiirotQMEjKQDctcOGJVqqfRXH0/yuOvtx3+6Ao7oYPoD
+         DtVEuSV1lt2ZfAU2IvukPRbWP3hcaCnICdkaqJO/cvp4KmzKjJ5ZvLUBji0MIy4KTnMn
+         kuEbKvyFVsCoMMGU6Dv2NEsb/4mm1YUQ2SGTVMvPqiP9WgPxQ3ZJwdTbiA3cXfMd2fSJ
+         dTLnIZ0/D6+u9W0XfBbuMDQFAHHTUCESmh3Jfz7jJjdOqtu8icFH8zYm32syOnJxrl6v
+         yJkw==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=cloudlinux.com; s=google; t=1797480403; x=1798085203; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MFZ5g6ePWck4RnftCAKBYaj5N3MJY/Pg8EMG4OP6CPw=;
+        b=FNv50XH3DaML7sOrWg44nU2QCWz3e+clFcIP4uymRNtMB7ZBswehIU8UZRlUoCb7el
+         krEMrP+FIHk0ENFUuFYTSkDM1VKVin50HdvAI2zLgBe0+EU3kd3khADgcVPfWNdcoOA6
+         lGW/ovA5ZAGaROLS56WqeMPDmV5qFUJTMM17szuATsJrOLmZNz+qMSMLlzGeT9MSbSpf
+         0j+f+UC9gc9k8DZk+UndHsI6/19VURQ/FGLxeAKZa3LoO7CQXvbT82Hag/yZdIeohBit
+         G8wwXjkBsP770JAIf0HudjV3taBrn/qYAZo2sjl+5xviDo/ZPoVtkDfGlTppRAuOPkBh
+         UGzw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797480403; x=1798085203;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=MFZ5g6ePWck4RnftCAKBYaj5N3MJY/Pg8EMG4OP6CPw=;
+        b=nwXyDNZ42RijGQPcI0lxs3u2+AjL+iPXa9z4f8INrIuLZkqpc56HFzyHb2Ym4SdJwr
+         TECfPT1FM9hqfKPYXzOcmBKi+EaieWb1adiY6pWMzVOm/ZdBFkfM1hIkz+ztPh0bVPBx
+         t4O9eFTzyD8SLQQoTJsqqqdtmG9nr/c41Hjzs585EkL6HyawvJg58Sk0cnr06aDQRFsf
+         qd1cZji+G8eCoXJu74osCj529vmBDfc6gMmbU1hOtS5TReiDz3X7TJhjZfEiKvTXB8wQ
+         VeTp/hfQcnPQOwUxmvYNz0TArGjtSgBLM5dm9wxlrs1TRuf0kIzwBUgml6qKE6DusHGC
+         wkmw==
+X-Forwarded-Encrypted: i=1; AL+hErE3Lfr6baQgC3ACaUeSP0GXRJrFliRQFcoVYFzyMuk0FdC4PAVk27inqRX3q1IpPdPUOvaquw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFLr9XDT+CzBqgdhSF/cEgKCGg+Z9Fw48jQj2BgmankUK+d1keS
+	QupfvOIePKJv+jdvlNYliUB/lIIh33UdGzOe5w6SPhLkDELBmJr2TR9WKl4H1FiZ64umwiQhNb+
+	9D0D6v31mlD3lp/pP0K+PBwTKTdQyejxBomHwug2sTA==
+X-Gm-Gg: AZFdTZfnnsafARS9l1D2XaudqO4holIwy4crIKmcrk8zEUUMY9ycD/JE2BiReiJYRlI
+	syDG9MLpYxP25LCmdrJeafo0ESntT0FjEQwDW4MpK/FpaUIBgTRD3iI8d8Qcyfw4lV0os1h+tp7
+	zoB0xpd4YFs19o6BUP2BF9yqTQCrBoTYk1U3TJ5AagCNl4hG8IT5FybbUoAjPUdxPqW3UGFmLRH
+	8GSdKoOAOLI9difJB1Yn6QBlc4Tjd8P/16c1Ihka+1dk2F4dBp93YTjl/hZpE2+H6TjmuXATwee
+	7IpCRcT6zUPtI1bEdp8X+hFegWIkG3QgGniqzd1PAm7h3grkPMUwNNbCG+JIKyCSHt5QYKp8SOw
+	8R5sxNYEsE0ArG3WRbCPvrgNegbx5ohLozlbEuzvMfnBmjribipW1Fci0Z2bE2GSe/nFRimTD9A
+	G1Xjl/p4LSwGb/oUo=
+X-Received: by 2002:a17:907:c17:b0:c51:3b09:f7f8 with SMTP id
+ a640c23a62f3a-c56a35bcdcemr33209966b.25.1797480402761; Wed, 16 Dec 2026
+ 20:06:42 -0800 (PST)
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -72,27 +104,44 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217011304.102904-1-z2ad0nam@gmail.com>
+References: <20261215134256.1953484-2-rmustafin@cloudlinux.com> <179743181455.3136.16247710532776431380@kernel.org>
+In-Reply-To: <179743181455.3136.16247710532776431380@kernel.org>
+From: Rustam Mustafin <rmustafin@cloudlinux.com>
+Date: Thu, 17 Dec 2026 11:06:31 +0700
+X-Gm-Features: Aa3M54qsGsiRDEBhrW40Co3jtFWmxNWXjVrAtGp1G5AmaB1gWawUY8IRNn2hFrc
+Message-ID: <CAG6=z5v6XYZaDaTEY9OdeDfYLycEk1DWn8w74YN=-6X_hxA+bQ@mail.gmail.com>
+Subject: Re: [PATCH ipsec v4 2/2] selftests: net: add vxlan over xfrm tunnel
+ MTU exceeded test
+To: netdev-bot+sashiko@kernel.org
+Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au, 
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
+	willemb@google.com, horms@kernel.org, shuah@kernel.org, 
+	netdev@vger.kernel.org, ipsec@lists.linux.dev, 
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Thu, Dec 17, 2026 at 10:13:04AM +0900, Sanghyun Park wrote:
+On Wed, Dec 16, 2026 at 9:36 PM <netdev-bot+sashiko@kernel.org> wrote:
+> > +     echo -e "$out" | grep -q -E "From fc00:2::2 icmp_seq=.* Packet too big: mtu=1360" || rc=1
 >
-> validate_tmpl() refuses a template that does not change the family when
-> it follows one that did, but it only sees the templates passed in
-> through xfrm_user. Other policies can still produce such a bundle, for
-> example an IPv4 transport state behind a tunnel state that turned the
-> packet into IPv6. parse_ipsecrequest() gives every PF_KEY template that
-> is not a tunnel the family of the policy. xfrm_policy_migrate() can move
+> Does this grep see the Packet Too Big from the __xfrm6_output() branch
+> that the companion fix changes?
+> [ ... ]
+> The test does reproduce the oops on an unfixed kernel. Could the commit
+> message say what the test actually verifies? Alternatively, could the
+> test check the PTB produced by the fixed path?
 
-So this is just a bug in PF_KEY, you should fix it there rather than
-polluting the common path.
+The test sends three oversized packets. Without the fix, the first one
+triggers the oops. With the fix, it is dropped in ip6_fragment(), and the
+Packet Too Big goes to s1 itself, the source of the vxlan packet. vxlan
+does not notify host a on a routed interface, it only updates the MTU of
+the route. The second packet exceeds that MTU, so s1 sends a Packet Too
+Big to host a. This is the one the grep sees.
 
-Going forward PF_KEY will be removed, leaving xfrm_user as the only
-interface for configuring xfrm.
+So the test verifies that s1 survives the first oversized packet and that
+host a then gets the correct MTU.
 
-Thanks,
--- 
-Email: Herbert Xu <herbert@gondor.apana.org.au>
-Home Page: http://gondor.apana.org.au/~herbert/
-PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
+The IPV6_DONTFRAG half of the fix is not covered, because vxlan does not
+set this option on its socket.
+
+Br,
+Rustam
