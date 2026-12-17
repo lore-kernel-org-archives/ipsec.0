@@ -1,58 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.62
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797500480;
-	b=kQSsNd7CWvb1o5nA3jh21kfSyIe79xPkaiNmcTbnKMhrVtzcf10DEbFJbzRykek93Uru
-	 Ty2mwzxnPTbEHNa4SN+yPR8Hc5Z8/USAQE/nFzI3Dk+yJocHh6+UFZfthv9nY6O4de2Dx
-	 ucsEV+vwYYhV2zE+SYCKlddz6irg6sRoFTGtcCBCACNTISAzD1Q9ERN91mClYajmBhkA1
-	 Kv82tkc700182eRkbS6ygBx0Ie8hrbkuowhMnUlbbReQWhMLdKSmNebWQRUVQ6f2/5pXh
-	 /Ae3EMcHAdoqLg+eyTv+66cfAddM10shREIt9wK+oF5zbZvuJdB4i1fZwoGJTdi4gJw==
+	t=1797501716;
+	b=1rCw0Doq0KQA2OzTT9HxTKuwLs+JzqTgp2tE+ZDKHyLb86U5RGnX76XbvBKMQhlT7krD
+	 CE//46uYKkXBKqpH+cv9FJ17c4dA87kagrLPjv3ljbLxJrEYJpTZcCaduun6XmVMsDFzP
+	 +RzR99F/lvaDJPnFa/MbHv97JS2yRcof4M2k50zbJbj7NFXOsgqDlU7mresxJvQRnAF6x
+	 xiXcfSfShQT46MIkBBSaJxRi318pVsxKZlKRML4PVJb1SSszj2EkJHsraUFMXG5Ls7g56
+	 mYKO3bgaRQ5/zsz1cbHZo+Z9yaGrvmP/ZYdd10tMMNOFNlvckBJmu7dbEw76pPi6E8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797500480;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797501716;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-Rspamd-Queue-Id;
-	bh=eXzd+qZ0FupPMTG7ViZqcMYnvrUqmaPmqRrDkoQ/M54=;
-	b=EkMhi2Dl+FkxwFEgHehANcv1I+kNWXlMactQisrmSgtNo0+rpZ543QWUIytN6csrFfy5
-	 F8HyEtZm+4wXF+VM5CUzF+Yiz2pfzRtguSK5dsvD0he6O+EJLt5Oq566P2k0m8KOpsoPa
-	 wgky9u9v8uTOElikA9VJ+Zd9qhmqo2xilRFcOzu5RTMriXfNIttbWO++b9KxdmStEH5km
-	 TbcXWugv3PslEhLSc/8Quh9Y9VwUqLO2nwY+Sl2fFcOvZE2LoKPQuD3qK5wchlZQ3YipZ
-	 bPFiYXcHI9QXoZrnxyINB3sZtdWq62s5vWne7l4ZIvi5x6Ns8q9jUOUQWWQRqoVLgoQ==
+	bh=QcreMeF+HRdZGNkXQmtOEFTWc27Wu+UpTi4ev54+NOs=;
+	b=a++3nqTUqEQcJVHvkOx3SnLN/o1PC9oQvPR3NWkFYMDBzW0ZrammtE5ccc/NPcKkM0Q6
+	 qpoKr5fU0HUeIbRTUqFFm2sW0cpXy2Zdady8m4cJMq8KwbJC+x/7BfVvMFff0kshttyxh
+	 eU2vNZ9F8A6yQbXkDPO7rJ/cvOVd4NPGSVTYwzT3AI5AY+T1CnSkoHhbASvPoDRDme9c+
+	 z65pBZuUOHdbwohWRYbLpWbp2su8cGA+dHDt7qdUv5YMA22IoWsZ4FjAx5Ka8Zcvjfj1E
+	 V1KD8u1ftqgnFZLg0WcvTGE/cA7DrWqOq5E4CsC5EDzco+UO/F4ADLZJCxOz3pBkpwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mandelbit.com;
 	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=OX+y5NHO;
-	arc=none smtp.remote-ip=195.10.208.62
-Received: from mout-b-202.mailbox.org (mout-b-202.mailbox.org [195.10.208.62])
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=l0dqIQCq;
+	arc=none smtp.remote-ip=195.10.208.42
+Received: from mout-b-112.mailbox.org (mout-b-112.mailbox.org [195.10.208.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAA6C606A329
-	for <ipsec@lists.linux.dev>; Thu, 17 Dec 2026 09:41:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAA6C606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6122B606A32D
+	for <ipsec@lists.linux.dev>; Thu, 17 Dec 2026 10:01:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6122B606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=OX+y5NHO
-Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=l0dqIQCq
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-b-202.mailbox.org (Postfix) with ESMTPS id 4jqm4h56nRzKnWc;
-	Thu, 17 Dec 2026 10:41:08 +0100 (CET)
+	by mout-b-112.mailbox.org (Postfix) with ESMTPS id 4jqmXY07f7z5vvT;
+	Thu, 17 Dec 2026 11:01:49 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1797500468;
+	s=MBO0001; t=1797501709;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding;
-	bh=eXzd+qZ0FupPMTG7ViZqcMYnvrUqmaPmqRrDkoQ/M54=;
-	b=OX+y5NHOigdS98lhityyVm/oxdMnZhHlHY1XZt0coCJQLBIbIgLIRXv+pTQnZcV/Kcj+L7
-	HjkiHb3IGBwN2775OWwCwVNZ6grAELft4Psxu/CelxOk98PiOyN/4WE3WsYPQbkhx44MnC
-	YqxIr1CieBN4v7/SakehQrKeRSbzWGGTqEuxiVkM995ag46quKfXVSCIyojOgWdgSZ+Up1
-	u0bhRUpu9FPgUuS91y2oK9VT8E1t6Xq5xLcxvp2il8CPS/gUL7v/ejzWTvDRzBQMzRUR8v
-	flpKkpP8RWxaVRPaEzNfKiuqtcsMc7bL0aZ/CfILZd6cgXm+2W2W4Y9iG4r8rA==
+	bh=QcreMeF+HRdZGNkXQmtOEFTWc27Wu+UpTi4ev54+NOs=;
+	b=l0dqIQCqE2jSn00HtCQgGGsjARjbrwTkTB/v3Y1G6Y0KvXT5uMwjj4Q/BNlmcOy6jpSVg6
+	QdObyIJ8u+V0sEoxnjFriNnPwBXWk8qRPHFiCtXkNwXbzkiWUbvFUGei9CO24D5EdB1N9J
+	YCSrvCm6DogJkz0xtdSVJ2nH+/dJc7Bzmkr2XHyrujpCVoTOCHOhhZfzgFjSG9j9icxj3r
+	9JQvtSPYkj7ogPA49Uae+ei57tZ0vTnzUANq8utb0Nl8uuO+JdyPZULKL8cOithqLJQ653
+	VE8ep9Kvh4Zkcxpjv4ODtWvkRhORMlw/mLja03D/KKX4+4V5b83v14B+u7qr0Q==
 Authentication-Results: outgoing_mbo_mout;
 	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
+	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
 From: Ralf Lici <ralf@mandelbit.com>
 To: Steffen Klassert <steffen.klassert@secunet.com>,
 	Herbert Xu <herbert@gondor.apana.org.au>
@@ -62,15 +62,17 @@ Cc: "David S. Miller" <davem@davemloft.net>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Simon Horman <horms@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
 	Nicolas Dichtel <nicolas.dichtel@6wind.com>,
 	Sabrina Dubroca <sd@queasysnail.net>,
 	netdev@vger.kernel.org,
 	ipsec@lists.linux.dev,
+	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Antonio Quartulli <antonio@mandelbit.com>
-Subject: [PATCH ipsec v5] xfrm: advance the route generation when policies are removed
-Date: Thu, 17 Dec 2026 10:40:53 +0100
-Message-ID: <20261217094054.175616-1-ralf@mandelbit.com>
+Subject: [PATCH ipsec-next v5] selftests: net: add a test for xfrm policy removal
+Date: Thu, 17 Dec 2026 11:01:31 +0100
+Message-ID: <20261217100133.209580-1-ralf@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
@@ -82,252 +84,220 @@ List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jqm4h56nRzKnWc
+X-Rspamd-Queue-Id: 4jqmXY07f7z5vvT
 
-Inserting a policy advances the route generation, but deleting, flushing
-or expiring one does not. This is problematic because routes cached by
-sockets are checked against that generation, and the following scenario
-can happen:
-- a socket caches a plain route while an allow policy matches its flow;
-- the allow policy is removed;
-- the socket keeps sending in plaintext even though a policy requiring
-  IPsec now matches.
+Check that a socket that cached its route while an allow policy matched
+its flow stops sending in plaintext once that policy is deleted, deleted
+by index, expires or is flushed.
 
-Advance the generation in __xfrm_policy_unlink, so that no removal path
-can miss it. Only global output policies affect cached routes, so skip
-input, forward and socket policies on both insertion and removal.
-
-For IPv4, advancing the generation is a simple atomic increment done
-inline (ordered after the policy change). For IPv6, it walks the FIB,
-which should not happen under xfrm_policy_lock, repeatedly during a
-flush, or from the policy timer in softirq context. Always defer the
-IPv6 update to a work item instead, and have sleepable callers flush it
-after dropping the lock so routes are invalidated before they return.
-The policy timer cannot sleep, so when a policy expires via its timer,
-IPv6 routes are only invalidated once the work item runs.
-
-Also, xfrm_policy_insert previously advanced the generation before
-unlinking the policy it replaces, which could still match until then.
-Advance it after the unlink instead.
-
-Fixes: ee8372dd1989 ("xfrm: invalidate dst on policy insertion/deletion")
 Signed-off-by: Ralf Lici <ralf@mandelbit.com>
 ---
-This was found while working on a separate issue on IPv6 routing and was
-reproduced in a VM test setup, not in production. The selftest
-reproducing it is posted separately to ipsec-next, as Steffen asked.
+Without "xfrm: advance the route generation when policies are removed",
+posted to ipsec, all eight cases fail:
+https://lore.kernel.org/netdev/20261217094054.175616-1-ralf@mandelbit.com/
 
 Changes since v4 https://lore.kernel.org/netdev/cover.1796810617.git.ralf@mandelbit.com/
-- Advance the route generation in __xfrm_policy_unlink, so that no path
-  that removes a policy can miss it, with a kdoc stating that callers
-  that can sleep flush the IPv6 work. (Sabrina, Nicolas)
-- Always leave the IPv6 bump to the work item, also on insert, so that
-  the FIB walk no longer runs under xfrm_policy_lock, and flush the work
-  in process context, including after a hard XFRM_MSG_POLEXPIRE.
-  (Sashiko)
-- Only advance the route generation for output policies, also on
-  insert. (Sashiko)
-- Drop the comment in xfrm_net_pre_exit and rewrite the commit message.
-  (Sabrina)
-- Drop Nicolas's RB tag since the patch changes substantially from v4.
-- Move the selftest to a separate patch for ipsec-next. (Steffen)
+- Split from the fix and sent to ipsec-next. (Steffen)
+- Rewrite the test in Python with the net selftest library, which opens
+  the socket in the namespace directly. (Sabrina)
+- Drop Nicolas's Reviewed-by, since the test was rewritten.
 
 Changes since v3 https://lore.kernel.org/netdev/cover.1796200887.git.ralf@mandelbit.com/
-- Mention that an IPv6 socket can still send through a route cached
-  under the removed policy until the deferred bump runs, also for a hard
-  XFRM_MSG_POLEXPIRE. (Nicolas)
+- Add Nicolas's Reviewed-by.
 
 Changes since v2 https://lore.kernel.org/netdev/cover.1795797791.git.ralf@mandelbit.com/
-- Leave the IPv6 route generation bump in xfrm_policy_delete, which also
-  runs from the policy timer in softirq context, to a work item, which
-  coalesces the expiries into one FIB walk. (Sashiko, Nicolas)
-- Order the policy unlink before the IPv4 bump. (Sashiko)
-- Drop Nicolas's Reviewed-by, since the delete path changed.
+- Pass nodad for IPv6 only and give the expiring policy a longer
+  lifetime. (Nicolas)
+- Fail rather than skip when a policy is rejected or the first datagram
+  fails, and wait for the deferred invalidation after an expiry.
+  (Sashiko)
 
-Changes since v1 https://lore.kernel.org/netdev/20261126111516.317545-1-ralf@mandelbit.com/
-- Add a selftest. (Nicolas)
-- Cc ipsec@lists.linux.dev.
+v1 had no selftest.
 
- include/net/netns/xfrm.h |  1 +
- net/xfrm/xfrm_policy.c   | 62 ++++++++++++++++++++++++++++++++++------
- net/xfrm/xfrm_user.c     |  1 +
- 3 files changed, 56 insertions(+), 8 deletions(-)
+ tools/testing/selftests/net/Makefile          |   1 +
+ tools/testing/selftests/net/config            |   1 +
+ .../selftests/net/xfrm_policy_removal.py      | 146 ++++++++++++++++++
+ 3 files changed, 148 insertions(+)
+ create mode 100755 tools/testing/selftests/net/xfrm_policy_removal.py
 
-diff --git a/include/net/netns/xfrm.h b/include/net/netns/xfrm.h
-index b73983a17e08..56dc62c0c148 100644
---- a/include/net/netns/xfrm.h
-+++ b/include/net/netns/xfrm.h
-@@ -55,6 +55,7 @@ struct netns_xfrm {
- 	struct xfrm_policy_hash	policy_bydst[XFRM_POLICY_MAX];
- 	unsigned int		policy_count[XFRM_POLICY_MAX * 2];
- 	struct work_struct	policy_hash_work;
-+	struct work_struct	policy_genid_ipv6_work;
- 	struct xfrm_policy_hthresh policy_hthresh;
- 	struct list_head	inexact_bins;
+diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
+index c80dabbcc907..3ab9c5247dab 100644
+--- a/tools/testing/selftests/net/Makefile
++++ b/tools/testing/selftests/net/Makefile
+@@ -138,6 +138,7 @@ TEST_PROGS := \
+ 	vrf_route_leaking.sh \
+ 	vrf_strict_mode_test.sh \
+ 	xfrm_policy.sh \
++	xfrm_policy_removal.py \
+ 	xfrm_state.sh \
+ # end of TEST_PROGS
  
-diff --git a/net/xfrm/xfrm_policy.c b/net/xfrm/xfrm_policy.c
-index d2e938d4db9a..74532903336b 100644
---- a/net/xfrm/xfrm_policy.c
-+++ b/net/xfrm/xfrm_policy.c
-@@ -1569,6 +1569,31 @@ static struct xfrm_policy *xfrm_policy_insert_list(struct hlist_head *chain,
- 	return delpol;
- }
- 
-+static void xfrm_policy_genid_ipv6_work(struct work_struct *work)
-+{
-+	struct net *net = container_of(work, struct net,
-+				       xfrm.policy_genid_ipv6_work);
+diff --git a/tools/testing/selftests/net/config b/tools/testing/selftests/net/config
+index dab62cdfa27b..a9db5294a365 100644
+--- a/tools/testing/selftests/net/config
++++ b/tools/testing/selftests/net/config
+@@ -19,6 +19,7 @@ CONFIG_DUMMY=y
+ CONFIG_GENEVE=m
+ CONFIG_GTP=m
+ CONFIG_IFB=y
++CONFIG_INET6_ESP=y
+ CONFIG_INET_DIAG=y
+ CONFIG_INET_ESP=y
+ CONFIG_INET_ESP_OFFLOAD=y
+diff --git a/tools/testing/selftests/net/xfrm_policy_removal.py b/tools/testing/selftests/net/xfrm_policy_removal.py
+new file mode 100755
+index 000000000000..7dd087e66973
+--- /dev/null
++++ b/tools/testing/selftests/net/xfrm_policy_removal.py
+@@ -0,0 +1,146 @@
++#!/usr/bin/env python3
++# SPDX-License-Identifier: GPL-2.0
 +
-+	rt_genid_bump_ipv6(net);
++"""Test that removing an xfrm policy invalidates the routes cached under it."""
++
++import re
++import socket
++
++from lib.py import (
++    CmdExitFailure,
++    KsftNamedVariant,
++    KsftSkipEx,
++    NetNS,
++    NetNSEnter,
++    ip,
++    ksft_busy_wait,
++    ksft_eq,
++    ksft_exit,
++    ksft_run,
++    ksft_variants,
++)
++
++KEY = "0x0102030405060708090a0b0c0d0e0f1011121314"
++PORT = 5002
++COUNT = 10
++
++ADDRS = {
++    4: (socket.AF_INET, "10.0.0.1", "10.0.0.2", "24"),
++    6: (socket.AF_INET6, "2001:db8::1", "2001:db8::2", "64 nodad"),
 +}
 +
-+static void xfrm_policy_bump_rt_genid(struct net *net, unsigned short family,
-+				      int dir)
-+{
-+	/* Only output policies decide which routes get cached */
-+	if (dir != XFRM_POLICY_OUT)
-+		return;
 +
-+	if (family == AF_INET) {
-+		/* Order the policy change before the new generation */
-+		smp_mb__before_atomic();
-+		rt_genid_bump_ipv4(net);
-+	} else {
-+		/* Walks the FIB, so leave it to process context */
-+		schedule_work(&net->xfrm.policy_genid_ipv6_work);
-+	}
-+}
++def setup(ns, family, mode):
++    """Set up a dummy device with an ESP state and the policies.
 +
- int xfrm_policy_insert(int dir, struct xfrm_policy *policy, int excl)
- {
- 	struct net *net = xp_net(policy);
-@@ -1589,16 +1614,13 @@ int xfrm_policy_insert(int dir, struct xfrm_policy *policy, int excl)
- 
- 	__xfrm_policy_link(policy, dir);
- 
--	/* After previous checking, family can either be AF_INET or AF_INET6 */
--	if (policy->family == AF_INET)
--		rt_genid_bump_ipv4(net);
--	else
--		rt_genid_bump_ipv6(net);
--
- 	if (delpol) {
- 		xfrm_policy_requeue(delpol, policy);
- 		__xfrm_policy_unlink(delpol, dir);
- 	}
++    The allow policy lets UDP to PORT out in plaintext. Everything else
++    needs ESP, or for the flush, is blocked by the output default.
++    """
++    _, src, dst, plen = ADDRS[family]
 +
-+	/* Advance the route generation only once the replaced policy is gone */
-+	xfrm_policy_bump_rt_genid(net, policy->family, dir);
- 	policy->index = delpol ? delpol->index : xfrm_gen_index(net, dir, policy->index);
- 	hlist_add_head(&policy->byidx, net->xfrm.policy_byidx+idx_hash(net, policy->index));
- 	policy->curlft.add_time = ktime_get_real_seconds();
-@@ -1606,6 +1628,7 @@ int xfrm_policy_insert(int dir, struct xfrm_policy *policy, int excl)
- 	if (!mod_timer(&policy->timer, jiffies + HZ))
- 		xfrm_pol_hold(policy);
- 	spin_unlock_bh(&net->xfrm.xfrm_policy_lock);
-+	flush_work(&net->xfrm.policy_genid_ipv6_work);
- 
- 	if (delpol)
- 		xfrm_policy_kill(delpol);
-@@ -1702,8 +1725,10 @@ xfrm_policy_bysel_ctx(struct net *net, const struct xfrm_mark *mark, u32 if_id,
- 		__xfrm_policy_inexact_prune_bin(bin, false);
- 	spin_unlock_bh(&net->xfrm.xfrm_policy_lock);
- 
--	if (ret && delete)
-+	if (ret && delete) {
-+		flush_work(&net->xfrm.policy_genid_ipv6_work);
- 		xfrm_policy_kill(ret);
-+	}
- 	return ret;
- }
- EXPORT_SYMBOL(xfrm_policy_bysel_ctx);
-@@ -1742,8 +1767,10 @@ xfrm_policy_byid(struct net *net, const struct xfrm_mark *mark, u32 if_id,
- 	}
- 	spin_unlock_bh(&net->xfrm.xfrm_policy_lock);
- 
--	if (ret && delete)
-+	if (ret && delete) {
-+		flush_work(&net->xfrm.policy_genid_ipv6_work);
- 		xfrm_policy_kill(ret);
-+	}
- 	return ret;
- }
- EXPORT_SYMBOL(xfrm_policy_byid);
-@@ -1841,6 +1868,7 @@ int xfrm_policy_flush(struct net *net, u8 type, bool task_valid)
- 		err = -ESRCH;
- out:
- 	spin_unlock_bh(&net->xfrm.xfrm_policy_lock);
-+	flush_work(&net->xfrm.policy_genid_ipv6_work);
- 	return err;
- }
- EXPORT_SYMBOL(xfrm_policy_flush);
-@@ -1881,6 +1909,7 @@ int xfrm_dev_policy_flush(struct net *net, struct net_device *dev,
- 		err = -ESRCH;
- out:
- 	spin_unlock_bh(&net->xfrm.xfrm_policy_lock);
-+	flush_work(&net->xfrm.policy_genid_ipv6_work);
- 	return err;
- }
- EXPORT_SYMBOL(xfrm_dev_policy_flush);
-@@ -2329,6 +2358,19 @@ static void __xfrm_policy_link(struct xfrm_policy *pol, int dir)
- 	xfrm_pol_hold(pol);
- }
- 
-+/**
-+ * __xfrm_policy_unlink - unlink a policy from the policy lists
-+ * @pol: the policy to unlink
-+ * @dir: its direction, XFRM_POLICY_MAX + dir for socket policies
-+ *
-+ * Unlinking an output policy invalidates the routes cached for its family.
-+ * For IPv6, the invalidation is left to a work item, so callers that can
-+ * sleep must flush net->xfrm.policy_genid_ipv6_work after dropping
-+ * xfrm_policy_lock to have the routes invalidated by the time they return.
-+ *
-+ * Context: Must be called with net->xfrm.xfrm_policy_lock held.
-+ * Return: @pol, or NULL if it was not linked.
-+ */
- static struct xfrm_policy *__xfrm_policy_unlink(struct xfrm_policy *pol,
- 						int dir)
- {
-@@ -2345,6 +2387,7 @@ static struct xfrm_policy *__xfrm_policy_unlink(struct xfrm_policy *pol,
- 
- 	list_del_init(&pol->walk.all);
- 	WRITE_ONCE(net->xfrm.policy_count[dir], net->xfrm.policy_count[dir] - 1);
-+	xfrm_policy_bump_rt_genid(net, pol->family, dir);
- 
- 	return pol;
- }
-@@ -4296,6 +4339,8 @@ static int __net_init xfrm_policy_init(struct net *net)
- 	INIT_LIST_HEAD(&net->xfrm.inexact_bins);
- 	INIT_WORK(&net->xfrm.policy_hash_work, xfrm_hash_resize);
- 	INIT_WORK(&net->xfrm.policy_hthresh.work, xfrm_hash_rebuild);
-+	INIT_WORK(&net->xfrm.policy_genid_ipv6_work,
-+		  xfrm_policy_genid_ipv6_work);
- 	return 0;
- 
- out_bydst:
-@@ -4318,6 +4363,7 @@ static void __net_exit xfrm_net_pre_exit(struct net *net)
- 	xfrm_policy_flush(net, XFRM_POLICY_TYPE_SUB, false);
- #endif
- 	xfrm_policy_flush(net, XFRM_POLICY_TYPE_MAIN, false);
-+	disable_work_sync(&net->xfrm.policy_genid_ipv6_work);
- }
- 
- static void xfrm_policy_fini(struct net *net)
-diff --git a/net/xfrm/xfrm_user.c b/net/xfrm/xfrm_user.c
-index 784b2e42a0ed..9ba7bbacb62d 100644
---- a/net/xfrm/xfrm_user.c
-+++ b/net/xfrm/xfrm_user.c
-@@ -3048,6 +3048,7 @@ static int xfrm_add_pol_expire(struct sk_buff *skb, struct nlmsghdr *nlh,
- 	err = 0;
- 	if (up->hard) {
- 		xfrm_policy_delete(xp, p->dir);
-+		flush_work(&net->xfrm.policy_genid_ipv6_work);
- 		xfrm_audit_policy_delete(xp, 1, true);
- 	}
- 	km_policy_expired(xp, p->dir, up->hard, nlh->nlmsg_pid);
++    ip("link add dummy0 type dummy", ns=ns)
++    # Adding link-local routes would advance the route generation
++    ip("link set dummy0 addrgenmode none", ns=ns)
++    ip("link set dummy0 up", ns=ns)
++    ip(f"addr add {src}/{plen} dev dummy0", ns=ns)
++
++    try:
++        ip(f"xfrm state add src {src} dst {dst} proto esp spi 0x1000 reqid 1 "
++           f"mode transport aead rfc4106(gcm(aes)) {KEY} 128", ns=ns)
++    except CmdExitFailure as e:
++        raise KsftSkipEx("no ESP support") from e
++
++    if mode == "flush":
++        # The flush also removes the ESP policy
++        ip("xfrm policy setdefault out block", ns=ns)
++    else:
++        ip(f"xfrm policy add src {src} dst {dst} dir out priority 100 "
++           f"tmpl src {src} dst {dst} proto esp reqid 1 mode transport", ns=ns)
++
++    limit = "limit time-hard 3" if mode == "expire" else ""
++    ip(f"xfrm policy add src {src} dst {dst} proto udp dport {PORT} "
++       f"dir out priority 10 action allow {limit}", ns=ns)
++
++
++def esp_packets(ns):
++    """Return how many packets the SA has encrypted."""
++    out = ip("-s xfrm state", ns=ns).stdout
++    return int(re.search(r", (\d+)\(packets\)$", out, re.M).group(1))
++
++
++def allow_policy_gone(ns):
++    """Return whether the allow policy is no longer listed."""
++    return f"dport {PORT}" not in ip("xfrm policy list dir out", ns=ns).stdout
++
++
++def remove_allow_policy(ns, family, mode):
++    """Remove the allow policy as mode says and wait until it is gone."""
++    _, src, dst, _ = ADDRS[family]
++
++    if mode == "delete":
++        ip(f"xfrm policy delete src {src} dst {dst} proto udp dport {PORT} "
++           "dir out", ns=ns)
++    elif mode == "index":
++        out = ip("-s xfrm policy list dir out", ns=ns).stdout
++        index = re.search(rf"dport {PORT} .*\n.* index (\d+) ", out).group(1)
++        ip(f"xfrm policy delete dir out index {index}", ns=ns)
++    elif mode == "flush":
++        ip("xfrm policy flush", ns=ns)
++
++    # An expiring policy is removed by its timer
++    ksft_busy_wait(lambda: allow_policy_gone(ns), sleep=0.1, deadline=10,
++                   comment="the allow policy was not removed")
++
++
++def try_send(sock):
++    """Send a datagram on sock and return whether the send succeeded."""
++    try:
++        sock.send(b"x")
++    except OSError:
++        return False
++    return True
++
++
++@ksft_variants([
++    KsftNamedVariant(f"ipv{family}_{mode}", family, mode)
++    for family in (4, 6)
++    for mode in ("delete", "index", "expire", "flush")
++])
++def test_removal(family, mode):
++    """Check that removing the allow policy stops plaintext on a socket."""
++    af, _, dst, _ = ADDRS[family]
++
++    with NetNS() as ns:
++        setup(ns, family, mode)
++        with NetNSEnter(ns), socket.socket(af, socket.SOCK_DGRAM) as sock:
++            # Cache the plain route in the socket
++            sock.connect((dst, PORT))
++            sock.send(b"x")
++            ksft_eq(esp_packets(ns), 0, "the allow policy did not apply")
++
++            remove_allow_policy(ns, family, mode)
++            if mode == "expire" and family == 6:
++                # On expiry, the IPv6 routes are only invalidated once a
++                # work item has run, so send until a datagram is encrypted
++                ksft_busy_wait(lambda: try_send(sock) and esp_packets(ns),
++                               deadline=5,
++                               comment="the datagrams were not encrypted")
++
++            esp = esp_packets(ns)
++            sent = sum(try_send(sock) for _ in range(COUNT))
++            if mode == "flush":
++                ksft_eq(sent, 0, "datagrams were not blocked")
++            else:
++                ksft_eq(sent, COUNT, "sends failed")
++                ksft_eq(esp_packets(ns) - esp, COUNT,
++                        "datagrams were sent in plaintext")
++
++
++def main():
++    """Run the policy removal tests."""
++    ksft_run([test_removal])
++    ksft_exit()
++
++
++if __name__ == "__main__":
++    main()
 
-base-commit: bc86677763374a47d1722270f7bc5d37d586708a
+base-commit: 4d12fa4df5c15cebc587644e84b8f972874e66f1
 -- 
 2.56.1
 
