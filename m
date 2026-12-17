@@ -1,80 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797495394;
-	b=4bxClb05oUbdiJHL8ypREvLthwh2/0CR9TcUv9cE/oYUHvxcBKt63NLvdJKA0QE5+41i
-	 0R8R7yXpIiQv9BU1laVa/lmoK9QUmqSs/mnhFrM6XkFzF5YWmaYe0FxLjZbXZs33Z1ERq
-	 351oaEKmttfkNyj3X/tGF2UfuG+U1mQV/uft5iA+lDLaGMxvYJpNdWLlkHEgz1gxX0318
-	 lnTdFNZBgwATGzb4K9PfyzgRSx8dy8t4dD43FkT9rSGjY65dFj5K+5evL3/h/Nz84UjUa
-	 dN//JQsXY1oABOGybZDXrWgD+WIiP5RlKr6n7x+4AB17E2WSCAahU2k4UXc5V+vCxlg==
+	t=1797497728;
+	b=MG8vAXnzUzKPZuXeWw62kXCGLvscNjqLEkkoqns/i2trZ+F7ABG7+WFkUVg0m94o+9BX
+	 M8TFrfl5XAnJfyiA92hLgfvV5NBj5YUOPfMwIvfu4IO1NULtrbUBg7yygmq27Z9P8VfOR
+	 0fUnSzc3bYSmRZs8atOds/dmERFj4vALHwG3h1a0eYOd+5Quzz1qVapFnYMs1Y9cSjGdl
+	 tmyuBjDxP2n0CEhTYwOPFfKrFM2TWzLz8K2BdhbdHZop8v/AehoMtHLIVBTZyvQI9zPUh
+	 qxdtG0kGm45sE8ik2EjwFv6E0XMic9FKb7iTN5PF5q6kXthMHhfzg8rxz3bo1/a6Thw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797495394;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
-	 DKIM-Signature:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy;
-	bh=6RQUsRlOf1S0OyWLRg9sUacWkafhQFUwDSPqDltTlQ4=;
-	b=InCJoa51WEu9TOEAFSz9dVP8zLxG7qEYphqnyVjGCjnYEQ7NmsgMvg5YTsKNnY1eyfeB
-	 UnP0cTx4E27+RpkAOqKyRQwbJ4p8WORLPoRU2i2+e0nQyGoORfuG8lnWmxVNRcAfievkw
-	 lm+ifnp0DXJHrp16yJFUR1wOkd87BEaWrZY3j4lse4cuCNgayitDhZJh/+Y9kTralGw4F
-	 1n0zq8ZyLOItHIgbx4HWst9ZvxUy8Ib7ryG+3Gu2qWX6/HIUHtRqG6zee0oOK98H04XXI
-	 iztsxof2W36+23RuInHJisyQ8BNpFXLslGf5I10MmFnXD3Xq5yameHtl5EKD21bpU8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797497728;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=O268/A8u2vj8X7XZ8Ju2Il9aPnm4Ywzqx2MrzDH4jLw=;
+	b=TXelXT5PvFLEYxHffn94y4FKA110djpCvOqc9ys9wny5EzlEvEvg/68c3YzLvmJ7AHjN
+	 VFeJM6a3qkOTPWDufKsQpmkujXNRxDokgVYypC9QGqcFUkVDVY5wBrs/aCnZOK5YVcOk1
+	 z8c6qjMaUA5LlVMFWwbPqS+PtFn5bqwd3oMqf/2q6VssfqXfDFZ8jj9n9QKlRPxAn5b8q
+	 sN6vwNqCLJUs9Jm2hy5NfBaoL7Pqk2V/PkG/483lIPYQ0Iqtd6EKJ71KTEDruxuGkh6A4
+	 G4HPPhp4UmO/jbcVcjFW88djlZlcVT3bAVDeg7tyDYfHPAcoR915uc8N33/CQRCPSng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=secunet.com;
-	spf=pass smtp.mailfrom=secunet.com;
-	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=NvPUonWw;
-	arc=none smtp.remote-ip=62.96.220.36
-Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=lt6XlqeL;
+	arc=none smtp.remote-ip=195.10.208.51
+Received: from mout-b-206.mailbox.org (mout-b-206.mailbox.org [195.10.208.51])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C0FC606A329
-	for <ipsec@lists.linux.dev>; Thu, 17 Dec 2026 08:16:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C0FC606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76E59606A31D
+	for <ipsec@lists.linux.dev>; Thu, 17 Dec 2026 08:55:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76E59606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=NvPUonWw
-Received: from localhost (localhost [127.0.0.1])
-	by mx1.secunet.com (Postfix) with ESMTP id D68DA20754;
-	Thu, 17 Dec 2026 09:16:31 +0100 (CET)
-X-Virus-Scanned: by secunet
-Received: from mx1.secunet.com ([127.0.0.1])
- by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
- with ESMTP id sAtp9fG7K-bK; Thu, 17 Dec 2026 09:16:31 +0100 (CET)
-Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=lt6XlqeL
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx1.secunet.com (Postfix) with ESMTPS id E9451205CF;
-	Thu, 17 Dec 2026 09:16:30 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com E9451205CF
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
-	s=202301; t=1797495391;
-	bh=6RQUsRlOf1S0OyWLRg9sUacWkafhQFUwDSPqDltTlQ4=;
-	h=Date:From:To:CC:Subject:References:In-Reply-To:From;
-	b=NvPUonWw/Lm4uw0X6x+ajfKwNV0kn2OaR0xFFL0hHS8CspFlVHLBr4pcrJ87CMyO3
-	 NQ5GjjnsSoUU3FplQ1O8MCRg1HW/dTm8Bkm5AL0fpj71tyUvS8O8CEnWrWrX3bf9Ex
-	 Weqwq3WvYtrVt8oQXAkr0AV/olsKJhVlqHHN5HJmiw80C5IA2B/iiiCkY0OSayUIeC
-	 wOx1AQmYlYehqCEIAHx2E3/WdjuTn54gvmwuIJnU77NCvqUMWIVIiRg8ng9mel+N6G
-	 DKc85nD6BlnWWNNHNQ90OqkBGrwZ8oCf1rzRRMMRHI4z4wDRqFcIi6DgbulXMRabXX
-	 riOTrulArJIZw==
-Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Thu, 17 Dec
- 2026 09:16:30 +0100
-Received: (nullmailer pid 2879818 invoked by uid 1000);
-	Thu, 17 Dec 2026 08:16:29 -0000
-Date: Thu, 17 Dec 2026 09:16:29 +0100
-From: Steffen Klassert <steffen.klassert@secunet.com>
-To: Andrii Tereshchenko <opensource@andrii.net>
-CC: Herbert Xu <herbert@gondor.apana.org.au>, "David S. Miller"
-	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
-	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn
-	<willemb@google.com>, Simon Horman <horms@kernel.org>, Christian Hopps
-	<chopps@labn.net>, <netdev@vger.kernel.org>, <ipsec@lists.linux.dev>,
-	<stable@vger.kernel.org>
-Subject: Re: [PATCH ipsec] xfrm: iptfs: report too-big packets after
- releasing x->lock
-Message-ID: <ayOaXW4_OfsdesUh@gauss4>
-References: <4eee16d5-40d6-4808-98f4-3e011e7a4c3f@mid.andrii.net>
+	by mout-b-206.mailbox.org (Postfix) with ESMTPS id 4jql3t5tbjzZK;
+	Thu, 17 Dec 2026 09:55:22 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1797497722;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=O268/A8u2vj8X7XZ8Ju2Il9aPnm4Ywzqx2MrzDH4jLw=;
+	b=lt6XlqeLeCjeOL3mEwvgLQEv97WvW7q2c31UUWBmBsRvZa+JltJS2RdwDjxMV4oeMJmNTc
+	iVBpX/5mxll14OHklp2ZxQsF/ghtrC34ygZGu3Uc8C0PT30gIYGSGRkWeYp6Z/qOGlqHce
+	X22s/n/AJUWY+d5p8fysDCsjfGvIzAwAAhanpDjWLxLcNsxhCViSBlC0rwiJK3teUQXZHG
+	q76RnEVlo6kwQDwSrp/L8W0s82dmss3TendrL/NfROjIjFDezREzcNeWdNOHHiLMYFI/W5
+	sga/2td9FrtNvKRITjhF54odHYXQ8ixAV+Hmn+td/De4ks8gVUR4U1oxKM+ehQ==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
+From: Ralf Lici <ralf@mandelbit.com>
+To: Sabrina Dubroca <sd@queasysnail.net>
+Cc: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
+	Nicolas Dichtel <nicolas.dichtel@6wind.com>,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Antonio Quartulli <antonio@mandelbit.com>
+Subject: Re: [PATCH ipsec v4 2/2] selftests: net: add a test for xfrm policy removal
+Date: Thu, 17 Dec 2026 09:55:10 +0100
+Message-ID: <20261217085511.97757-1-ralf@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <ayLGtDLTHCuzw-b9@krikkit>
+References: <cover.1796810617.git.ralf@mandelbit.com> <d0446c928d1257025f200b2e71bf8cb5566518da.1796810617.git.ralf@mandelbit.com> <ayHEtP5eeny1Qrsr@krikkit> <20261216082544.161614-1-ralf@mandelbit.com> <ayLGtDLTHCuzw-b9@krikkit>
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -84,33 +86,22 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <4eee16d5-40d6-4808-98f4-3e011e7a4c3f@mid.andrii.net>
-X-ClientProxiedBy: EXCH-04.secunet.de (10.32.0.184) To EXCH-01.secunet.de
- (10.32.0.171)
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jql3t5tbjzZK
 
-On Wed, Dec 09, 2026 at 05:04:20AM -0800, Andrii Tereshchenko wrote:
-> iptfs_output_collect() drops segments that do not fit a dont-frag SA
-> while holding x->lock, and the error it reports can be an ICMP error
-> routed back into an IP-TFS SA. When that is the same SA, the CPU spins
-> on the lock it holds:
-> 
->   watchdog: BUG: soft lockup - CPU#0 stuck for 45s! [swapper/0:0]
->    iptfs_output_collect+0x275/0x5b0
->    __icmp_send+0x59d/0xa90
->    iptfs_output_collect+0x424/0x5b0
-> 
-> When a hub forwards between two spokes in both directions, two CPUs
-> each wait for the other's lock.
-> 
-> Keep the size check where it is, but move the too-big segments to a
-> local list and report them once x->lock is released.
-> 
-> Fixes: 0e4fbf013fa5 ("xfrm: iptfs: add user packet (tunnel ingress) handling")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
+On Wed, 16 Dec 2026 18:13:24 +0100, Sabrina Dubroca <sd@queasysnail.net> wrote:
+> > But no other xfrm test is in python
+> > so I'd keep bash for v5 unless you prefer the python version.
+>
+> Why would it be a problem? I don't think there's any reason against
+> having xfrm tests in python. Currently there isn't any because it
+> hasn't been necessary for the set of tests that have been committed.
 
-This one does not apply to the ipsec tree, see:
+Idk, I was just expecting pushback on lack of consistency but I'm glad
+it works for you. Will send v5 shortly with the agreed
+__xfrm_policy_unlink approach, and the python test separately to
+ipsec-next, as Steffen asked.
 
-https://patchwork.kernel.org/project/ipsec/patch/4eee16d5-40d6-4808-98f4-3e011e7a4c3f@mid.andrii.net/
+-- 
+Ralf Lici
+Mandelbit Srl
