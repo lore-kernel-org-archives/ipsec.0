@@ -1,79 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797494839;
-	b=Q3tx9pzkbJR8WLfHul3Bjr2qPNndsAyQPyxl4+ZPppoKXWhmLyYl4mVKqVYWDiDVdk8W
-	 8F6o6FFIazGVfVYcTugLJ5uDvKF6jCz7m2DmaYRAaFtl8F9aodlraGLUSZTFIiM65qDPa
-	 bVaHUm8atjexCKr1o0qsLDVS8SvCnZcK8CH5HIaluQ85DHgStnOp7bWv6Uvnb9dprwfgW
-	 zYKdDyf/YLytWVpUbg4ld7H7qW6xuhPdRJ/bCRcEMuhY6Sms35rTIwY7A7RFwWKOGgO2k
-	 CMoNqYKAL2bA+FKyTmY99ROJaA0XNKuKAbKTK18nQ7D02n2tHF+jk6eLnQ4cW3VCjmA==
+	t=1797494913;
+	b=PPkBshBYcKwrVzFbqBckcuEAsmppz09Xk8S0cGAjOYHwn8SVfSrrXxR+xoNAxIrBsV2O
+	 EeIqHIaOdGnJ/1pXzwwXjH2V9WMftPmJpbHSybdprsI4MO9le3jLiJWzaRq1QA4fclBpf
+	 ZU3gvkrKOV3c9reXcr26Xv0irUjSA+I56Q/kgSniwLy53tas63DLYGkbVkjDFvHCzUOVm
+	 3GD274JnxeTMbHL3qMKcAzOO2DmsYmgJh8mQcTi2us2sWdld4VxECVhlMskxOcVF5GMJ8
+	 o6A0pVd27ueakMwP4PfQX6lbSVM2dtdPA5JbFLpBXZ7ahHlvKNVS2Gki9Lp9OYrM0/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797494839;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
-	 DKIM-Signature:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy;
-	bh=vC4H8x3+MGtJrKBLVbN0y7WF3gq/b+vhFBQUuHU++XY=;
-	b=hrIdPmlN197N9LAxczHcXo68HX+NWTsraPqX9fobejUa2B+Nj7pnHBGUKoaFK9NdxgaM
-	 1JX6UIiIpDAxPnZEyY6rmyRLZir+SaIENjzU/pAjnvZWrYCfU3GGoBKd5pLFjmwI4NVCr
-	 M0pAZ7XzsB4LmGRGXf3bjTnrQqSKY0l7bZW5uhBl4FjS/h4fY9BksPbJYxBzdEZDyFJY1
-	 Oc7v0EtGjaz1W+fmbMv0vaNaGfOvkXS8ucWtG+mZT93mVZ8GxzD0aqg/cGA/UDYA3LIWL
-	 TwRILg2uPK6t0B6NobSis5Yp8HEhdY4YpxxLg234dhZv15LNkQZboejVWxtJItiLg4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797494913;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=krhkx6wY7zQ7pcXuHtj+Az1PP+rKbt0sLzyFT+gYxnI=;
+	b=HoAS7JVf7R16LRobhn84aEslG+WmGXXs4x1w5E+ymVRDcprZ/EK/onFskO4+Gv64YdPx
+	 Vw5MemiLdP+bZ+puOYCxdM86JPvelWfI2Z+4KL0DqygwXiydPKNWDZ+2ObnthdeuR+1mF
+	 ZKO1Je27e1KcWd7WScmiv2/Qc+3v4WqJeN5hvb1S9NWgvx9E8baPbfFNS0chPf4cnxDuX
+	 BUOyYzq7MIw7HIjOn1Jd+RnHJ94TAd3Lx25xiY+lEIJlkvYtLvdtwEi7UTVo+k3osnfbA
+	 6iiZ7EpiQPK2HSs9GM7yynxL3mOE3LVVjMhp291nDpDEn54RBuvarzlUKm6k43uoXFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=secunet.com;
-	spf=pass smtp.mailfrom=secunet.com;
-	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=k1Vrf0Rb;
-	arc=none smtp.remote-ip=62.96.220.36
-Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Y3y4fjdM;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 707A0606A31D
-	for <ipsec@lists.linux.dev>; Thu, 17 Dec 2026 08:07:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 707A0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44C91606A33A;
+	Thu, 17 Dec 2026 08:08:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44C91606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=k1Vrf0Rb
-Received: from localhost (localhost [127.0.0.1])
-	by mx1.secunet.com (Postfix) with ESMTP id 756BF20820;
-	Thu, 17 Dec 2026 09:07:16 +0100 (CET)
-X-Virus-Scanned: by secunet
-Received: from mx1.secunet.com ([127.0.0.1])
- by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
- with ESMTP id HMqH0H2c9OWW; Thu, 17 Dec 2026 09:07:15 +0100 (CET)
-Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by mx1.secunet.com (Postfix) with ESMTPS id D40CE2080B;
-	Thu, 17 Dec 2026 09:07:15 +0100 (CET)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com D40CE2080B
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
-	s=202301; t=1797494835;
-	bh=vC4H8x3+MGtJrKBLVbN0y7WF3gq/b+vhFBQUuHU++XY=;
-	h=Date:From:To:CC:Subject:References:In-Reply-To:From;
-	b=k1Vrf0Rb5CA5bdrXftyGeJYYseeT3kXGeL/Hh0+jhmf6Llta10qXzJA1dWqUGVOiI
-	 Ufy9uRFq01V6T1PqmWYFVoaUhJmghoU2ljuxPpw266PfIgNUaOLKw58WgZe5QPpFX2
-	 v0D2bM+Xfn/l7KTvEggyeMlqhLqJ0U26JImTrIgbAWyk/TKB4Pwudnhs+TiVbLPcWb
-	 c51xjaWoKA/3Ja1Lwn/o4bq6P7vRC2YPliedbE0zGtW0M62YN45S4bZ2Pzi+ogSFhc
-	 9a5aUYbZDqZoyo0OwkD+IOpCu6DCyj3d5O6cJJDOH1WV0sKdDf1u909JywOJ7/3E+I
-	 w4B9jDLRMqkrA==
-Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Thu, 17 Dec
- 2026 09:07:14 +0100
-Received: (nullmailer pid 2858720 invoked by uid 1000);
-	Thu, 17 Dec 2026 08:07:13 -0000
-Date: Thu, 17 Dec 2026 09:07:13 +0100
-From: Steffen Klassert <steffen.klassert@secunet.com>
-To: <netdev-bot+sashiko@kernel.org>
-CC: <pointerliu@126.com>, <herbert@gondor.apana.org.au>,
-	<davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
-	<pabeni@redhat.com>, <willemb@google.com>, <horms@kernel.org>,
-	<ipsec@lists.linux.dev>, <netdev@vger.kernel.org>, <stable@vger.kernel.org>
-Subject: Re: [PATCH net] xfrm: ipcomp: clear SKBFL_MANAGED_FRAG_REFS after
- trimming skb
-Message-ID: <ayOYMXQLsU0zfZjt@gauss4>
-References: <20261209080949.1268029-1-pointerliu@126.com>
- <179715262420.3136.9381860221874594857@kernel.org>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Y3y4fjdM
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH80Fah663714;
+	Thu, 17 Dec 2026 08:08:21 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=krhkx6
+	wY7zQ7pcXuHtj+Az1PP+rKbt0sLzyFT+gYxnI=; b=Y3y4fjdMTCloawZ1zoPvbP
+	o6xKoQaJHU8QrAhUT+y/h2AELKn/6ksFKhmj/ffQVlDsfhP/Uj1m0GdeysxxfrOu
+	H9jmUQdW9XOvfBKED5azujFxENUVZMyHQc4fi+HSd2pSIMk+CTOb009d+jlrhdS6
+	bR0Gy/XBScbtpje4L/BnIUxuF3aYZQu/tQJ2FrGLXKPPFoo6mlqdBuCIWz9Fknm8
+	ENFTRqwcle5KAL9QOqOQB25zJxMKkYMwra0++0m3PN5rN5YKnn5R/t7jJDk7FooE
+	/oy0WVqESvi/cgq4LLeM5hS94p+omae84J3DNBrad2QUhcSTHA3/maM/B+awIctQ
+	==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygg18y6-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 17 Dec 2026 08:08:20 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH7nKsQ2617463;
+	Thu, 17 Dec 2026 08:08:19 GMT
+Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jk3k3949j-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 17 Dec 2026 08:08:19 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
+	by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BH88HWK30933376
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 17 Dec 2026 08:08:18 GMT
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 5317158062;
+	Thu, 17 Dec 2026 08:08:17 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 0C27858056;
+	Thu, 17 Dec 2026 08:07:42 +0000 (GMT)
+Received: from [9.123.13.84] (unknown [9.123.13.84])
+	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Thu, 17 Dec 2026 08:07:41 +0000 (GMT)
+Message-ID: <93ed780c-814b-448c-afec-b776c4bff95e@linux.ibm.com>
+Date: Thu, 17 Dec 2026 13:37:40 +0530
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -83,77 +85,283 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179715262420.3136.9381860221874594857@kernel.org>
-X-ClientProxiedBy: EXCH-03.secunet.de (10.32.0.183) To EXCH-01.secunet.de
- (10.32.0.171)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v5 01/16] ipv4: introduce CONFIG_IPV4 to decouple
+ the IPv4 stack
+To: Fernando Fernandez Mancera <fmancera@suse.de>, netdev@vger.kernel.org
+Cc: davem@davemloft.net, kuba@kernel.org, edumazet@kernel.org,
+        pabeni@redhat.com, horms@kernel.org, Chuck Lever <cel@kernel.org>,
+        Allison Henderson <achender@kernel.org>,
+        Andy Moreton
+ <andy.moreton@amd.com>,
+        "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+        Nagamani PV <nagamani@linux.ibm.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+        Leon Romanovsky <leon@kernel.org>, Zhu Yanjun <zyjzyj2000@gmail.com>,
+        Andrew Lunn <andrew+netdev@lunn.ch>,
+        Tony Nguyen
+ <anthony.l.nguyen@intel.com>,
+        Przemek Kitszel
+ <przemyslaw.kitszel@intel.com>,
+        Elad Nachman <eladv6@gmail.com>, Saeed Mahameed <saeedm@nvidia.com>,
+        Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>,
+        Ido Schimmel <idosch@nvidia.com>, Petr Machata <petrm@nvidia.com>,
+        Steen Hegelund <Steen.Hegelund@microchip.com>,
+        Daniel Machon <daniel.machon@microchip.com>,
+        UNGLinuxDriver@microchip.com, Jiri Pirko <jiri@resnulli.us>,
+        Alex Austin <alex.austin@amd.com>,
+        Maxime Chevallier <maxime.chevallier@bootlin.com>,
+        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+        Alexandre Torgue <alexandre.torgue@foss.st.com>,
+        Arend van Spriel <arend.vanspriel@broadcom.com>,
+        Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+        Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+        Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+        Chaitanya Kulkarni <kch@nvidia.com>,
+        Alexandra Winter
+ <wintera@linux.ibm.com>,
+        Aswin Karuvally <aswin@linux.ibm.com>,
+        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Christian Borntraeger <borntraeger@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>, Varun Prakash <varun@chelsio.com>,
+        "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+        "Martin K. Petersen" <mkp@kernel.org>,
+        Alexander Viro <viro@zeniv.linux.org.uk>,
+        Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
+        David Howells <dhowells@redhat.com>,
+        Marc Dionne <marc.dionne@auristor.com>,
+        Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>,
+        Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>,
+        Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>,
+        Tom Talpey <tom@talpey.com>, Willem de Bruijn <willemb@google.com>,
+        Marek Lindner <marek.lindner@mailbox.org>,
+        Simon Wunderlich <sw@simonwunderlich.de>,
+        Antonio Quartulli <antonio@mandelbit.com>,
+        Sven Eckelmann <sven@narfation.org>,
+        Nikolay Aleksandrov <razor@blackwall.org>,
+        Pablo Neira Ayuso <pablo@netfilter.org>,
+        Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>,
+        Mat Martineau <martineau@kernel.org>,
+        Geliang Tang <geliang@kernel.org>, Julian Anastasov <ja@ssi.bg>,
+        Jamal Hadi Salim <jhs@mojatatu.com>,
+        Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
+        Xin Long <lucien.xin@gmail.com>,
+        "D. Wythe" <alibuda@linux.alibaba.com>,
+        Dust Li <dust.li@linux.alibaba.com>,
+        Mahanta Jambigi
+ <mjambigi@linux.ibm.com>,
+        Tony Lu <tonylu@linux.alibaba.com>, Wen Gu <guwen@linux.alibaba.com>,
+        Jon Maloy <jmaloy@redhat.com>,
+        Tung Quang Nguyen <tung.quang.nguyen@est.tech>,
+        Steffen Klassert <steffen.klassert@secunet.com>,
+        Herbert Xu <herbert@gondor.apana.org.au>,
+        Casey Schaufler <casey@schaufler-ca.com>,
+        Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+        "Serge E. Hallyn" <serge@hallyn.com>,
+        Krzysztof Kozlowski <krzk@kernel.org>,
+        Qingfang Deng <qingfang.deng@linux.dev>,
+        Julian Braha
+ <julianbraha@gmail.com>,
+        Ethan Nelson-Moore <enelsonmoore@gmail.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        David Disseldorp <ddiss@suse.de>, Eric Biggers <ebiggers@kernel.org>,
+        Ard Biesheuvel <ardb@kernel.org>, Tim Fuechsel <t.fuechsel@gmx.de>,
+        Martin KaFai Lau <martin.lau@kernel.org>,
+        Kuniyuki Iwashima <kuniyu@google.com>,
+        Amery Hung <ameryhung@gmail.com>, Alyssa Ross <hi@alyssa.is>,
+        linux-rdma@vger.kernel.org, intel-wired-lan@lists.osuosl.org,
+        linux-arm-kernel@lists.infradead.org, linux-net-drivers@amd.com,
+        linux-stm32@st-md-mailman.stormreply.com,
+        linux-wireless@vger.kernel.org, brcm80211@lists.linux.dev,
+        brcm80211-dev-list.pdl@broadcom.com, linux-nvme@lists.infradead.org,
+        linux-s390@vger.kernel.org, linux-scsi@vger.kernel.org,
+        target-devel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+        linux-afs@lists.infradead.org, linux-nfs@vger.kernel.org,
+        b.a.t.m.a.n@lists.open-mesh.org, bridge@lists.linux.dev,
+        netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
+        mptcp@lists.linux.dev, lvs-devel@vger.kernel.org,
+        rds-devel@oss.oracle.com, linux-sctp@vger.kernel.org,
+        tipc-discussion@lists.sourceforge.net, ipsec@lists.linux.dev,
+        linux-security-module@vger.kernel.org
+References: <20261213142444.4623-1-fmancera@suse.de>
+ <20261213142444.4623-2-fmancera@suse.de>
+Content-Language: en-US
+From: Sidraya Jayagond <sidraya@linux.ibm.com>
+In-Reply-To: <20261213142444.4623-2-fmancera@suse.de>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-ORIG-GUID: tEfb4yxDkRrNZeL-SvL_9nErPhl1FqdT
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAzMSBTYWx0ZWRfX9+RYEuj8FEzv
+ A1XvcYCkjPcbnyo8L0zMbnW9xO7m+cH6KwPhjktaDuJAUdJypb1Kohv4A6EOaRmG9UNx67pcKN4
+ yIHg/F2bh9HXl17k/bG7epT6PtKkD/g=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAzMSBTYWx0ZWRfXzdiLnxuys0TG
+ 2YQAkOtf9nvWIHABNBleFvuqJARxf1paEtNrcGS7+uX75ITGc3/4Q7INC1XMerXN0wwBEbTllMb
+ C6kLXB5ahbPWpSYlryFOQSUxaRWXGb1o3N2ujkaEyeyvy1WshWf/b6n34mmp5y222QGP3dfRnrn
+ R3+0rCwWQMGqAOgBfPx5tvLRnRlsrzA/FzPRL+Q20DAYs7CK9oPcrQyi1icYs4x1riazLk+psgq
+ VfsZ209v+hxSmgn25YaXztBcFXZJBUHP60A7lsSHv7Xery5ZLcxHYNLbHwo7AYZbsv/wOm4KQXw
+ iPJCjBLc6nzBEVTmFkrBHU8R19BuGwT2icZbcByH7eQx/mvM+a6LQIjq00LEadN+gH+9VEB0kuJ
+ lK438qBGcntPW7pedjH0V8NJ6PqeJdRJCIQvHv669ad4aVvE8qRAXc6C8il8g8td/907ZdCdR1l
+ KJqQIfnnbsgXCYZ7xmg==
+X-Authority-Analysis: v=2.4 cv=PdVqFShd c=1 sm=1 tr=0 ts=6b239874 cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8
+ a=6F7geGFvSPRQP7xLMPEA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: 0Y2eitP6SINC29SGBdekiAtSvzpzcLr_
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 phishscore=0 malwarescore=0 priorityscore=1501 spamscore=0
+ lowpriorityscore=0 suspectscore=0 clxscore=1011 bulkscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170031
 
-On Sun, Dec 13, 2026 at 09:03:44AM +0000, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] The Fixes: tag blames the wrong commit.
-> 
-> Pre-existing issues:
-> - [High] IPTFS output aggregation leaks page references through the same
->   SKBFL_MANAGED_FRAG_REFS mechanism this patch fixes in ipcomp, and the…
-> 
-> --
-> 
-> xfrm: ipcomp: clear SKBFL_MANAGED_FRAG_REFS after trimming skb
-> 
-> This patch clears SKBFL_MANAGED_FRAG_REFS in ipcomp_post_acomp() right
-> after pskb_trim_unique(skb, 0) drops the original fragments. Without it,
-> skb_release_data() skips the unref for the newly allocated GFP_ATOMIC
-> compression pages that get attached as frags, and those pages leak.
-> 
-> > Fixes: 753f1ca4e1e5 ("net: introduce managed frags infrastructure")
-> > Cc: stable@vger.kernel.org
-> 
-> [Severity: Medium]
-> Is this the right commit for the Fixes: tag?
-> 
-> The sequence being fixed is pskb_trim_unique(skb, 0) in
-> ipcomp_post_acomp(), followed by attaching the pages that
-> ipcomp_setup_req() allocated as frags:
-> 
-> net/xfrm/xfrm_ipcomp.c:ipcomp_setup_req() {
->     ...
-> 		page = alloc_page(GFP_ATOMIC);
-> 		if (!page)
-> 			break;
-> 		sg_set_page(dsg + i, page, PAGE_SIZE, 0);
->     ...
-> }
-> 
-> All of that code appears to come from eb2953d26971 ("xfrm: ipcomp: Use
-> crypto_acomp interface"), which went into v6.15.
-> 
-> Before that commit, ipcomp_output() called skb_linearize_cow(skb). That
-> goes through __skb_linearize()->__pskb_pull_tail(), which calls
-> skb_zcopy_clear() once data_len reaches 0. That clears
-> SKBFL_MANAGED_FRAG_REFS.
-> 
-> ipcomp_compress() then memcpy()'d the compressed output from a per-CPU
-> scratch buffer into the linear area. It never attached page frags to the
-> outgoing skb.
-> 
-> With Cc: stable, the current tag points at 6.1.y, 6.6.y and 6.12.y. Those
-> trees have no ipcomp_post_acomp(), so the bug isn't there and the patch
-> won't apply.
-> 
-> Should this be the following instead?
-> 
-> Fixes: eb2953d26971 ("xfrm: ipcomp: Use crypto_acomp interface")
 
-This should be easy to address, please fix it with a v2.
+
+On 13/12/26 7:54 pm, Fernando Fernandez Mancera wrote:
+> Historically, the IPv4 protocol has been linked to the core INET
+> subsystem. Because shared infrastructure like the TCP/UDP engine,
+> routing or INET hashtables live inside net/ipv4/, it has been impossible
+> to compile a kernel with only IPv6 support.
+> 
+> This patch introduces the CONFIG_IPV4 Kconfig symbol, which is set to
+> 'def_bool y' for now. This does not allow to completely disable the
+> IPv4 stack yet but it lays the necessary build-system work for that
+> goal.
+> 
+> In addition, multiple subsystems Kconfig symbols across networking
+> features like tunnels, drivers and filesystems have been adjusted to
+> depend on IPv4. Keep on mind that follow-up work is required to convert
+> the Kconfig symbol to bool and remove the dependency on IPv4 where it
+> makes sense.
+> 
+
+[..]
+
+> diff --git a/net/smc/Kconfig b/net/smc/Kconfig
+> index 277ef504bc26..faac6586b848 100644
+> --- a/net/smc/Kconfig
+> +++ b/net/smc/Kconfig
+> @@ -1,7 +1,7 @@
+>  # SPDX-License-Identifier: GPL-2.0-only
+>  config SMC
+>  	tristate "SMC socket protocol family"
+> -	depends on INET && INFINIBAND && DIBS
+> +	depends on INET && IPV4 && INFINIBAND && DIBS
+>  	help
+>  	  SMC-R provides a "sockets over RDMA" solution making use of
+>  	  RDMA over Converged Ethernet (RoCE) technology to upgrade
+
+For the SMC part:
+Acked-by: Sidraya Jayagond <sidraya@linux.ibm.com>
+
+> diff --git a/net/sunrpc/Kconfig b/net/sunrpc/Kconfig
+> index e7808e5714dc..58e6f6db3100 100644
+> --- a/net/sunrpc/Kconfig
+> +++ b/net/sunrpc/Kconfig
+> @@ -1,7 +1,7 @@
+>  # SPDX-License-Identifier: GPL-2.0-only
+>  config SUNRPC
+>  	tristate
+> -	depends on MULTIUSER
+> +	depends on MULTIUSER && IPV4
+>  
+>  config SUNRPC_GSS
+>  	tristate
+> diff --git a/net/tipc/Kconfig b/net/tipc/Kconfig
+> index 18f62135e47b..2db479597c79 100644
+> --- a/net/tipc/Kconfig
+> +++ b/net/tipc/Kconfig
+> @@ -30,6 +30,7 @@ config TIPC_MEDIA_IB
+>  config TIPC_MEDIA_UDP
+>  	bool "IP/UDP media type support"
+>  	depends on TIPC
+> +	depends on IPV4
+>  	select NET_UDP_TUNNEL
+>  	default y
+>  	help
+> diff --git a/net/xfrm/Kconfig b/net/xfrm/Kconfig
+> index 4a62817a88f8..203188b05be4 100644
+> --- a/net/xfrm/Kconfig
+> +++ b/net/xfrm/Kconfig
+> @@ -4,7 +4,7 @@
+>  #
+>  config XFRM
+>  	bool
+> -	depends on INET
+> +	depends on INET && IPV4
+>  	select GRO_CELLS
+>  	select SKB_EXTENSIONS
+>  
+> @@ -13,6 +13,7 @@ config XFRM_OFFLOAD
+>  
+>  config XFRM_ALGO
+>  	tristate
+> +	depends on IPV4
+>  	select XFRM
+>  	select CRYPTO
+>  	select CRYPTO_AEAD
+> @@ -23,6 +24,7 @@ if INET
+>  config XFRM_USER
+>  	tristate "Transformation user configuration interface"
+>  	select XFRM_ALGO
+> +	depends on IPV4
+>  	help
+>  	  Support for Transformation(XFRM) user configuration interface
+>  	  like IPsec used by native Linux tools.
+> @@ -42,7 +44,7 @@ config XFRM_USER_COMPAT
+>  
+>  config XFRM_INTERFACE
+>  	tristate "Transformation virtual interface"
+> -	depends on XFRM && IPV6
+> +	depends on XFRM && IPV4 && IPV6
+>  	help
+>  	  This provides a virtual interface to route IPsec traffic.
+>  
+> @@ -83,6 +85,7 @@ config XFRM_STATISTICS
+>  # RFC 8221 lists as MUST be implemented.
+>  config XFRM_AH
+>  	tristate
+> +	depends on IPV4
+>  	select XFRM_ALGO
+>  	select CRYPTO
+>  	select CRYPTO_HMAC
+> @@ -92,6 +95,7 @@ config XFRM_AH
+>  # algorithms that RFC 8221 lists as MUST be implemented.
+>  config XFRM_ESP
+>  	tristate
+> +	depends on IPV4
+>  	select XFRM_ALGO
+>  	select CRYPTO
+>  	select CRYPTO_AES
+> @@ -105,12 +109,14 @@ config XFRM_ESP
+>  
+>  config XFRM_IPCOMP
+>  	tristate
+> +	depends on IPV4
+>  	select XFRM_ALGO
+>  	select CRYPTO
+>  	select CRYPTO_DEFLATE
+>  
+>  config NET_KEY
+>  	tristate "PF_KEY sockets (deprecated)"
+> +	depends on IPV4
+>  	select XFRM_ALGO
+>  	help
+>  	  PF_KEYv2 socket family, compatible to KAME ones.
+> diff --git a/security/smack/Kconfig b/security/smack/Kconfig
+> index 5a8dfad469c3..b4e6d0168bd1 100644
+> --- a/security/smack/Kconfig
+> +++ b/security/smack/Kconfig
+> @@ -3,6 +3,7 @@ config SECURITY_SMACK
+>  	bool "Simplified Mandatory Access Control Kernel Support"
+>  	depends on NET
+>  	depends on INET
+> +	depends on IPV4
+>  	depends on SECURITY
+>  	select NETLABEL
+>  	select SECURITY_NETWORK
+
