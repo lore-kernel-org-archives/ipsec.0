@@ -1,103 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797546571;
-	b=gUxgXgabizHMX5LDpoIRIJWBom0RHow8dv0N9siroThuFULdMGMnAM2wqOmMT+ypqXut
-	 CDWIHs+/oqhoJVBS1Y7gW+jBcYFNHH2EL5vhSSCj76iTCo6HeDx5pKpxmNINVPuEmEccS
-	 i/cXrk1D0jpU08TQ2UCvoA0n07wtA2skCGtOYqaAC087NOZHhuX2Msk4K19z5UcBt90V1
-	 Uf1MaxYu2FwS5X/zI0Jjl1V7zw26dJHPqNn2hZvkSEUz8Ci2Mw1QxEEx1BD8G56uL4n0z
-	 RQybGJY9yjRg/dAfGdhAJp1gQDFdCHDq4KiPnXHSW19XaEAYUOokj7cYYSm9ROBMonA==
+	t=1797568545;
+	b=FlMHcbauJjc4SF/3CjXipdyyrRBiYDkzAuv9nYqRJ0pDY2vxathaq+Omi8YESEznaqnL
+	 hhrouW/lo3N6qpRmFFZ56Vrpn2YyATTXytrA4njLLX7pp/QSLTvtuhCiMaKpypNaBGn10
+	 eTgqjUlqnt6BiTn/Lu3mBoz+vKNCCuS9jYf8mhM6OHvPBQyYPAcOW5IVUyjHgT5eZqEvN
+	 U1Uby602EKtFbifwr4UF0F8Pcq7BrLbiBN3yKNjAMqt/HrIG5NimsrrRdgNwG2IGdu5Yu
+	 wpHd/ec2GQ7NVR4JZLGDE74N6y0PHDGiO2mWiWTeEfvSmyDG26WlXxjcm4W/jlancJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797546571;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=+e1kPIieSJ2UlOsWxNSNvIrTlmPEZs7D1vHXfQ/yTOQ=;
-	b=cGhXx3ZcfQdMBKNVME5tX0p4COkRRJs8XeUq8HDPpp3jMYopH4tVukxSm9Yb07BPaMOk
-	 gbQshn4oSxlbwXZfY3ubhApzJWp+12Ug4e0wSCp0scetCBOJzdF1IP/pRtm73M+BniNPL
-	 SIQhzV3QeJ4pmQjTjdTE6hIdk7NWvClz7corM0CthpwROehvkX/EkIzCYm8YfxlnUkdYH
-	 6D6vInCv1mFKOYW6EK8FuEJirMxzH5H3YLzFozTEAHTDNdTjt53LJAhkNcHGaL6agymQ7
-	 tiSkLaugAhXN7RiW051l3G9bmKF4t1CnAjxTwBGnoig5W99jXHm0mq1CdOSRsGCV5iQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797568545;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=EQSCwwlX9BDZIWdqu2Fkjld7IwL9p90QbT6k1xML8HA=;
+	b=i2MaKmRCrj3wX+qP8r8Mt0oGVeJJI4aYGwZurAviaYdSmQzoOpZ0TaK0Zn9xI/neVTdv
+	 HeaFLqHUNiI7U+YtzyYDCpbBTOWDXNdWuzdiM7Vy5aWV6smpKqnz9PLlHoYOsXAheJbMI
+	 ep/mHD3N5oIo8y07w63lxxQ6Rs4eY+T3LlY6Qy+HZ0PlnaxrWwf6y2C4bbkcERwt+oCRM
+	 d4/fsL0rji/s6WziniDFRfg4JthdLyIRFPUFUWaT82l/O4XWsZAkJzrVBwUiSh+4AVCL2
+	 UUI5x3qkzL8t0L7RotQVwsmm6k2gq3cCf6bKwEvolYNjby6WRg7xEvFnh4LMOzUfe8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sJ1bFNWA;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JTc/cYWB";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27D0B606A31D
-	for <ipsec@lists.linux.dev>; Thu, 17 Dec 2026 22:29:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27D0B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72673606A31D;
+	Fri, 18 Dec 2026 04:35:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sJ1bFNWA
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38751528506so158719eec.2
-        for <ipsec@lists.linux.dev>; Thu, 17 Dec 2026 14:29:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797546570; x=1798151370; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+e1kPIieSJ2UlOsWxNSNvIrTlmPEZs7D1vHXfQ/yTOQ=;
-        b=sJ1bFNWAc1Z2LqvaVW+mo6rGk+Hup4jYRu4ZVIRYwHZAe+l8JWwh7qCCYtrrpCss7Z
-         WkE2iLukuyB8uMRWNRM5atHFWucGke5c6uZjOnMBhb30Db2Cd6sLfce3Illp9Mdk+DS7
-         B1g/Ec/hh57jrbnY31f0b9K+nHG2eVO2i2E6xBz+o0Zla8xZw7GIbLfBLjA7ARaPc05Y
-         MDyvJxUFooWPiOTz3ThyjXsZ2lp+uoPmbj9mXduifVejma5M2LOGRhmLlhR8LFNNV/Z5
-         TzuQ2OO7rDrVH56ltPcLbnXHejryRrFEZVFKHesTE1inzQJbtzhn46+VKEAKOmy6oQuu
-         pUww==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797546570; x=1798151370;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+e1kPIieSJ2UlOsWxNSNvIrTlmPEZs7D1vHXfQ/yTOQ=;
-        b=0ud/Z0qAvzA3z/UQgF+fkXy6xPS/uCSyqG6inkSbTBwBd9F3sM9Tfs+mPFC6f9ZMnl
-         y5V+dtzTrOT0MxqPMGkYF306XozFSWr5GAcsHnu6O6RLRq7eDGhT6e/T0vfyYgde6iAg
-         KQsEFH3VezNY0WjB38rDCb9ronjebY8PlVaGmscWV+XBLZRYMzHlw0emgdRHiVaLt44D
-         UtDBoLzJOl5FLds7R3JOHi7WUoebACSeZHbY5VDfDf9uUghbacxwfV2nVDA42wOkkbYC
-         dXJGrNknVWWFAHlAWfuFC6XBI9WX8sFnfIezwxMrKQNSkRhmYMFXMEAeqBBL3ai06pjO
-         rnaA==
-X-Forwarded-Encrypted: i=1; AL+hErFlAOZfv9dwSw4r5+NO2HaldhmzoP2XUS5HVDveHIKFOrpyeSQ1e+/uceNYF87ZOqPfSmVulg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGNWGb+MFquQ83C7Ksueb3/IltqDB2osh+Y2V/tzUk5MtOkgsqF
-	BxhsWOUHDVFA9QEo68Pt+MS5md9WWJ9+18i3CCEGaws21u/Z6a9zTKS/
-X-Gm-Gg: AZFdTZdPk7k2O1Cm5fVTSNN+evlSNRP1l75ji/sUJtGLcErWDi2mj2epQd4n7oHFfbk
-	iC66YzMpfjB4TvwrQP70sT3RZX0C2uBKnetPcBo2qheuY/KQc1suQ4W/nGqCVyO3A+oFlEpnLJb
-	1GX4XQT2Svqe8esz1zo1IKO7LNUymz3uyg+jlvmf+zAQWLJBKD4VYPFArI+6a9DUQrVJ5SQzIgA
-	UEBPXvdjYyzwkWpy4TFIjGNkhoeCkEOWJkrjq2c8J/+Wvy09UeWagPrIk5H+XuA+/zBaz24PsIA
-	M4DxFLv0W3WP/g8vHxUqbWxoTk5F6YLxhSzCP75c2x4RlQHAIQixQWVz0nwnC3Z7EJsILLXq14Q
-	d2B89vEsVCTJaxDsc2bhPtr5CzpjJ8uCmx2r9UEYo0dl3zjnKmXmfpD7btoSkJ8Z0c7viJd7pda
-	TIt1a6kRA8eQo3K4JXWP7sc04dTDMr3onK9ILhmEl2OMFc9rOmqLdT/BI2L+xOrn1AkYxf9rdum
-	9PGFi3JD9JMgIFRmGHBNysMH07gXZUbCjdJae33USFbqa7gcvD6OlAqADDCXaSHVAdXudkuVqpB
-	48hS2ib9Oi+DiOCdxClN9FhohSV8FBbP9rAmNIRq1vg1HKL+T/KESztDxPasKcOQkILXVyrxx9Q
-	6p05vxe4JP/QV3lRiyd3E4fMkVhxgMdZ7o5aPvQRxl59OrpyrIE4r7c+a
-X-Received: by 2002:a05:7301:618b:10b0:35f:ea17:d171 with SMTP id 5a478bee46e88-38a72596e6cmr3673052eec.2.1797546569993;
-        Thu, 17 Dec 2026 14:29:29 -0800 (PST)
-Received: from localhost.localdomain ([114.205.61.184])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a417b1d4fsm24283382eec.1.2026.12.17.14.29.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 14:29:29 -0800 (PST)
-From: Sanghyun Park <z2ad0nam@gmail.com>
-To: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>
-Cc: netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	Patrick McHardy <kaber@trash.net>,
-	Joakim Koskela <jookos@gmail.com>
-Subject: Re: [PATCH ipsec 0/2] xfrm: fix BEET mode output writing past skb->tail
-Date: Fri, 18 Dec 2026 07:29:14 +0900
-Message-ID: <20261217222914.131286-1-z2ad0nam@gmail.com>
-X-Mailer: git-send-email 2.52.0.windows.1
-In-Reply-To: <20261210001648.1707-1-z2ad0nam@gmail.com>
-References: <20261210001648.1707-1-z2ad0nam@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JTc/cYWB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4A9C1F000DA;
+	Fri, 18 Dec 2026 04:35:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797568545;
+	bh=EQSCwwlX9BDZIWdqu2Fkjld7IwL9p90QbT6k1xML8HA=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=JTc/cYWBgn9pViU+sykOgQ5xdGsAgOMx5yO/XknDL4hH3K6SBuv1ST6zfVaSBmiun
+	 iImQFI8kE8ZxgJM531fVkmJQtuXpPh60kQj9RM+57JYHgVnM2FLjxhvWu7jP4AkmMJ
+	 x9J5SdZ8sbft8eAk0CERVguQS7bqiJuZ69tUnCYm74s87lua+j9rH9CtICLHu4/aXO
+	 BpHBHF3GQkjybh40ZI47R0fweIo12q5uOBh+yajHfvlz6lFr1Q3Kjact9l+xTwHCyW
+	 9UF7CCp//EK5YEUawiE5Ld6mbwP9p5wj5WcYbe2WNuebrGci4vrvkUJ3nTdRRISAyR
+	 o76nQsb28MBSA==
+Subject: Re: [RFC net 1/4] net: rtnetlink: Pass the request skb to
+ rtnl_link_ops::changelink()
+From: netdev-bot+sashiko@kernel.org
+To: samsun1006219@gmail.com
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, andrew+netdev@lunn.ch,
+ netdev@vger.kernel.org, linux-rdma@vger.kernel.org, linux-can@vger.kernel.org,
+ bpf@vger.kernel.org, bridge@lists.linux.dev, ipsec@lists.linux.dev,
+ jgg@ziepe.ca, leon@kernel.org, jv@jvosburgh.net, mkl@pengutronix.de,
+ mailhol@kernel.org, subash.a.kasiviswanathan@oss.qualcomm.com,
+ sean.tranchetti@oss.qualcomm.com, sd@queasysnail.net, daniel@iogearbox.net,
+ razor@blackwall.org, idosch@nvidia.com, olteanv@gmail.com, dsahern@kernel.org,
+ steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
+ maoyixie.tju@gmail.com, xmei5@asu.edu
+Date: Fri, 18 Dec 2026 04:35:43 +0000
+Message-ID: <179756854321.3144.7071581838975162212@kernel.org>
+In-Reply-To: <20261216151816.29692-2-samsun1006219@gmail.com>
+References: <20261216151816.29692-2-samsun1006219@gmail.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -107,12 +70,82 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Hi Steffen, Herbert,
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Gentle ping on this series. Could you take a look when you have a
-chance, and let me know if anything needs to change?
+Low priority / nit picks for your consideration:
 
-Thanks,
-Sanghyun
+- [Low] Two kernel-doc entries in include/net/rtnetlink.h now disagree
+  about whether the new changelink skb can be NULL.
+
+--
+
+net: rtnetlink: Pass the request skb to rtnl_link_ops::changelink()
+
+This patch adds a const skb argument to rtnl_link_ops::changelink() and an
+skb field to struct rtnl_newlink_params. rtnl_changelink() passes the
+request skb, and newlink implementations that call their changelink
+directly forward params->skb. The params field is left NULL for in-kernel
+creation without a netlink request.
+
+> diff --git a/include/net/rtnetlink.h b/include/net/rtnetlink.h
+> index 2bff41aacc987..58fc8f60ed7e5 100644
+> --- a/include/net/rtnetlink.h
+> +++ b/include/net/rtnetlink.h
+> @@ -72,6 +72,7 @@ static inline int rtnl_msg_family(const struct nlmsghdr *nlh)
+>  /**
+>   * struct rtnl_newlink_params - parameters of rtnl_link_ops::newlink()
+>   *
+> + * @skb: Netlink skb of the request, NULL for in-kernel creation
+>   * @src_net: Source netns of rtnetlink socket
+>   * @link_net: Link netns by IFLA_LINK_NETNSID, NULL if not specified
+>   * @peer_net: Peer netns
+
+[ ... ]
+
+> @@ -162,7 +164,8 @@ struct rtnl_link_ops {
+>  	int			(*newlink)(struct net_device *dev,
+>  					   struct rtnl_newlink_params *params,
+>  					   struct netlink_ext_ack *extack);
+> -	int			(*changelink)(struct net_device *dev,
+> +	int			(*changelink)(const struct sk_buff *skb,
+> +					      struct net_device *dev,
+>  					      struct nlattr *tb[],
+>  					      struct nlattr *data[],
+>  					      struct netlink_ext_ack *extack);
+
+[Severity: Low]
+This isn't a bug, but should the @changelink kernel-doc in struct
+rtnl_link_ops also be updated? It still says only:
+
+ *	@changelink: Function for changing parameters of an existing device
+
+and doesn't mention the new skb argument.
+
+The new @skb field in struct rtnl_newlink_params is documented as "NULL
+for in-kernel creation". ipoib_new_child_link(), bond_newlink(),
+vlan_newlink() and br_dev_newlink() pass params->skb straight into their
+changelink implementations, for example:
+
+	err = br_changelink(params->skb, dev, tb, data, extack);
+
+rtnl_changelink() always passes the real request skb, so skb can only be
+NULL when the call comes through one of these newlink paths.
+wwan_create_default_link() in drivers/net/wwan/wwan_core.c is an existing
+in-kernel initializer that leaves .skb unset. Its newlink doesn't call a
+changelink, though.
+
+None of the current changelink implementations dereference skb when it is
+NULL, so nothing breaks today. However, a changelink that called
+netlink_ns_capable(skb, ...) directly, rather than a NULL-tolerant helper,
+would dereference NULL if it were reached this way.
+
+Could the @changelink kernel-doc say that skb may be NULL when the
+callback is called from ->newlink()?
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216151816.29692-1-samsun1006219%40gmail.com
