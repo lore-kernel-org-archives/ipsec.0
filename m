@@ -1,101 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797573673;
-	b=pZhvn45ogCXFMffie5+m41xF3aLwEmD685ScUNtRLSDrUphzDvfL4X1dtBG8w7o2a49d
-	 eoSSerWz4oZITC4Zdhdw2kRFzF3/APY+mlbQ8GVNtw7wPvzXCto5PKC9NgY+IhRhzuB/w
-	 u+QhXD19a9/xBuZSVW7gzRn6eZy8d/H8eayAoyGwlLIRUbInOfSWSJO/0dR5InvXhYnX2
-	 1u10VPPE2VLoFLoIGHBYWMArS6DYJ8x27kxRPeFikJ8XwZ1dN9T2+OeHTlUEXG/whp0Rc
-	 94IXn0Ublkz21SKqEUhHZ5qB//Pd1fE3MOIC1wXC3NnpSAxM+9ch2V/TqLb8N4zdpLg==
+	t=1797577044;
+	b=csXdJiIDY1wvyiq8xEUy8g6O6kMo7wVSYyvyJys8/dFKCK0u2ir4bCxkj6w7XNS8+jC1
+	 NNjsS61s6bPvv+AtoE3oZRCqVmrJPeg3DbsA2nNkh6NhJqxr5GpN2omqyw/ldHsvoqlY5
+	 Cu3tiI7014UYzt9iHkgFH7GNzW4EM49EOtjqXaCkU9evCrMVPzd5MWJAgjfBc523zT3Aj
+	 7jVT4fDLdem4vHoutcFdyjLqCNHAIB3rNSIZYq3DoW8BcQ2B76H2xuZnRhwJFlB0UmqoH
+	 ghUsn/WdGxw3Ax8c7wfxZOjR7tvqV9s9V0aMo+VkYAR9RJz3GMrm92F4R0hTt39qUJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797573673;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797577044;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 X-Relaying-Domain:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=pjPYzls5fkZ5xoUihkzOfg29miyhppxIetw6Td4Z46o=;
-	b=q0YzJ/PXNLbYQNtrRNcoE0rJLdewxaa6qMajF6mBS6phqK0AzVBswPJHsAgWZuaa24sm
-	 i0WXuvhqujhR9km6slj29gR+n/h6rvCkNweQ7f2f55Uv2DvPQxa42N41MNBvxHNtBgin0
-	 wuxmCqCrnuPazLOi9P+o7Czh0cdtEmtEMRXlZlmrDZ4G8qvIoIki3vhpIeKzmfxPP420I
-	 P5o0+orU2KvTGhQ82pqBVjkc3ynk9T6/OWdv/WIFuTPU0gamWWC6JoFBLCvy9UnO43fSb
-	 iE38i5EKmpeAKSRhYGk3tasySvk/HbPTAsxow5fN/vr+jJumyWQf0iCcm3V6RXe6eEA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=FZ+wOVWTnb9HuDbA1krG94mV5FUC+7gDa1v6+UEHwB0=;
+	b=fzPnye9bSI5PozbTPfxbqDJqcUATMMyr0kLsZVq3FQbhAv8C+ewK6QazTag5wZCJC8Tj
+	 nQXESB9HZIDM8xUBVjGM1yzBSv/WaIkz4urh9Oi4zN4QSMHFIpfJkckNiTEPNkxTFba4n
+	 nuZVDdz9WybYBBCzkhMQ1NVnDxbsqmwal+ASJtau5qo13U9gfqUgBQhhg9HypRwny/dmy
+	 XznKgv1GHSfMtrL2HYBjjVdcQNB19nWwODRLMwRAngFk5FId+yfUo+p8OMAiVX4Qyh1YM
+	 BifpX3lPO5xO5QhTNqGT33B35SeodFs7qz3jx95QZ0ddsw6O3k0GfVr6OMpBDGk4/CA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=andrii.net;
-	spf=pass smtp.mailfrom=andrii.net;
-	dkim=pass header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=FhIWCqF1;
-	arc=none smtp.remote-ip=209.85.128.228
-Received: from mail-yw1-f228.google.com (mail-yw1-f228.google.com [209.85.128.228])
+	dmarc=pass header.from=asu.edu;
+	spf=pass smtp.mailfrom=asu.edu;
+	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b="algRQ/yp";
+	arc=none smtp.remote-ip=74.125.82.52
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 085BC606A31D
-	for <ipsec@lists.linux.dev>; Fri, 18 Dec 2026 06:01:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 085BC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andrii.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andrii.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AB36606A689
+	for <ipsec@lists.linux.dev>; Fri, 18 Dec 2026 06:57:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AB36606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=andrii.net header.i=@andrii.net header.a=rsa-sha256 header.s=gmail-2025 header.b=FhIWCqF1
-Received: by mail-yw1-f228.google.com with SMTP id 00721157ae682-8b7d5547177so15524857b3.0
-        for <ipsec@lists.linux.dev>; Thu, 17 Dec 2026 22:01:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=algRQ/yp
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1a3c08d6928so2464573c88.0
+        for <ipsec@lists.linux.dev>; Thu, 17 Dec 2026 22:57:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=andrii.net; s=gmail-2025; t=1797573672; x=1798178472; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pjPYzls5fkZ5xoUihkzOfg29miyhppxIetw6Td4Z46o=;
-        b=FhIWCqF1xPvtpi5XjkXZ/SRNWg9zW7kFT2lEDCtQavWoauDTbWhYByOVb0yroFrrfz
-         wFHjgUEarQaifz/O0o05Ic+IxB6sk0JWIhPZJS/sz0wRKCA/e7T01L5pWCVWPIkHcx0p
-         N5CHyu5RBe5XTLysF4U6NSvkfSXPijdSPDKsoy9LmQTc2SgNjhMGqqYf2/zgw5b+4WHy
-         C4MIHAKMtCu0hMXrGry9XgSzUJjGqUaLHuxIjVaaDZ2NvpxQ3fCnU9q6QX0yL3JDkBkO
-         hNfcuTrhKhs5eHYoPPWf+nWPdI5IjhWUyURlBFBKiKrTcs432mMqt4EtQqMJnrnUXdeR
-         7D+A==
+        d=asu.edu; s=google; t=1797577040; x=1798181840; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FZ+wOVWTnb9HuDbA1krG94mV5FUC+7gDa1v6+UEHwB0=;
+        b=algRQ/ypUH3Xciqv2OKlVPStQ6Dvf/kRH4HFo2eNl34Ui3ApgX/PAZKg6X2MbROeTJ
+         ffiX/W2PXWV4XJdanxOMWQdfnT2hGiHG6iV40tPlO/paeNdPuFAZinHwyCnBtkJCID0G
+         Bxu6tkmqXhQHmRWsPvhhoCSg7465hvfQrk/hUvE80W7Mm7Rfur3lIiOY3hwb0JvRo+dt
+         7KJdNdojXL53vVSKsrEycV+gBggSkfCHcoJYYbGb+aRtnLYrGsAlZxIYyJqGOlGCtog1
+         lVDTUSJzmLZMtdlf5Zksr2ob9lShU2b7ZjT1Yu8Gm2pUGw8xtSNgZkAwP0fvu6uGp8eb
+         +9jw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797573672; x=1798178472;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pjPYzls5fkZ5xoUihkzOfg29miyhppxIetw6Td4Z46o=;
-        b=xWwJuCmbw5e+J+njesNuPtrBCSORu5SOtEQSBC/eOKzX8w8WlIpRSN/7Tzg5AtWxZr
-         a4vY6SpZ3OfqLfrgzyIp6bAQVC0dPbhXz6sy1r+1iSpof0sF9Gkeglw7TE4JXFlH9JCc
-         C2CIi/IDJOfOOraWqB+tC4bF+GZo9C55bp5xc9Y6wIm6k5YAACWw61S0kj8D0wSGBtl6
-         tz6X/uJrZrMAvoKAvEw4ASOIan7cSq09sBpOTldXpaYRK87CrmpozcfrEqDRA6EtNcje
-         i3mA4qsG1RNuEc2bO3NruZUzhW1j02MEQygUKRJksir3SjOB7Dk4i9SidOnSL1r/4t7j
-         IvTg==
-X-Forwarded-Encrypted: i=1; AL+hErFQy35TonnUGf7C27oAprb8R9DPTpZUzISRKRW+USdJPKQ1jRf0vt3iJIRgjKAi3SIwttSnBw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGbsCIMZCQz5YVo7xRTVPX0LCdLQBzdTHONXpQ8wz1euq9eLs0b
-	/j6aMm0hMOr9haUzpLTGpvDmI86t7hV8bO2m/5xJGwSxiInWyxz2OOgyarG7TuFzu186OPkdPAR
-	qAVPQ01lOuYC1kzyKZa7fV9MAQK0JNYosmCQK9EvbyfWhY4QQOGAy
-X-Gm-Gg: AZFdTZcNUHy5HEL/Ne2hfv/W6cJX50FC/ocJMamTWsZ0R4B4yz9DFuO34EPtpa7HI09
-	3aL+GfICVsznPtxdQm8facudD54ontFOzrQG2Pe6VUxii1bKcgL+cryMTvNL7x/B7gxT52DW8W6
-	ygCWxXdQtPJpMvcaUSPEe2jQSo9fvL7FSNZx3DzZjS4pn2vzw4/vKVN7d5BD4n4bQgJmcev4vev
-	2CJaXq6DI78M3e6eTcUFkkGfs85MYc1NloMi2OIKSoWQrQurzoV+Yj57M6DQYMsHrKn6c5m/fin
-	CdqoI2BWxdKFpO4ctaTRJsYZwLFBNKZRylfrvcV2cYaP+xXQ0I/tG1BsECd+Rb1wDbz+ZyhB4Wr
-	7qEgxYReaZzYFCam2EC/bsvztMgCd08fZE9jtOg==
-X-Received: by 2002:a05:690c:e185:20b0:8b4:cd96:e2c7 with SMTP id 00721157ae682-8b7d88d663dmr11510897b3.2.1797573671908;
-        Thu, 17 Dec 2026 22:01:11 -0800 (PST)
-Received: from andrii.ai (mac.hestia.andrii.net. [2602:f337:ed:4865:7374:6961:204d:6163])
-        by smtp-relay.gmail.com with ESMTPS id 00721157ae682-8b7a8483b4bsm2629557b3.49.2026.12.17.22.01.10
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 17 Dec 2026 22:01:11 -0800 (PST)
-X-Relaying-Domain: andrii.net
-From: Andrii Tereshchenko <opensource@andrii.net>
-To: Steffen Klassert <steffen.klassert@secunet.com>
-Cc: Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
+        d=1e100.net; s=20260707; t=1797577040; x=1798181840;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FZ+wOVWTnb9HuDbA1krG94mV5FUC+7gDa1v6+UEHwB0=;
+        b=yeWhD5szlyuD8LUx2khSVXXhRKjQiw3o8C61mHQIxZ/5EtL+Cjbd8ydsB1OaEWpdQU
+         j6jBo0K0i0y+sutpzAilBFGqS/YtVS73DFHyFHdVWd6okPN+saTOJ9UfQb+OJD09ZyM3
+         UWGqlU/GnDI0pZApxeo68nyqCwIQ5VxoT2WQexR2uNu4ntxW/nS+bpW9dy6jFBef3JbU
+         vuf1yZ/9083oXO9SDAanaeqAWn25YlLNfumP/53tW3VBr2Kr6iMebhIW6L7N50KS4JYt
+         0WuzX/TCpv5RNlxdQcoTLJfphOjUMtO6uIjeXe2cXNz61o2smQdBiuqLnCo99lh7dB8a
+         P/GA==
+X-Forwarded-Encrypted: i=1; AL+hErH0LIEYQXCmX/D8r/Ss4w6Vl3VyHBj0cEU//06wx1u/oRsHL0UrWBsFEyTn+mvqPVSo5H1Cfw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFwJdBn7NA6zM9Dyb5DPtVHxKpbIPNGmCRwKB0zsd+PGIJVfM9L
+	gaDtCAAT0PHE2K6l6IdA5RgNqkwFz5E+1qFDtq6s88r/rMbMhRUTwHlI3C7jNP1H5Q==
+X-Gm-Gg: AZFdTZd8rH7y990J6oUHAgrn0uWecr5SWIDrHmPnR9i4N1gjYrwNZBw6tv6GxeCK+pk
+	zvfoFoMkJjweLjDlfKI9nSvCgWevE9r3Jj931meb92iB0uNT5It426IClZuDJIrL71C/WpMmnJX
+	hGLGrAaxdCMqL5IaMg+Des0hNChd8OPnHsmGsseuiHDz7hWV2iVxF/++kTzR2nRVZlHwA13ZkDF
+	t8LADyHWrGFrVK/eJPxRmSbtjwGWp3p7kReH47HX0YwaBDDgwjSojr2E0TWhRvxt8xCj41JSIj/
+	SWoZ0BVHNIvsLt2+wVjGNYCb2/a6zG+6INni9ixYs2+BUYzT0fGjGB6QOI2AJUWrHv12teGmD+Q
+	DjnI8KzpIZqyU9bxxZtu/kD/UD7gi3qasrCEUzkwJnrMpkE4MzqILvy/zRwyNTCtocI272qaKPq
+	eE+1gu3xQLWH0K8FCNE1Y6VN+tBKWGybZlt93l3b1a9Yo3skC2AUQD4KzyJuw/chIqK22Npxmwd
+	peU/g+Dh/Y06pNkP6vWHxQeo0u+tKs1/sR+f+1QzmUz4RGgMH1/EcAGQ9uj6ZUctQmYHVI3ibRR
+	ZgAdq1pEnzLBQh320yjPCE2P2kZCkPoh8sKwUEFFX5Wd6PZ0qx45xMQru8HK+0IhbhC6/86ixdP
+	5H7U6T8uBQ9fqV6ZrBWJoWQo3iL6Jmn6m
+X-Received: by 2002:a05:701a:cc0f:10b0:1b8:fd6c:9cf1 with SMTP id a92af1059eb24-1be985ba153mr1063264c88.6.1797577040457;
+        Thu, 17 Dec 2026 22:57:20 -0800 (PST)
+Received: from p1.. (129-219-8-28.nat.asu.edu. [129.219.8.28])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b78418aec6sm24220548c88.4.2026.12.17.22.57.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 22:57:20 -0800 (PST)
+From: Xiang Mei <xmei5@asu.edu>
+To: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S . Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Christian Hopps <chopps@labn.net>,
-	netdev@vger.kernel.org,
+	Simon Horman <horms@kernel.org>
+Cc: netdev@vger.kernel.org,
 	ipsec@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	co+ea8c0b8f07b41260@bugs.sh,
+	Xiang Mei <xmei5@asu.edu>,
 	stable@vger.kernel.org
-Subject: Re: [PATCH ipsec] xfrm: iptfs: report too-big packets after releasing x->lock
-Date: Thu, 17 Dec 2026 22:01:10 -0800
-Message-ID: <fb0cb758-69da-4e68-a564-ca6226867dc3@mid.andrii.net>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <ayOaXW4_OfsdesUh@gauss4>
-References: <4eee16d5-40d6-4808-98f4-3e011e7a4c3f@mid.andrii.net> <ayOaXW4_OfsdesUh@gauss4>
+Subject: [PATCH net] xfrm: interface: cap the headroom inherited from the lower device
+Date: Thu, 17 Dec 2026 23:57:11 -0700
+Message-ID: <20261218065711.483203-1-xmei5@asu.edu>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -105,18 +106,75 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Steffen Klassert wrote:
-> This one does not apply to the ipsec tree, see:
->
-> https://patchwork.kernel.org/project/ipsec/patch/4eee16d5-40d6-4808-98f4-3e011e7a4c3f@mid.andrii.net/
+An xfrm interface copies the lower device's needed_headroom verbatim in
+xfrmi_dev_init().  The field is an unsigned short and xfrmi_dev_setup()
+leaves hard_header_len at 0, so LL_RESERVED_SPACE() can reach 65536 - more
+than the u16 skb->network_header can hold.  skb_reset_network_header() then
+truncates it to 0, skb_network_offset() goes negative, and the unsigned int
+__skb_pull() in neigh_connected_output() turns that into a ~4 GiB forward
+pull.  __skb_flow_dissect() dereferences the result.
 
-Sorry about that. It was made on the tree before "xfrm: iptfs: report
-the too big error to the frame's own socket" went in. That commit
-drops the sk argument of iptfs_is_too_big(), which my hunks still had.
+The lower device is attacker-supplied: netkit takes IFLA_NETKIT_HEADROOM as
+a bare nla_get_u16(), so CAP_NET_ADMIN in an owned user namespace is enough
+to create it and the xfrm interface on top of it.  A VLAN on the netkit
+device launders the same value through a device that does not set
+IFF_PHONY_HEADROOM, so honouring that flag would not be sufficient.
 
-v2 is rebased onto ipsec master, with no other change:
-https://lore.kernel.org/netdev/730af152-1c74-4eea-a3bb-110b3260f681@mid.andrii.net/
+Cap only needed_headroom, with ip_tunnel_limit_headroom(), which already
+guards the same computation in ip_tunnel_bind_dev(),
+ipip6_tunnel_bind_dev() and ip6_tnl_link_config().  The adjacent
+needed_tailroom copy needs no cap: it only sizes the allocation, and
+skb->tail and skb->end are unsigned int, so a large value wastes memory
+rather than truncating an offset.  Transmit still expands the skb when a
+packet needs more headroom.
 
-Andrii Tereshchenko
+  BUG: unable to handle page fault for address: ffffed1024448000
+  #PF: supervisor read access in kernel mode
+  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+  CPU: 0 UID: 1000 PID: 201 Comm: exploit Not tainted 7.4.0-rc6+
+  RIP: 0010:__skb_flow_dissect (net/core/flow_dissector.c:1215)
+  Call Trace:
+   <TASK>
+   __xfrm_decode_session (net/xfrm/xfrm_policy.c:3525)
+   xfrmi_xmit (net/xfrm/xfrm_interface_core.c:570)
+   dev_hard_start_xmit (net/core/dev.c:4088)
+   __dev_queue_xmit (net/core/dev.c:5104)
+   neigh_connected_output (net/core/neighbour.c:1665)
+   ip_finish_output2 (net/ipv4/ip_output.c:236)
+   __ip_finish_output (net/ipv4/ip_output.c:296)
+   ip_output (net/ipv4/ip_output.c:437)
+   udp_send_skb (net/ipv4/udp.c:1200)
+   udp_sendmsg (net/ipv4/udp.c:1481)
+   __sock_sendmsg (net/socket.c:798)
+   __sys_sendto (net/socket.c:2281)
+   do_syscall_64 (arch/x86/entry/syscall_64.c:61)
+   entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:130)
+  Kernel panic - not syncing: Fatal exception in interrupt
+
+Cc: stable@vger.kernel.org
+Fixes: f203b76d7809 ("xfrm: Add virtual xfrm interfaces")
+Reported-by: co+ea8c0b8f07b41260@bugs.sh
+Signed-off-by: Xiang Mei <xmei5@asu.edu>
+---
+ net/xfrm/xfrm_interface_core.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/net/xfrm/xfrm_interface_core.c b/net/xfrm/xfrm_interface_core.c
+index 52c0dc28ea74..9c06d420e336 100644
+--- a/net/xfrm/xfrm_interface_core.c
++++ b/net/xfrm/xfrm_interface_core.c
+@@ -791,7 +791,8 @@ static int xfrmi_dev_init(struct net_device *dev)
+ 	dev->hw_features |= XFRMI_FEATURES;
+ 
+ 	if (phydev) {
+-		dev->needed_headroom = phydev->needed_headroom;
++		dev->needed_headroom =
++			ip_tunnel_limit_headroom(phydev->needed_headroom);
+ 		dev->needed_tailroom = phydev->needed_tailroom;
+ 
+ 		if (is_zero_ether_addr(dev->dev_addr))
+-- 
+2.43.0
+
