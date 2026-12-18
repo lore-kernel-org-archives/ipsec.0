@@ -1,101 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797596326;
-	b=s+LT1sT4qsepbbkKXFf0ixb1e2yfcHW7XO+WLKIeI4fugP449LJHKhcRzjD9FC185NwF
-	 IF8jWGHigGWWbhOraXFVnC4Eazh+xwlzMEkqeGuU2gseLAOuXQ7YkL6ltfUdFdW2hi4/s
-	 EG/JvJMuW49fFwpkoD2O4Ud/5+PCXN+Yq1y4ns6cO/66Mw8J2bc7dylzMtm00Di4XmEux
-	 8B9FG7DyFE96Q7EVzRVJuO0Re/TaHnq1j/j62xE9xAlDNmOQbs0d/JRypSJ8BlLXs9gUk
-	 yihiR16p3qm7uCZsR6N1ujA7ELr46RlXDQ83WlJFjutjjE8chNObnDQyqxbtJ8Z+qyQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797596326;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797607713;
+	b=C1lHlggIwztwZ70LKLLKzZpcSUkUoYGZyVmnEofREiXMSiRBWtiEGV3gjvIwS/NUOkQA
+	 qPZ7E3NCL9td/AZvihpVQvJHHDscCjyc6FGiOTh6Ifv4OQYOKERMrFaRWS8vuhhzi1WHJ
+	 mWBlGrCiXYoM2Xi1Juiww0EZOcAmW9Kl3pFJISY99rBuHNaw4/uotibDjHDjAlVo4MPi6
+	 SxgADmDkWo1Nr/qKFGLiMeNtrmqUSPLAjrgZXywQzqR5wJmwKrislbhoR/mfxwpOIj9Kh
+	 59JdsPD7z98yB43ws322s6alPivvL1sTaTXQpNcH+VjQRGqgwexoszH6JNKEna7GGwA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797607713;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=U6+EYPmTVUyDluwDyDWb2iyHeZ/J8A+4/5aimZaWRA8=;
-	b=QYGF9buew1qKfyfai6H4GJO2LapXARgaLUcYyxcSMar/18QW1wuiuy7mfYwM8s7q8pRy
-	 XhwtuTmky0nlZpDwrTPa730bkNc73HzveorxNJKn3H2eq0UeTlehuXKVIrYokY9OOIQcd
-	 mjkjzJDRP723TCHqSSBOv1Kd75VES24N20/bzOA9PhMdyguxVxCtly8FH7hdl4Rh+XKaz
-	 OcOE4dYC21bMqvRyUNiGl93FinUvqR4JL83dvyqzHR9nI+3dJejnBmgyWx+nOHVOsUx21
-	 WvdIIsit4NZCdtw7fly4eElNVLsjQ8ONun27PbyR3cuXNK/Jpf8TxWPzKsdsoLc2loQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 Received:MIME-Version:Received:In-Reply-To:References:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=ZLsXfFQCE+8br1SA9iUfaMUoBdWY42sKIMz9nGkv+hs=;
+	b=qQrDuQeJ7EZtWWNyJMFLsTxHP8TH4Eft+euJnMfSVzrk16H0T+sH6n7rMHT5oNwW2V57
+	 sI4wwF89Iy1ujVc3zyL/BuAUNoSHbXTXGBsWiBf+VW/fL+xuuzAvfBZL/ti9rUAXwobtG
+	 QjJoD2pQWyN7YWJJsXRH3DnMLGxfStH3cUljowhH15RAdpCH/qaa//D8MUiNOMtysgVXR
+	 R5lOz2p6AnINrTtOJgWQW9OpXhpFL0T0bu6xgizk13VU9u0ItGI022dhPg8SJNaGVwvlo
+	 Gy5IbpjYZj4IpmBZZ8wwCH9yQw9ssJ1LqUBd+tYMPidRK6L0e1Kazg/P46HPk9R+kmg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="PzFk2W/C";
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uarZpzQI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.49
+Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FF5E606A333
-	for <ipsec@lists.linux.dev>; Fri, 18 Dec 2026 12:18:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FF5E606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66DF2606A68D
+	for <ipsec@lists.linux.dev>; Fri, 18 Dec 2026 15:28:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66DF2606A68D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PzFk2W/C
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so1510297f8f.1
-        for <ipsec@lists.linux.dev>; Fri, 18 Dec 2026 04:18:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uarZpzQI
+Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-91f0274f88cso21949656d6.0
+        for <ipsec@lists.linux.dev>; Fri, 18 Dec 2026 07:28:33 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797607712; cv=none;
+        d=google.com; s=arc-20260327;
+        b=S9dtVFSnMFU6RuxRP/HtIw5ZzBXNivzeVmXvnWfP+4bs5bc5iQNbN47ptO428NZ0OV
+         6Ik9LQ7nK1J+Lk+JqhPfzDmd5FuzGb7V3eqXDb9hXaO2C1/wuSg99ZPzuJBB4oRDz/hV
+         WVlAvjwkz8U1MvkpJB4x7H95aqXbPI7vLVaY5a/H3EytfO6j8Gr+NiDKlqfkyuONOYYJ
+         k6GKN38se/Ku4Z8pFLfxcDodgQEaP/WRP1/gJ+eeBmMgEtRQLhVZ+jqLNQfMWXJ9N92s
+         BVWeAjIjMGFiHiWyZ6BZs8S+HjWCfqHHETWWIfOxHoZkNsVNWCTOsfRE1Z5RXnMhyWgJ
+         OnWw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:references:in-reply-to
+         :mime-version:dkim-signature;
+        bh=ZLsXfFQCE+8br1SA9iUfaMUoBdWY42sKIMz9nGkv+hs=;
+        fh=f95Pg1TLhf3QcUvlWlBavXiJNbzm7SIYz6JFxNMDRoI=;
+        b=lZot7w8yJ7UNjnaZEKxCPn1DfFs8xbNvsCGvc+VmSkRW/79IOXK4p2qonP+dMTNDkv
+         RZy0Svbysj/4bHP/CS9xQgFccwbmYri3RJckQ+SS8LJUDV+PnbxNwwN6rJjnqcJJBrHQ
+         97t/WceTciRdiHYTYufZ87peb2xawjMCGiO1x1H/qzQSGF3wH2VJN1SlS1pA/kllpee/
+         FF64G+5LmsWopExLVZjy7xzhSkBBkAwHAQFBVmNZcqpb6L1HN6Wgm/9o2ocJdTEu63pI
+         Knry1RY/QjfDtx1q3ocyX1UV1K9vqg3QDzcPjJ/5yIHy3PFtvylYnvzw3u2HiH3H0IFS
+         WRGQ==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797596325; x=1798201125; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=U6+EYPmTVUyDluwDyDWb2iyHeZ/J8A+4/5aimZaWRA8=;
-        b=PzFk2W/CjzJ9Br8Rrs2Zm7n4E0xVpsx8K2174uTs1ztZpi47b6kvHIXP2uT95/UYfP
-         8ae6K9Fu91LnZtA6Bhb3T6zNvawbuQgkACJeuUFm2uFTBNPbxWhz7KmMVl3a3BrgYXK1
-         bHUmm5tGfIrwsd5hxSYWUkOeYz6ngm+3j/gvfbhuzsvYAgxNb37N4+CVrs4vcVpIGUT1
-         N0AO/8wjaS50yVUNdM3t5D1FYqNW7b8CsNWdLs93gD04Pd4vKu3j3J1M0FQzXqq4AA6A
-         bhF669SwReKznv2RzLIid2zkoDRQBrWCdq0nzZ1xOYBeQMO+RZc19BolCXKrxoK+JPJY
-         lt+w==
+        d=gmail.com; s=20260707; t=1797607712; x=1798212512; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=ZLsXfFQCE+8br1SA9iUfaMUoBdWY42sKIMz9nGkv+hs=;
+        b=uarZpzQIs+DIw3F+plJA7JEnOJMeZAlChKUPWCzpho9GVBp/2sdG25xCXe/Ja0U15r
+         ROGSqXnWhSjPYIkhJOoXZM4YXah2SB1RNO7CfX3YP7ux6NLOABBwUpvDQfqmmcG0q7p6
+         B7TqPcDXf4SKAyLUn2thdelWnX5A7bfjQ2ALzop+d7SYzASUL4UHa6YXe2EXvYBnhQjD
+         4MeXo/UCtj8bOcp/j9MyFSRvftf+e7X+VGSXnoQuIMwJwSSMGrbFy4xAtRnVDde1wGZS
+         tblK9TgRTGjsfQgLV7yYRGtygr6nZf5mHWDQabLrGmbi1yYLxCxKvGqSdNSOlRN2l9A9
+         TkbA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797596325; x=1798201125;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=U6+EYPmTVUyDluwDyDWb2iyHeZ/J8A+4/5aimZaWRA8=;
-        b=v2Q2g4MCC9T5sX58+Yz7QtFnFOfzR6ORIzsrgQ7lOF+nvpXbGhc2WD6/8fseZeHQED
-         HpuB5CFznM/YltwvBXzl392CVR3E43FERZq2GnRRJ9IArNUi1Isytzq4AQQmh0ZVeQSi
-         C93dz9QlQwOLqy1n82WT1zKIM9meEH26t3k7KqamSJNlyRyjwRXsTlJIxiNKfym87A8y
-         WxamlYD5SMFcXZPaX9Dl4uaNqN4f6ugtMJpZAKGjSSSSAFOdjeJJftiksCt8kfTnCPZA
-         Vx46YTPhM5hh4byQ3xnCvdDnphBr6PTK6dL4Zr6DahIotDNLVjy2p4phctHTv5Yg6tHD
-         t1XQ==
-X-Forwarded-Encrypted: i=1; AL+hErHXoTMjRX0e0LV8yS21giSIjh8q9XAfUkXYICORB2s1pJ4nhW3P4AdUB1NOkGKPhHQkkvNEIw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHPqQFy0CFhueu7mYIWKSP9tP1o76fPnTSXWIw+JwjEZOSsd4vJ
-	eOtjYTu3JCioAFzPu/WRZpG0nZ+8d40w72Ou9ct7cqgRSdO1+KCxl2yo
-X-Gm-Gg: AZFdTZeTQ+OsNjrkMV5H6AQtdxUg/cZf7DkYGYbev1qqQL2vPCZOf+sX/saPaZO/3+I
-	KcrO9m7o5trAVxRYvpAfwCrwkLLgM1IS4zUw6b1nSlZikNbskZXQgybNdqflQIYpDaapFBRWEZV
-	7NdTzQk+Zh82UTTWVYlhGebP7N1rEMrbJYKdb1OHHN4gpOIenGTIDuCQD1dV3aK61HlFYOyiFl8
-	fIloUFieZ8TRPjd3kyiFj0qPy6lWHxbdfTNYu1+QJnTqkfP8KbQ0jwwjWIoPYlI5IUh8dgm7jE1
-	u/ld6TjJXlEiX7pkaejl4CQC2hLtfvtHE78JwkTQPdfZ2vHykCbeRwvZc1EyIjCnFSQh//EeNfJ
-	szTHXG18I1IjuesX2WE7QbJizU69mAM4V3s+cJ0PrWpXG2ZjrwOmJik67AsiQg4QcKOacVpg+ip
-	p6myf0cF35sCtjo5aiRZhsyjRUB67wjsd7o7pwWQSILuxpUNLW/gYOEALzf6OOUSeWBoJG97Q0I
-	ScZQWRbUGGQOtXBuT2wxLyZOOEr7yL2rl8+zsmw3qDx23x2sm6v1YvdFuMUT9y3n7vRsDI9dMgQ
-	KiVUEc1rQw5a2X5pvR5hzUfyrH+TFxvH21avQwX7relnMWq0DDbdgT/BUqJTMG8=
-X-Received: by 2002:a5d:5f88:0:b0:4e4:93e9:6bbe with SMTP id ffacd0b85a97d-4ec2001aa02mr10115353f8f.33.1797596324635;
-        Fri, 18 Dec 2026 04:18:44 -0800 (PST)
-Received: from fedora ([5.131.7.59])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5ccbf3b0sm19502399f8f.58.2026.12.18.04.18.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 04:18:44 -0800 (PST)
-From: Petr Vaganov <petrvaganoff@gmail.com>
-To: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	ipsec@lists.linux.dev,
-	netdev@vger.kernel.org
-Cc: Petr Vaganov <petrvaganoff@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Christian Hopps <chopps@labn.net>,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net] xfrm: reject IPTFS SA creation when xfrm_iptfs module is unavailable
-Date: Fri, 18 Dec 2026 19:18:33 +0700
-Message-ID: <20261218121834.157491-1-petrvaganoff@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        d=1e100.net; s=20260707; t=1797607712; x=1798212512;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ZLsXfFQCE+8br1SA9iUfaMUoBdWY42sKIMz9nGkv+hs=;
+        b=F8cyusfVmYsSNmH+JAEJq+N5qwKKpNkIw7/N7WE5BH63HDiwr8NwYoTmByofclVoFS
+         vRd4p6s6KJQ2AUSmz0UXH6qaq5vsyLEm1kccs2B3QeQDlsUez7XsDYZyS+s1Z61QzThw
+         2FFU81/isCSznbzLBobCy9FVaB+RG99nl6IEoaf8HI6wi8OOGyqgimnkcnZfwNoQYxFI
+         F2m4ChFW2Zo6f/xFur4yVMF/dEKBP7ZRgAeLJ26r18KW2XdvJsQr2PVeQziljITWri2L
+         BrAjgwfNJVV7eQjgJ3fWoc2I6veN8Qu3HmcpkPSRGhg9MgXriLzgAvsBRSoaUTuraxgA
+         YF9A==
+X-Forwarded-Encrypted: i=1; AL+hErEHGBUciVCj2+F9v0RYqI4i4Qyb6t3kscMoFuOgcLFvb+wLcCl4P+qh2Qf9PQ2x8VNCAol7qA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uED2unwNC9YMoBLLXSU9LRlOhlV5ql9+RVoCB8MXun4wJyAe42X
+	MNMKCQmBzZ1jjSDBpSITnRAcQuVf+9GnMfeGyry+Ve4NpE3I+gzFEs44vOmgpByT5phXUXEdq3r
+	7DQq8rDcNGX6XJmWo4d7BfWRg0Hr3GCY=
+X-Gm-Gg: AZFdTZf1Of6WHGZLsSd2inmv2s42BdfX/intQSTU3w4QwhIBdWnR1odueCM6C7DIBet
+	rMTDF5RvlTANOdzDL7ZXHHnWFV9lu/+QAij5OwaGk6OFsCd3rJK/pQFOeSOIsbkR+Kd3Gv3UvKH
+	uAMaQP7U/dt2fmDSZwd5CSwq0NGxa7ZtSOj/bruQzZKexnDbmZZMF7Pc9h2sSfRgFAyYEuiwPV5
+	vLv/VYRwwBnyAW/pS5S0tqXex6e+9mHCbFlY2E9gRYt+PsMwwduf4Z+x9B/RD4R+x67JUGLWDpW
+	YDz6e/TXzC94CJY+2NmflyvuMoxFOJt/dFdON+zNYpbMKnQDxzLj3VIXQsftreqdqO+J32JBWBb
+	KlF5ZNeqg0QyDLTrECR2V9LXAe51lAys7TimeczFVwgMGjprqudRfyDEtBVE=
+X-Received: by 2002:a05:6214:29ed:b0:924:331c:71c2 with SMTP id
+ 6a1803df08f44-92453386c04mr103296256d6.34.1797607712222; Fri, 18 Dec 2026
+ 07:28:32 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Fri, 18 Dec 2026 07:28:31 -0800
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Fri, 18 Dec 2026 07:27:55 -0800
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -105,51 +107,35 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
+ Fri, 18 Dec 2026 07:27:31 -0800
+In-Reply-To: <179756854321.3144.7071581838975162212@kernel.org>
+References: <20261216151816.29692-2-samsun1006219@gmail.com> <179756854321.3144.7071581838975162212@kernel.org>
+From: Yue Sun <samsun1006219@gmail.com>
+Date: Fri, 18 Dec 2026 07:28:31 -0800
+X-Gm-Features: Aa3M54q5oLTiihjl0xeN7PH34dF0GEkTx8CLfBM99wSmsZLZitcDlC8dOqmubXU
+Message-ID: <CAEkJfYNdquAa3du7TOTygwsFCOdXDAzpAeKBfthKt6ew-4ZXZg@mail.gmail.com>
+Subject: Re: [RFC net 1/4] net: rtnetlink: Pass the request skb to rtnl_link_ops::changelink()
+To: netdev-bot+sashiko@kernel.org
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, 
+	pabeni@redhat.com, willemb@google.com, andrew+netdev@lunn.ch, 
+	netdev@vger.kernel.org, linux-rdma@vger.kernel.org, linux-can@vger.kernel.org, 
+	bpf@vger.kernel.org, bridge@lists.linux.dev, ipsec@lists.linux.dev, 
+	jgg@ziepe.ca, leon@kernel.org, jv@jvosburgh.net, mkl@pengutronix.de, 
+	mailhol@kernel.org, subash.a.kasiviswanathan@oss.qualcomm.com, 
+	sean.tranchetti@oss.qualcomm.com, sd@queasysnail.net, daniel@iogearbox.net, 
+	razor@blackwall.org, idosch@nvidia.com, olteanv@gmail.com, dsahern@kernel.org, 
+	steffen.klassert@secunet.com, herbert@gondor.apana.org.au, 
+	maoyixie.tju@gmail.com, xmei5@asu.edu
+Content-Type: text/plain; charset="UTF-8"
 
-__xfrm_init_state() silently succeeds when XFRM_MODE_IPTFS is requested
-but the xfrm_iptfs module cannot be loaded, leaving x->mode_cbs as NULL.
-Subsequently, xfrm_state_mtu() triggers WARN_ON_ONCE(1) in its default
-branch when processing an IPTFS SA during bundle creation:
+> Could the @changelink kernel-doc say that skb may be NULL when the
+> callback is called from ->newlink()?
 
-  WARNING: CPU: 0 PID: 61268 at net/xfrm/xfrm_state.c:3362 xfrm_state_mtu+0x513/0x6d0
-  Call Trace:
-   xfrm_init_pmtu net/xfrm/xfrm_policy.c:4018 [inline]
-   xfrm_bundle_create net/xfrm/xfrm_policy.c:2785 [inline]
-   xfrm_resolve_and_create_bundle+0x4e59/0x5e20
-   xfrm_bundle_lookup net/xfrm/xfrm_policy.c:3114 [inline]
-   xfrm_lookup_with_ifid+0xe78/0x4820
-   xfrm_lookup net/xfrm/xfrm_policy.c:3344 [inline]
-   xfrm_lookup_route+0x63/0x350
-   ip_route_output_flow+0x239/0x2e0
-   udp_sendmsg+0x2557/0x30a0
+Yes. rtnl_changelink() passes the request skb, but a driver calling
+its ->changelink() implementation from ->newlink() may pass NULL
+when there's no netlink request. I'll document that in the
+@changelink entry and clarify that the skb is borrowed.
 
-Return -EPROTONOSUPPORT early in __xfrm_init_state() to prevent creating
-an SA in an inconsistent state.
-
-Found by fuzzing with Syzkaller.
-
-Fixes: 7ac64f4598b4 ("xfrm: add mode_cbs module functionality")
-Cc: stable@vger.kernel.org
-Signed-off-by: Petr Vaganov <petrvaganoff@gmail.com>
----
- net/xfrm/xfrm_state.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
-index d7b00be32203..4f015d413417 100644
---- a/net/xfrm/xfrm_state.c
-+++ b/net/xfrm/xfrm_state.c
-@@ -3467,6 +3467,9 @@ int __xfrm_init_state(struct xfrm_state *x, struct netlink_ext_ack *extack)
- 		module_put(x->mode_cbs->owner);
- 		if (err && !x->mode_data)
- 			x->mode_cbs = NULL;
-+	} else if (x->props.mode == XFRM_MODE_IPTFS) {
-+		NL_SET_ERR_MSG(extack, "IPTFS mode requires xfrm_iptfs module");
-+		err = -EPROTONOSUPPORT;
- 	}
- error:
- 	return err;
--- 
-2.56.1
-
+Thanks,
+Yue
