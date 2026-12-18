@@ -1,100 +1,139 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.160.73.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797612693;
-	b=YoKkOKxWuq9TwHxRCZ3UE4pLBd7lyv8+EhI5343LP6ZUbsEqi2B8oOKy6m/9zwyAIb4M
-	 t94/k/58KiwZkzeSnpHnl9uOjk3wsqmZeD5jDKMfevD1U/T/qiGdm8hgvxxFcYjknZbnA
-	 EQ7iWGzfCjjKt1JVP+Nm5k7gYlaKvshGAsYzS3Ivq93u8yC3ybFfg2x2A7B0ev7I3Zpgb
-	 1BU4I1Otw5J8A5tnBPGuC9kPkcRyWHGqRrnVwOEXcw4N4E3ZbQszH2c4RjdOYm2lgKuQn
-	 0kEqT81pF+jOXfeM+tb8ReX1YzmiIYeeaqMJJs8kEGz5UwbB9kIeo4eujtMou96FERg==
+	t=1797620278;
+	b=bCN6lol+rmycnoaO++5jNJ//061NhUrdOUYXL/ZO0xuoDr8GV6T/OzN4r3U+8uVV6MES
+	 8TdOd+YrJ30Jbtgn8LUtw2MauvzSS6AoOeurxzHYYG3kaz+xEnTYCgOx4H+GKs1RHTmO/
+	 HBRLdxYpD4a7y+kvHhyogR/NZgxutDYwC692pi6hjIuNlWaTDKe45dcOl/Xia36ids43Z
+	 xaeWRykMh7gTxCysLhigq/V/ILxi/KE+dqau/VNa2xzJhEQgdV3hChvVP/6wyPOIWY7aD
+	 +GZuaVZUhvsKdnnj3n4vxIomjKTyA/M51hXIJk9UVDX8Szz1PU7/YdeKq9yw4vZ7SeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612693;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=DrkDBk7V+Rn+8PV7nYODk1bvf7oWiVydSvzhVKh9/FI=;
-	b=Fa/fHbdKARbtBuN+/u/wdP9rdyBCuH4EnzSk191JkKwOB2rKSLUIAPChniX3SdJRTQ94
-	 tBzKj7bMxSMsSx0tgOUePT4jcWW/W3haGKdGszL5IdqBEMDUxyC4h84iCETEFREFffuPU
-	 0HBA0W3FiQSAMrwywAexM06uVi+be34jgV8xwQT2Hi2yBNxCu8/Mc7ZemdgYVfIKNd0p6
-	 45an94MG9oL5L1R3yma01Fu7SDYp6ya5nzE6nuch4wFrxuT+YbnKWsLdP2l3ZaNgzzF7R
-	 QGs3I3fezbSD9zMyi0flgps0iaHwSFKACJD+UA1R9gSXei/p3hYQSbWQMRP7v2JwVXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797620278;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type;
+	bh=NehBYEb4b/zf3tlp3ehVN8G2RC+qJUztncV6vkV+1r0=;
+	b=Xz5YCzCFzKjM/w7BhT9iIpEQhSRVu/cwt1yOV4QYYIEF/GrBfCdvmuwuRkbc9negY+Ni
+	 AG1CFFpnMRM3Mby2j4ceggAvrv6s/HKpYaGiwlXj4v+YPDY62KMYTUql+3jWgh7z54pKH
+	 onrrJ6KpXmtUd7DpCchwWg9HWY1HFK5PFo2375hkaMX3+mem5w+rbT7Set9oO6ndQj5RH
+	 gy9ruHzrmw1mGfnlU6dpe4HtZnxMGz8assyJ2CO9LGCrQ/NgC4aKjZWfjgi5YnXkQMhSV
+	 x2HFXT4LSO9QtjRrheGJENrvlcjKW0rFRU36rFj5bbUeNvzgm5zDLYTdF4Ywp2vURLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=presceralabs.ai;
-	spf=pass smtp.mailfrom=presceralabs.ai;
-	dkim=pass header.d=presceralabs.ai header.i=@presceralabs.ai header.a=rsa-sha256 header.s=google header.b=kHh9vZSw;
-	arc=none smtp.remote-ip=209.85.210.178
-Received: from mail-pf1-f178.google.com (mail-pf1-f178.google.com [209.85.210.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=narfation.org;
+	spf=pass smtp.mailfrom=narfation.org;
+	dkim=pass header.d=narfation.org header.i=@narfation.org header.a=rsa-sha256 header.s=20121 header.b=RXHRquV7;
+	arc=none smtp.remote-ip=213.160.73.56
+Received: from dvalin.narfation.org (dvalin.narfation.org [213.160.73.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34EF9606A337
-	for <ipsec@lists.linux.dev>; Fri, 18 Dec 2026 16:51:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34EF9606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=presceralabs.ai
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=presceralabs.ai
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D341E606A32D;
+	Fri, 18 Dec 2026 18:57:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D341E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=narfation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=narfation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=presceralabs.ai header.i=@presceralabs.ai header.a=rsa-sha256 header.s=google header.b=kHh9vZSw
-Received: by mail-pf1-f178.google.com with SMTP id d2e1a72fcca58-8e18ee32ab6so1000594b3a.2
-        for <ipsec@lists.linux.dev>; Fri, 18 Dec 2026 08:51:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=presceralabs.ai; s=google; t=1797612691; x=1798217491; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DrkDBk7V+Rn+8PV7nYODk1bvf7oWiVydSvzhVKh9/FI=;
-        b=kHh9vZSw5oefEkqKmjPdCXROdINhJICl0Ytzs9QTyIyARgqnwIhV56uM/3Ym9YMuMQ
-         fEtyEhzqiN73bvLF5hgERR7GeIimmsI8wrpG6XUYKn+TcfFSKtrFxHZnrSREFE9zjGkc
-         o7/6DzgkFGD6HJ4VO1yoxIO3Q7fT1ZhmSyWv4y7IWgk67MOD5XrznCjYWQaU9y1luDoS
-         tWj0Ss6zJms/s+4yv3qBY9xrcQ87DBCqcTTXvwLdFjMftVaU3/gdKbdYhOySF7WGtHsz
-         xmHqV1iUDq5RBiV8rN8KG6pVqaRI810b+8MyaC7RqTvcf+wWDLg7A5UjmgN9ESoMmoNq
-         O29g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797612691; x=1798217491;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DrkDBk7V+Rn+8PV7nYODk1bvf7oWiVydSvzhVKh9/FI=;
-        b=jtU0bHHJ1TZYaWV06v7ox+7KWKYmFfyHRTKzo4utXVLECy1fNmn418LdFvYHe3yxHl
-         Lh5tuGeC2K52mhT/ksRAcj1TEyDpA9RpDXsjmZbhv4jLUj73kKd4l8CQpzMi+EiyvgcC
-         SD6cB6vj2Nb7gT6DSQhmvOB5kRRh+RlfkFRrGLy81kCcN33O+urgsJhH/uGHJPRtrGAU
-         vvwyhWxJlsGPAJXNmsDjvdlwJGRVrkOqEhCxl49qgGoMZG4f0nPM+VrUbjbuyDAh/kuf
-         w63MMRylvYNje3+Ep7FOod7awmOngaBAfaWDs3RojV3CfY/Zuls24Ku3mryQtMAlKTdJ
-         UZbg==
-X-Forwarded-Encrypted: i=1; AL+hErGhRWO1Vb7xj0xQWiBg/Ze9dzqPJ2RM6Vr4KtfA2gfQUKZCfvYoeOEn7Xk1SQqyOfXxl5qtOA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEK2sXAH+ouJHGm27eI2npxcJa1cCDbOItfogc1sxpAWHlQcekS
-	F/CCRRwQyZfQR4LfG4i6Q6GtOvnTij083BkA64gKNWz+6PHfplZR2zDeZtaC8ZsO0zVW
-X-Gm-Gg: AZFdTZcwB3XI4lbDRYSOazW9dqgROCqalZ9AHqVhEVsBFnazPTXojVQMEdNG4+6qJEI
-	KtMVgMjItybca1DNozn6ddx7RERuLm55XXZrytEuL7nZ/FXFkJH5vz37QkjHOpEUCB0XOr2UirM
-	IapO5g7GwYwDUoGiO7QTQtIMTK9li8OtOF90qLBwIDj+VoyAjcyFrmf7Al22mlgaPwaUIVpaZ8Z
-	Anpz9TFYoODTvl3/rdyI9d29VWCV/JnOZ3vgzbtbT0gvAasN0Z0xYZ16GjyfQ1D8VrKyGrfNAod
-	8VP4eZTTvqQP2pjS5/KNcCL2sUGrKGYtUGPyX/bm/NhILyAadGGUU9z/n6+7plnvvRSo4RK8MUL
-	fL7/E/5wSxcPM3vVCGoH4vR2qDYwphOF/OHA8cd20ZLsXZu3K1AHvBlnxczbuSL+2x5T+JtM07K
-	2t49wgIFXpeWQF299OGrQ3HuWDMQOuYVcE3RNn/B4hzm6L9l5t3tOdezpYwiIEZF0S93pggOxc0
-	E59eAijssnHdlX9zFkhJ/XAvetVtTrMUE24BgKKQi/sfmTS/mDwNeMdFr7ZMeOMq70nvbvg4oBD
-	3t9FiQJcw4x5n1mu+2mQBUKXYtnl6RlACpsMMTF55uYp4A==
-X-Received: by 2002:a17:90b:2552:b0:3b3:b858:cc92 with SMTP id 98e67ed59e1d1-3b9701fa4bemr5230653a91.63.1797612691494;
-        Fri, 18 Dec 2026 08:51:31 -0800 (PST)
-Received: from sparc01 ([106.51.126.61])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6b229c3sm299523a91.7.2026.12.18.08.51.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 08:51:31 -0800 (PST)
-From: Piyus Kedia <piyus@presceralabs.ai>
-To: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	netdev@vger.kernel.org,
-	ipsec@lists.linux.dev
-Cc: Simon Horman <horms@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	Kapil Vaswani <kapil@presceralabs.ai>,
-	Christian Hopps <chopps@labn.net>
-Subject: [PATCH ipsec] xfrm: iptfs: fix KASAN slab-use-after-free of a saved skb's route
-Date: Fri, 18 Dec 2026 16:51:25 +0000
-Message-ID: <20261218165125.3027985-1-piyus@presceralabs.ai>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key) header.d=narfation.org header.i=@narfation.org header.a=rsa-sha256 header.s=20121 header.b=RXHRquV7
+Received: by dvalin.narfation.org (Postfix) id 234AB200C5;
+	Fri, 18 Dec 2026 18:57:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=narfation.org;
+	s=20121; t=1797620268;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=NehBYEb4b/zf3tlp3ehVN8G2RC+qJUztncV6vkV+1r0=;
+	b=RXHRquV7bhR+GQ7GUao4UdXSvapJsKDvBQwy56oGnB/lA5Sg9eRITSDucGNWXyuW5bunMm
+	sE5IzGSFSa8BQuk4ZZjcj3TsD5hZVvbFQYZh10JCmA+fuzV0z0K6/+XeD2MAKoQ1HyfubA
+	YnI6vaJqcG+3kkyQMbxe6OOh2nXuJeM=
+From: Sven Eckelmann <sven@narfation.org>
+To: netdev@vger.kernel.org, Fernando Fernandez Mancera <fmancera@suse.de>
+Cc: davem@davemloft.net, kuba@kernel.org, edumazet@kernel.org,
+ pabeni@redhat.com, horms@kernel.org,
+ Fernando Fernandez Mancera <fmancera@suse.de>, Chuck Lever <cel@kernel.org>,
+ Allison Henderson <achender@kernel.org>, Andy Moreton <andy.moreton@amd.com>,
+ "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+ Nagamani PV <nagamani@linux.ibm.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Leon Romanovsky <leon@kernel.org>, Zhu Yanjun <zyjzyj2000@gmail.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>,
+ Tony Nguyen <anthony.l.nguyen@intel.com>,
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+ Elad Nachman <eladv6@gmail.com>, Saeed Mahameed <saeedm@nvidia.com>,
+ Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>,
+ Ido Schimmel <idosch@nvidia.com>, Petr Machata <petrm@nvidia.com>,
+ Steen Hegelund <Steen.Hegelund@microchip.com>,
+ Daniel Machon <daniel.machon@microchip.com>, UNGLinuxDriver@microchip.com,
+ Jiri Pirko <jiri@resnulli.us>, Alex Austin <alex.austin@amd.com>,
+ Maxime Chevallier <maxime.chevallier@bootlin.com>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Arend van Spriel <arend.vanspriel@broadcom.com>,
+ Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+ Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+ Chaitanya Kulkarni <kch@nvidia.com>,
+ Alexandra Winter <wintera@linux.ibm.com>,
+ Aswin Karuvally <aswin@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>, Varun Prakash <varun@chelsio.com>,
+ "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>,
+ Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
+ David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>,
+ Trond Myklebust <trondmy@kernel.org>, Anna Schumaker <anna@kernel.org>,
+ Jeff Layton <jlayton@kernel.org>, NeilBrown <neil@brown.name>,
+ Olga Kornievskaia <okorniev@redhat.com>, Dai Ngo <Dai.Ngo@oracle.com>,
+ Tom Talpey <tom@talpey.com>, Willem de Bruijn <willemb@google.com>,
+ Marek Lindner <marek.lindner@mailbox.org>,
+ Simon Wunderlich <sw@simonwunderlich.de>,
+ Antonio Quartulli <antonio@mandelbit.com>,
+ Nikolay Aleksandrov <razor@blackwall.org>,
+ Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
+ Phil Sutter <phil@nwl.cc>, Mat Martineau <martineau@kernel.org>,
+ Geliang Tang <geliang@kernel.org>, Julian Anastasov <ja@ssi.bg>,
+ Jamal Hadi Salim <jhs@mojatatu.com>,
+ Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>,
+ Xin Long <lucien.xin@gmail.com>, "D. Wythe" <alibuda@linux.alibaba.com>,
+ Dust Li <dust.li@linux.alibaba.com>,
+ Sidraya Jayagond <sidraya@linux.ibm.com>,
+ Mahanta Jambigi <mjambigi@linux.ibm.com>, Tony Lu <tonylu@linux.alibaba.com>,
+ Wen Gu <guwen@linux.alibaba.com>, Jon Maloy <jmaloy@redhat.com>,
+ Tung Quang Nguyen <tung.quang.nguyen@est.tech>,
+ Steffen Klassert <steffen.klassert@secunet.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>,
+ Casey Schaufler <casey@schaufler-ca.com>, Paul Moore <paul@paul-moore.com>,
+ James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
+ Krzysztof Kozlowski <krzk@kernel.org>,
+ Qingfang Deng <qingfang.deng@linux.dev>,
+ Julian Braha <julianbraha@gmail.com>,
+ Ethan Nelson-Moore <enelsonmoore@gmail.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ David Disseldorp <ddiss@suse.de>, Eric Biggers <ebiggers@kernel.org>,
+ Ard Biesheuvel <ardb@kernel.org>, Tim Fuechsel <t.fuechsel@gmx.de>,
+ Martin KaFai Lau <martin.lau@kernel.org>,
+ Kuniyuki Iwashima <kuniyu@google.com>, Amery Hung <ameryhung@gmail.com>,
+ Alyssa Ross <hi@alyssa.is>, linux-rdma@vger.kernel.org,
+ intel-wired-lan@lists.osuosl.org, linux-arm-kernel@lists.infradead.org,
+ linux-net-drivers@amd.com, linux-stm32@st-md-mailman.stormreply.com,
+ linux-wireless@vger.kernel.org, brcm80211@lists.linux.dev,
+ brcm80211-dev-list.pdl@broadcom.com, linux-nvme@lists.infradead.org,
+ linux-s390@vger.kernel.org, linux-scsi@vger.kernel.org,
+ target-devel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-afs@lists.infradead.org, linux-nfs@vger.kernel.org,
+ b.a.t.m.a.n@lists.open-mesh.org, bridge@lists.linux.dev,
+ netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
+ mptcp@lists.linux.dev, lvs-devel@vger.kernel.org, rds-devel@oss.oracle.com,
+ linux-sctp@vger.kernel.org, tipc-discussion@lists.sourceforge.net,
+ ipsec@lists.linux.dev, linux-security-module@vger.kernel.org
+Subject:
+ Re: [PATCH net-next v5 01/16] ipv4: introduce CONFIG_IPV4 to decouple the
+ IPv4 stack
+Date: Fri, 18 Dec 2026 19:57:34 +0100
+Message-ID: <3633795.mvXUDI8C0e@sven-desktop>
+In-Reply-To: <20261213142444.4623-2-fmancera@suse.de>
+References:
+ <20261213142444.4623-1-fmancera@suse.de>
+ <20261213142444.4623-2-fmancera@suse.de>
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -104,86 +143,89 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; boundary="nextPart13802127.O9o76ZdvQC";
+ micalg="pgp-sha512"; protocol="application/pgp-signature"
 
-IP-TFS keeps received packets until the drop timer fires: an
-out-of-order packet in the reorder window (xtfs->w_saved), and the
-first part of an inner packet that spans outer packets
-(xtfs->ra_newskb).  These skbs keep the route of the outer packet: the
-outer skb itself, or a copy made by iptfs_alloc_skb().  Each also holds
-the state through its secpath, so deleting the SA does not free them.
+--nextPart13802127.O9o76ZdvQC
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="utf-8"; protected-headers="v1"
+From: Sven Eckelmann <sven@narfation.org>
+Date: Fri, 18 Dec 2026 19:57:34 +0100
+Message-ID: <3633795.mvXUDI8C0e@sven-desktop>
+In-Reply-To: <20261213142444.4623-2-fmancera@suse.de>
+MIME-Version: 1.0
 
-If the network namespace is torn down first, the timer frees them after
-struct net is gone.  An IPv6 route's dst_ops is net->ipv6.ip6_dst_ops,
-so dst_destroy() reads ops->destroy and ops->kmem_cachep from the freed
-struct net:
+On Sunday, 13 December 2026 15:24:06 CET Fernando Fernandez Mancera wrote:
+> Historically the IPv4 protocol has been linked to the core INET
+> subsystem. Because shared infrastructure like the TCP/UDP engine,
+> routing or INET hashtables live inside net/ipv4/, it has been impossible
+> to compile a kernel with only IPv6 support.
+> 
+> This patch introduces the CONFIG_IPV4 Kconfig symbol, which is set to
+> 'def_bool y' for now. This does not allow to completely disable the
+> IPv4 stack yet but it lays the necessary build-system work for that
+> goal.
+> 
+> In addition, multiple subsystems Kconfig symbols across networking
+> features like tunnels, drivers and filesystems have been adjusted to
+> depend on IPv4. Keep on mind that follow-up work is required to convert
+> the Kconfig symbol to bool and remove the dependency on IPv4 where it
+> makes sense.
+[...]
+> diff --git a/net/batman-adv/Kconfig b/net/batman-adv/Kconfig
+> index 58c408b7a7d9..5c66122c137c 100644
+> --- a/net/batman-adv/Kconfig
+> +++ b/net/batman-adv/Kconfig
+> @@ -33,7 +33,7 @@ config BATMAN_ADV_BATMAN_V
+>  
+>  config BATMAN_ADV_BLA
+>         bool "Bridge Loop Avoidance"
+> -       depends on BATMAN_ADV && INET
+> +       depends on BATMAN_ADV && INET && IPV4
+>         select CRC16
+>         select NET_CRC32C
+>         default y
+> @@ -46,7 +46,7 @@ config BATMAN_ADV_BLA
+>  
+>  config BATMAN_ADV_DAT
+>         bool "Distributed ARP Table"
+> -       depends on BATMAN_ADV && INET
+> +       depends on BATMAN_ADV && INET && IPV4
+>         default y
+>         help
+>           This option enables DAT (Distributed ARP Table), a DHT based
+> @@ -56,7 +56,7 @@ config BATMAN_ADV_DAT
+>  
+>  config BATMAN_ADV_MCAST
+>         bool "Multicast optimisation"
+> -       depends on BATMAN_ADV && INET && !(BRIDGE=m && BATMAN_ADV=y)
+> +       depends on BATMAN_ADV && INET && !(BRIDGE=m && BATMAN_ADV=y) && IPV4
+>         default y
+>         help
+>           This option enables the multicast optimisation which aims to
 
-  BUG: KASAN: slab-use-after-free in dst_destroy+0x76/0x180 net/core/dst.c:113
-  Read of size 8 at addr ff110000254b3530 by task swapper/0/0
-   dst_destroy net/core/dst.c:113
-   dst_destroy_rcu net/core/dst.c:133
-   rcu_do_batch kernel/rcu/tree.c:2650
-  Freed by task 13:
-   kmem_cache_free mm/slub.c:6770
-   net_complete_free net/core/net_namespace.c:530
-   cleanup_net net/core/net_namespace.c:722
-  The buggy address is located 3376 bytes inside of
-   freed 9984-byte region [ff110000254b2800, ff110000254b4f00)
 
-A user in a user namespace can trigger this with an IP-TFS SA on
-loopback in a network namespace of their own.
+For the batman-adv part:
 
-IP-TFS input does not use the route, and xfrm_input() drops it from the
-inner packets before gro_cells_receive().  Drop it when the packet
-enters iptfs_input(), with the same skb_valid_dst() test, so no saved
-skb holds a route.
+Acked-by: Sven Eckelmann <sven@narfation.org>
 
-This was found with syzkaller driven by an AI agent; the fix and this
-changelog were drafted with Claude Code and reviewed and tested by us.
-
-Fixes: 075694765446 ("xfrm: iptfs: handle received fragmented inner packets")
-Cc: stable@vger.kernel.org
-Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-Signed-off-by: Piyus Kedia <piyus@presceralabs.ai>
 ---
-Tested on ipsec/master 481815c2a56c with KASAN: our fuzzer's program, and
-a variant that leaves a partial inner packet, reported every time before
-the fix (also as an unprivileged user) and never in 12 runs after it;
-inner packets are still delivered.  Mainline and net-next report too.
-Separate from "xfrm: iptfs: fix KASAN use-after-free read of a saved
-skb's device" (2026-12-17), which misses the partial inner packet; the
-two touch neighbouring lines and git am -3 merges them cleanly.
+Regards,
+	Sven
+--nextPart13802127.O9o76ZdvQC
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part.
+Content-Transfer-Encoding: 7Bit
 
- net/xfrm/xfrm_iptfs.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+-----BEGIN PGP SIGNATURE-----
 
-diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
-index a0df08490fb3..9c1fcdcb420a 100644
---- a/net/xfrm/xfrm_iptfs.c
-+++ b/net/xfrm/xfrm_iptfs.c
-@@ -10,6 +10,7 @@
- #include <linux/kernel.h>
- #include <linux/icmpv6.h>
- #include <linux/skbuff_ref.h>
-+#include <net/dst_metadata.h>
- #include <net/gro.h>
- #include <net/icmp.h>
- #include <net/ip6_route.h>
-@@ -1753,6 +1754,14 @@ static int iptfs_input(struct xfrm_state *x, struct sk_buff *skb)
- 	struct xfrm_iptfs_data *xtfs = x->mode_data;
- 	struct sk_buff *next;
- 
-+	/* This packet, or a partial inner packet copied from it, can wait for
-+	 * the drop timer until after its network namespace is freed, and its
-+	 * route points into that namespace.  IP-TFS does not use the route,
-+	 * and xfrm_input() drops it from the inner packets anyway: drop it now.
-+	 */
-+	if (skb_valid_dst(skb))
-+		skb_dst_drop(skb);
-+
- 	/* Fast path for no reorder window. */
- 	if (xtfs->cfg.reorder_win_size == 0) {
- 		iptfs_input_ordered(x, skb);
--- 
-2.53.0
+iHUEABYKAB0WIQS81G/PswftH/OW8cVND3cr0xT1ywUCayWCHgAKCRBND3cr0xT1
+y0bZAQDwNmZzQ0qYDyqd+BnfX4S2BopY2ueX81qkQ78+6PiCRAEAkyw3deU2nIeR
+EgnXtpflhFaps1ck+zvx+PxaBeIiBwI=
+=vfnj
+-----END PGP SIGNATURE-----
+
+--nextPart13802127.O9o76ZdvQC--
+
+
 
