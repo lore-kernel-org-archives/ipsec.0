@@ -1,130 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797729656;
-	b=JD0WDd/+xvdjTDcoQnqghkSz9m1ev2MRNx541LmVbBf6PWc5ufPqVqDyRhbZnaxM090c
-	 IiLmbg7N1X201UGkAKMLG3tyfw0MxFkaXlEbxXRVTXg0+NhPxcEtIXkvDbx0ZIKWwduzz
-	 rArDLVR46yh1VtcBjHthwSsD+LYhaLMbPCRtLJCpwen66Q9PqI8/aCF0zFpDo7xc3rJny
-	 EOfz3byEU4qUd3IJryhRln5enu7VoGkxNiDExmi3MTumM6LKsd74pSSdi+q4iVqe36RiC
-	 8rZ4n8Sl9eDtEfnfcQMrMvsqe7z+AqiqeMpBAbgoAYEVMXdcmivnUsmN6cW+ZBZYVUA==
+	t=1797737711;
+	b=jAfP6jJ/YXJZsID9E+MpbQF0qmRxiODjWvzdfDLgWswTq7zGs3VZkdsVbizgiX6tEObk
+	 fD4phw4Jb2VCbouOu9MUNqpO9RgN490nWyxTeWHePRipTQcCy5H9+N7PIeddD9gHD1T7M
+	 ltMa6vwKjNyb++N1Z7twMY5Z9j0elFBzq0w9Q8wG4Z4ZLn7W8vfJ+ymn5j5PMnSmYM+ZE
+	 7pVXmv7smAP7Q2GIFPV64p7zfAW0PMre/nsYTr7AUQ84cKOH21/Stl6i+aQIrPUF5Wjxb
+	 bR8iOjcop6FfwngNE6ZnN2MMf8mRW1dvJSRy2LI1ig5jaLj/WMUw1XxrZFkxm6ASSIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797729656;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797737711;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=mE9g4M26Isa5YutaxSQkEODAzqTaSbX8uBw8Lt4R9us=;
-	b=aDgUKAk3KHkWi/yh3O+lAXsiqfRnwUvk6HMdo75d4LDzradt6BsvbI6lKkWaOJMeVGb6
-	 pMwCv+YT829LeXjGHvb7NXkHurU9E5uRJin++U3zBlowZn2C/WGI4sIKOTMXAMf9AKlEp
-	 CcQzWz4INNh/iy8wYR1qZjmlhPjyNUX7SeqGFnHGAQlbu9wVwuQSn3x618+dpkoS9tAyV
-	 Z9k7HHj2fqJlu8eywfVPz0qF02bFCSbYrdC0V82r5ZPh5CyW6iror0k336QAMigXg4rfR
-	 5/patcfTOKk5rnfK9NQLWVEwgNQ3D6oCLrEL1T5PVfjs2V0W6Pz3yIfO9sl1y+ftC4A==
+	bh=5+6wLoEqX4/PPn5yDsjwOYQpdENNzhGstsdEBzMJS0U=;
+	b=Wybun8UtsFLJyqWnvSlUyj7jYJ3Id5dWi9OTwMQI/KmbvRARMZZR5jpBupiUCAZIF1ls
+	 WyjhuZ8usaNLZCT5FxACmqOhP2DIO/G7fRd+oUPt1sf3L6heu/plhTYrB71Es9t4BeJJj
+	 A4a1FfCpm4ltYeQr7GXWAsFhaBGyK6AcTFEFIDQoKU03nquikifFrBSy+UK8LIt4TNaa0
+	 ag6667SXM7TR5nNLy7e3WsPb8WOgUmyS59GJW7LzDe7Mh2Z6rvHwYxVhMWpHJCcC75h6J
+	 lgUuBU287cYxavq51b5gSim/h3iLOyy+2cm2QUl8GV3i1J0cek9U3p5IxOBRkXxEbtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jpvql0D8;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dgOVSopr;
+	arc=none smtp.remote-ip=209.85.128.181
+Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EA3A606A32F
-	for <ipsec@lists.linux.dev>; Sun, 20 Dec 2026 01:20:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EA3A606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3445606A31A
+	for <ipsec@lists.linux.dev>; Sun, 20 Dec 2026 03:35:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3445606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jpvql0D8
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-387486ad5abso5543920eec.0
-        for <ipsec@lists.linux.dev>; Sat, 19 Dec 2026 17:20:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dgOVSopr
+Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b8ed09eaa3so4105667b3.0
+        for <ipsec@lists.linux.dev>; Sat, 19 Dec 2026 19:35:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797729656; x=1798334456; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797737710; x=1798342510; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=mE9g4M26Isa5YutaxSQkEODAzqTaSbX8uBw8Lt4R9us=;
-        b=Jpvql0D8/in7/nOUGY0IjLUJFCTuSb1dHEWLqTTXJRBChhO7pgMHz9yoVf4HpHOcK6
-         EjD8tCajM/aNMdAq1sNE1IILUWXzgZmVfgkNylZ4gb0jImHHJGsCykTo27wV/VHtw5Vs
-         3eXHMPMW8/ELLsRTsjn7kg3gYItGqq4A8qG87i9qFj+sszunuGdnyB/9DUwnemWSsJ6k
-         GNX4v/v6cDV5jPOLbnlyhyczHazcrs5/PZEMQ6OavFna0m12QPQuyMlwInmyoLRgeLrH
-         +JTO9swrE8DQUSvkUzXMUqbsVSceBaxYikuzwJ0xg/y/tntXzdMobFErlP+PgdBHESZ8
-         eO/g==
+        bh=5+6wLoEqX4/PPn5yDsjwOYQpdENNzhGstsdEBzMJS0U=;
+        b=dgOVSoprMMjT5EHtwvpm0ZnIl7psWnQ85V9aq8SDhsEKs76mD2WH+lkdipGYcKCPFm
+         6O0SBvuCVpcfQjm/OrEumZHCCe9s5WK01z/GVWWIIPwWdHD3rUamH75bYVBg3ODoE1Sj
+         AFSOarbYvrcmPGkV/Y+400E9YlyaE29/FKowwAlFVyIIuSUxvJ7tf8GvOCBF1Q71U0Yy
+         q9xc96Iw6lZ93xgywpv30T611In50uinx75OX1JP5hbZrbjd1hVEiI0Rmig5v44EzHqK
+         cQc5mBzpKP2F14691B2j6Exqwh5YNucGEebw2FYHEPSuiAfVA6xQViZWGucpdrH0tmj/
+         tlOA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797729656; x=1798334456;
+        d=1e100.net; s=20260707; t=1797737710; x=1798342510;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mE9g4M26Isa5YutaxSQkEODAzqTaSbX8uBw8Lt4R9us=;
-        b=1PbDgm8QBLHa95IYcqHoMTPAeejEy3dhDE/StEYQSvzyPiIY9gfPf4jxbnHoNEmtap
-         R8BZsPlkbX2xbqBwjhe/HKQYEbiUhNRp2j9YNlp42zs7keIY8fYXqe/EIQejhOnDkdZf
-         Dhm5h/M0T4IKPXfu4g9N0PeXxNFREmyoxi4/pomN0ImeWlxCZEoz5euVKz0FC0J+xRUD
-         RE2RmsQYPSstxSd8JOKP7JHsNXqsAYmzH0w3hC4i5Kf1HefvW9yqzWFVnPAQ5n33MMIM
-         9dVKPvB4eCrWKmusnyAMUzat1q/P2WP4Zr7gBAroEp95P37+ZH6PjbXClyP5XpUdX0Qr
-         rY5w==
-X-Forwarded-Encrypted: i=1; AL+hErFTozuHEM4+x6PxS5YxweCwK5n8AG19wK0+MgQ4ejFHuxuCWID1sgkGbGyTvLLc3B1fTZkPxw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFWhSejGOVugvfPxRHReIOxdPZYMqh7W3bvJVp9igUplECl7BCD
-	ESCU/r4+fir22NobzqYOdM7F7Mtcjao4lYKZnpggnBdXHNz9LG1/slqg
-X-Gm-Gg: AZFdTZcjLEDSi0Bv6b0o0LHOmermubO8Yqu+322fLrBmvdNTRYRcpJR8hgwu8I3Vo//
-	Rfl/0SfaeqNO78uiEkKCsI+q8E4987bGQaG46mQbgfe5wcgXOisMq6WB7WFaHF6PCNnLCU7qpLj
-	JGFK0//011no458gUfEPLFyQofGeMM2e6pEwzEaYAThzzEtsEUFQcphuEee6u3j6b6M45hNrh7H
-	WlfDNkn4E7Gw5d/QjpnIhMREU2ksXjrGadfVv3l1gIWRC8WWodqen3VUX9edDvFzXCSWOkqZ4s1
-	pq3BcaVQ/u3gxlA4GAcRRTqLghrSpUPM2TowI5fLQcWjsSiJPoKPiq+6420JHSUDDbCM8cA8MII
-	gpjjcRcw9cVPl3+mNmXjOLKMwmlVsFTs5214Ufu9i/r8cIvg9b+oY0MaF/UiyVYhEEweCMCBW+T
-	U704byCWbMyg64sMWhwiGr8yb7YcBCZKGZKfJv/7OOD7YIk++E2j7axM1xfM9U+BrWU8RpK2+YS
-	G054KUAbaAJZHMD3CSl00oXks97xL5zcTUqDxcX0Z5bCPvPstwdAnSNXLyKHu2r7nsqWtipl0bu
-	XImPXuZAHff+ojwvB0IY1hEcXcZN0MGD3HLBJQEIBKegZt5q83BwSI5rfNuykS6ua6ijCa77Lb6
-	jt5IwF1DSYiZk
-X-Received: by 2002:a05:7300:7488:b0:386:b351:d5eb with SMTP id 5a478bee46e88-38a9a38e586mr4970442eec.7.1797729655685;
-        Sat, 19 Dec 2026 17:20:55 -0800 (PST)
-Received: from d4082dd914b5.tail196be.ts.net (vldb.skku.ac.kr. [115.145.173.180])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a30030bsm11042697eec.9.2026.12.19.17.20.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 17:20:55 -0800 (PST)
-From: Kyuwon Cho <kyuwoncho18@gmail.com>
-To: "David S. Miller" <davem@davemloft.net>,
+        bh=5+6wLoEqX4/PPn5yDsjwOYQpdENNzhGstsdEBzMJS0U=;
+        b=AbSC/bopwf+C6aZo1cFNHrTdvjnSTMpf2pPumB5QFKfhRlqT+RLf79MvvsdWwMk4lL
+         zNcIml86R6mXRYB0kBWbqz0gd0N5V/y6Pf3XDsBlkeu4RfuJCk/Y/sP2ztVrzb+xBr6/
+         OlPYZehtIesWbYaovhRj2P2/+D5yIjPDlq9xYol29h/R0ZSkTB2s2YP35/1dGzWfF63X
+         5urdC72TPH0bDYDtrz/jgEJbGqeDUCc6piDO0oYRHMqBc8iAYxpQqq1gxs3DjVBIwQb4
+         NAOXArEdfR7cknZVPKi5/ITIts6+6n/SsfmQP5uSnEg4FE/RuimyU59JrItVdBKIuozb
+         1tXA==
+X-Forwarded-Encrypted: i=1; AL+hErExC83D857/zW1fmx4c5c19poClONqUEBRO09i9ygkKI879trr3UgSbAw051R+RB3j/2LkF1g==@lists.linux.dev
+X-Gm-Message-State: AB4q+uEHOdevADtWAdJPNAIYoQHSnartFmRD/oekxGMQViMfHUontmql
+	QN9twA/cXLqc7esz/FizxGieKY+TKYVZE0nKDUqKcyipWxEpvPWNr2Hm
+X-Gm-Gg: AZFdTZcR5nruvDBlHeKP78Ae+LIyARuyA+WC6L399cW/p5ktKYwU0rEfsTIZYMyJlBQ
+	XLXMu4kiJ9hCNHk+karAxEB7lzWNDgVEDu8gr9aXxTQavcnv3Gw6EjCm4jEEyD9klyG4qftLEUs
+	4DSnefQegflvFyllo8286n9WQOTmVr4JzbRUuTloECtLjGaQNMtogjCHlyoJgqdSHxPLmc7quBp
+	40jflhG9vgKgtyriOAvWAT7U+qoQPVPVg/gFvz1PUdkRwoAobI/Ua80J7G+y0MAJGhzeMOkoODg
+	EwgP7I4SjviaZDIp22PBc7m1Ih4y8otsNpsBAOySH94mcyJvl1TMzjRRyVfxVtsKOvZ7UM5QxFX
+	lwjdB4XP5kgnN4+SK3hIl4zMHQQWKV+vTOCSjydXxip72QpjHQEimlODbhLRUzq/u9aNyvxA5YE
+	nbOQHoYBe8c9BuGauBV1K05L758a2vNM0to2d5NMKfJ1gtShomIZuNNH9wQs/AGdgpynSpDPEHj
+	v0zjlKT5uFIKA5w+BoV5Q0CFj5Vz6O/Sd0CUz+QSGCXh94o/ND2aQhALFZeWmjJiR7dBgGObPjC
+	Eiq0EH7KtW/Pry5/mcPTN9sKeSPsNyEJYQ3ehp0cvHQsKQ5GJq7uL6YHNs6a5yF5R+41HtI/U9k
+	=
+X-Received: by 2002:a05:690c:693:b0:8b4:ed65:1f43 with SMTP id 00721157ae682-8b8e4e94b91mr11488127b3.66.1797737709819;
+        Sat, 19 Dec 2026 19:35:09 -0800 (PST)
+Received: from VPN-158-226.vpn.usf.edu ([2607:fe50:0:f802::4046])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2d3fd34sm15822077b3.2.2026.12.19.19.35.05
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 19 Dec 2026 19:35:09 -0800 (PST)
+From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+To: Steffen Klassert <steffen.klassert@secunet.com>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S . Miller" <davem@davemloft.net>,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Simon Horman <horms@kernel.org>,
-	Ilya Maximets <i.maximets@ovn.org>,
-	Jiri Benc <jbenc@redhat.com>,
-	Edward Cree <ecree@solarflare.com>,
-	Edward Cree <ecree.xilinx@gmail.com>,
-	Jesse Gross <jesse@kernel.org>,
-	Julius Bairaktaris <julius@bairaktaris.de>,
-	Hangbin Liu <hangbin.liu@linux.dev>,
-	Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	David Lebrun <david.lebrun@uclouvain.be>,
-	Alexander Aring <alex.aring@gmail.com>,
-	Nick Hudson <nhudson@akamai.com>,
-	Max Tottenham <mtottenh@akamai.com>,
-	Anna Glasgall <aglasgal@akamai.com>,
-	Mathieu Xhonneux <m.xhonneux@gmail.com>,
-	netdev@vger.kernel.org,
-	bpf@vger.kernel.org,
-	ipsec@lists.linux.dev
-Subject: [PATCH net v4 6/6] xfrm: clear encapsulation metadata after tunnel mode decapsulation
-Date: Sun, 20 Dec 2026 10:20:04 +0900
-Message-ID: <13178b0db26fe5b8c0dada9baadbfe320f0c0c00.1797722463.git.kyuwoncho18@gmail.com>
-In-Reply-To: <cover.1797722463.git.kyuwoncho18@gmail.com>
-References: <cover.1797722463.git.kyuwoncho18@gmail.com>
+	Christian Hopps <chopps@labn.net>,
+	Antony Antony <antony.antony@secunet.com>,
+	Sabrina Dubroca <sd@queasysnail.net>,
+	Shaomin Chen <eeesssooo020@gmail.com>,
+	Roshan Kumar <roshaen09@gmail.com>
+Subject: Re: [PATCH ipsec 1/4] xfrm: iptfs: free held packets on SA delete to fix a netns UAF
+Date: Sat, 19 Dec 2026 22:35:01 -0500
+Message-ID: <20261220033501.66140-1-juanagusnicco@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <axkwEUulzQSXwg94@gauss4>
+References: <20261201032200.37030-1-juanagusnicco@gmail.com> <20261201032200.37030-2-juanagusnicco@gmail.com> <axkwEUulzQSXwg94@gauss4>
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -136,41 +112,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-xfrm_input() removes the outer header of a tunnel mode state and
-re-injects the inner packet through gro_cells, but leaves the
-encapsulation state of the skb alone.  A nested IPIP packet received
-through the IPIP states that IPcomp tunnel mode creates (via
-xfrm_tunnel_rcv()) keeps the inner protocol and the inner header record
-of the sender's tunnel transmit.  After the second layer is removed,
-inner_network_header precedes skb->data.  An MPLS push then keeps the
-stale offset because inner_protocol is set, and OVS fragmentation uses
-it as a negative length.  ESP and IPv6 tunnel mode states leave the
-same state behind.
+Hi Steffen, sorry for the delay. Here is my LLM review of your
+LLM review:
 
-Clear it with skb_clear_encap() before the decapsulated packet is
-re-injected.  Every mode that removes an outer header (tunnel, BEET and
-IP-TFS) ends there.
+On Wed, Dec 09, 2026 at 11:40:17AM +0100, Steffen Klassert wrote:
+> Can checking xtfs->dead after __input_process_payload() leave
+> xtfs->drop_timer armed or leak an overwritten xtfs->ra_newskb?
 
-Fixes: 48d2ab609b6b ("net: mpls: Fixups for GSO")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/netdev/179752402947.3147.14305599023090182482@kernel.org/
-Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
----
- net/xfrm/xfrm_input.c | 1 +
- 1 file changed, 1 insertion(+)
+The timer can stay armed, but it has nothing to do when it fires.
 
-diff --git a/net/xfrm/xfrm_input.c b/net/xfrm/xfrm_input.c
-index 5ed87d51392a..1e7c3a52ac8a 100644
---- a/net/xfrm/xfrm_input.c
-+++ b/net/xfrm/xfrm_input.c
-@@ -747,6 +747,7 @@ int xfrm_input(struct sk_buff *skb, int nexthdr, __be32 spi, int encap_type)
- 			sp->olen = 0;
- 		if (skb_valid_dst(skb))
- 			skb_dst_drop(skb);
-+		skb_clear_encap(skb);
- 		if (async)
- 			dev_put(dev);
- 		gro_cells_receive(&gro_cells, skb);
--- 
-2.43.0
+Both stores to ra_newskb, in iptfs_reassem_cont() and at "Start
+reassembly", are made under drop_lock, and each is followed in the
+same iptfs_input_ordered() call by the dead check under the same lock.
+So once the SA is deleted, either iptfs_delete_state() or that check
+frees the packet. When the re-armed timer fires, ra_newskb is NULL and
+w_savedlen is 0, and iptfs_drop_timer() touches only xtfs. xtfs stays
+until iptfs_destroy_state(), which calls hrtimer_cancel().
 
+> In addition, because iptfs_input_ordered() runs without xtfs->drop_lock
+> (and iptfs_input() bypasses the xtfs->dead check when reorder_win_size is
+> 0), two CPUs executing __input_process_payload() concurrently on partial
+> inner packets can both assign xtfs->ra_newskb = skb before reaching the
+> xtfs->dead check.  The second store overwrites the first skb pointer, so
+> iptfs_reassem_abort() only frees the last skb and leaks the overwritten
+> skb along with its secpath reference to the SA.
+
+This leak is pre-existing, and this patch does not make it worse.
+
+The store at "Start reassembly" comes from 075694765446 and replaces
+ra_newskb without looking at it, so the same leak happens on a live SA
+whenever two CPUs run iptfs_input_ordered() for it: the drop timer
+releasing saved packets while a new packet is processed, or two
+receiving CPUs with no reorder window. Both stores can come before the
+SA is deleted, so a dead check before the store would not catch it.
+
+This patch does not touch that store. The new dead check frees
+ra_newskb under drop_lock, after the CPU that stored it has finished
+with it, just as iptfs_drop_timer() already does. The leaked skb is
+never processed, so it leaks memory and pins the SA, but it is not a
+use-after-free.
+
+I can send a separate patch for it.
+
+> Checking xtfs->dead under xtfs->drop_lock before assigning xtfs->ra_newskb
+> or arming xtfs->drop_timer in __input_process_payload() and
+> iptfs_reassem_cont() (and before re-arming xtfs->drop_timer in
+> __reorder_drop()) would avoid both issues.
+
+If you prefer the dead check at those places, I can do that in a v2.
