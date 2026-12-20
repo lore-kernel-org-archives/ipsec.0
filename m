@@ -1,58 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797703194;
-	b=DlBxxiBiH1XhANaVajK5f+6htqnUqks29JxhcnG4UDEba+u9RFxxZbvYTdw1AHAxHeZL
-	 rl8m9nDDk0zRQckoYtEUBCmTAU5xIjUnkuS2SbuRf6d/t4SCDdahH/jyr6ZfXaGZEZjH4
-	 9lV3Euu50DoG+yAgEGIp3oQu9mrxEY1ivHXd2jMCOCPZKvqxjNaRljI8IZ5UL3sQDk93u
-	 zkxHK58jsszvla8ZuvZGv9Rn7k0+f9soHGyo1bVZXbRv7pkc9mIKhlMR4/co8Bdq/BaP7
-	 kC+G/cIQ7S8O+IZ8WWv5KfMiFKrptf5Pqw7uCt7+4u14RLf86xwm1J8eoqAhxQtjNnQ==
+	t=1797728167;
+	b=UJaXojwM3+0Jxm9/VY2BlVsprVWp7opHN8pcQkqW8DYcw4ikYi1p77s6v5hqxPX/wZpG
+	 FiSSZ14H7sp9pDCRKQnJ2uxK36hpjA+kR2QZ2YpYiWYrrRsAHAEZ2H/U2l4ne3ZflmBOj
+	 RS8AjwhopH6z5XDxwdXe8cuWJTjQuB746SNFFBXlXPTKtKAWaMdI2A0DkT8h3J/E1Kl3W
+	 1uALeom+g4Fn85E9K02yEtZGpddyf9dEIqnlhH2/zS2Da8ThpYxdRB0F/T9XR8tuXJuwn
+	 QxF21yWSwu5N66+iWnUuvv0H7EsM2qvkIP1QAWGjvi5OmTfWwDoacPgt5F3CCREwBGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797703194;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797728167;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=itIX+EVGs3FPXf4e4SZAumxVG3gOf7WLAeYdjoj3J+c=;
-	b=Xp/jVRJjp8/D36qXJFiZjmWqPHKFD51j5arhvfFGz4zLZ6yminbJPEw4VvkEIz85nDy8
-	 R2OWwAE9bg4jduvXpbolIE1+XjaS1+yNDnslJmV8/DrTevTcNk/fRL7nIPF2Za8/L6Llu
-	 cQTQuJtaglQOolaBervR7LHSFNOFzc7DVIxLvhTo0PTyGsVmBZ1QQ3b23duSoHvp3gOUX
-	 ysGnpFzPmGG24j1N/JD0DuRTJLdmkGo71g2FF9nad3jK24i1LwueUaS+GjumLoMDCUcp9
-	 EbcKfffBmgycC+yqaQaxA9lwmE2jQTnIZyJm5PdAVs33NEN4eKBWZV/XHQqvkj0S/mA==
+	bh=AE1QITrjaPw92gwUkTEh8YMm9/nD5C3YCZkOAI+Z56U=;
+	b=5fs2Zuav90YHhg+r2TOPkwVC9/v4WlgB2URH4rSYdESbVPvqixBxybDU92K+FYvZ81Vo
+	 u6Z/ApY7XQrKu7Q9yinxtOrZjkYOmK0PshdSquKz8Pux6QcRCjEXHlAgIrVA9bIIen723
+	 xQuUS4j/BMjx922GURUN2fJKdmBCJAEfNCt5+8qoXmNkBy++qsQXtgxCITh4HA++sLi0m
+	 6w3/L2SbB+h+Hzj7+7ivY//uhHekxrZ4jxc4eFMuJ/ytkateTMMIQS7W8KNVeRB2DYRrM
+	 1aCjad2maWeg9BeEIpVg/NxXJEYgbjLIUqnEUXjX/vuNsZV3qSBK5XZTXijpdyslOSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lm3XBcCF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lc673xNn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20D16606A32F;
-	Sat, 19 Dec 2026 17:59:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73282606A332;
+	Sun, 20 Dec 2026 00:56:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lm3XBcCF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 558021F000D9;
-	Sat, 19 Dec 2026 17:59:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lc673xNn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53EFC1F000D9;
+	Sun, 20 Dec 2026 00:56:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797703194;
-	bh=itIX+EVGs3FPXf4e4SZAumxVG3gOf7WLAeYdjoj3J+c=;
+	s=k20260515; t=1797728167;
+	bh=AE1QITrjaPw92gwUkTEh8YMm9/nD5C3YCZkOAI+Z56U=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=lm3XBcCFaSEaIjVl5OKKmY2sqqaRueuf7TvU3l+vs+qMTU1vqQ5ghhgZQoFrBejuh
-	 JRNLFGBSG7LTZl05sBs41jVcpOMPvMPgAKVmyQRxrOPwdQvVM2TmPVzDxoPWRtp2qI
-	 aXiRlHV34jKC5LZe4LvD6rdkySakSWLD0FvhIVGIKZjlsxPfH1DbFq2AFsPAC4PoGW
-	 HjcwFDAEeQKrbpn970fQahTCZ8YikwhFxow4WxVm8Uv5BIyLVtdNowV0MqN6SDDQCM
-	 5tWx1JHQbVOzfdTsdbcpC59I/m0EEOfui1vp6HQKZOMcODU1prhnUBAGMJnQKB+e5m
-	 69gjVqhzebtIQ==
-Subject:
- Re: [PATCH net] net: dst: release the child of an xfrm queueing bundle
+	b=lc673xNnnXA2s2HCGc4GrE0nPJWAE1ueZrnURYqcCIspwFeewRgrBPhtpVqEwva22
+	 qNrHzZzJi0IMe1V/KTkjzlPZQrSi6UYy4KD9ZYSojjY4ChveiXotETQyOR1qemXbV/
+	 AshKDKXbWJhtKOgrEMFJ/yIFOZACg5wTRH3A3sR9WPM7R2hqQ9qxKMb6IX48juleLb
+	 hhSw6T2K0Y8P9Xzru+HlgWNqY16cS+RgACNr9Ku10mrtx6HXdFd1NeE3yyKza9smSk
+	 e3eiI52CVaYfT9ZvI6HueI/OzawmZ/6Hvwz2688i2QT0RFSJNermhShJuhdM7rNK11
+	 8Tv0Vuphc+ntA==
+Subject: Re: [PATCH net-next v8 1/3] xfrm: make the head private before the
+ output path writes to it
 From: netdev-bot+sashiko@kernel.org
-To: devnexen@gmail.com
+To: julius@bairaktaris.de
 Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
  kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
- ipsec@lists.linux.dev, stable@vger.kernel.org
-Date: Sat, 19 Dec 2026 17:59:52 +0000
-Message-ID: <179770319285.3147.13571522478618520266@kernel.org>
-In-Reply-To: <20261218072605.64955-1-devnexen@gmail.com>
-References: <20261218072605.64955-1-devnexen@gmail.com>
-X-sashiko-severity: High
+ andrew+netdev@lunn.ch, dsahern@kernel.org, idosch@nvidia.com,
+ ncardwell@google.com, kuniyu@google.com, steffen.klassert@secunet.com,
+ herbert@gondor.apana.org.au, ecree.xilinx@gmail.com, andy.moreton@amd.com,
+ alex.austin@amd.com, linux-net-drivers@amd.com, saeedm@nvidia.com,
+ tariqt@nvidia.com, mbloch@nvidia.com, leon@kernel.org,
+ linux-rdma@vger.kernel.org, alexei.starovoitov@gmail.com, ast@kernel.org,
+ daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com,
+ martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev,
+ jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
+ john.fastabend@gmail.com, sdf@fomichev.me, nhudson@akamai.com,
+ mboone@akamai.com, ameryhung@gmail.com, izaiahsun@gmail.com,
+ zirajs7@gmail.com, corbet@lwn.net, skhan@linuxfoundation.org,
+ rdunlap@infradead.org, shuah@kernel.org, bpf@vger.kernel.org,
+ ipsec@lists.linux.dev, linux-doc@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Sun, 20 Dec 2026 00:56:03 +0000
+Message-ID: <179772816387.3147.8955812501654306965@kernel.org>
+In-Reply-To: <20261218102241.3268842-2-julius@bairaktaris.de>
+References: <20261218102241.3268842-2-julius@bairaktaris.de>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: ipsec@lists.linux.dev
@@ -65,10 +78,10 @@ List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+Critical: 0 · High: 0 · Medium: 2 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,71 +89,156 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] net: dst: percpu_counter UAF in dst_count_dec() during IPv6
-  netns exit
+- [Medium] The new xfrm_skb_check_space() call in xfrm_output() is meant
+  to make room once, so that xfrm_output_one() does not expand the head…
+- [Medium] The subject promises to make the head private before the
+  output path writes to it, and the commit message says…
+- [Low] The patch fixes a long-standing, user-visible bug, but has no
+  Fixes: tag and no Cc: stable.
 
 --
 
-> diff --git a/net/core/dst.c b/net/core/dst.c
-> --- a/net/core/dst.c
-> +++ b/net/core/dst.c
-> @@ -99,17 +99,10 @@ EXPORT_SYMBOL(dst_alloc);
+xfrm: make the head private before the output path writes to it
+
+This patch changes xfrm_skb_check_space() so that it also expands the head
+when the skb is header-cloned. Before, it expanded the head only when
+headroom or tailroom was short. It also adds a call to
+xfrm_skb_check_space() on the crypto offload GSO path in xfrm_output()
+before SKB_GSO_ESP is ORed into the shared info. The goal is that a clone
+held by a packet socket on an xfrm interface no longer sees headers
+rewritten under it.
+
+>     Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+
+[Severity: Low]
+This fixes a user-visible problem that has been around for a while: a
+packet socket clone reads corrupted IPv4/IPv6 headers with a BEET mode SA.
+Should it carry a Fixes: tag, and possibly Cc: stable?
+
+The v8 changelog says the patch was rebased onto net-next. Would the net
+or ipsec tree be a better target, so that stable kernels pick up the fix?
+
+> diff --git a/net/xfrm/xfrm_output.c b/net/xfrm/xfrm_output.c
+> index 60ffe9549c094..fc3825b5500a4 100644
+> --- a/net/xfrm/xfrm_output.c
+> +++ b/net/xfrm/xfrm_output.c
+> @@ -34,12 +34,13 @@ static int xfrm_skb_check_space(struct sk_buff *skb)
+>  		- skb_headroom(skb);
+>  	int ntail = dst->dev->needed_tailroom - skb_tailroom(skb);
 >  
->  static void dst_destroy(struct dst_entry *dst)
->  {
-> -	struct dst_entry *child = NULL;
-> +	struct dst_entry *child = xfrm_dst_child(dst);
+> -	if (nhead <= 0) {
+> -		if (ntail <= 0)
+> -			return 0;
+> +	if (nhead < 0)
+>  		nhead = 0;
+> -	} else if (ntail < 0)
+> +	if (ntail < 0)
+>  		ntail = 0;
+> +	/* The mode and type outputs write into the head: make it our own. */
+> +	if (!nhead && !ntail && !skb_header_cloned(skb))
+> +		return 0;
+
+[Severity: Medium]
+The commit message says xfrm_skb_check_space() runs "before every mode
+output, type output and offload encapsulation, for every mode, family and
+transform of a bundle". Does that hold for IPTFS?
+
+IPTFS does its encapsulation in dst->output: iptfs_output_collect() queues
+the skb, and iptfs_output_queued() later runs from a timer. Both run before
+xfrm_output(), so before any xfrm_skb_check_space() call. Nothing in the
+xfrm_iptfs.c output path unclones the skb before it writes to it.
+
+The head buffer gets written in iptfs_output_prepare_skb():
+
+net/xfrm/xfrm_iptfs.c:iptfs_output_prepare_skb() {
+    ...
+	h = skb_push(skb, hsz);
+	memset(h, 0, hsz);
+    ...
+}
+
+The shared info gets written in iptfs_output_queued(). There a cloned skb
+only disables frag sharing, and skb2 is then linked into the frag_list of
+the skb_shared_info that the clone also uses:
+
+net/xfrm/xfrm_iptfs.c:iptfs_output_queued() {
+    ...
+		if (shi->frag_list || skb_cloned(skb) || skb_shared(skb))
+			share_ok = false;
+    ...
+				/* Append to the frag_list */
+				*nextp = skb2;
+				nextp = &skb2->next;
+    ...
+		xfrm_output(NULL, skb);
+}
+
+With an IPTFS SA behind an xfrm interface, the skb can be cloned by
+dev_queue_xmit_nit() for a packet socket. Wouldn't the clone then end up
+with a frag_list that its own len and data_len do not account for?
+
+The IPTFS header lands in the clone's headroom, and the appended frag_list
+lies beyond the clone's len. So it is not clear the packet socket reads
+corrupted data. Still, this is the same kind of shared-info write the patch
+closes for the SKB_GSO_ESP gso_type update. Should IPTFS also make the skb
+private before iptfs_output_queued() modifies it?
+
 >  
->  	smp_rmb();
+>  	return pskb_expand_head(skb, nhead, ntail, GFP_ATOMIC);
+>  }
+> @@ -814,6 +815,14 @@ int xfrm_output(struct sock *sk, struct sk_buff *skb)
+>  			if (skb->inner_protocol && x->props.mode == XFRM_MODE_TUNNEL)
+>  				return xfrm_output_gso(net, sk, skb);
 >  
-> -#ifdef CONFIG_XFRM
-> -	if (dst->xfrm) {
-> -		struct xfrm_dst *xdst = (struct xfrm_dst *) dst;
-> -
-> -		child = xdst->child;
-> -	}
-> -#endif
->  	if (dst->ops->destroy)
->  		dst->ops->destroy(dst);
->  	netdev_put(dst->dev, &dst->dev_tracker);
+> +			/*
+> +			 * The GSO type is in the shared info. Make the room
+> +			 * of the first transform as well, so that
+> +			 * xfrm_output_one() need not expand the head again.
+> +			 */
+> +			err = xfrm_skb_check_space(skb);
+> +			if (err)
+> +				goto error;
 
-[Severity: High]
-This fixes the leak, but it also means the IPv6 child route of a
-queueing bundle is now released from inside dst_destroy_rcu(), and I
-think that can run after the per-netns IPv6 dst counter is gone.
+[Severity: Medium]
+Can xfrm_output_one() still expand the head a second time here when the
+output device has needed_tailroom > 0?
 
-During netns teardown, xfrm_net_pre_exit() -> xfrm_policy_flush() ->
-xfrm_policy_kill() purges polq.hold_queue. Freeing those skbs drops
-the DST_XFRM_QUEUE bundles through dst_release(), which queues
-dst_destroy_rcu() with call_rcu_hurry(). ops_undo_list() then only
-does synchronize_rcu_expedited(), which does not wait for queued
-callbacks. It then goes on to ip6_route_net_exit(), where
-dst_entries_destroy(&net->ipv6.ip6_dst_ops) frees the percpu counter
-and clears fbc->counters. The rcu_barrier() in cleanup_net() only
-comes after ops_undo_list() returns.
+In xfrm_skb_check_space(), ntail is computed from skb_tailroom(), which
+always returns 0 for a nonlinear skb:
 
-When dst_destroy_rcu() finally runs, xfrm6_dst_destroy() drops
-xdst->route, and the new dst_release_immediate(child) drops the last
-reference on a counted IPv6 route (for example one from
-ip6_rt_cache_alloc() without DST_NOCOUNT). dst_count_dec(child) then
-calls dst_entries_add() on net->ipv6.ip6_dst_ops, and
-percpu_counter_add_batch() dereferences freed or NULL per-cpu memory.
+include/linux/skbuff.h:skb_tailroom() {
+	return skb_is_nonlinear(skb) ? 0 : skb->end - skb->tail;
+}
 
-Before this patch the child was simply leaked, so this path was never
-reached for queueing bundles. Commit ac888d58869b already pointed out
-the same gap for bundles with dst->xfrm set. This change extends it
-to DST_XFRM_QUEUE bundles, which only need xfrm_larval_drop=0 and an
-IPv6 policy without states. With user namespaces that looks reachable
-by an unprivileged user tearing down its own netns, and it would
-oops the host.
+GSO skbs are normally nonlinear. This new call does pskb_expand_head(skb,
+nhead, ntail, GFP_ATOMIC), and the skb is still nonlinear afterwards, so
+its tailroom still reads 0. The path then continues:
 
-Switching to dst_release() for the child would not help, since the
-count is still dropped from an RCU callback after
-ip6_route_net_exit(). How do you want to close this? Something like
-an rcu_barrier() before the IPv6 route counters are destroyed, or
-releasing the child outside the RCU callback? Either way I think this
-needs to be handled together with the leak fix rather than after it,
-given the stable tag.
+xfrm_output()
+  xfrm_output2()
+    xfrm_output_resume(sk, skb, 1)
+      xfrm_output_one()
+        xfrm_skb_check_space()
+          pskb_expand_head(skb, 0, ntail, GFP_ATOMIC)
+
+Here ntail is positive again, so the head is reallocated and copied a
+second time. Truesize also grows twice for skbs without a socket.
+
+Before this patch, each such GSO packet was expanded once. This seems to
+contradict the comment above and the commit message, which says
+"xfrm_output_one() then finds the room made and does not expand the head
+a second time".
+
+xfrm_dev_offload_ok() returns true for an ESP state with type_offload even
+when x->xso.dev is NULL. So this looks like the normal software ESP GSO
+path, not only real hardware offload. The double expansion happens in
+transport or BEET mode, or tunnel mode without inner_protocol, when the
+output device has needed_tailroom set, such as DSA user ports with tail
+tags or VLANs on top of them.
+
+>  			skb_shinfo(skb)->gso_type |= SKB_GSO_ESP;
+>  			goto out;
+>  		}
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218072605.64955-1-devnexen%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218102241.3268842-1-julius%40bairaktaris.de
