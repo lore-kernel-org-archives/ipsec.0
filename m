@@ -1,86 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797744973;
-	b=HBZnW4Tr1YE0Ko81QPkP07jDlN4bkUBi9LEpLGJ91G+wBviNYYv9va9+1C8iJFHjbUEg
-	 t4R5H+vdgxs8zZ0Ao0JA6F0QOd6COkYe99icpBxMsfzbVrL3xPFwrA3ZS5/pBdSrDBGv4
-	 bB3lyMK/S1mhlb6qllol1VKIs+GTk51wl4RwALbt1g1lFn7TcgMpJcMjDP6Z+jq1aPKCA
-	 MeUFS7nHPCIlcWLx3jElcqrBICS77vY4konuwC/3/kBru0OROuGeW5K91BVfj5thUaiwT
-	 AOQQ+kmOfzvbF7Uqh81Jvz2pr/iVm4QI8ZyKSt716THiqt/vPiCjRSG50SlonD09R2A==
+	t=1797845578;
+	b=Jg6yArxpV5ErKt9XDOj3THWEBJtdu4ruhw4k1voHUpnuEUbEEfPDLCAhvEBWZ25gpweG
+	 PsTskyEQb6O2KKwS8mGa2Ety2Pj2SaeukB/x1zCmO2127Acf/g6OUyFAkNmJsvgwRfZkZ
+	 KN4SxCp+ycnCm4Vlogu3BYhbzYQsgHBjAdzcQ3qUpVcaiBi8k15BLdEdwSAlT9ZPCizkD
+	 ttpSEUgEGoAepu7Ss+mkSTBz/Pfjua4gyEkrl5DGbtAohwnq3+Zyc7A6t3X99F2nUEf38
+	 mrl8YCnAQXD/BJnLDJa3x/6dFHD4oSsZDz0l0e2Jz/h4e+SRLD2cA9cYdOPVbSOAJRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797744973;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=8MOkefek6PXvcjAoYMGco6C20uBAmihNvcZ1KIJgpeg=;
-	b=U6ozO8/PRAl+16jfgl4u3P/ZEV55ttny7MqwBwdyId33fU3pE9Rol9nICwvDlSHQOuXc
-	 vHKuaZOdHCnGlxOXb9O0ka3mLBbq4kE3YsXJlMro03mIgWy2dlqjLx+9u5UB2nOgozsn0
-	 Y5JV9J2EogeGcE3BREYjP59NK/CER3MhWcy5T34evOw1PZvu7fhbouV+wcp8/7JlzrlXs
-	 kqLWA9BvL6Ry9uPVQic7tZsjfQsUB+/AOii053hSMcac9ty9lEb6EjcxTwR3+Wg8jCakR
-	 ijZaMnD1oDgy99zupB2+icQVFNx1ZZZAobF3dOyhSbGeH+ywPEsFf58Y7/SsfB/rwaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797845578;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:
+	 X-Mimecast-Originator:Content-Language:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+fBKqsUMWtXHJq+Q5Fs3Ft6q1BFImlbYX0aEuRSXmyg=;
+	b=C3bs8icY7o8qJA8m2ohUY+4OQkqBi48QQTcBXjimbWB/+qLlqEb9WlQuudkNrz0jX7JB
+	 VBi5AKQ5Xb35BF6PYmBXT1Og7f28fK85dp25rqy/0pOMsnuo7HQ8YKunhTHYJ5TIABMqj
+	 r0QKURe1nTGBbRtSFoJgq8nTZUVbVtgQPIhsq4l4B2YXaBcQ0OGcDuGCywhemLnz4wprg
+	 l7WYSdvvgsGJRM+XtT0X4MSE+ChY7eFpNYXqKwErDBC0Gad4AdEYdoM3YRZX0kAO5Lc7t
+	 1bMbp6BvKTaVBq4lQYK//xFnHjt/u4nrk6uIEFq2B+q/wTAEhguBZwZ8lF+JjsKPePA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nerdworks.de;
-	spf=pass smtp.mailfrom=nerdworks.de;
-	dkim=pass header.d=nerdworks.de header.i=@nerdworks.de header.a=rsa-sha256 header.s=MBO0001 header.b=i43A4ISg;
-	arc=none smtp.remote-ip=80.241.56.151
-Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FjgKxMYl;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CDF0606A335
-	for <ipsec@lists.linux.dev>; Sun, 20 Dec 2026 05:36:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CDF0606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nerdworks.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nerdworks.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB0D2606A332
+	for <ipsec@lists.linux.dev>; Mon, 21 Dec 2026 09:32:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB0D2606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nerdworks.de header.i=@nerdworks.de header.a=rsa-sha256 header.s=MBO0001 header.b=i43A4ISg
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jsVVW2kd2z8vbY;
-	Sun, 20 Dec 2026 06:36:03 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nerdworks.de;
-	s=MBO0001; t=1797744963;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=FjgKxMYl
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797845576;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=8MOkefek6PXvcjAoYMGco6C20uBAmihNvcZ1KIJgpeg=;
-	b=i43A4ISguhROhQAyTsaa53WgWFCI52Gt43ycyN6b1Dxi7QxOFNbuIqmbqLTk+0qqMlFzWi
-	tazKK6S2xzR/lMtZVvw0N42TOoFjbeThA4nT3ERdSZZXpEFjTLta4NOlmYLi450Zzhl661
-	ol/lilzqP1tkoVIIjRTBb6wpZNYiljtv0RvRBZcc31Gz1NkBZwtKiOqU9kWAs91Yq1aMmu
-	KQ2Q0VHNSLxfAXHYhDPmnx94SNcq625iUPAKOM/xgBBCWaaI5Hcbg+ioBWX+Tg2Gy4TCVY
-	9NIm2KfBYDZwCJG8VF6y7FuRsuxLszx/wRQM+8yXk6cUKU1KNvEBInfsm86O1A==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of enno@nerdworks.de designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=enno@nerdworks.de
-From: Enno Richter <enno@nerdworks.de>
-To: netdev@vger.kernel.org
-Cc: ipsec@lists.linux.dev,
-	Paolo Abeni <pabeni@redhat.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Eric Dumazet <edumazet@kernel.org>,
-	"David S . Miller" <davem@davemloft.net>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Simon Horman <horms@kernel.org>,
-	David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Antony Antony <antony.antony@secunet.com>,
-	Mark Gray <mark.d.gray@redhat.com>,
-	Qiuyu Xiao <qiuyu.xiao.qyx@gmail.com>,
-	Beniamino Galvani <b.galvani@gmail.com>,
-	"John W . Linville" <linville@tuxdriver.com>,
-	Enno Richter <enno@nerdworks.de>
-Subject: [PATCH net v2 1/2] udp_tunnel: bypass dst_cache when outbound XFRM policies match sport
-Date: Sun, 20 Dec 2026 06:35:58 +0100
-Message-ID: <20261220053559.16002-2-enno@nerdworks.de>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261220053559.16002-1-enno@nerdworks.de>
-References: <20261220053559.16002-1-enno@nerdworks.de>
+	bh=+fBKqsUMWtXHJq+Q5Fs3Ft6q1BFImlbYX0aEuRSXmyg=;
+	b=FjgKxMYlN5VIxS78iRJWlRTTMgD7WfD/0RTaftqqZHXjbVVywU188FD+wzOhWdED111Z6O
+	znjSkGnbillIJDm17Or3FOwQ9a61ITc6G09lnmP5j1gXskFyQkSMAe9DVd4higIo/opgTZ
+	70eyyzCpLrULSkMw7mm2cUwVYvEmv+4=
+Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
+ [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-240-ervPz-YgOLCOgO4kw_Dd5A-1; Mon, 21 Dec 2026 09:32:54 +0000
+X-MC-Unique: ervPz-YgOLCOgO4kw_Dd5A-1
+X-Mimecast-MFC-AGG-ID: ervPz-YgOLCOgO4kw_Dd5A_1797845573
+Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4efefd7bf4eso286807f8f.3
+        for <ipsec@lists.linux.dev>; Mon, 21 Dec 2026 01:32:54 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797845573; x=1798450373;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+fBKqsUMWtXHJq+Q5Fs3Ft6q1BFImlbYX0aEuRSXmyg=;
+        b=AmDeHwx5DpJnCciCuBTglXZRyNnOufw9m89WXGZGmDKeyyMLl2RnI1Cprch8tXVcMi
+         jotxNohyV6OzVZYeVBp9bTkd4zfgXVPbpEKrLfqPNSHWYt5ax+YH8mgYEePzo0Wyg3pu
+         y15lLZaBn/c6zBeH98EK0ObHgGGdXwULpLcBXozwzdIRQ1EE8S8QlYN/ZE8wO4L53D1P
+         MzIlXGE9ke5GT5RadFFvaMqFK+sSPDf6UaWzUJcajyvdmq16tbVbdqlfKsHAORwRGHWm
+         CltpPxNVHnaCc+iMXOXihWUmtcZykxW/1ii8wHIEoOyaZcXteAMTrtL/6VwF0iyG6ECO
+         I8PQ==
+X-Gm-Message-State: AB4q+uGx/wAY+OvU9WhIhAL7uygW/WoEVAzUxXzk+MPvoBjv9Ek/kLPJ
+	dVU9c6gCGvg9E/0gK7ha+4DRttNnJCx3278b12vJKnUtUglYlJxJ0pPYmNlUAsAUPAEoR40PLdJ
+	ELpsLNDRrqZkpteprNGDQHhdjTCZ8loh1123ajIqLZ4dXpTjD/wb13w1x
+X-Gm-Gg: AZFdTZcpXGdmHrWCHmxThYa4Vorlj0aiXA1Kt7xpHBNLEpAhACDWA2GaHyE2jfkSqPP
+	sVYFaFq99IRtYS3tDfC9D0WoOjH8i3thw49RzuggT7Fq8zRwD99St8h73GNiAS4jY32m6HcF+aO
+	QdASf/u8+yvCT7gczO7SBql6UGjZgtWi81FYu24HaeJJuME/bzfsWM+0CtBDYrc2tr7Zy3m8JE7
+	J10h4oyLGTsYaYwgRPtml8AMmLqg2i3TNUx+j4c5SYpRkBR8spoIVCXJWb3BvQhchpdYo+A26H6
+	ihy99hlANYk5KOftEEPzGHxn4a+D8efjHQ0vZGebMazYQdkDNJ/trfjQTFqdNafI6/AU/1JNbpu
+	UjaAdGOL8+7lLOt0W48x6OS47R8WG3vgIGnyaY3Vmvmgrcv6DR82u5+OMzec7Kavr8LKwM8RfB4
+	2XMIrusSJ+KYLT5M8h3vTJEPBxKfN7MRghKGJygWHTR1AV2yKc+1TThNU=
+X-Received: by 2002:a5d:5f81:0:b0:4ef:deb3:1045 with SMTP id ffacd0b85a97d-4efdeb3134cmr2848181f8f.16.1797845573173;
+        Mon, 21 Dec 2026 01:32:53 -0800 (PST)
+X-Received: by 2002:a5d:5f81:0:b0:4ef:deb3:1045 with SMTP id ffacd0b85a97d-4efdeb3134cmr2848133f8f.16.1797845572775;
+        Mon, 21 Dec 2026 01:32:52 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efef94c775sm2945373f8f.31.2026.12.21.01.32.51
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 01:32:52 -0800 (PST)
+Message-ID: <70e8cd42-966d-4a7b-b280-b53b6d6f7f5c@redhat.com>
+Date: Mon, 21 Dec 2026 10:32:50 +0100
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -90,195 +97,60 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jsVVW2kd2z8vbY
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2 2/2] geneve: avoid emitting outer source port equal
+ to destination port
+To: Enno Richter <enno@nerdworks.de>, netdev@vger.kernel.org
+Cc: ipsec@lists.linux.dev, Jakub Kicinski <kuba@kernel.org>,
+ Eric Dumazet <edumazet@kernel.org>, "David S . Miller"
+ <davem@davemloft.net>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ Steffen Klassert <steffen.klassert@secunet.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>, Simon Horman <horms@kernel.org>,
+ David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
+ Willem de Bruijn <willemb@google.com>, Kuniyuki Iwashima
+ <kuniyu@google.com>, Antony Antony <antony.antony@secunet.com>,
+ Mark Gray <mark.d.gray@redhat.com>, Qiuyu Xiao <qiuyu.xiao.qyx@gmail.com>,
+ Beniamino Galvani <b.galvani@gmail.com>,
+ "John W . Linville" <linville@tuxdriver.com>
+References: <20261220053559.16002-1-enno@nerdworks.de>
+ <20261220053559.16002-3-enno@nerdworks.de>
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <20261220053559.16002-3-enno@nerdworks.de>
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: G-Jo6vMC18Y-ZYV76lL0GW9kygcZU-6-NNSEaBNEfq0_1797845573
+X-Mimecast-Originator: redhat.com
+Content-Language: en-US
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-udp_tunnel_dst_lookup() and udp_tunnel6_dst_lookup() pass the per-flow
-outer UDP source port in fl4.fl4_sport / fl6.fl6_sport to route/XFRM
-lookup, then cache the returned dst_entry in the port-agnostic per-CPU
-dst_cache.
+On 12/20/26 06:35, Enno Richter wrote:
+> Unlike VXLAN (which defaults to ip_local_port_range), Geneve defaults to
+> port_min=1, port_max=USHRT_MAX and therefore hashes 1 in 65,534 flows to
+> an outer UDP source port equal to its destination port (6081).
+> 
+> When Geneve is protected by transport-mode IPsec with bidirectional port
+> selectors (e.g. OVS ovs-monitor-ipsec + Libreswan with equal-priority
+> leftprotoport=udp/6081 and rightprotoport=udp/6081 connections), packets
+> with sport == dport == 6081 match both directional XFRM policies. Across
+> all four possible equal-priority policy orderings on a peer pair, at least
+> one direction drops every packet of that flow on the receiver with
+> XfrmInTmplMismatch and UDP_MIB_INERRORS.
+> 
+> Avoid emitting sport == tp_dst whenever the effective port range contains
+> more than one port by deterministically advancing to the next port in
+> range, preserving per-flow hashing and packet ordering.
+> IFLA_GENEVE_PORT_RANGE,
+> Fixes: e305ac6cf5a1 ("geneve: Add support to collect tunnel metadata.")
+> Fixes: 8ed66f0e8235 ("geneve: implement support for IPv6-based tunnels")
+> Signed-off-by: Enno Richter <enno@nerdworks.de>
+A couple of questions here:
 
-Because dst_cache is not keyed by source port, caching lookup results in
-the presence of outbound sport-selective XFRM policies breaks policy
-enforcement in multiple ways:
+- On top of this patch, is patch 1/2 still required to address your use case?
+It looks like that the problematic sport/dport pair will never be picked with
+this patch.
 
-1. Equal-priority bidirectional policies (as configured by OVS
-   ovs-monitor-ipsec + Libreswan for Geneve UDP/6081, with 'sport 6081'
-   and 'dport 6081' policies): a single colliding packet on a cold
-   dst_cache caches the wrong directional xfrm_dst, causing subsequent
-   normal packets to be dropped on the receiver with XfrmInStateMismatch
-   and UDP_MIB_INERRORS.
-2. A sport-selective encrypt policy (e.g. 'udp sport P -> ESP') is
-   bypassed in cleartext if a non-matching flow caches a plain route first.
-3. A higher-priority sport-selective allow/bypass policy returns plain
-   dst_orig (releasing the matched bundle), caching an unencrypted route
-   that causes subsequent dport-matched flows to skip ESP.
-4. A cached dport-only bundle hides higher-priority sport-selective block
-   or alternate-SA policies.
+- Do I read correctly, or setting a tighter geneve configuration would avoid
+the issue, too? That could be done by supporting  IFLA_GENEVE_PORT_RANGE with
+iproute2, or switching to ynl to configure the geneve tunnel.
 
-Track the number of active outbound XFRM policies (both SPD and socket
-policies) with a non-zero selector sport_mask in
-net->xfrm.policy_out_sport_count, and bypass dst_cache lookup and
-population in udp_tunnel_dst_lookup() and udp_tunnel6_dst_lookup() while
-any such policy is installed. Also skip caching if any xfrm_state in the
-returned bundle constrains sel.sport_mask.
-
-Normal deployments without sport-selective outbound XFRM policies stay on
-the cached fast path with a single READ_ONCE() check.
-
-Fixes: 34beb2159451 ("geneve: add transport ports in route lookup for geneve")
-Signed-off-by: Enno Richter <enno@nerdworks.de>
----
- include/net/netns/xfrm.h   |  1 +
- include/net/xfrm.h         | 22 ++++++++++++++++++++++
- net/ipv4/udp_tunnel_core.c |  6 +++++-
- net/ipv6/ip6_udp_tunnel.c  |  6 +++++-
- net/xfrm/xfrm_policy.c     | 11 +++++++++++
- 5 files changed, 44 insertions(+), 2 deletions(-)
-
-diff --git a/include/net/netns/xfrm.h b/include/net/netns/xfrm.h
-index b73983a17..d2b2600df 100644
---- a/include/net/netns/xfrm.h
-+++ b/include/net/netns/xfrm.h
-@@ -54,6 +54,7 @@ struct netns_xfrm {
- 	unsigned int		idx_generator;
- 	struct xfrm_policy_hash	policy_bydst[XFRM_POLICY_MAX];
- 	unsigned int		policy_count[XFRM_POLICY_MAX * 2];
-+	unsigned int		policy_out_sport_count;
- 	struct work_struct	policy_hash_work;
- 	struct xfrm_policy_hthresh policy_hthresh;
- 	struct list_head	inexact_bins;
-diff --git a/include/net/xfrm.h b/include/net/xfrm.h
-index 47aae21ea..2cbbc77f1 100644
---- a/include/net/xfrm.h
-+++ b/include/net/xfrm.h
-@@ -1120,6 +1120,28 @@ static inline struct dst_entry *xfrm_dst_child(const struct dst_entry *dst)
- 	return NULL;
- }
- 
-+static inline bool xfrm_has_out_sport_policy(const struct net *net)
-+{
-+#ifdef CONFIG_XFRM
-+	return READ_ONCE(net->xfrm.policy_out_sport_count) > 0;
-+#else
-+	return false;
-+#endif
-+}
-+
-+static inline bool xfrm_dst_has_sport_selector(const struct dst_entry *dst)
-+{
-+#ifdef CONFIG_XFRM
-+	const struct dst_entry *iter;
-+
-+	for (iter = dst; iter && iter->xfrm; iter = xfrm_dst_child(iter)) {
-+		if (iter->xfrm->sel.sport_mask)
-+			return true;
-+	}
-+#endif
-+	return false;
-+}
-+
- #ifdef CONFIG_XFRM
- static inline void xfrm_dst_set_child(struct xfrm_dst *xdst, struct dst_entry *child)
- {
-diff --git a/net/ipv4/udp_tunnel_core.c b/net/ipv4/udp_tunnel_core.c
-index 29581c94f..56f100226 100644
---- a/net/ipv4/udp_tunnel_core.c
-+++ b/net/ipv4/udp_tunnel_core.c
-@@ -8,6 +8,7 @@
- #include <net/udp.h>
- #include <net/udp_tunnel.h>
- #include <net/inet_dscp.h>
-+#include <net/xfrm.h>
- 
- int udp_sock_create4(struct net *net, struct udp_port_cfg *cfg,
- 		     struct socket **sockp)
-@@ -234,6 +235,8 @@ struct rtable *udp_tunnel_dst_lookup(struct sk_buff *skb,
- 	struct flowi4 fl4;
- 
- #ifdef CONFIG_DST_CACHE
-+	if (dst_cache && xfrm_has_out_sport_policy(net))
-+		dst_cache = NULL;
- 	if (dst_cache) {
- 		rt = dst_cache_get_ip4(dst_cache, saddr);
- 		if (rt)
-@@ -263,7 +266,8 @@ struct rtable *udp_tunnel_dst_lookup(struct sk_buff *skb,
- 		return ERR_PTR(-ELOOP);
- 	}
- #ifdef CONFIG_DST_CACHE
--	if (dst_cache)
-+	if (dst_cache && !xfrm_has_out_sport_policy(net) &&
-+	    !xfrm_dst_has_sport_selector(&rt->dst))
- 		dst_cache_set_ip4(dst_cache, &rt->dst, fl4.saddr);
- #endif
- 	*saddr = fl4.saddr;
-diff --git a/net/ipv6/ip6_udp_tunnel.c b/net/ipv6/ip6_udp_tunnel.c
-index 32525a051..d0b551f58 100644
---- a/net/ipv6/ip6_udp_tunnel.c
-+++ b/net/ipv6/ip6_udp_tunnel.c
-@@ -13,6 +13,7 @@
- #include <net/netns/generic.h>
- #include <net/ip6_tunnel.h>
- #include <net/ip6_checksum.h>
-+#include <net/xfrm.h>
- 
- int udp_sock_create6(struct net *net, struct udp_port_cfg *cfg,
- 		     struct socket **sockp)
-@@ -146,6 +147,8 @@ struct dst_entry *udp_tunnel6_dst_lookup(struct sk_buff *skb,
- 	struct flowi6 fl6;
- 
- #ifdef CONFIG_DST_CACHE
-+	if (dst_cache && xfrm_has_out_sport_policy(net))
-+		dst_cache = NULL;
- 	if (dst_cache) {
- 		dst = dst_cache_get_ip6(dst_cache, saddr);
- 		if (dst)
-@@ -173,7 +176,8 @@ struct dst_entry *udp_tunnel6_dst_lookup(struct sk_buff *skb,
- 		return ERR_PTR(-ELOOP);
- 	}
- #ifdef CONFIG_DST_CACHE
--	if (dst_cache)
-+	if (dst_cache && !xfrm_has_out_sport_policy(net) &&
-+	    !xfrm_dst_has_sport_selector(dst))
- 		dst_cache_set_ip6(dst_cache, dst, &fl6.saddr);
- #endif
- 	*saddr = fl6.saddr;
-diff --git a/net/xfrm/xfrm_policy.c b/net/xfrm/xfrm_policy.c
-index d2e938d4d..06d706189 100644
---- a/net/xfrm/xfrm_policy.c
-+++ b/net/xfrm/xfrm_policy.c
-@@ -2326,6 +2326,11 @@ static void __xfrm_policy_link(struct xfrm_policy *pol, int dir)
- 
- 	list_add(&pol->walk.all, &net->xfrm.policy_all);
- 	WRITE_ONCE(net->xfrm.policy_count[dir], net->xfrm.policy_count[dir] + 1);
-+	if ((dir == XFRM_POLICY_OUT ||
-+	     dir == XFRM_POLICY_MAX + XFRM_POLICY_OUT) &&
-+	    pol->selector.sport_mask)
-+		WRITE_ONCE(net->xfrm.policy_out_sport_count,
-+			   net->xfrm.policy_out_sport_count + 1);
- 	xfrm_pol_hold(pol);
- }
- 
-@@ -2345,6 +2350,11 @@ static struct xfrm_policy *__xfrm_policy_unlink(struct xfrm_policy *pol,
- 
- 	list_del_init(&pol->walk.all);
- 	WRITE_ONCE(net->xfrm.policy_count[dir], net->xfrm.policy_count[dir] - 1);
-+	if ((dir == XFRM_POLICY_OUT ||
-+	     dir == XFRM_POLICY_MAX + XFRM_POLICY_OUT) &&
-+	    pol->selector.sport_mask)
-+		WRITE_ONCE(net->xfrm.policy_out_sport_count,
-+			   net->xfrm.policy_out_sport_count - 1);
- 
- 	return pol;
- }
-@@ -4285,6 +4295,7 @@ static int __net_init xfrm_policy_init(struct net *net)
- 		htab->dbits6 = 128;
- 		htab->sbits6 = 128;
- 	}
-+	net->xfrm.policy_out_sport_count = 0;
- 	net->xfrm.policy_hthresh.lbits4 = 32;
- 	net->xfrm.policy_hthresh.rbits4 = 32;
- 	net->xfrm.policy_hthresh.lbits6 = 128;
--- 
-2.56.1
-
+/P
