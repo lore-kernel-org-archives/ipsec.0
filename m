@@ -1,93 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=121.127.44.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797867060;
-	b=YWBWgPfe7t2DOVQ/85jOC+nytEGAWb2n6h8p21tdkwfLutxeJeW6S4JSehuyHb2n8zsj
-	 zfdBeGs61SbhSHGOPx1tzwbp9qKY6ZSs1lKowBqDjy22wzhm+L6b3ZUNpOZqt44GkxSPg
-	 D56RnWTgceyb/aYVENpyLfBqBtXW+bXcUUXrQji/D1gYvNZrFfz3SKcLzjC+DOdfNVorS
-	 kZVTed4wsJI0W/gaIVvdv1lStMier84ZVC7U3JImvY8YfaRumXXDqF2vzAjwKLzEW1+Dh
-	 j6YTzPMnFfuXCe4kCkSaIdo1TNPG/QtHGJIEG/ZhNCPwIcO7k7bMxC4ISrw13gXgiXw==
+	t=1797869850;
+	b=ehheo2BI7yihLgfaTS+vEs3MolKweQQDOTbhjEP2lRCSAQz2Srz2bmU3Y2bKiHpR1MfA
+	 /GAT24LosWx7HaxPIGTorUeHnJtmG7a8Ufads7xyQ6OtDQO/WiujASR/8bPrXM9JtlgZh
+	 a+7KVGPLfI+rX3YTlPNeo2uNVOfQRUwFGde7PbSMXjecFK+n6StJKGIrUe9d7e+6ZlBpQ
+	 2vStjLLSIyUuI3hTmUoWyAPu/dd/g+kP2lPD5afCcDqbqBMfzYl4OmS0tQ0ySCmvc774S
+	 H/qVrS5+9AMFmR+aGUK5yiOBTPO52k3HLl9Q1Phjt+Rnlqlq/++Lj//8QQkYAjs70RQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797867060;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
-	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
-	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
-	 X-Report-Abuse:X-Report-Abuse-To:From:To:Cc:Subject:Date:X-Mailer:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 X-MS-Reactions;
-	bh=XFs9jHBr1Pmysl6FyaWGKhGCPtvex65DfV9/NkC4mVs=;
-	b=hwrneYkMWW99ZIavxFZwon5Wu62mxZ5icZ7HtIruMn7t28tRKxskjNEZoHVDcYGh3QF3
-	 yuQNyXvH43lmn3Sy9nkWmiQ0KFKoR/8djUb+iycm44iGMTYY15w6sqnKKhzpnC/aTpkCB
-	 YayJtEsAo3coOeDSfvjk20ZydWxatj/tMCZDWcBeYYDYxG/s9/qmzzJNzQeRAzN/TksDJ
-	 1J6CP54qXRMWbsKQIzQUOvy85KcRp+S7CQgwf7/cTd3GZOHhyv4cEtdVhiBX/l/GOCcaA
-	 lFrA81Xk+Kmda3AjqrYXTAWqa3Xg9Mg1VQPcCd/Ycwfg/GbBgC96L3/uIA9YZoKGB4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869850;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=7Jtjq+9143/OWiEZHP3vmoB9alJeT+Sd0gl8IGPkFzk=;
+	b=5qzHBHlsdwFRO6OM5nzVDau63zeWlZxoW/2m4wygCnv95aaObci/VfVv/WMYTfkHoYEd
+	 tUwmVbzKLRBh1gDYOd2oTe2KrxnAtQRDZifYEUbS4lgUE2/tsLiaaDNJ1uXBRCCZpp9Hy
+	 mGiiZb8ou3IPddqQuaJCFMTV9JWyxXhb/vOpM36VDv8ZKNbJgBMEBJxTCiiq/aAXnmQ4Z
+	 Xr2ZWUANP9K64knnjG4lB/U1e2MzIRt2duP6zi0RgfVJp/bts6JRdrt0DNwhWKxjziRTn
+	 ECMfyklY+4Y2UzQcTXICc36t/fHo1GnSpkYdlP8LzP3A8fSMStyKS78NOyCZOzj3KXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ovn.org;
-	spf=pass smtp.mailfrom=fe-bounces.ovn.org;
-	dkim=pass header.d=ovn.org header.i=@ovn.org header.a=rsa-sha256 header.s=fe-13eddc7e57 header.b=j42MBxGv;
-	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=dKmTAv5u;
-	arc=none smtp.remote-ip=121.127.44.66
-Received: from smtp.forwardemail.net (smtp.forwardemail.net [121.127.44.66])
+	dmarc=pass header.from=nerdworks.de;
+	spf=pass smtp.mailfrom=nerdworks.de;
+	dkim=pass header.d=nerdworks.de header.i=@nerdworks.de header.a=rsa-sha256 header.s=MBO0001 header.b=cMYoS7W8;
+	arc=none smtp.remote-ip=80.241.56.171
+Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C959606A31A
-	for <ipsec@lists.linux.dev>; Mon, 21 Dec 2026 15:30:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C959606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ovn.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.ovn.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D45A7606A68A
+	for <ipsec@lists.linux.dev>; Mon, 21 Dec 2026 16:17:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D45A7606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nerdworks.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nerdworks.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ovn.org header.i=@ovn.org header.a=rsa-sha256 header.s=fe-13eddc7e57 header.b=j42MBxGv;
-	dkim=pass (1024-bit key, unprotected) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=dKmTAv5u
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ovn.org;
- h=Content-Type: MIME-Version: References: In-Reply-To: Message-ID: Date:
- Subject: Cc: To: From: CFBL-Address: CFBL-Feedback-ID; q=dns/txt;
- s=fe-13eddc7e57; t=1797867048;
- bh=XFs9jHBr1Pmysl6FyaWGKhGCPtvex65DfV9/NkC4mVs=;
- b=j42MBxGvidw79UYUNgLOAnVGCTeZPmwchLQqbAf8/ibtQOZz1kmFlhTMcqDYboARL4j7hYJ4w
- xEBYFbHjGrW0lAgYADF0ELcl7qZ98R1t3BYGaKlywrnXESF87tB3ZL0xT0jBIbb2yrXd/peU7cF
- wBktCqc4hZQDoajToRF0lw0=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
- h=Content-Type: MIME-Version: References: In-Reply-To: Message-ID: Date:
- Subject: Cc: To: From: CFBL-Address: CFBL-Feedback-ID; q=dns/txt;
- s=default; t=1797867048; bh=XFs9jHBr1Pmysl6FyaWGKhGCPtvex65DfV9/NkC4mVs=;
- b=dKmTAv5uqbYCVBsWsauefJGgeZxMWhxJZydnL7Jk9eXsph9z5/fvo1kIA0MbnSOmvHcap2c4C
- 6yZotuqmFVkGgbfY8n+Y6iD3QsowdkjCFpAP24hoIKQVO03t4sEmDbzk3rw18J6FfM6kip+YQWb
- Yr9R+bE9quE5VlkT7aomgaA=
-CFBL-Feedback-ID: 6b294625a53590ce18b3a423:645f4da9a5b7b264310c3ef2f1406419
-CFBL-Address: abuse@forwardemail.net; report=arf
-X-Forward-Email-ID: 6b294625a53590ce18b3a423
-X-Forward-Email-Sender: rfc822; echaudron@ovn.org, smtp.forwardemail.net,
- 121.127.44.66
-X-Forward-Email-Version: 2.19.56
-X-Forward-Email-Website: https://forwardemail.net
-X-Complaints-To: abuse@forwardemail.net
-X-Report-Abuse: abuse@forwardemail.net
-X-Report-Abuse-To: abuse@forwardemail.net
-From: Eelco Chaudron <echaudron@ovn.org>
-To: Paolo Abeni <pabeni@redhat.com>, Enno Richter <enno@nerdworks.de>
-Cc: netdev@vger.kernel.org, ipsec@lists.linux.dev,
- Jakub Kicinski <kuba@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
- "David S . Miller" <davem@davemloft.net>,
- Andrew Lunn <andrew+netdev@lunn.ch>,
- Steffen Klassert <steffen.klassert@secunet.com>,
- Herbert Xu <herbert@gondor.apana.org.au>, Simon Horman <horms@kernel.org>,
- David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
- Willem de Bruijn <willemb@google.com>, Kuniyuki Iwashima <kuniyu@google.com>,
- Antony Antony <antony.antony@secunet.com>,
- Mark Gray <mark.d.gray@redhat.com>, Qiuyu Xiao <qiuyu.xiao.qyx@gmail.com>,
- Beniamino Galvani <b.galvani@gmail.com>,
- "John W . Linville" <linville@tuxdriver.com>
-Subject: Re: [PATCH net v2 2/2] geneve: avoid emitting outer source port equal
- to destination port
-Date: Mon, 21 Dec 2026 16:30:40 +0100
-X-Mailer: MailMate (3.0r7038)
-Message-ID: <1C5185A3-AC87-4CB8-A6D2-9B49F1AFE9D1@ovn.org>
-In-Reply-To: <59156bb8-4337-4f69-ba93-321216016da6@redhat.com>
-References: <20261220053559.16002-1-enno@nerdworks.de>
- <20261220053559.16002-3-enno@nerdworks.de>
- <70e8cd42-966d-4a7b-b280-b53b6d6f7f5c@redhat.com>
- <20261221134157.14895-1-enno@nerdworks.de>
- <59156bb8-4337-4f69-ba93-321216016da6@redhat.com>
+	dkim=pass (2048-bit key, unprotected) header.d=nerdworks.de header.i=@nerdworks.de header.a=rsa-sha256 header.s=MBO0001 header.b=cMYoS7W8
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jtNh620gnzMlc5;
+	Mon, 21 Dec 2026 17:17:26 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nerdworks.de;
+	s=MBO0001; t=1797869846;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=7Jtjq+9143/OWiEZHP3vmoB9alJeT+Sd0gl8IGPkFzk=;
+	b=cMYoS7W8T4x6no2Mp8CX0CXfH9XfAQ0YoBYq8Gl5e7UX3YkF0keHjIU7V++h6ZgfBe+DwT
+	4r2amyQ5YDhJ8MY7l08egs+OrOXivDWzJOjGbd8QiGhn/EWhOmx75PtC2fCmF40dyYaBC/
+	PMmY7zPv6ECZyVEnEmvyXZSeIDXw8N0qnHurmZu0h6EwDT25OIyvBCNcw4yBPandsdEbT3
+	EYuKp2IUnYVSWxttbdK5jCXAXlfbc2L52/dZu6EhxmiExG0haOtkTnBRi4gsjWt2H7yQkg
+	hmO6+ke/Z8lFQtM+b93ku9LBRmwvjVsuOqO46MRGMPB8GQSseG/sa8e6sTYYaA==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of enno@nerdworks.de designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=enno@nerdworks.de
+From: Enno Richter <enno@nerdworks.de>
+To: Eelco Chaudron <echaudron@ovn.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	Jakub Kicinski <kuba@kernel.org>,
+	Eric Dumazet <edumazet@kernel.org>,
+	"David S . Miller" <davem@davemloft.net>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Simon Horman <horms@kernel.org>,
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Antony Antony <antony.antony@secunet.com>,
+	Qiuyu Xiao <qiuyu.xiao.qyx@gmail.com>,
+	Beniamino Galvani <b.galvani@gmail.com>,
+	"John W . Linville" <linville@tuxdriver.com>,
+	Enno Richter <enno@nerdworks.de>
+Subject: Re: [PATCH net v2 2/2] geneve: avoid emitting outer source port equal to destination port
+Date: Mon, 21 Dec 2026 17:17:23 +0100
+Message-ID: <20261221161723.60358-1-enno@nerdworks.de>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <1C5185A3-AC87-4CB8-A6D2-9B49F1AFE9D1@ovn.org>
+References: <20261220053559.16002-1-enno@nerdworks.de> <20261220053559.16002-3-enno@nerdworks.de> <70e8cd42-966d-4a7b-b280-b53b6d6f7f5c@redhat.com> <20261221134157.14895-1-enno@nerdworks.de> <59156bb8-4337-4f69-ba93-321216016da6@redhat.com> <1C5185A3-AC87-4CB8-A6D2-9B49F1AFE9D1@ovn.org>
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -97,43 +90,43 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-MS-Reactions: disallow
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jtNh620gnzMlc5
 
-On 21 Dec 2026, at 15:21, Paolo Abeni wrote:
+On Mon, Dec 21, 2026 at 04:30:40PM +0100, Eelco Chaudron wrote:
+> On 21 Dec 2026, at 15:21, Paolo Abeni wrote:
+> 
+> > At very least the above needs explicit documentation, but I really
+> > suggest pursuing the explicit port-range configuration.
+> 
+> Hi Enno,
+> 
+> I agree with Paolo that excluding a specific source port in the kernel
+> is not the right approach. This should be fixed in userspace, in this
+> case OVS.
+> 
+> OVS can set IFLA_GENEVE_PORT_RANGE when it creates the Geneve device,
+> for example using the same range the OVS userspace datapath already
+> uses by default (32768-61000). This should still give enough entropy.
+> Older kernels would need commit e1f95b1992b8 ("geneve: Allow users to
+> specify source port range") backported, as Paolo mentioned.
+> 
+> Would you be willing to send a patch for this to ovs-dev? Setting the
+> range in dpif_netlink_rtnl_create(), and checking it in the matching
+> verify function, would probably be a good starting point. I'm happy
+> to review it there, and we can discuss the configuration details as
+> part of that review.
 
-> On 12/21/26 14:41, Enno Richter wrote:
+Hi Paolo, Eelco,
 
-[...]
+Thank you both for the clear feedback and direction.  That makes sense --
+I will drop this kernel patch series and move the fix to OVS instead.
 
->> Avoiding sport == tp_dst in drivers/net/geneve.c makes the default safe
->> for all callers (OVS, Cilium, iproute2, ynl) and backports cleanly to
->> older stable kernels without needing UAPI or userspace changes.
-> I'm unsure that patch 2/2 is a good trade off: enforcing a given
-> behavior to deal with a specific configuration does not sounds good.
-> I think we should avoid hard-coding policies into the kernel.
+I have implemented and tested an OVS patch setting IFLA_GENEVE_PORT_RANGE
+to 32768-61000 in dpif_netlink_rtnl_create() and validating it in
+dpif_netlink_rtnl_geneve_verify() (with optional handling for older
+kernels without IFLA_GENEVE_PORT_RANGE), and will send it to
+dev@openvswitch.org shortly for review.
 
-[...]
-
-> At very least the above needs explicit documentation, but I really
-> suggest pursuing the explicit port-range configuration.
-
-Hi Enno,
-
-I agree with Paolo that excluding a specific source port in the kernel
-is not the right approach. This should be fixed in userspace, in this
-case OVS.
-
-OVS can set IFLA_GENEVE_PORT_RANGE when it creates the Geneve device,
-for example using the same range the OVS userspace datapath already
-uses by default (32768-61000). This should still give enough entropy.
-Older kernels would need commit e1f95b1992b8 ("geneve: Allow users to
-specify source port range") backported, as Paolo mentioned.
-
-Would you be willing to send a patch for this to ovs-dev? Setting the
-range in dpif_netlink_rtnl_create(), and checking it in the matching
-verify function, would probably be a good starting point. I'm happy
-to review it there, and we can discuss the configuration details as
-part of that review.
-
-//Eelco
+Thanks,
+Enno
