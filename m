@@ -1,65 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.216
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.224
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798114430;
-	b=4Rph7VGK4hnzIAIpBeYwIrwlbHoPVbZbbAbjTlzEg1zPjHOq9uBZmjwNe9+7QyPP8UeM
-	 qLgj71gnS1Gz/ArHoGFxQcRBbuRJAEveT76T8capNFOldFfj5UUIDmxxzBqK4NanCUGUe
-	 O7UEHBdZzX/RFVSe7Yy2fIgyTl5pS+RnkWtZKrpScAnHQoceMgnOZLCThKhOJFsDMKAqQ
-	 oadeUWYhpedkwCPlvNQDqNQDEAFaQiYeHdiP5Pk4OS/HFF9+NYEtBeeaxYBDDlr4EaS6u
-	 BqXyq/8URZnpteXji2Z9GVlB6t21yXyrzf0rs8I27MxeeoAu9ORJgLWO5o1vE3SZufw==
+	t=1798114435;
+	b=3CQ8Y83BXCniD1kd6wg+G/Z8FjIdrsCZQnfIlwfkkUOgJcZY7+Y3X6PyLJWsA+RIVajy
+	 jXZyeS3SnFUcrF4WNudAbwimSnetzfn0uHNPqVqkc+fgaL7b54pbLQ+55LZ16KWb03yaP
+	 MxUXY4iOhmS0jE1v1D29l+Phh55sh/MEkrMN6fUK8IA3M5m5h9FGpEuZFEoeFKl/uHqov
+	 OjktkM+RFBJdQeI6PeT4rjS7g0BxcU71pqLouE4NT30KPSEbXaPjOkBQ9dqdruXA+iBEe
+	 pJ9/qP5daUreu4LS+kEQXKTglZmGfRyqhG4MODgJmxHujOBBhpJaBW0ZhTxEBWyPA9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798114430;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798114435;
 	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=JifIyWKhJ8yTzFbR1dVOY0JZx4xbpKLuSPQjLV0JvEY=;
-	b=PzDv1Ht27lpar3Yvg8+xK7RFN5vCtziIZFT8Ixla9tpt6QgGFTzRS+X7cmi0Z0Ocld4G
-	 thrAOi/Li/EAHfaqg9aj4+T5ygl5xDY2GdFcW8ZoMdcaF3ihoMgFAZfv1Qfjip0uCfeoK
-	 U855HGP2nVkzLqfzlpnZx7TXmsdYW7w7/HM1rLalspJ5QXWmLZPaR26gCO+tQV1bcOqCQ
-	 y/D4kjiWhJiXQ2fVKLrNZSbkM0nVPxxK5ibuwvnBSE/JqA1HDQn1iarW7Rx422v0Ji6z9
-	 tm5vuPbYIrUbZlnGn5dWmxyRVrDtl/9i0bsH9rNB5two3sQlsRSw7tl3+NtJdAE7bQA==
+	bh=DWRHb3W+UDA4rBKzvMnzRiVoijrg3BRSvvLY6Av5Rqw=;
+	b=EvZopVDdVxrPwbxPCFGeHGah+cD5XIV7d6qEfR79Yz0ESDdaD++CgDSDR6rcR++YLJUs
+	 +rtEyfUG4jP8F3SUO2R40pXQCwn4e4fO1ivvWxz/3YWmkoz7ulQubKOBWoRMGGMmhMqlk
+	 lvUbsQov3o1KQoMLEu+y0PBlw8IlF952GZa4Y+EwVJm4P20yDKaOWHjnjUuoLAobH78cl
+	 hyHMRF0sM4iOnBXLzc8eaR2b0fkBYu7U/1Bc9MI/30VOR5c+V7I+ijE311Bq/Zaw0zVLe
+	 PLG/QmFm7HLTpi8DL1+vcq3OT0s8GN0Md9PEaveViOTktZIboTTfu6QpvIWFCshciSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=huawei.com;
 	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=sVRMBOVy;
-	arc=none smtp.remote-ip=113.46.200.216
-Received: from canpmsgout01.his.huawei.com (canpmsgout01.his.huawei.com [113.46.200.216])
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=3zoaStus;
+	arc=none smtp.remote-ip=113.46.200.224
+Received: from canpmsgout09.his.huawei.com (canpmsgout09.his.huawei.com [113.46.200.224])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4B63606A31F
-	for <ipsec@lists.linux.dev>; Thu, 24 Dec 2026 12:13:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4B63606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B350606A31F
+	for <ipsec@lists.linux.dev>; Thu, 24 Dec 2026 12:13:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B350606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=sVRMBOVy
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=3zoaStus
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=JifIyWKhJ8yTzFbR1dVOY0JZx4xbpKLuSPQjLV0JvEY=;
-	b=sVRMBOVy+6544epH7C0fC4bX4mnRShrhGHwNw1q+25vwMr8GAFnshyACcAKNAEczXn43QT792
-	GlgcuZDemMkM5hJJ3Vn9KWzw7Uuw+lx7t5d30fRCZDRR82woPBT1nxyFjFLARuXs6XTis1wh4jh
-	Bkdn/oCzGjUs8OXgco+QvNw=
-Received: from mail.maildlp.com (unknown [172.19.163.0])
-	by canpmsgout01.his.huawei.com (SkyGuard) with ESMTPS id 4jw75p204Jz1T4G2;
-	Thu, 24 Dec 2026 20:12:14 +0800 (CST)
+	bh=DWRHb3W+UDA4rBKzvMnzRiVoijrg3BRSvvLY6Av5Rqw=;
+	b=3zoaStusppPTvHfNOmQ1VmR4bwLXNPE/W/I2HKFm7NEYU49wX4FtPCVBSyArkL/z1mCPTn/Gi
+	whtxn6WWnF+NOG0weQ9aH0j7ohoPemDg5iK1I6gMKJDxVOaEwTp7FMvelzVhxolQEEQF52VbvcL
+	UknRrBquLGhj2rydDsuNhFs=
+Received: from mail.maildlp.com (unknown [172.19.163.15])
+	by canpmsgout09.his.huawei.com (SkyGuard) with ESMTPS id 4jw75Y3q5Jz1cyQW;
+	Thu, 24 Dec 2026 20:12:01 +0800 (CST)
 Received: from kwepemk100014.china.huawei.com (unknown [7.202.194.62])
-	by mail.maildlp.com (Postfix) with ESMTPS id B87DA40561;
+	by mail.maildlp.com (Postfix) with ESMTPS id 4EE0340578;
 	Thu, 24 Dec 2026 20:13:45 +0800 (CST)
 Received: from huawei.com (10.50.85.128) by kwepemk100014.china.huawei.com
  (7.202.194.62) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 24 Dec
- 2026 20:13:45 +0800
+ 2026 20:13:44 +0800
 From: Yue Haibing <yuehaibing@huawei.com>
 To: <steffen.klassert@secunet.com>, <herbert@gondor.apana.org.au>,
 	<davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
 	<pabeni@redhat.com>, <willemb@google.com>, <horms@kernel.org>,
 	<sd@queasysnail.net>, <yumike@google.com>
 CC: <netdev@vger.kernel.org>, <ipsec@lists.linux.dev>, <yuehaibing@huawei.com>
-Subject: [PATCH net 2/3] esp6: fix IPv6 ESP UDP encapsulation crypto offload
-Date: Thu, 24 Dec 2026 20:37:56 +0800
-Message-ID: <20261224123757.3782888-3-yuehaibing@huawei.com>
+Subject: [PATCH net 1/3] esp6: fix uninitialized esp header pointer in crypto offload
+Date: Thu, 24 Dec 2026 20:37:55 +0800
+Message-ID: <20261224123757.3782888-2-yuehaibing@huawei.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261224123757.3782888-1-yuehaibing@huawei.com>
 References: <20261224123757.3782888-1-yuehaibing@huawei.com>
@@ -77,89 +77,91 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
  kwepemk100014.china.huawei.com (7.202.194.62)
 
-IPv6 ESP crypto offload still lacks the UDP encapsulation handling that
-IPv4 got in 447bc4b1906f.  esp6_output_udp_encap() unconditionally
-updates skb_mac_header(), which does not point to the outer IPv6
-next-header on the offload path; esp6_xmit() skips esp6_output_head()
-for hardware-offloaded GSO packets and does not set the outer IPv6
-next-header to UDP or write the ESP sequence number after the UDP
-header.
+esp6_xmit() calls esp6_output_head() before initializing esp.esph.
+With x->encap set, esp6_output_head() -> esp6_output_encap() writes
+the UDP/TCP header through uninitialized esp->esph; the non-encap cow
+path also reads esp->esph.  Later esp6_xmit() overwrote esp.esph with
+ip_esp_hdr(skb), discarding the pointer advanced by esp6_output_head().
 
-Force esp6_output_head() for hardware-offloaded GSO UDP encapsulation,
-set the outer IPv6 next-header to UDP and the ESP sequence number, and
-skip the skb_mac_header update on the offload path.
+Initialize esp.esph before esp6_output_head() and keep the returned
+pointer, as IPv4 esp_xmit() already does.
 
-Verified with a netdevsim IPv6 UDP encap offload SA: with the previous
-fix only, tcpdump sees outer next-header ESP (50) and parses the UDP
-header as ESP; with this patch, it sees UDP (17), 4500 -> 4500 and
-UDP-encap ESP spi=0x9 seq=0x1.  Non-encap offload is unchanged.
+Found by static review.  Faulting call trace (decoded):
+  BUG: kernel NULL pointer dereference, address: 0000000000000004
+  RIP: esp6_output_head+0xdf/0x520 [inline esp6_output_udp_encap]
+  Call Trace:
+   <TASK>
+   esp6_output_head (net/ipv6/esp6.c:360)
+   esp6_xmit (net/ipv6/esp6_offload.c:344)
+   validate_xmit_xfrm (net/xfrm/xfrm_device.c:182)
+   validate_xmit_skb_list (net/core/dev.c:4302)
+   sch_direct_xmit (net/sched/sch_generic.c:396)
+   __dev_queue_xmit (net/core/dev.c:4500)
+   ip6_output (net/ipv6/ip6_output.c:248)
+   ip6_send_skb (net/ipv6/ip6_output.c:2036)
+   ping_v6_sendmsg (net/ipv6/ping.c:183)
 
-Fixes: a10fb4a84a69 ("xfrm: Allow UDP encapsulation in crypto offload control path")
+Reproducer (CONFIG_NETDEVSIM=y, CONFIG_INET6_ESP_OFFLOAD=y):
+  echo "19 1" > /sys/bus/netdevsim/new_device
+  dev=$(ls /sys/bus/netdevsim/devices/netdevsim19/net/)
+  ip -6 addr add 2001:db8:19::1/64 dev $dev nodad; ip link set $dev up
+  ip -6 neigh add 2001:db8:19::2 dev $dev lladdr 00:11:22:33:44:55 \
+    nud permanent
+  ip -6 xfrm policy add dir out src 2001:db8:19::1/128 \
+    dst 2001:db8:19::2/128 tmpl proto esp src 2001:db8:19::1 \
+    dst 2001:db8:19::2 spi 9 mode transport reqid 42
+  ip -6 xfrm state add proto esp src 2001:db8:19::1 dst 2001:db8:19::2 \
+    spi 9 mode transport reqid 42 aead 'rfc4106(gcm(aes))' \
+    0x3132333435363738393031323334353664636261 128 \
+    sel src 2001:db8:19::1/128 dst 2001:db8:19::2/128 \
+    encap espinudp 4500 4500 0.0.0.0 offload dev $dev dir out
+  ping -6 -I $dev -c 1 -W 1 2001:db8:19::2
+
+Fixes: 0146dca70b87 ("xfrm: add support for UDPv6 encapsulation of ESP")
+Cc: stable@vger.kernel.org
 Signed-off-by: Yue Haibing <yuehaibing@huawei.com>
 ---
- net/ipv6/esp6.c         |  4 +++-
- net/ipv6/esp6_offload.c | 12 +++++++++++-
- 2 files changed, 14 insertions(+), 2 deletions(-)
+ net/ipv6/esp6_offload.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/net/ipv6/esp6.c b/net/ipv6/esp6.c
-index ced910d44b47..31374efaa540 100644
---- a/net/ipv6/esp6.c
-+++ b/net/ipv6/esp6.c
-@@ -351,6 +351,7 @@ static struct ip_esp_hdr *esp6_output_udp_encap(struct sk_buff *skb,
- {
- 	struct udphdr *uh;
- 	unsigned int len;
-+	struct xfrm_offload *xo = xfrm_offload(skb);
- 
- 	len = skb->len + esp->tailen - skb_transport_offset(skb);
- 	if (len > U16_MAX)
-@@ -362,7 +363,8 @@ static struct ip_esp_hdr *esp6_output_udp_encap(struct sk_buff *skb,
- 	udp_set_len_short(uh, len);
- 	uh->check = 0;
- 
--	*skb_mac_header(skb) = IPPROTO_UDP;
-+	if (!xo || encap_type != UDP_ENCAP_ESPINUDP)
-+		*skb_mac_header(skb) = IPPROTO_UDP;
- 
- 	return (struct ip_esp_hdr *)(uh + 1);
- }
 diff --git a/net/ipv6/esp6_offload.c b/net/ipv6/esp6_offload.c
-index d70895aea4ce..6b0b2c492c2d 100644
+index ca947cb94fb7..d70895aea4ce 100644
 --- a/net/ipv6/esp6_offload.c
 +++ b/net/ipv6/esp6_offload.c
-@@ -313,6 +313,7 @@ static int esp6_xmit(struct xfrm_state *x, struct sk_buff *skb,  netdev_features
+@@ -308,6 +308,7 @@ static int esp6_xmit(struct xfrm_state *x, struct sk_buff *skb,  netdev_features
+ 	int alen;
+ 	int blksize;
+ 	struct xfrm_offload *xo;
++	struct ip_esp_hdr *esph;
+ 	struct crypto_aead *aead;
  	struct esp_info esp;
  	bool hw_offload = true;
- 	__u32 seq;
-+	int encap_type = 0;
+@@ -340,6 +341,8 @@ static int esp6_xmit(struct xfrm_state *x, struct sk_buff *skb,  netdev_features
+ 	esp.plen = esp.clen - skb->len - esp.tfclen;
+ 	esp.tailen = esp.tfclen + esp.plen + alen;
  
- 	esp.inplace = true;
- 
-@@ -343,7 +344,11 @@ static int esp6_xmit(struct xfrm_state *x, struct sk_buff *skb,  netdev_features
- 
- 	esp.esph = ip_esp_hdr(skb);
- 
--	if (!hw_offload || !skb_is_gso(skb)) {
-+	if (x->encap)
-+		encap_type = x->encap->encap_type;
++	esp.esph = ip_esp_hdr(skb);
 +
-+	if (!hw_offload || !skb_is_gso(skb) ||
-+	    (hw_offload && encap_type == UDP_ENCAP_ESPINUDP)) {
+ 	if (!hw_offload || !skb_is_gso(skb)) {
  		esp.nfrags = esp6_output_head(x, skb, &esp);
  		if (esp.nfrags < 0)
- 			return esp.nfrags;
-@@ -370,6 +375,11 @@ static int esp6_xmit(struct xfrm_state *x, struct sk_buff *skb,  netdev_features
+@@ -348,13 +351,13 @@ static int esp6_xmit(struct xfrm_state *x, struct sk_buff *skb,  netdev_features
  
- 	esp.seqno = cpu_to_be64(xo->seq.low + ((u64)xo->seq.hi << 32));
+ 	seq = xo->seq.low;
  
-+	if (encap_type == UDP_ENCAP_ESPINUDP) {
-+		ipv6_hdr(skb)->nexthdr = IPPROTO_UDP;
+-	esp.esph = ip_esp_hdr(skb);
+-	esp.esph->spi = x->id.spi;
++	esph = esp.esph;
++	esph->spi = x->id.spi;
+ 
+ 	skb_push(skb, -skb_network_offset(skb));
+ 
+ 	if (xo->flags & XFRM_GSO_SEGMENT) {
+-		esp.esph->seq_no = htonl(seq);
 +		esph->seq_no = htonl(seq);
-+	}
-+
- 	len = skb->len - sizeof(struct ipv6hdr);
- 	if (len > IPV6_MAXPLEN)
- 		len = 0;
+ 
+ 		if (!skb_is_gso(skb))
+ 			xo->seq.low++;
 -- 
 2.43.0
 
