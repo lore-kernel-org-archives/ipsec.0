@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798361164;
-	b=fz2tIXl6stMt8V26tr5KfP9ngS5scL5rIJrCxMoKD7n6gbC/IrldNIw0ZZchFSRXd7+G
-	 mfCUZwZVzxyw8OZHOrY1axH34riVjBG7SkHuzydOeDXTdBmiXI5me1weOnvmFXm6H0mAp
-	 uFV54gsB4RDCcC6S887iwxsWe9A1apbX/BvdjXFtQqHjPmMlg70I4P6N4QfbkKMRxUirz
-	 p0KrTihqupm2JpbqrtUmUo64kP1iRtqG5tl8OXSyKBTJ50QyuzXaeP4VOgqwxm+S64duM
-	 d3P6yhSAmRd6AjCI2yoCrFm+gV/DluEeIYi7Db8kj5xRVsFZcN0RjsKC3d6++Ud2sXw==
+	t=1798378966;
+	b=3+VPligqRD8+hr5+sqPZnoxaC3r1y+3r7vE/j2262rMKalvpsJ9137bG7ZATr10DbYuB
+	 VBI8m6/G+pPaaSIaSvpwiyk7H64cMWPTqMsgQA6pfWWVcKcYP72GuHqtixlpxLKZJ694Q
+	 8xwZvoCAw7KAq2R0pe3xMypVt+YI9qeiy/y1/j9fWZWoAen0Uydw3Ga1RRuPtMMPKtyNk
+	 0pjz7vUdAMppAmMxdJh/pPArp5o6qli92f0otvuqiyloRMqRCsBZf0e8XnpoAInowAsjN
+	 ERUWVzmO4ll2CdQ5Yq17IUTQlMmrAuI+8lE0Eg4m+8WBoq/LQMt5HxV9JX4UuoCzrBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798361164;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798378966;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=7zpMXO3zuQQ1Bt29UKvW89RTzBVDhmcREXUVYJ3gXYI=;
-	b=t3JZV9/ai0UGv/1tA07hkxBaX3RotyFuPou4gKjcEePhybr8ap6Sc/Hm52L7RTWQ0b6+
-	 sDWTe25KV/YNtEWhV0ebBm/nZYCKSGd6CG4AwTnAY9bzMg2hXkZ4xJHuxKvAD+ia92bnW
-	 UVaB7wR37GEC0uDsJ5qffrVmCx6+CjAoAcWvWweuNAPy7MDWBpDy69ZJfhNLItsMb5l/W
-	 odIHSirAZn3r3mra5zMPTvldfZn13rr0eXOFmPkF5x8QL1iEnqhDLFctfqswibUFp5kZQ
-	 QIME1+axk90xQcN0Wzr04lkQMXAWU581WnoE5iRfV2QG3k+9zZ+OalqisNh0eZpxU9A==
+	bh=pbaewhdFIdorzfBwl7hsvEnzhnXrrJOoWZ2zJ+BUj7w=;
+	b=TbIFYCAg/JONEWSKVMXnq7jJYBw+Ww7ysalBrFgIYE8pEsi3BZKb/3soyuGribDh4yj6
+	 cXlnTNiGRM96lM8qNSsoAnSp3CEplaj3BSFM1hXd/ynChe1h0UN1DSJUKObUdRmUFk/2/
+	 eOVt5/wBViOXd0YCh7l4x98f85UzkVHQwEh/j6CbHmaoHZlTW4CTaEoh8khGd6UNbpCXS
+	 Pw5uwDZ8QgZIQSvNw3kgIOLHpSS0YsMT/f0pYuRz5Ig47OopwNRYKD7nQfQ/TsZ5XQV2L
+	 fO+NxVFUq3et8BNa9m1UfGY3yHreHa2fmeyquDXq1rZVnb6RsgO1lZD9V4bJyN7l+lQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WEjWmRYn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U11b3I9G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13BB8606A31A;
-	Sun, 27 Dec 2026 08:46:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04C1E606A31A;
+	Sun, 27 Dec 2026 13:42:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WEjWmRYn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 939B61F000DA;
-	Sun, 27 Dec 2026 08:46:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U11b3I9G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C96271F000DA;
+	Sun, 27 Dec 2026 13:42:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798361163;
-	bh=7zpMXO3zuQQ1Bt29UKvW89RTzBVDhmcREXUVYJ3gXYI=;
+	s=k20260515; t=1798378965;
+	bh=pbaewhdFIdorzfBwl7hsvEnzhnXrrJOoWZ2zJ+BUj7w=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=WEjWmRYncR9ujs7rFaJoGJrri4Zvvx8irCWgS/yyxbzY+MAJZgTvShMlqfEzWfa1+
-	 NzCCGNd4n/NY2IEVab+C1z1AqexXwhtSiM3bq5abmKIWomYLy2W/fYx76i17rRzuMT
-	 Gcq7YI9F/FkqaInY7SC/vNrPuF35u24DVsCGSR3sGTqNdf/4wIMbg4DKBCa4gfuYYH
-	 LqTrRQoGT4FBViiEGlEDhwx6esvTijYp1lExiitaMxUzwuuKxS8obdPOP3jeoXsIIP
-	 F42lrqTsNaCNFFypNPEo/l0NqkgDU73I07pVnFpHGU8Sb5jzHP0eJt6Zmyvl8zgvy5
-	 UyKc64dHRjThg==
-Subject: Re: [PATCH ipsec] xfrm: do not keep a route of another netns in
- tunnel device bundles
+	b=U11b3I9GPSwiGBgOb2e4Q0WhLZ21aMCgl9WGFnSkMamf59ejUC7qhOR5gzDKcP26k
+	 qwG8Tku5KMRIhi948MqomJoXuLKwURSO9JGFDO6v9tep6vRiUQJB0okAGNeMxR2LdD
+	 E/173KFhPPxHfmH68UDJdW0twyxQxjjqArWU+/L0nhSbPhuCmWc2COnw6G23LgVg65
+	 Z01CgMdEsO26t+Y/TucTWwD74YaWVYH8kbdKNb5/gnmHlgpJjHbuq4nSkrQGcwctfs
+	 NJL49CMDsGGo8qh7K33RWA6yf+HaHWqtXdeRVjHwnFi/axMoeSNSYfPwkETyiDD/z2
+	 +deyLEfOv8t4A==
+Subject: Re: [PATCH net] net/sched: act_mirred: clear secpath on egress to
+ ingress reinjection
 From: netdev-bot+sashiko@kernel.org
-To: juny24602@gmail.com
-Cc: netdev@vger.kernel.org, junvyyang@tencent.com, stable@kernel.org,
- corvus@tencent.com, steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, dsahern@kernel.org, idosch@nvidia.com,
- eyal.birger@gmail.com, benedictwong@google.com, sln@onemain.com,
- lorenzo@google.com, ipsec@lists.linux.dev
-Date: Sun, 27 Dec 2026 08:46:02 +0000
-Message-ID: <179836116211.179043.7075690836321779513@kernel.org>
-In-Reply-To: <20261223081813.93584-1-juny24602@gmail.com>
-References: <20261223081813.93584-1-juny24602@gmail.com>
+To: jhs@mojatatu.com
+Cc: netdev@vger.kernel.org, jiri@resnulli.us, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ steffen.klassert@secunet.com, herbert@gondor.apana.org.au, willemb@google.com,
+ victor@mojatatu.com, guncraft2000@naver.com, marcelo.leitner@gmail.com,
+ dcaratti@redhat.com, ipsec@lists.linux.dev, stable@vger.kernel.org
+Date: Sun, 27 Dec 2026 13:42:44 +0000
+Message-ID: <179837896435.179043.4871362481905336269@kernel.org>
+In-Reply-To: <QDISC-FEVZ.v1.r0.20261223070124-1@mojatatu.com>
+References: <QDISC-FEVZ.v1.r0.20261223070124-1@mojatatu.com>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -67,10 +66,10 @@ List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issue(s) to consider.
 
-Critical: 0 · High: 2 · Medium: 0 (1) · Low: 1
+Critical: 0 · High: 5 · Medium: 2 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -78,229 +77,342 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The fix does nothing for vti/vti6 packets parked on the xfrm
-  policy hold queue (DST_XFRM_QUEUE dummy bundles), so the use-after-…
-- [High] In xfrmi_xmit2(), a bundle made only of transport-mode states
-  keeps the other netns' route after this patch.
-- [Low] The commit message justifies the replacement with 'xdst->route is
-  only used to compute and revalidate the mtu of the bundle'.
-
-Pre-existing issues:
-- [Medium] This problem wasn't introduced by this patch, but
-  xfrm_create_dummy_bundle() leaks one reference on the original route…
+- [High] The ingress to ingress mirred path still queues an skb with an
+  active secpath into the per-CPU backlog when the target device has an…
+- [High] secpath_reset_release() returns true (released) when the secpath
+  is inactive on the skb but its slot in the shared extension chunk…
+- [High] xfrmi_scrub_packet() ignores the return value of
+  secpath_reset_release().
+- [High] The patch fixes one producer of secpath-carrying backlog skbs,
+  but the underlying problem is that __dev_change_net_namespace() moves…
+- [High] The secpath on an egress skb is not always leftover receive
+  metadata.
+- [Medium] The commit message describes the same-netns behaviour change
+  only for a "mirrored copy", but the unconditional clear in…
+- [Medium] xfrm: secpath_reset_release() causes redundant xfrm_state
+  refcount bounces
 
 --
 
-xfrm: do not keep a route of another netns in tunnel device bundles
+net/sched: act_mirred: clear secpath on egress to ingress reinjection
 
-xfrmi_xmit2(), vti6_xmit() and vti_xmit() pass the skb's route from the
-device's current netns into an xfrm lookup done in the creation netns, and the
-resulting bundle keeps that route in xdst->route. This patch adds
-xfrm_dst_drop_foreign_route(), which replaces that route with the path of the
-bundle before transmit, to avoid a use-after-free of struct net in
-dst_destroy().
+This commit drops the XFRM secpath, along with the dst, when act_mirred
+reinjects an skb from egress to ingress, so that a queued clone no longer
+pins an xfrm_state from the source netns. It adds secpath_reset_release(),
+which splits a shared extension chunk before deleting the secpath, and also
+uses it in xfrmi_scrub_packet().
 
-> xdst->route is only used to compute and revalidate the mtu of the
-> bundle. When the device is in another netns, replace it with the path of
-> the bundle once the mtu checks of the device are done.
-
-[Severity: Low]
-Is this description of xdst->route accurate? There appear to be other users
-of the field in the tree.
-
-nf_xfrm_me_harder() in net/netfilter/nf_nat_proto.c uses it as the inner
-route for a new lookup after NAT:
-
-	dst = skb_dst(skb);
-	if (dst->xfrm)
-		dst = ((struct xfrm_dst *)dst)->route;
-	...
-	dst = xfrm_lookup(net, dst, &fl, sk, 0);
-
-xfrm4_update_pmtu() and xfrm4_redirect() in net/ipv4/xfrm4_policy.c, and
-xfrm6_update_pmtu() and xfrm6_redirect() in net/ipv6/xfrm6_policy.c, forward
-PMTU updates and redirects to it:
-
-	struct dst_entry *path = xdst->route;
-
-	path->ops->redirect(path, sk, skb);
-
-After the replacement, xdst->route is the outer path, which can have a
-different address family from the inner packet.
-
-No path from these users to a replaced bundle was found. The scrub functions
-reset conntrack before dst_output(), and the NAT hooks check the
-XFRM_TRANSFORMED flags on later passes.
-
-Could the commit message list these users and say why they cannot see the
-replaced route, and could the comment above the helper record the same
-constraint?
-
-> diff --git a/include/net/xfrm.h b/include/net/xfrm.h
-> index 47aae21ea1cb1..698d27f38e2d2 100644
-> --- a/include/net/xfrm.h
-> +++ b/include/net/xfrm.h
-> @@ -1133,6 +1133,28 @@ static inline void xfrm_dst_destroy(struct xfrm_dst *xdst)
->  	if (likely(xdst->u.dst.xfrm))
->  		xfrm_state_put(xdst->u.dst.xfrm);
->  }
-> +
-> +/* Replace the route of another netns in a new, unshared bundle by its path. */
-> +static inline void xfrm_dst_drop_foreign_route(struct dst_entry *dst,
-> +					       struct dst_entry *orig)
-> +{
-> +	struct xfrm_dst *first = (struct xfrm_dst *)dst;
-> +
-> +	if (!orig || first->path == orig)
-> +		return;
+> If the target device moves to another netns while the clone is queued in
+> the backlog, receive dispatch can enqueue the clone on a wildcard
+> AF_PACKET socket in the new netns.
 
 [Severity: High]
-Does this early return leave the foreign route in place for vti and vti6
-packets that go to the xfrm policy hold queue?
+Does this window stay open for other producers of secpath-carrying backlog
+skbs, with no mirred action involved?
 
-Both vti_xmit() in net/ipv4/ip_vti.c and vti6_xmit() in net/ipv6/ip6_vti.c
-have:
+xfrm_input() in net/xfrm/xfrm_input.c passes every tunnel-decapsulated skb
+to gro_cells_receive() with the secpath attached. In
+net/core/gro_cells.c:gro_cells_receive() that skb goes to the backlog if it
+is cloned or if GRO is off on the device:
 
-	if (dst->flags & DST_XFRM_QUEUE)
-		goto xmit;
-
-For such a bundle, xfrm_create_dummy_bundle() in net/xfrm/xfrm_policy.c has
-set route, child and path to the skb's route from dev_net(dev):
-
-	xdst->route = dst;
-	...
-	xfrm_dst_set_child(xdst, dst);
-	xdst->path = dst;
-
-So first->path == orig and the helper does nothing. The loop below would not
-run either, since dst->xfrm is NULL for these bundles.
-
-xdst_queue_output() then puts the skb on pol->polq.hold_queue in the creation
-netns. If the netns of the device is dismantled while the packet is held, can
-the hold timer reach the freed struct net like this?
-
-xfrm_policy_queue_process()
-  xfrm_lookup(net, xfrm_dst_path(dst), &fl, sk, XFRM_LOOKUP_QUEUE)
-    xfrm_lookup_with_ifid()
-      u16 family = dst_orig->ops->family;
-
-For an IPv6 route, ops points to net->ipv6.ip6_dst_ops, which is embedded in
-struct net. If the SA has resolved by then, xfrm_init_pmtu() also calls
-dst_mtu(xdst->route), which loads ops->mtu from the same memory.
-
-This needs net.core.xfrm_larval_drop set to 0 in the creation netns, a policy
-whose SA is not resolved yet, and IPv6 packets without a socket, such as
-forwarded traffic. Packets with a socket would keep the netns alive.
-
-When the queue drains normally, xfrm_policy_queue_process() also builds a new
-bundle on the foreign route and passes it to dst_output() without calling this
-helper.
-
-Substituting first->path cannot help here, because the path is itself the
-foreign route. Would it work to avoid the hold queue for cross-netns devices,
-or to re-route these packets in the creation netns?
-
-> +
-> +	for (; dst && dst->xfrm; dst = ((struct xfrm_dst *)dst)->child) {
-
-[Severity: Medium]
-This is a pre-existing issue that was not introduced by this patch, but does
-xfrm_create_dummy_bundle() in net/xfrm/xfrm_policy.c leak one reference on the
-original route for every DST_XFRM_QUEUE bundle?
-
-It takes two references on the route:
-
-	dst_hold(dst);
-	xdst->route = dst;
-	...
-	dst_hold(dst);
-	xfrm_dst_set_child(xdst, dst);
-
-On destruction, xfrm_dst_destroy() releases only xdst->route. dst_destroy() in
-net/core/dst.c picks up the child only when dst->xfrm is set, which is never
-the case for these bundles:
-
-	if (dst->xfrm) {
-		struct xfrm_dst *xdst = (struct xfrm_dst *) dst;
-
-		child = xdst->child;
+	if (!gcells->cells || skb_cloned(skb) || netif_elide_gro(dev) ||
+	    unlikely(skb->sk)) {
+		res = netif_rx(skb);
+		goto unlock;
 	}
 
-xfrm_dst_child() and xfrm_dst_path() both test for dst->xfrm or
-DST_XFRM_QUEUE, but dst_destroy() has no DST_XFRM_QUEUE test.
+If the receiving device is moved while such an skb is queued,
+__dev_change_net_namespace() in net/core/dev.c reaches dev_net_set(dev, net)
+without flushing the backlogs. The existing flush_backlog() would not match
+the device either:
 
-This happens when net.core.xfrm_larval_drop is 0 and a lookup with
-XFRM_LOOKUP_QUEUE matches a policy whose SA is not resolved, including the
-retries from xfrm_policy_queue_process().
+	if (READ_ONCE(skb->dev->reg_state) == NETREG_UNREGISTERING) {
 
-The leaked reference currently keeps dst_destroy() from running on the foreign
-route in the hold queue case above. Fixing only the leak would expose the
-reported dst_destroy() use-after-free there, so could the two be handled
-together?
+At dispatch, __netif_receive_skb_core() then walks the ptype_all list of the
+new netns, so an AF_PACKET socket there can hold the skb and its secpath.
 
-> +		struct xfrm_dst *xdst = (struct xfrm_dst *)dst;
+dev_loopback_xmit() also calls netif_rx() with the secpath intact. AF_PACKET
+drops PACKET_LOOPBACK, so holding that clone would need a UDP or raw socket
+in the new netns, which is plausible but unproven.
+
+This comes from reading the code, not from a reproducer.
+
+Would it be better to discard skbs queued for the device at the netns move,
+after netif_close() and synchronize_net()? That would cover these producers,
+the RPS path and mirred together. The gro_cells NAPI queue would need the
+same treatment.
+
+> The clear is unconditional because the target device can move after the
+> clone is queued, so a cross-namespace predicate evaluated in
+> tcf_mirred_to_dev() cannot see the crossing.  A same-netns mirrored copy
+> of an IPsec-decapsulated packet is therefore delivered without its
+> secpath and is subject to input IPsec policy checks as a fresh receive
+> packet.
+
+[Severity: Medium]
+Should this paragraph also cover egress to ingress redirect
+(TCA_INGRESS_REDIR)?
+
+The new block in net/sched/act_mirred.c:tcf_mirred_to_dev() tests only
+want_ingress && !at_ingress and does not look at is_redirect. For a redirect,
+the reinjected skb replaces the original packet.
+
+If an input or forward policy on the target path has a non-optional IPsec
+template, __xfrm_policy_check() now sees an empty secpath. In
+net/xfrm/xfrm_policy.c:xfrm_policy_ok(), start is set to -1, the loop does
+not run because sp->len is 0, and the packet is rejected.
+
+A decapsulated packet that used to pass because of its secpath would then be
+dropped, with no other copy delivered. Since this is tagged for stable, could
+the message describe the redirect case and its result?
+
+> diff --git a/include/net/xfrm.h b/include/net/xfrm.h
+> index 47aae21ea1cb1..b5b30b30d571c 100644
+> --- a/include/net/xfrm.h
+> +++ b/include/net/xfrm.h
+> @@ -1206,6 +1206,26 @@ secpath_reset(struct sk_buff *skb)
+>  #endif
+>  }
+>  
+> +static inline bool secpath_reset_release(struct sk_buff *skb)
+> +{
+> +	bool released = true;
 > +
-> +		if (xdst->route != orig)
-> +			continue;
-> +
-> +		dst_hold(first->path);
-> +		xdst->route = first->path;
-> +		xdst->route_cookie = first->path_cookie;
-> +		dst_release(orig);
-> +	}
+> +#ifdef CONFIG_XFRM
+> +	/*
+> +	 * Split a shared chunk first so deleting the secpath drops this
+> +	 * skb's xfrm_state references instead of leaving them in the chunk.
+> +	 * The guard keeps secpath_set() in its "reuse existing" branch, so
+> +	 * it cannot start a fresh secpath.  On split allocation failure the
+> +	 * active bit is still cleared and the references stay in the chunk.
+> +	 */
+> +	if (secpath_exists(skb) &&
+> +	    (skb->active_extensions & ~(1 << SKB_EXT_SEC_PATH)))
+> +		released = !!secpath_set(skb);
+
+[Severity: Medium]
+Does secpath_reset_release() need to take new xfrm_state references just
+to drop them again on the next line?
+
+secpath_set() is called while SKB_EXT_SEC_PATH is still set in
+skb->active_extensions. When the chunk is shared, skb_ext_add() calls
+skb_ext_maybe_cow() with that mask, and skb_ext_copy_refs() in
+net/core/skbuff.c takes a reference on every state:
+
+	if (old_active & (1 << id)) {
+		unsigned int i;
+
+		for (i = 0; i < sp->len; i++)
+			xfrm_state_hold(sp->xvec[i]);
+	} else {
+
+secpath_reset() then reaches skb_ext_put_sp(), which calls
+xfrm_state_put() on the same states. That is 2 * sp->len atomic
+operations per packet with no net effect.
+
+In tcf_mirred_to_dev() the egress to ingress case always works on a
+fresh skb_clone(), so the chunk is always shared there and every packet
+with a secpath plus another active extension pays this cost. In struct
+xfrm_state, refcnt sits right next to the lock that xfrm_input() takes
+per packet, so CPUs handling the same SA would contend on it further.
+
+The helper also does not check the chunk refcount. An unshared skb in
+xfrmi_scrub_packet() with another active extension goes through
+secpath_set() and skb_ext_add() even though there is nothing to split,
+and a plain secpath_reset() would already release the references.
+
+This comes from reading the code, not from a benchmark.
+
+The else branch in skb_ext_copy_refs() already handles an inactive
+secpath by setting new_sp->len = 0 without touching the states. Could
+this be a small helper in net/core/skbuff.c that splits only when the
+chunk refcount is above 1, and passes skb_ext_maybe_cow() a mask with
+SKB_EXT_SEC_PATH already cleared?
+
+[Severity: High]
+Can secpath_reset_release() return true while the extension chunk still
+holds xfrm_state references?
+
+secpath_exists() tests only the active_extensions bit. __skb_ext_del() in
+net/core/skbuff.c clears that bit but keeps the slot when another extension
+is active and the chunk is shared:
+
+	if (refcount_read(&ext->refcnt) > 1)
+		return;
+
+	skb_ext_put_slot(ext, id);
+
+One sequence that seems to lead there:
+
+  - an IPsec packet arrives through a bridge port with br_netfilter active,
+    so SKB_EXT_BRIDGE_NF and SKB_EXT_SEC_PATH share one chunk
+  - a packet tap or an earlier mirror clones the decapsulated skb, so the
+    chunk refcount is above 1
+  - the packet is re-encapsulated, and the plain secpath_reset() in
+    net/xfrm/xfrm_output.c:xfrm_output() clears only the active bit
+  - at tc egress, mirred clones the skb and secpath_exists() is false
+
+The helper then does no split, secpath_reset() does nothing, and
+tcf_mirred_to_dev() queues the clone as clean. If the target device moves,
+that clone can become the last holder of the source netns xfrm_state
+references.
+
+The failure path of the helper leaves the same state behind, so a later call
+on that skb would also report success.
+
+This comes from reading the code, not from a reproducer.
+
+Should the check be whether the slot exists in the chunk, using
+__skb_ext_exist() on skb->extensions while active_extensions is non-zero?
+Alternatively, could the chunk be dropped or rebuilt at this boundary?
+
+> +#endif
+> +	secpath_reset(skb);
+> +	return released;
 > +}
 
 [ ... ]
 
-> diff --git a/net/xfrm/xfrm_interface_core.c b/net/xfrm/xfrm_interface_core.c
-> index 52c0dc28ea749..c6c025bd2199f 100644
-> --- a/net/xfrm/xfrm_interface_core.c
-> +++ b/net/xfrm/xfrm_interface_core.c
-> @@ -503,6 +503,8 @@ xfrmi_xmit2(struct sk_buff *skb, struct net_device *dev, struct flowi *fl)
->  	}
+> diff --git a/net/sched/act_mirred.c b/net/sched/act_mirred.c
+> index 657dbc86c31e2..d7e2de02032d8 100644
+> --- a/net/sched/act_mirred.c
+> +++ b/net/sched/act_mirred.c
+
+[ ... ]
+
+> @@ -299,8 +300,14 @@ static int tcf_mirred_to_dev(struct sk_buff *skb, struct tcf_mirred *m,
 >  
->  xmit:
-> +	if (!net_eq(xi->net, dev_net(dev)))
-> +		xfrm_dst_drop_foreign_route(dst, skb_dst(skb));
+>  	/* All mirred/redirected skbs should clear previous ct info */
+>  	nf_reset_ct(skb_to_send);
+> -	if (want_ingress && !at_ingress) /* drop dst for egress -> ingress */
+> +	if (want_ingress && !at_ingress) {
 
 [Severity: High]
-What happens here in xfrmi_xmit2() when the bundle consists only of
-transport-mode states?
+Is the same use-after-free still reachable by an unprivileged user through
+ingress to ingress mirred?
 
-For those, xfrm_bundle_create() in net/xfrm/xfrm_policy.c does no new route
-lookup and reuses the incoming dst:
+With this condition in tcf_mirred_to_dev(), an ingress to ingress skb keeps
+its secpath. It can still be queued when the target device has an RPS map:
 
-	if (xfrm[i]->props.mode != XFRM_MODE_TRANSPORT) {
-		...
-	} else
-		dst_hold(dst);
-	...
-	xfrm_dst_set_child(xdst_prev, dst);
-	xdst0->path = dst;
+tcf_mirred_forward()
+  netif_receive_skb()
+    netif_receive_skb_internal()
+      enqueue_to_backlog(skb, cpu, &rflow->last_qtail)
 
-Every xdst->route, the last child and xdst0->path are then the skb's original
-route. xfrm_dst_drop_foreign_route() sees first->path == orig and returns, and
-the packet goes to dst_output() in xi->net with the foreign route still held.
+The commit message defers this path because rps_cpus is "an init-userns
+capability setup". Is that accurate? There is also a per-netns sysctl in
+net/core/sysctl_net_core.c:netns_core_table[]:
 
-If the packet is still in flight when dev_net(dev) is dismantled, for example
-in asynchronous ESP crypto, can the final release of the IPv6 route hit the
-same access as in the commit's KASAN trace?
+	.procname	= "rps_default_mask",
+	.data		= &init_net,
+	.mode		= 0644,
 
-dst_destroy()
-	if (dst->ops->destroy)
+The owner of an unprivileged user and net namespace can write it.
+rx_queue_default_mask() in net/core/net-sysfs.c then applies it to the rx
+queues of devices created later in that netns, without the capable() check
+found in store_rps_map():
 
-vti and vti6 do not seem affected, since vti_state_check() and
-vti6_state_check() reject states that are not in tunnel mode. xfrmi_xmit2()
-checks only x and x->if_id.
+	res = netdev_rx_queue_set_rps_mask(queue, rps_default_mask);
 
-This needs an skb whose route points at another device in the netns the
-interface was moved to, since otherwise the tdev == dev check drops it. A tc
-egress redirect to the xfrm interface can provide one, as can the
-md_info->dst_orig route restored by xfrmi_xmit2(). This comes from reading the
-code; the race was not reproduced.
+So an unprivileged user could set rps_default_mask, create m0, attach
+TCA_INGRESS_MIRROR or TCA_INGRESS_REDIR at clsact ingress, and move m0 to
+another netns while the skb is queued.
 
-As the path is the foreign route here too, should xfrmi_xmit2() reject such
-bundles, or re-route them in xi->net?
+If this path is fixed here, note that in the dont_clone redirect case
+skb_to_send is the original skb. The new error branch would free it and then
+return TC_ACT_SHOT, so the caller would free it again.
+
+> +		/* drop dst and secpath for egress -> ingress */
+>  		skb_dst_drop(skb_to_send);
+> +		if (!secpath_reset_release(skb_to_send)) {
+
+[Severity: High]
+Can this strip the secpath from outbound ESP packets that have not been
+encrypted yet?
+
+On the xfrm offload path, including the software fallback with no offload
+device, net/xfrm/xfrm_output.c:xfrm_output_one() only writes the ESP header:
+
+	x->type_offload->encap(x, skb);
+
+Encryption is left to validate_xmit_xfrm(), but the tc egress hook runs
+before that:
+
+__dev_queue_xmit()
+  sch_handle_egress()        <- mirred runs here, payload is plaintext
+  validate_xmit_skb()
+    validate_xmit_xfrm()     <- encryption happens here
+
+Once the secpath is gone, the reinjected skb has an ESP header and a
+cleartext payload. It may be transmitted again, for example if the target
+device is a bridge port, the packet is routed onward, or a tc ingress rule
+redirects it to egress. In that case
+net/xfrm/xfrm_device.c:validate_xmit_xfrm() finds no offload state and
+returns the skb unencrypted:
+
+	if (!xo || (xo->flags & XFRM_XMIT))
+		return skb;
+
+Before this patch, the retained secpath led to esp_xmit(), which falls back
+to software encryption when x->xso.dev != skb->dev.
+
+This comes from reading the code, not from a reproducer.
+
+Should tcf_mirred_to_dev() separate receive secpaths from outbound ones with
+pending crypto (xfrm_offload(skb) set, XFRM_XMIT not set, direction not
+inbound), and drop or encrypt the latter?
+
+> +			kfree_skb_reason(skb_to_send, SKB_DROP_REASON_NOMEM);
+> +			goto err_cant_do;
+> +		}
+> +	}
+
+[ ... ]
+
+> diff --git a/net/xfrm/xfrm_interface_core.c b/net/xfrm/xfrm_interface_core.c
+> index 52c0dc28ea749..f99613dd2210f 100644
+> --- a/net/xfrm/xfrm_interface_core.c
+> +++ b/net/xfrm/xfrm_interface_core.c
+> @@ -304,7 +304,7 @@ static void xfrmi_scrub_packet(struct sk_buff *skb, bool xnet)
+>  		return;
+>  
+>  	ipvs_reset(skb);
+> -	secpath_reset(skb);
+> +	secpath_reset_release(skb);
+
+[Severity: High]
+What happens in xfrmi_scrub_packet() when secpath_reset_release() returns
+false?
+
+If the GFP_ATOMIC allocation in net/core/skbuff.c:skb_ext_maybe_cow() fails,
+the active bit is cleared but, as the new helper's comment says, "the
+references stay in the chunk". tcf_mirred_to_dev() drops the skb in that
+case, while here the result is ignored.
+
+The transmit side looks like the clearest case. A decapsulated skb with
+another active extension and a chunk shared with a tap is routed into an xfrm
+interface whose xi->net differs from dev_net(dev). If the split fails,
+xfrmi_xmit2() still continues into the other netns:
+
+	xfrmi_scrub_packet(skb, !net_eq(xi->net, dev_net(dev)));
+	skb_dst_set(skb, dst);
+	skb->dev = tdev;
+
+	err = dst_output(xi->net, skb_to_full_sk(skb), skb);
+
+The skb then still pins xfrm_state objects of the original netns. If a socket
+in the destination netns holds it past teardown of the original netns, can the
+final put reach xfrm6_tunnel_destroy() on freed per-net data?
+
+Could xfrmi_scrub_packet() return the failure so that xfrmi_xmit2() and
+xfrmi_rcv_cb() can drop the packet? xfrmi_xmit2() already has the
+tx_err_dst_release path, and xfrmi_rcv_cb() already returns -ENOMEM when
+metadata_dst_alloc() fails. Marking the helper __must_check would also help
+catch ignored results.
+
+>  	skb_orphan(skb);
+>  	skb->mark = 0;
+>  }
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223081813.93584-1-juny24602%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/QDISC-FEVZ.v1.r0.20261223070124-1%40mojatatu.com
