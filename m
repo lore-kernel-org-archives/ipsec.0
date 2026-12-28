@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798469868;
-	b=t/hvpUVIQ90JlOIjhejaTWi1fsdNyJbIukaeaCbQk8JIFEmEFPACTB32KSYPZ/v/PwMf
-	 p2kOkoDk3Rz61I9TidDbKpvRJKnfbFtyDcbs0FjC0kxR4UEK0Od6Ns73o1non/F7Cfe8s
-	 XuNySFqs4oZszWy3ixetN6Wni0RKKZrqL7o8Sl+2akkYNnYxTqN5Hf9voESKTHr/AQ5tV
-	 qyb6TNfDq3U6mLvZ+ZhbJZfVQnjHNTxyeZDqDXqJT/QvoQMc5a7HPwhXJKYOy+t+Wg0Km
-	 8I+iP3/e0IEVOEC5ReXUWKXMDzgXX89ZiR7TH24RcI1/NurxJbWybtIc4mvs1wb41SQ==
+	t=1798469869;
+	b=2PGP5787cb/y8In+UsgShRic4bqSkburOK+LxRNFTJo5tJtClNvkYDyQntD1FmjoZR7D
+	 6kohCrYoLp+m/P9ySMCu5t5yh7y5DjnUVZvnM5PrItanWct9/NDX1QjJnTMIjUXDoZ3MZ
+	 bqWOdoqaWWBTqkgvWXZt3C17fNRyaOzmEntVnvh4CY8MkaBUXG2fR8VQno4vNCMPfuPTw
+	 YcQ0GXmaaE0HwPwzgqRGuSg+q7ou7m8gPz5osc4HCGIxWuHJzlgcVGJZ0VxqYQdBXSV7K
+	 GBC+v7/q8ui4gX+SEJFT+5xR2yTO0ArDXliy0OddLkK39b70f65pRcAtpfiIFBD2/Ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798469868;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798469869;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=471DybLhqIPynS8nfePqmdsEh1HE4GzZp8HNTH5RjBc=;
-	b=WbqLDoMxhh8vbEDFOdxZ9+I/su1Eu+GQKmRohpK0swB97+lBVnqcgpf8N69SCTGhG1oc
-	 a6qe+OqU1hWlmQiVsscE4UMjd8sR/+sB68lUuMHexrZWT0Vi+GA3LLQFeNB6ExgEQY9Ch
-	 /IhSdm0Rn2J2Uu4cGuiLHqtK6O2umB9sIRWJ1nav+vEnSrEaqUlMkDnIRLdS7JXKopAL4
-	 JSZiw3PdlrzlQzwSAHRfSH0mCbXr6x7HknuwvgFoeaYn67OepoQUj8wBLW1nK1iA/fpWi
-	 kVjnJOJZJ5TzMCaFJ4rN+HZACrVMTLysyOQunSM0Ez9FSebvDYHqOOeOPbZHvgZn1dw==
+	bh=Bo1+f2LpWwlCMh2QoSVxsr8jjS11VQfyKrs2hmBxbEk=;
+	b=2sfDiO2LsU4OYZMRr7nQnuDgQormnVpV8w0xFqg2WKhcE2Ao8u1g1ASqCq6Wypxmy1qO
+	 JaCx52CVOOdP4qvaEPAlW1tkpeoPJ0WqoRNM5J/9AHAZYubIPQTf6N3sDRysMuhqQYTel
+	 GcWcBhBc94Kxb5vhDpPNphxLn8JQBcFOjY4HDhqlpXuLMTsbIWFTwRZzcOxZoQle9T9QA
+	 /m3/+hAjkEZq2cgLaL/mw05I71oYod6hD6VDmuhXNHekdGCddq7xQlFCfbp3ArOvzZrbz
+	 Xy0xip516N8iIQUpZYuzZnNM1/Qe4W0CJFvB5XtlwCreRlvymwCccBBuuq77Z9Sw7+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zl4Yo227;
-	arc=none smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YiJ98Oqa;
+	arc=none smtp.remote-ip=209.85.214.179
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 572F2606A68D
-	for <ipsec@lists.linux.dev>; Mon, 28 Dec 2026 14:57:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 572F2606A68D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23C50606A69E
+	for <ipsec@lists.linux.dev>; Mon, 28 Dec 2026 14:57:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23C50606A69E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zl4Yo227
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f7c08fa3bdso13915035ad.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YiJ98Oqa
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f71bcc2762so29034735ad.3
         for <ipsec@lists.linux.dev>; Mon, 28 Dec 2026 06:57:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798469867; x=1799074667; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=471DybLhqIPynS8nfePqmdsEh1HE4GzZp8HNTH5RjBc=;
-        b=Zl4Yo227Ze7oPpBuK30/IURlHWk9zglgMocJDWavKYTfsD51U2yaOdGW8RFTyBtreZ
-         Xf9EM+TmumLjOBRR60kLpvFR5N7a3eLztTmrlsE1tae6lT4+8EyzPvefYcfWXMqyLoG9
-         Sk9CwVfYH3l+YOXQFlT90t754jdtWBIOFax87AfzQPUK+4cEbVdEC3yp+l6yF4snCcRu
-         tUhfB9b7lpwqbIAJb03ZrEBM/txeG1TgLZEjdDK8C98zMdUxX1jTqvsp7Ipyup1MixHp
-         f+NAnJIayPJkiEbsLJKjOnTmHSz2s+phZAiep8fYg0N6PE/QqMdR0e6wGdLHzA7cXjHP
-         EoTg==
+        bh=Bo1+f2LpWwlCMh2QoSVxsr8jjS11VQfyKrs2hmBxbEk=;
+        b=YiJ98OqamNiT4Mk31eOznaAugIUJtCunawZchgt8IrgHVEGW1guVdeHlFQZSaLIIfL
+         082kFK5iuTwqXeK3Rj1YkfsIG770tsA6BGF6H0J2VykylooTEuV/X9GK1i9amouAoLzX
+         2TXkzfZTa0Xk7oSaFjAzN02sThbyy/yz0ZaRqBzdC5lXa3jr/yqkf6mpFTeEzu11InTI
+         rdSTQz7D7Eqwl5Bu06yZLhrlcH3RwcHnLe+edreuT0kUvBQEntFHJMzP9UR3Oy82uo72
+         y9CX6HhwC4N3PoixmAc6WwkuNKEaBgMP5sY/3U2qXzAT/EVA1nppxCyPfMrGIeZV5jYE
+         zLWw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798469867; x=1799074667;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=471DybLhqIPynS8nfePqmdsEh1HE4GzZp8HNTH5RjBc=;
-        b=zEF72fargC3AEQnbxAz1TofUJONcwmPcgaZR835hgqpVDkiglf4dXxj0os11ePo1Fe
-         LqqJ2Qyv+VKDTxvNc23gKzrAbN9CPV693YVZq2xr4xO4PpD+Npq22NEDWiKy3uUt4pZN
-         IJCSkC6ErOwPbgKTMApgPZmseERUzRH9TzJvtPANBTgQOXf0bdQMQGW0y9it94ROCUTy
-         /MWNSyOs4Sfvpe6draXQsPaL7k+wWB8T9jCFjodhdiRyPRRZuHZWnyx+SHA8MoFTV4oK
-         bZglWdc4VOiSNWAtjESpDXeTgCTsZYjXjbCqOLedkqKckUlQOnDkrWZvX9tWrhWQ3QTS
-         na3w==
-X-Forwarded-Encrypted: i=1; AL+hErFJ2M65PEcZ/Sid2tZ2yyaDWxkTnmNr+Rz6jXhH34P2uw5rbVuslaEUS/NfkiWiX5VCJ9li8A==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGgD7hey6NSPZmF8J6fGVCrRFx2uux4Yu3wps4RQmxm/GzLuIZA
-	F2NFmLCyOmFVlrTglPFc606fOHvm9QHcTwAbJF6HlRzvwjPqD6M5kr/b
-X-Gm-Gg: AZFdTZfd5n37p7odKMwEmP+n74qq5DzWGxV2X99NWRQV+XbOpUH6QXYqoq+rhNniq2b
-	lRr5BKQYl2wXVuIMyOC6uEgsP2lPF7W1dEC3t37e04ZJM5g+/c3Ge6uXQIQRW00rzx4Z0Dex/MG
-	churOptn9N8iB9Ld2ZE+ZCSJ8E8GLIHXJ0zCNE4+mtM2ew4BTesYo/Jn5fptbAkSrmHx5FWjHoE
-	pJ3s34XUFptxq7/VD7hdSpS4MbAyGhazeGuvBu0SFtvGZysy1vbX1HG0BMLWCa26RayrYBQdvO7
-	EeCvmV6Kro20F6GmjnHllRodXDLVeYEU87zmUzS4CIVswBWUrmnkZ/sl3vmQsPVYov257VZW8Uv
-	Fm2M1dfYjgaMmiCICF42Ud/PSDEFbu4cK7B7WEq96GnJ0V3tUWhGNiT4hzUWECXuxyPsWsE0O0/
-	baOIGpS7e/sWDhZWfIIjH43bd+6IeF16WE0SGH6w7cygQ5ufjrJqzJitkqNv+Zv/+zeicAZCoOq
-	gFAx188FjfPvZBQcJKtVRArT6bavU+kYjJZYWUDEfCBolNaLFAyk2u+M7PFUSAi/5xP5V/5eMGm
-	J+MweAjwP6Gd9xWkxpGrofXO+aQDCIqlDg0NjC9xpo9H2ST1T8eds3KoEqb/IHfXMs5x3FCEz5y
-	LOWz9holaWGT+eO8bxsEaMf4v5gt3gcF5/1m8X8fsAGu7lbm6aKRWEQ0dAUfEa2K3deqvAYy5ol
-	oQmmLiv2NEVk1ezwVilclz1IEkIydREzNxewhPdh4PpkdxvPmeradwipfXPQt99Z4nu9tBMKtgV
-	B/a5EB4vOoPxBXlR9z5KoXuId1znu5Bl8XaU4mLHJ8jbiOOr71oEgVZxVpTvGfuIhfvPymj4kc4
-	FWg8
-X-Received: by 2002:a17:903:948:b0:2f7:3412:4d53 with SMTP id d9443c01a7336-2f7723720b3mr159111575ad.49.1798469866631;
-        Mon, 28 Dec 2026 06:57:46 -0800 (PST)
+        bh=Bo1+f2LpWwlCMh2QoSVxsr8jjS11VQfyKrs2hmBxbEk=;
+        b=hYTLVny/KqUxx5zVGHozO//+Ed32TrjBN+bfmLd8kGnNp3DMp63lmR5lQGts88xvq1
+         v0EjJoABQ0H5RZ1aksEZmg7GUI3Zf/pMozdow2kN7/Lo8F5KvhXQNrvFghHhRuI9Ubpr
+         RqiUM0edcraozJ8pwUYGGCPoRfHZfQn1ezWPSKjv7XnpvF1UX2t62LLmSMEdxM27Ps8I
+         uYxvzBRdf0Or7M/b7sS3nyqJ6X1cbPcsRxsTSuA6eaB+cHiETf4KNG6mShz0GjSug+Wa
+         K5fUtUYkQoXQVqfmpm8dgsajgjiT0/GF4XL/FGCo0xIY5Pot+svwfjD4azTtIliM4nWm
+         9rNw==
+X-Forwarded-Encrypted: i=1; AL+hErELtMm3fO2sFr/7n2xmZeXXUxHjeJM13ZTIlnH/q/c0oYbNK8aoyMOKKA24Xtrg0W00tUklzw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uEzxjx93FC5FLBjlnxrNydYlAGTFneQPoHcnuzv10heQD11Maab
+	J3ozLAyrJp77ZrxypMMm+NaWvls113KQv5dPMkYXQ3qNL8d6e/S+cPcy
+X-Gm-Gg: AZFdTZfcQmi8p9RIBXEm6qLzz+nN4gOWA0GQtSNVXMfrZyxzbIOtzGx2xI2QbiU2Joe
+	o+NIqPKpMFozGLwyGvOXhQLbNpV74NjovrphWmUYQ9dhAyGgjfZSmKA06c34QglIHmeeJU7vEUs
+	n3yIiQwfUMYWUeqXlFXbjKT5tVujzED7ea+AvP0tTkR5n52a7kQ4Y0C3AhqoWgEHv7ysVAW6vdT
+	TCDs0ziAkY6VDbTbvmHlLFYUYAoE5gTEvNR8Hql/NUd5ovKjb77zOpHgag5pZsryWmVs8zKMLVR
+	g/nQAbme0uiecpyJj6Ai3vdNm/DqU2bs7R2KhMTL6Sxj61xnoT3GB/BdfZb98B+GCI4lvq5E7r4
+	/BZZwEzBcWCPtOr32wmCBBfX13o3u9cbqqzWdMfiBkWSMr31h3Pg974i2i+x0uzZZuW8tfeEbAS
+	UdqrNiLsk3EIa3WiMsJwYrI/JksPkP7lKkM/lpFeJQXhN1twH6sQvJA4j00DR9s7m7RHLQafVpY
+	qXjNsbDaGcMO3W8VTEqQIeIVN6mQaIdg/prI0oVSgcVOr5384lQF/XwGq3oPrAWfgRmaDdkXwUu
+	gkxQRIfxH3AR9LATYqMU1QZofMuafnJksZcF9X7G707R3Mue1hO+c9jSSyHon6uMRX9IPaCkANo
+	bKtYLBSbuLFEK8QBngW0arQcmRNV2WxQOOpx2UcWVevgwimvAgqIbEmPOq1q3IpIPMFXbhS57BF
+	W86T/CLmfSo4lSz1IrwwUDHXD8QPqCflFRC1/zOyUd0Os5gHM3nZCja6VcGwFOYMn9S7NktOh9L
+	eRQcuokQygBFLBzN8ZKUCmjvR9lqN2FY+C8IW/lfx2hV6UJUrhGMOTl0GMu6twgpPCnUh26itUj
+	MsTzoClJSHEvAaqL4qEYUrWL0A==
+X-Received: by 2002:a17:902:ec8a:b0:2f0:4200:7bae with SMTP id d9443c01a7336-2f77210e768mr188862955ad.7.1798469867511;
+        Mon, 28 Dec 2026 06:57:47 -0800 (PST)
 Received: from tokyo ([2001:569:7cd6:8100:ae4d:655:60c0:d094])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f73c617507sm156708485ad.76.2026.12.28.06.57.45
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f73c617507sm156708485ad.76.2026.12.28.06.57.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 06:57:46 -0800 (PST)
+        Mon, 28 Dec 2026 06:57:47 -0800 (PST)
 From: Atharva Vartak <atharva.a.vartak@gmail.com>
 To: Steffen Klassert <steffen.klassert@secunet.com>
 Cc: Herbert Xu <herbert@gondor.apana.org.au>,
@@ -95,9 +95,9 @@ Cc: Herbert Xu <herbert@gondor.apana.org.au>,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
 	Atharva Vartak <atharva.a.vartak@gmail.com>
-Subject: [PATCH ipsec v2 1/2] xfrm: fix UAF in xfrm_dev_resume() during async ESP crypto
-Date: Mon, 28 Dec 2026 09:57:36 -0500
-Message-ID: <20261228145737.204161-2-atharva.a.vartak@gmail.com>
+Subject: [PATCH ipsec v2 2/2] net: migrate xfrm_backlog when a CPU goes offline
+Date: Mon, 28 Dec 2026 09:57:37 -0500
+Message-ID: <20261228145737.204161-3-atharva.a.vartak@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261228145737.204161-1-atharva.a.vartak@gmail.com>
 References: <20261228145737.204161-1-atharva.a.vartak@gmail.com>
@@ -112,252 +112,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When ESP encryption completes asynchronously, esp_output_done()
-calls xfrm_dev_resume() which uses skb->dev to pick a TX queue and
-transmit.  No reference is held on the device while the packet waits
-in the crypto layer, so if the device is unregistered and freed
-before the crypto completion fires, xfrm_dev_resume() uses a freed
-net_device.
+xfrm_dev_resume() parks skbs on the per-CPU softnet_data.xfrm_backlog
+when the TX queue is busy, and xfrm_dev_backlog() retries them from
+the NET_TX softirq of that CPU.
 
-This is reachable from an unprivileged user+net namespace using
-software ESP states with asynchronous crypto (cryptd).  No offload
-hardware is involved.
+dev_cpu_dead() migrates the completion queue, the output queue, the
+NAPI poll list and the input queues of the dead CPU, but not
+xfrm_backlog.  Skbs left there are never retried and never freed.
+Now that each of them also holds a reference on its net_device, they
+would additionally block unregistration of that device in
+netdev_wait_allrefs_any().
 
-Fix this in three parts.
-
-Take a device reference in esp_output_tail() / esp6_output_tail()
-right before the AEAD request is submitted for skbs marked
-XFRM_DEV_RESUME, and drop it again if crypto_aead_encrypt() returns
-anything other than -EINPROGRESS.  The reference is therefore held
-exactly when a completion callback is going to run.  It is released
-by xfrm_dev_resume() once the skb has been handed to the driver or
-dropped, or by the error path of esp_output_done() which frees the
-skb without calling xfrm_dev_resume().  Taking the reference here
-rather than in validate_xmit_xfrm() matters because ->xmit() also
-returns -EINPROGRESS when an espintcp skb was consumed synchronously
-by esp_output_tail_tcp(); no completion runs in that case.
-
-The reference only keeps the net_device allocated.  It does not stop
-the device from being closed and torn down while the request is in
-flight, and xfrm_dev_resume() would still call ndo_select_queue() and
-ndo_start_xmit() after ndo_stop() and ndo_uninit().  So check
-netif_running() and IFF_UP under rcu_read_lock() in xfrm_dev_resume()
-and drop the skb if the device is down, like the lockless path of
-__dev_queue_xmit() does with IFF_UP.  unregister_netdevice_many_notify()
-closes the device and calls synchronize_net() before dev_shutdown()
-and ndo_uninit(), so a resume that saw the device running has left
-the driver before it is torn down.  IFF_UP is tested as well because
-__LINK_STATE_START is already set while ndo_open() is still running;
-IFF_UP is only set once ndo_open() has succeeded.
-
-Skbs parked on the per-CPU xfrm_backlog each hold such a reference.
-A packet resumed against a stopped TX queue is re-queued there by
-xfrm_dev_resume() and retried from xfrm_dev_backlog().  If its device
-goes down the retry now drops it (and its reference) via the check
-above, but that only happens the next time the NET_TX softirq runs.
-To make unregistration deterministic rather than relying on a retry,
-flush_backlog() now also drops xfrm_backlog skbs whose device is
-NETREG_UNREGISTERING and releases their reference, and flush_required()
-reports a CPU as needing a flush when its xfrm_backlog is non-empty.
-flush_all_backlogs() already runs after the devices have been closed
-and before synchronize_net() in unregister_netdevice_many_notify(), so
-no reference survives into netdev_wait_allrefs_any().
-
-The receive side already pins the device: xfrm_input() takes
-dev_hold() before the async decrypt call.
+Splice the dead CPU's xfrm_backlog onto the current CPU's list.
+dev_cpu_dead() already raises NET_TX_SOFTIRQ, which runs
+xfrm_dev_backlog().
 
 Fixes: f53c723902d1 ("net: Add asynchronous callbacks for xfrm on layer 2.")
-Fixes: 95bff4b580e7 ("xfrm: Allow to use the layer2 IPsec GSO codepath for software crypto.")
-Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/all/20261210081220.971668-1-atharva.a.vartak@gmail.com/ # v1
 Signed-off-by: Atharva Vartak <atharva.a.vartak@gmail.com>
 ---
-Changes in v2 (addresses the three issues raised on v1):
-- Take the device reference in esp_output_tail() / esp6_output_tail()
-  around crypto_aead_encrypt() instead of in validate_xmit_xfrm(), and
-  drop it unless -EINPROGRESS is returned.  v1 leaked a reference when
-  ->xmit() returned -EINPROGRESS for an espintcp skb consumed
-  synchronously by esp_output_tail_tcp().
-- Check netif_running() and IFF_UP in xfrm_dev_resume() and drop the skb
-  if the device is down, so the driver is not entered after ndo_stop()
-  and ndo_uninit().
-- Drop parked xfrm_backlog skbs for an unregistering device in
-  flush_backlog() (releasing their device reference) and report such a
-  CPU from flush_required(), so a held reference cannot stall
-  netdev_wait_allrefs_any() at unregister time.
-- New patch 2/2 migrates xfrm_backlog when a CPU goes offline.
+Changes in v2:
+- New patch.
 
- net/core/dev.c         | 23 +++++++++++++++++++++++
- net/ipv4/esp4.c        | 16 ++++++++++++++++
- net/ipv6/esp6.c        | 16 ++++++++++++++++
- net/xfrm/xfrm_device.c | 21 +++++++++++++++++++++
- 4 files changed, 76 insertions(+)
+ net/core/dev.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/net/core/dev.c b/net/core/dev.c
-index 3c58db732761..d11296224dce 100644
+index d11296224dce..fd4910ed6b54 100644
 --- a/net/core/dev.c
 +++ b/net/core/dev.c
-@@ -6764,6 +6764,26 @@ static void flush_backlog(struct work_struct *work)
- 		}
+@@ -13195,6 +13195,14 @@ static int dev_cpu_dead(unsigned int oldcpu)
+ 		oldsd->output_queue = NULL;
+ 		oldsd->output_queue_tailp = &oldsd->output_queue;
  	}
- 	local_unlock_nested_bh(&softnet_data.process_queue_bh_lock);
-+
 +#ifdef CONFIG_XFRM_OFFLOAD
-+	/* xfrm_dev_resume() parks skbs on xfrm_backlog with a reference on
-+	 * skb->dev.  Drop the ones whose device is going away, together with
-+	 * that reference, so it does not block unregistration.
++	/* Append xfrm backlog from offline CPU, xfrm_dev_backlog() will
++	 * retry these from the NET_TX softirq raised below.
 +	 */
-+	{
-+		unsigned long flags;
-+
-+		spin_lock_irqsave(&sd->xfrm_backlog.lock, flags);
-+		skb_queue_walk_safe(&sd->xfrm_backlog, skb, tmp) {
-+			if (READ_ONCE(skb->dev->reg_state) == NETREG_UNREGISTERING) {
-+				__skb_unlink(skb, &sd->xfrm_backlog);
-+				dev_put(skb->dev);
-+				__skb_queue_tail(&list, skb);
-+			}
-+		}
-+		spin_unlock_irqrestore(&sd->xfrm_backlog.lock, flags);
-+	}
++	spin_lock(&sd->xfrm_backlog.lock);
++	skb_queue_splice_tail_init(&oldsd->xfrm_backlog, &sd->xfrm_backlog);
++	spin_unlock(&sd->xfrm_backlog.lock);
 +#endif
- 	local_bh_enable();
- 
- 	__skb_queue_purge_reason(&list, SKB_DROP_REASON_DEV_READY);
-@@ -6782,6 +6802,9 @@ static bool flush_required(int cpu)
- 	 */
- 	do_flush = !skb_queue_empty(&sd->input_pkt_queue) ||
- 		   !skb_queue_empty_lockless(&sd->process_queue);
-+#ifdef CONFIG_XFRM_OFFLOAD
-+	do_flush = do_flush || !skb_queue_empty_lockless(&sd->xfrm_backlog);
-+#endif
- 	backlog_unlock_irq_enable(sd);
- 
- 	return do_flush;
-diff --git a/net/ipv4/esp4.c b/net/ipv4/esp4.c
-index ae701561d9f1..0c4fde9fb08f 100644
---- a/net/ipv4/esp4.c
-+++ b/net/ipv4/esp4.c
-@@ -229,6 +229,7 @@ static void esp_output_done(void *data, int err)
- 	if (xo && (xo->flags & XFRM_DEV_RESUME)) {
- 		if (err) {
- 			XFRM_INC_STATS(xs_net(x), LINUX_MIB_XFRMOUTSTATEPROTOERROR);
-+			dev_put(skb->dev);
- 			kfree_skb(skb);
- 			return;
- 		}
-@@ -515,6 +516,9 @@ int esp_output_tail(struct xfrm_state *x, struct sk_buff *skb, struct esp_info *
- 	struct aead_request *req;
- 	struct scatterlist *sg, *dsg;
- 	struct esp_output_extra *extra;
-+	struct xfrm_offload *xo = xfrm_offload(skb);
-+	bool resume = xo && (xo->flags & XFRM_DEV_RESUME);
-+	struct net_device *dev = skb->dev;
- 	int err = -ENOMEM;
- 
- 	assoclen = sizeof(struct ip_esp_hdr);
-@@ -597,7 +601,19 @@ int esp_output_tail(struct xfrm_state *x, struct sk_buff *skb, struct esp_info *
- 	       min(ivlen, 8));
- 
- 	ESP_SKB_CB(skb)->tmp = tmp;
-+
-+	/* xfrm_dev_resume() uses skb->dev from the async completion, which
-+	 * may run after the device has been unregistered.  Pin the device
-+	 * before the request is submitted, as the completion can run before
-+	 * crypto_aead_encrypt() returns.  The reference is dropped here if
-+	 * no completion is coming, otherwise by esp_output_done() or
-+	 * xfrm_dev_resume().
-+	 */
-+	if (resume)
-+		dev_hold(dev);
- 	err = crypto_aead_encrypt(req);
-+	if (resume && err != -EINPROGRESS)
-+		dev_put(dev);
- 
- 	switch (err) {
- 	case -EINPROGRESS:
-diff --git a/net/ipv6/esp6.c b/net/ipv6/esp6.c
-index d654f0f44238..af1531ca1b0a 100644
---- a/net/ipv6/esp6.c
-+++ b/net/ipv6/esp6.c
-@@ -266,6 +266,7 @@ static void esp_output_done(void *data, int err)
- 	if (xo && (xo->flags & XFRM_DEV_RESUME)) {
- 		if (err) {
- 			XFRM_INC_STATS(xs_net(x), LINUX_MIB_XFRMOUTSTATEPROTOERROR);
-+			dev_put(skb->dev);
- 			kfree_skb(skb);
- 			return;
- 		}
-@@ -547,6 +548,9 @@ int esp6_output_tail(struct xfrm_state *x, struct sk_buff *skb, struct esp_info
- 	struct crypto_aead *aead;
- 	struct scatterlist *sg, *dsg;
- 	struct esp_output_extra *extra;
-+	struct xfrm_offload *xo = xfrm_offload(skb);
-+	bool resume = xo && (xo->flags & XFRM_DEV_RESUME);
-+	struct net_device *dev = skb->dev;
- 	int err = -ENOMEM;
- 
- 	assoclen = sizeof(struct ip_esp_hdr);
-@@ -629,7 +633,19 @@ int esp6_output_tail(struct xfrm_state *x, struct sk_buff *skb, struct esp_info
- 	       min(ivlen, 8));
- 
- 	ESP_SKB_CB(skb)->tmp = tmp;
-+
-+	/* xfrm_dev_resume() uses skb->dev from the async completion, which
-+	 * may run after the device has been unregistered.  Pin the device
-+	 * before the request is submitted, as the completion can run before
-+	 * crypto_aead_encrypt() returns.  The reference is dropped here if
-+	 * no completion is coming, otherwise by esp_output_done() or
-+	 * xfrm_dev_resume().
-+	 */
-+	if (resume)
-+		dev_hold(dev);
- 	err = crypto_aead_encrypt(req);
-+	if (resume && err != -EINPROGRESS)
-+		dev_put(dev);
- 
- 	switch (err) {
- 	case -EINPROGRESS:
-diff --git a/net/xfrm/xfrm_device.c b/net/xfrm/xfrm_device.c
-index f153bf695b9d..3821ae9e752a 100644
---- a/net/xfrm/xfrm_device.c
-+++ b/net/xfrm/xfrm_device.c
-@@ -482,6 +482,24 @@ void xfrm_dev_resume(struct sk_buff *skb)
- 	unsigned long flags;
- 
- 	rcu_read_lock();
-+
-+	/* The caller holds a reference on dev, taken before the async crypto
-+	 * request was submitted.  That keeps the net_device allocated, but
-+	 * the device may have been closed or unregistered in the meantime.
-+	 * Like the lockless path of __dev_queue_xmit(), only call into the
-+	 * driver while the device is up: unregistration clears
-+	 * __LINK_STATE_START and waits for RCU readers before dev_shutdown()
-+	 * and ndo_uninit().  __LINK_STATE_START is set before ndo_open() is
-+	 * called, so also require IFF_UP, which is only set once ndo_open()
-+	 * has succeeded.
-+	 */
-+	if (unlikely(!netif_running(dev) || !(dev->flags & IFF_UP))) {
-+		dev_core_stats_tx_dropped_inc(dev);
-+		kfree_skb(skb);
-+		dev_put(dev);
-+		goto out;
-+	}
-+
- 	txq = netdev_core_pick_tx(dev, skb, NULL);
- 
- 	HARD_TX_LOCK(dev, txq, smp_processor_id());
-@@ -495,7 +513,10 @@ void xfrm_dev_resume(struct sk_buff *skb)
- 		skb_queue_tail(&sd->xfrm_backlog, skb);
- 		raise_softirq_irqoff(NET_TX_SOFTIRQ);
- 		local_irq_restore(flags);
-+	} else {
-+		dev_put(dev);
- 	}
-+out:
- 	rcu_read_unlock();
- }
- EXPORT_SYMBOL_GPL(xfrm_dev_resume);
+ 	/* Append NAPI poll list from offline CPU, with one exception :
+ 	 * process_backlog() must be called by cpu owning percpu backlog.
+ 	 * We properly handle process_queue & input_pkt_queue later.
 -- 
 2.56.1
 
