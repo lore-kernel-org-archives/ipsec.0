@@ -1,60 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.75.44.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798387148;
-	b=nqaC/XsaPkN/ffYeu9aidOXBP2xYiSG8qLMLK2PB1mFaTLNfEF8GDcZQFxY1N5RVZeZW
-	 x6PZ7VXC0lOhJmnTa9qQwB8PP7GbjtZ59LOD5IW6RImZH+52NY+28SKlbDuBC8TI8DwCm
-	 bufTPskYZOZFeWk6xDnVweawEaOU4jXhrewMJZmVuQImlPXQ5STNCaCH3XUmQlTZfxC52
-	 OLOVhk1bvKujrGbTZZo2VXEl2W9V5nzYmUURVessOW/UndbTSy60DMi/6V8YK1kyDz6XO
-	 JXypXJUv0CtfEqI8rSIUuXPzHl7PPnOAOak57gALZZ+fW9b+GvR+PVMJTa91m8wpt6g==
+	t=1798452196;
+	b=jfnZ5Ul69hEW5u5pITc0RGCgQS7ZkvFO2APTVEVolDKikZoDRvoW59cqbKnP98HxM29E
+	 8L4lc1OSd9S0FVCdRzHTHeAalvmlQqX+FX/zJVhNcLshfzHnuVUlumoYvOneBISGafikr
+	 SClr2VuLxsz4texmJazxVbuKrE5RjziLFYIyRkV/LueCJ242IwjQvRACqgCQMBhWRLRx3
+	 BRJithBZPOfYZ4rnYPr2Vq3HSzDE2mjHx333vQbvdNLhNNmz+jWl5SM+RseI+DNleEVcV
+	 1gbdqmikwvQ7da6iCyjyxUh5FFcGN2IvIiJ3FH0BYpmJ/yhuERR+C5A2DgYFVSuuY/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798387148;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=5N3yGavHklG2FX2JSwKxW0tPNE/vDPV/D3FfVAT4PCM=;
-	b=xTC8t1sDijU/3RkMC2+1/ZOX2M+hg+iubxe4wAr2HaEZLBvh3jgq2MrRvCZd6OCBmGVb
-	 UPwKcYlayJ8Ja6DqAiYsbvEbA5H1n02YOP6IOhc/q0AVS+R9pn2jbFD/BSletsGTLvO7/
-	 586hc0EObtuJHLGGXhEfBPJ0zmrinNsxWwL0Z7F2QDwYC9rw0YnX1GnetQEawM9v0ojWp
-	 s4bH/qART5J3HdqtmmOeq4ib4DD9K8y2WxcUqrRqWWwQy+7Gg3R+bT2JBDThg68uXOm3F
-	 TSq03cUAtGJ45wUhApwfB56t8GksMJVRuxh802sydU6ng9KySAWHkdZSdVGk5t3h6NA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798452196;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=dWyOcmxLwAxA1lygbLmw9ZfFAHmxbLZdreRBKvNl1Os=;
+	b=1dzef/t8/CtSW85h9MPjIDv+/Kam8fcu2ub0c0RutjPFDsrbmHHDD2enpPlkIkDpkKUF
+	 I/KYilbr2CM274b+1oJ+GjIS0ZUk/kuJmAi3eZbxIGKdNCOLRPWhcFyc5v/U2clOcy/F2
+	 dC7+rktrt7LLF9s1pLuPh5LVg+M7WVCxbCb02kyU38irzMGUS+Z4sczLS5sZNdOcA7PmW
+	 zfq12xIINaHkEV76qDvloXI855oB9Phn1VUp2ovmof3b1oPylter20tr+rf3HdZe6xD43
+	 Y6BoNe/0TZ1w6z0NIWQL4ZULt82+rqfgYzS1rV/3uHBqY9qdC7fcXM6l4QZ5Zk9Vu4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FTAJ73Jo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98C18606A31A;
-	Sun, 27 Dec 2026 15:59:08 +0000 (UTC)
+	dmarc=pass header.from=mails.tsinghua.edu.cn;
+	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Fidugxkk;
+	arc=none smtp.remote-ip=13.75.44.102
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.75.44.102])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2836C606A31F
+	for <ipsec@lists.linux.dev>; Mon, 28 Dec 2026 10:03:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2836C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FTAJ73Jo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A473C1F000D9;
-	Sun, 27 Dec 2026 15:59:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798387148;
-	bh=5N3yGavHklG2FX2JSwKxW0tPNE/vDPV/D3FfVAT4PCM=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=FTAJ73Jo4BBtUnneKeuvoXh3ed6Vd2PjVThVKmILPI+NPMgJp1YwpQj/e+pdsvbKs
-	 7NXK4oElW6UcOQRartUfUpqPT+Aonx2G432UyRbn+s29OAlfztzbweg+VONS0VaXrK
-	 2o6iqAmuIjqRJPz3VIclA9f+59dQBHdgB9SoeN+cdQRD3FPUULMy+3I0AWjVvwe1UA
-	 NE6oimLhJmyGnunADzh4P52+Fly8BueGOUWq8R5u3OsYW7IWo/HiAAGY/i1nzCda5L
-	 I+9T/70j88lXeMcsjAElFCsHDl4OmuMWB5yBbq0E3jaWDSWd4Fw+mDL1GVUl6kYTaU
-	 jrbTnQ51gEpcg==
-Subject: Re: [PATCH net v2] xfrm: ipcomp: clear SKBFL_MANAGED_FRAG_REFS after
- trimming skb
-From: netdev-bot+sashiko@kernel.org
-To: pointerliu@126.com
-Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, ipsec@lists.linux.dev,
- netdev@vger.kernel.org
-Date: Sun, 27 Dec 2026 15:59:07 +0000
-Message-ID: <179838714720.179043.13824931848088259788@kernel.org>
-In-Reply-To: <20261223154912.1027400-1-pointerliu@126.com>
-References: <20261223154912.1027400-1-pointerliu@126.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Fidugxkk
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
+	Date:Message-ID:MIME-Version:Content-Transfer-Encoding; bh=dWyOc
+	mxLwAxA1lygbLmw9ZfFAHmxbLZdreRBKvNl1Os=; b=FidugxkkRw2c5U90o7MhV
+	Hfgj66cLlDS5L3VBkzDr8qmXdBC6Gxu0WPdkCAwNI6ixMxu1RInXpDIWusTXKU66
+	Cnv5NajL0CcaPM3TOP6BpEsDsfsi4C+Wa4YnWu3WQ/qAY1uVhiHjk4cDaVzrh22f
+	O4WmwC7lphwamPQoFQtlQc=
+Received: from Mac-mini.lan (unknown [166.111.237.36])
+	by web4 (Coremail) with UTF8SMTPA id ywQGZQAX6DvOMzJrGyFCAA--.29806S2;
+	Mon, 28 Dec 2026 18:02:55 +0800 (CST)
+From: Yizhou Zhao <zhaoyz24@mails.tsinghua.edu.cn>
+To: David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>
+Cc: Yizhou Zhao <zhaoyz24@mails.tsinghua.edu.cn>,
+	Simon Horman <horms@kernel.org>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Steffen Klassert <steffen.klassert@secunet.com>,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: [PATCH net] xfrm: limit the ICMP policy exception to ICMP error messages
+Date: Mon, 28 Dec 2026 02:02:50 -0800
+Message-ID: <20261228100252.78969-1-zhaoyz24@mails.tsinghua.edu.cn>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -64,185 +68,113 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:ywQGZQAX6DvOMzJrGyFCAA--.29806S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxZF43ur13Zr17WF4rtrWDJwb_yoWrGr1kpa
+	y3Kan3KFn8ur1Yyrn2gF10v34F9r4kGF43WFW0934Yk3Z8WFyrAFyFq34Y9FyUKrWIyayr
+	Jr15XrWUJF1DXrJanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUPj14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26F1j6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j
+	6r4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oV
+	Cq3wAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC
+	0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUGVWUXwAv7VC2z280aVAFwI0_Gr0_Cr
+	1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2IE
+	rcIFxwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14
+	v_Gw1l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AK
+	xVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrx
+	kI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v2
+	6r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJw
+	CI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjfUOrcfUUUU
+	U
+X-CM-SenderInfo: 52kd05r2suqzpdlo2hxwvl0wxkxdhvlgxou0/1tbiAQUPAWsxjX-LnAAAs1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+When a message fails the inbound policy check in icmp_rcv() or
+icmpv6_rcv() and arrived on an SA with the "icmp" flag, the kernel moves
+the network header past the 8-octet ICMP header and repeats the check,
+reversed, on the packet quoted there. RFC 4301 section 6 describes this
+handling for ICMP error messages only.
 
-Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0 (1)
+The message type is not looked at. An Echo Request or another
+informational message quotes no packet: what follows the 8 octets is
+message data (Echo payload, Neighbor Discovery fields and options). It
+is read as an IP header, and the message is accepted if the reverse of
+that flow passes the check. A message that the SA selectors or the
+inbound policies reject can therefore be processed.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+The peer of such an SA can use this to get informational ICMP and ICMPv6
+messages accepted by the host from any inner source address. It is
+enough to put suitable addresses where the kernel reads the quoted ones:
+octets 20 to 27 of an ICMP message (with an IHL of at least 5 in octet
+8), or octets 16 to 47 of an ICMPv6 message. In an Echo Request (ICMP or
+ICMPv6) these are payload; the Echo is answered, and the reply can go
+into another peer's tunnel. A Router Advertisement can carry them too,
+and then installs a default route on an interface that accepts it.
+Neighbor Solicitation, Neighbor Advertisement and Redirect have fixed
+fields in these octets, which makes them harder to build; they were not
+tested.
 
-- [Medium] xfrm: ipcomp_post_acomp() skips skb_zcopy_clear() after
-  trimming skb
+Use the exception only for error messages: those icmp_is_err() names for
+ICMP, and types with the high-order bit clear for ICMPv6 (RFC 4443
+section 2.1). Error messages are handled as before, including ICMPv6
+error messages of unknown type.
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the same
-  SKBFL_MANAGED_FRAG_REFS page leak exists in IPTFS output aggregation.
-- [Low] This problem wasn't introduced by this patch, but
-  ipcomp_input_done2() in net/xfrm/xfrm_ipcomp.c (line 108) checks the…
+This was confirmed on mainline of 2026-12-24, without kernel
+modifications or error injection, with tunnel-mode ESP between network
+namespaces: an informational message from outside the inbound policy was
+processed. A reproducer exists. With this patch such a message is
+dropped (XFRM_POLICY). An echo inside the policy, and Packet Too Big and
+Fragmentation Needed from outside it that quote an allowed flow, are
+handled as before. The xfrm_state.sh and xfrm_policy.sh selftests pass
+before and after (xfrm_state.sh with a wrapper for the test host's old
+iproute2).
 
---
+Fixes: 8b7817f3a959 ("[IPSEC]: Add ICMP host relookup support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yizhou Zhao <zhaoyz24@mails.tsinghua.edu.cn>
+---
+This patch was assisted by Claude Code: Claude Sonnet 5.6.
 
-xfrm: ipcomp: clear SKBFL_MANAGED_FRAG_REFS after trimming skb
+ net/ipv4/icmp.c | 6 ++++++
+ net/ipv6/icmp.c | 6 ++++++
+ 2 files changed, 12 insertions(+)
 
-This commit clears SKBFL_MANAGED_FRAG_REFS in ipcomp_post_acomp() once the
-original fragments have been trimmed. Without this, skb_release_data() skips
-the unref of the newly attached compression output pages and leaks them.
+diff --git a/net/ipv4/icmp.c b/net/ipv4/icmp.c
+index 02cf9d9c11e2..ba795727ccbc 100644
+--- a/net/ipv4/icmp.c
++++ b/net/ipv4/icmp.c
+@@ -1482,6 +1482,12 @@ int icmp_rcv(struct sk_buff *skb)
+ 		if (!pskb_may_pull(skb, sizeof(*icmph) + sizeof(struct iphdr)))
+ 			goto drop;
+ 
++		/* Only an error message quotes a packet after its header. */
++		if (!icmp_is_err(icmp_hdr(skb)->type)) {
++			reason = SKB_DROP_REASON_XFRM_POLICY;
++			goto drop;
++		}
++
+ 		nh = skb_network_offset(skb);
+ 		skb_set_network_header(skb, sizeof(*icmph));
+ 
+diff --git a/net/ipv6/icmp.c b/net/ipv6/icmp.c
+index 7bba9d393295..8e8acbb75f5b 100644
+--- a/net/ipv6/icmp.c
++++ b/net/ipv6/icmp.c
+@@ -1151,6 +1151,12 @@ static int icmpv6_rcv(struct sk_buff *skb)
+ 		if (!pskb_may_pull(skb, sizeof(*hdr) + sizeof(struct ipv6hdr)))
+ 			goto drop_no_count;
+ 
++		/* Only an error message quotes a packet after its header. */
++		if (icmp6_hdr(skb)->icmp6_type & ICMPV6_INFOMSG_MASK) {
++			reason = SKB_DROP_REASON_XFRM_POLICY;
++			goto drop_no_count;
++		}
++
+ 		nh = skb_network_offset(skb);
+ 		skb_set_network_header(skb, sizeof(*hdr));
+ 
 
-> diff --git a/net/xfrm/xfrm_ipcomp.c b/net/xfrm/xfrm_ipcomp.c
-> index c2cc88c8c360f..3ebd6aacb4c79 100644
-> --- a/net/xfrm/xfrm_ipcomp.c
-> +++ b/net/xfrm/xfrm_ipcomp.c
-> @@ -63,6 +63,7 @@ static int ipcomp_post_acomp(struct sk_buff *skb, int err, int hlen)
->  	dlen = req->dlen;
->  
->  	pskb_trim_unique(skb, 0);
-> +	skb_shinfo(skb)->flags &= ~SKBFL_MANAGED_FRAG_REFS;
-
-[Severity: Medium]
-This stops the page leak, but should ipcomp_post_acomp() drop all of the
-zerocopy state here rather than only SKBFL_MANAGED_FRAG_REFS?
-
-After pskb_trim_unique(skb, 0) none of the original fragments remain,
-and frags[] is refilled only with private pages from dsg. The ubuf_info
-in destructor_arg stays attached though, along with
-SKBFL_ZEROCOPY_ENABLE, SKBFL_SHARED_FRAG and, where set,
-SKBFL_PURE_ZEROCOPY and SKBFL_DONT_ORPHAN. ___pskb_trim() does not clear
-any of these, so it is up to the caller.
-
-The leftover state predates this patch and doesn't look like it can leak
-or corrupt memory, but it has some visible effects.
-
-When the compressed skb is freed, skb_release_data() calls
-skb_zcopy_clear(skb, true), so data that was not sent from the user
-pages is reported as a zerocopy success. io_tx_ubuf_complete() then sets
-nd->zc_used instead of nd->zc_copied, and IORING_NOTIF_USAGE_ZC_COPIED
-is never reported. MSG_ZEROCOPY senders similarly miss
-SO_EE_CODE_ZEROCOPY_COPIED.
-
-This also differs from the skb->len > PAGE_SIZE path in
-ipcomp_setup_req(), where linearizing goes through __pskb_pull_tail()
-and ends up in skb_zcopy_clear(skb, false).
-
-The user buffers also stay pinned until TX completion even though
-nothing in the skb refers to them any more.
-
-Finally, the stale flags cause needless copies of the private pages.
-skb_orphan_frags_rx() in deliver_skb() and dev_queue_xmit_nit() will
-call skb_copy_ubufs(), and skb_checksum_help() will call
-__skb_linearize() because of SKBFL_SHARED_FRAG.
-
-Would it work to replace the open-coded flag clear with this?
-
-	skb_zcopy_clear(skb, false);
-
-That completes the uarg as copied and clears SKBFL_ALL_ZEROCOPY, which
-includes SKBFL_MANAGED_FRAG_REFS. It would need to stay after the trim,
-since skb_frag_unref() relies on the managed flag to avoid dropping
-references the skb does not own.
-
-skb_zcopy_clear() does nothing when there is no uarg, so
-SKBFL_SHARED_FRAG on MSG_SPLICE_PAGES or sendfile() skbs would still be
-left set. Should that flag be cleared explicitly here as well?
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but can
-the same kind of SKBFL_MANAGED_FRAG_REFS page leak happen in IPTFS output
-aggregation?
-
-In net/xfrm/xfrm_iptfs.c, iptfs_output_queued() only checks the destination
-skb for a frag_list and for being cloned or shared:
-
-	if (shi->frag_list || skb_cloned(skb) || skb_shared(skb))
-		share_ok = false;
-
-The skb_zcopy() test is applied to the source skb2 only, so a head skb with
-managed frags can still become the aggregation target.
-
-If the first dequeued packet is an io_uring SEND_ZC fixed-buffer skb with
-SKBFL_MANAGED_FRAG_REFS set, iptfs_consume_frags() then adds frags that own
-their page references to an array whose existing entries do not:
-
-net/xfrm/xfrm_iptfs.c:iptfs_consume_frags() {
-	...
-		iptfs_skb_head_to_frag(from, &toi->frags[toi->nr_frags]);
-		skb_frag_ref(to, toi->nr_frags++);
-	...
-	memcpy(&toi->frags[toi->nr_frags], fromi->frags,
-	       sizeof(fromi->frags[0]) * fromi->nr_frags);
-	...
-}
-
-There is no skb_zcopy_downgrade_managed(to) call before this.
-
-It looks like the appended page references can then leak in two ways.
-
-If the skb is freed while still managed, skb_release_data() skips the unref
-of every frag:
-
-		bool skip_unref = shinfo->flags & SKBFL_MANAGED_FRAG_REFS;
-
-		skb_zcopy_clear(skb, true);
-		if (skip_unref)
-			goto free_head;
-
-If esp6_output_head() or pskb_expand_head() downgrades the skb first,
-__skb_zcopy_downgrade_managed() takes another reference on every frag,
-including the appended ones that already own one:
-
-	for (i = 0; i < skb_shinfo(skb)->nr_frags; i++)
-		skb_frag_ref(skb, i);
-
-Only one reference per frag is dropped later.
-
-This looks reachable with IPv6 UDP SEND_ZC over an IPTFS SA, since
-__ip6_append_data() enables msg_ubuf zerocopy when the device has
-NETIF_F_SG and csummode is CHECKSUM_PARTIAL. The socket would also need
-UDP_NO_CHECK6_TX, so that iptfs_first_skb() skips skb_checksum_help() and
-the managed frags are kept.
-
-The packet must also fit in the IPTFS mtu, and the next queued packet must
-fit in the remaining space and pass the share_ok checks. This comes from
-reading the code and has not been reproduced.
-
-Would a separate patch make sense here, either calling
-skb_zcopy_downgrade_managed() on the destination before appending frags, or
-clearing share_ok when the destination skb is zerocopy?
-
->  	__skb_put(skb, hlen);
->  
->  	/* Only update truesize on input. */
-
-[Severity: Low]
-This isn't a bug introduced by this patch, but is the sizeof operand correct
-in ipcomp_input_done2(), which calls ipcomp_post_acomp() on the input path?
-
-net/xfrm/xfrm_ipcomp.c:ipcomp_input_done2() {
-	...
-	return ipcomp_post_acomp(skb, err, 0) ?:
-	       skb->len < (plen + sizeof(ip_comp_hdr)) ? -EINVAL :
-	       ipch->nexthdr;
-}
-
-Without the struct keyword, ip_comp_hdr resolves to the inline accessor
-function in include/net/ipcomp.h rather than the 4-byte header struct. GNU C
-evaluates sizeof on a function as 1, so the threshold becomes plen + 1
-instead of plen + 4.
-
-An inbound IPComp packet whose payload decompresses to between plen + 1 and
-plen + 3 bytes would then be accepted instead of rejected with -EINVAL.
-
-Before eb2953d26971 ("xfrm: ipcomp: Use crypto_acomp interface") the check
-used the struct:
-
-	if (dlen < (plen + sizeof(struct ip_comp_hdr)))
-		return -EINVAL;
-
-Should this be sizeof(*ipch) or sizeof(struct ip_comp_hdr)?
-
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223154912.1027400-1-pointerliu%40126.com
+2.34.1
+
