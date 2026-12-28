@@ -1,105 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798477247;
-	b=HkGqwT0VZ6qhzYjM38IiqhWrP4YgukcpdiH71IA3B1q2NYSkxN18vMNbSzmbUmdqvH/5
-	 KLeDCu1Kreed4rtJqASys8k9nLu4iHNghI/nhoFhXLEe9eRiBkKDWRVJZkHKHCBcyKO3M
-	 4dXtSYAakzAK4/cqksNZptegEv+dgkwpp0mywxOJEjREcudTRNM2zEZhhbkCZz0k9+aro
-	 HmYJ3Ij6nlfJUIbIu0UAfN5xmfu1ULVRXcuAH32uslKS4GK0G8Y+b9FraAhYR39jU4YvD
-	 7UcKYo/k6KQd9PNk9Doh7OOBPmDu6bzOfrFL0IbODSf2481hjwf3TjLlB/kCWdVzIPg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798477247;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:MIME-Version:Received:Received:Received:Received:Received:
-	 From:X-Google-Nh-Sender:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=KVvz94lxnom0tYew/AqiEFkbT9zXoipPcaMMR5BspTA=;
-	b=fbOR7G4WF6SlmcJ+VGygkip6Gi+pIkcbGvyCy7JruznE0ixUyN13Nw//Xic4Lru3s2dP
-	 U1k3mkHD4XSyOag20IeW6rsrSFLf5H+XgiVq5cjzrcuPSCQa9uOqLQ8QM8hBFEuaCC0+m
-	 s1tQrlbG76xJtW1Hx+P+NEqMXxar5WAtorpXFosbYTsDwav3Yzh1qGw2PqXBcVLzKtQfc
-	 H5ZlQe3qy3H4unFs5WQkFXOL746W5e1UVZNd6sjt2hrUgpK0+JAof/RCfHbEQQ9mW1pNQ
-	 /b5sguJp//XGtAlescXImMV+eW/bn5AHdyZfr4HAras7+VxhTaPmchmtVBtgvKX48bw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TrVxrzVp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.53
-Received: from mail-qv1-f53.google.com (mail-qv1-f53.google.com [209.85.219.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798487733;
+	b=swgOHRPaPJ4LbbYDdkSiEhn6zAwdr3jEJurKl1TjFybCgT+jzcdzeprhjGHenJd+F5x6
+	 IqEI8pAzUhRXGtSusH+WUmnmk64sqvcnD6wJme4VLgKoL/ccVv6Mq7d5Y+wBAaL1VeeEU
+	 V/KaL9k0XcOTAJYK+Rf1aNzCiDbVGZ1HS0ykiLODgCZwBoGr0I8p/udC1RGeW2dUfpghe
+	 vyGqHlcHVvn86W8DpBIzw6yIgw3A4Z0BNtnnO5LVSo8vJkvMNzGEU1qc5RyOrYUt8knsf
+	 HUAM7kP6AwOk4s6cGQu2PInv6JvDLUVqKPYMA+usIiYmW2hoZFXiOKkc9cEOhsxAb9g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798487733;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=4K5fY/0/NzbGm/Qp3JKyGZmUANeBQfNwbc4oyL+dCA4=;
+	b=nGfWgpKdwE2b/StypzcFOcq4EocYpjgBFGxjktrldkoE164CNR62LOxEKh3lIiPZDcGg
+	 kVVGuv5lmKWWyJGZ10p49GuK4zZkAAYFPRCOVm+ymO04sJLpCWyL76+7PUu5QGqS0kt61
+	 KmF5uhG/dp+gw8TXmVAnene0sq8yTjJ5r2uunjl4mRPPxPaeODryiIurdp7KVMY5lhGTV
+	 uXWXAm1q8Nk2bl41Uql5tOdzch+LwiYNU9wwztU/poV4IZnspgZdAY7tWGkpp6nRIgEkQ
+	 GzsIzw6Dzpn+mLvUuG/1eugMEvkpjt2gNi1j806RJM/RadBXtyBKCE8yBmKGJM6zLXA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VggOpTb1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C79BF606A682
-	for <ipsec@lists.linux.dev>; Mon, 28 Dec 2026 17:00:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C79BF606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9FB9606A31F;
+	Mon, 28 Dec 2026 19:55:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TrVxrzVp
-Received: by mail-qv1-f53.google.com with SMTP id 6a1803df08f44-926556efd5eso63531066d6.2
-        for <ipsec@lists.linux.dev>; Mon, 28 Dec 2026 09:00:46 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798477246; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ADIYmQskk1eC69LiOS+isvUKDgZbjwfEHvykdTVSVNvjd9Pv3twfxfRX6jhL+e+scg
-         nUFo5cfxfGpGiHvRGJhew+PQLnKTb6NjLprobI9oPAJazyF2bhPdbGVIXlMaNXkTguK9
-         hraycRXl7ONl8Kf+oKQOblIsMdfUpEiwRi0XFTy+zy2ToafVOtNn6t58fDEdGT5RMJdT
-         bO88Om98XdkQYJPL88BJooAdTfX1P9PyUzwNlgd9WoK8e4C4QK3inmgC+6/shr8ujImI
-         o1uhuk3OepxyXbp2TOv+iMhYCLfC4edvhdNUKkGw3KlooskAKvzi7PVEyqY5E7RiSEGh
-         J2XQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :mime-version:dkim-signature;
-        bh=KVvz94lxnom0tYew/AqiEFkbT9zXoipPcaMMR5BspTA=;
-        fh=9asMmbFKTntDBKy3dO6lDlevRKdzkLIHYWOs1GKtI2w=;
-        b=mpk1/1BBcFR2z2VsOJKzlwc0VROIorEDv9G/kz+TwHDBM9Ac6WdejKZ+uz4YdeqYz7
-         Hrzg+7s+e7ohKKTLgGY1KP46hCJmY08fr8mPJBY/CGlua0MvpxaZXkTLId2J2nB9Dk+X
-         3NtJPCiyelZd96tfqhRFGI+SThMtmejrJiv5wZkClaqhKl83byMCgHSqZhLkjdRijdy7
-         dGKbQg+EjTCrNyB5xwD2aHFN6kVWUs/0iclAmRZoYwHufcXQCf7870mLxnvrJiA2mSpN
-         Qtr7YW7EEVmGqFylABsCaRtiyNbccFF5qD6idDvA0JaCWl8lX0RyZDTVjKH4Sh90kAVM
-         qh9w==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798477246; x=1799082046; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KVvz94lxnom0tYew/AqiEFkbT9zXoipPcaMMR5BspTA=;
-        b=TrVxrzVpvx65Zli5GUGuYg1JLT/FRDCufWiYuHD7ByF1+zF0VdNXB//fIAc1gOhFgy
-         0nWKOwC69V/WVoo7JFMoDd3F9mLOW+a9zE3jLTNprq+3t7np1LX3xJrMr2X7w/LSoddb
-         Y98IJEsvP/iY+HpCcu49pnSEtrzJCs6J0AmQcVxVw0l8pV7s3ArqQYYjg4s0LM6eNf5w
-         wQN/A+pCOIyI7JQT+VukwKzua9FLO6tmJmfpe2BPxYhGjZPHmZoKLSMlF06fQb+3MuNm
-         Wb+hDWPQcPzchPykFsjwTouQC40IirC4zSI1gzRfYyO66jePIouHlev0bD4e/2bRa62W
-         9x7g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798477246; x=1799082046;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=KVvz94lxnom0tYew/AqiEFkbT9zXoipPcaMMR5BspTA=;
-        b=Uns1qVlwvrLysPNrwbSYYsg/GPhcQfGNlovLSwaGxnA/VRxcKDV/KOu3rSbg3QeX0h
-         x2x8tGmX6fy1DV45sDJ5sVAmI6QYWz7JNCfEXvl9/ntsSiyk1p8TztL+f3cW7f7jO3tV
-         vYvDzDUmZ6R3LUj2GoC5YAsy5fzIcgL2x+JWGmzSVIMjAbTQTjlqu48S1/cYKNE9Fr0r
-         /vMLy0VWfa8/3gFkhorU0Pses3BEQ+IBlf6Av7mCwM4FpbIpdE7Y3vu0h1mbOxQQE1j+
-         hIJ6BhkYYOiDbsjtdxfnJ+axfewaxZJRKJa7qTg5Ar8SpapaZ7kph6xIfIVuRxUEOD5t
-         Rl/w==
-X-Forwarded-Encrypted: i=1; AL+hErHQubSTQcfny2beIuG2wIn/a1sEwwzvoQ7oIvOMHr94cMLyvirqmuSRC6aRH5lpAKu3ocKgAg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFt2Kv9GXfPI257oZ3ou4A7UqwSst+NYVtoBh5+8J+6YojKNeiv
-	yi8Nof4754adG/mQ2CkGmRD1jNvHITwkwTD4hcq4mTPKv6Aff8++jvvGpj8ywOqvRUQeTDkXaGw
-	Y1SW8r7RNo54nW7WX2cb1u+Dupk3IPLM=
-X-Gm-Gg: AZFdTZdzNvfLCDtGG5IZjOTO0aFu3V4TLPlyeMCtFn5lRdIo1BaumIY9NmlXYim69b0
-	zgmgDJ+LdBK8Pyt5dF7B5KccLQUpn8La2wdYFGbBsFie8KFLByhbuqSEcucJ1DaL29/8IarRrKu
-	brW0b3APkWYRmHDCRQxL8OnbVIwNyaOGmFp9qxpozD/KwqfDDiIYftu1MxAoMNWLBl9CdvKax4S
-	RPQbEmlG8QzQIErtwthuEqfmvlO3k9p9mYyHA15KDGIfdUbb8oSV5JLynQjwTMYV/ws7FUkbf4o
-	nFXdWeJF/ovBYr0fowMkJgiwKT34hmIFcYwsHLregf707TOzdA7Se23pdgOn7O0ObNqDvs+evdg
-	uioSY3Pku+gBhz/epzWN3eua7B901tk/dcP6v0/6duCwhRyYqOfef4Mn8vgo4tbTLTBKq92Krot
-	/Nw28=
-X-Received: by 2002:a05:6214:62d:b0:924:8f56:4f60 with SMTP id
- 6a1803df08f44-9249fe6efc1mr368283036d6.45.1798477245457; Mon, 28 Dec 2026
- 09:00:45 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Mon, 28 Dec 2026 12:00:41 -0500
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Mon, 28 Dec 2026 11:56:56 -0500
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VggOpTb1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2B131F000DA;
+	Mon, 28 Dec 2026 19:55:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798487733;
+	bh=4K5fY/0/NzbGm/Qp3JKyGZmUANeBQfNwbc4oyL+dCA4=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=VggOpTb1c1nZq3+E4ychIDgmWEihOhWN0mEhtTE93G0DMgn30ShoimWfIRj+tGI+a
+	 CJgpRKTSH8D0T9a6DfhOOQL+85f7Q97Fcts0u3zIz2phebVEHCC3CU2RszTMmkI+Bq
+	 Rzo6IF3xHuH+0K/G3COrZ97j8pD4/M5/rJj1iKmdD6nQESOJmRN1BvrrwWhMyW7DuZ
+	 2l4clKht9pY8gyuoIxekSHLceGzKqvGPgG1MUVwdERjulLS9cZBS/b8RIVEIqFsr48
+	 pCqyg+xE00l1M0wgHQ2zSlxkxiSyK/HaNtkaAtIyckj7QXY8wqmXa3Md+Pw12S5dhY
+	 3dWeRHpYHdrNA==
+Subject:
+ Re: [PATCH net] xfrm: do not let xfrm4_transport_finish() return -EINVAL
+From: netdev-bot+sashiko@kernel.org
+To: xmei5@asu.edu
+Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, netdev@vger.kernel.org,
+ ipsec@lists.linux.dev, linux-kernel@vger.kernel.org,
+ co+300a988eece0cda0@bugs.sh, stable@vger.kernel.org
+Date: Mon, 28 Dec 2026 19:55:32 +0000
+Message-ID: <179848773252.179043.4790999061703153174@kernel.org>
+In-Reply-To: <20261224194259.3815118-1-xmei5@asu.edu>
+References: <20261224194259.3815118-1-xmei5@asu.edu>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -109,157 +65,197 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Mon, 28 Dec 2026 11:38:48 -0500
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Mon, 28 Dec 2026 11:13:21 -0500
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Mon, 28 Dec 2026 11:02:40 -0500
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Mon, 28 Dec 2026 09:05:57 -0500
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Mon, 28 Dec 2026 08:52:13 -0500
-From: liu1298662399@gmail.com
-X-Google-Nh-Sender: AW_J_UprDPxbKOkclZL6xwPNxQW7bQ-XLxHaKvqfhCpFyvnX7vJexvbd_L9IGbfkfSHG-raT574ZM-NBfzRF8DWye9Gu9dMpDwZhpf8JFvy3pBgF4Dn8LkOIfV29_CcDejned4BEcRp3S5Wya6AHH3Tw9WWVmZiwRLo0zwukZ2wH3yfy1hojI6CTfbHgrpCkFI2EUR1TW3YpU3MqcvKXx2s-RJtpBPRmSIvJUY44Hx7ziZYJjHopXNB_B8AssdCSizdNpg
-Date: Mon, 28 Dec 2026 12:00:41 -0500
-X-Gm-Features: Aa3M54pEUENa6vtYpKH8RW2vZnJfXy17V4hng-m_-NBTd-injeXaqelxuK0k7BQ
-Message-ID: <nh-3778980e-62d7-4314-a63d-0b428c3f234c@google.com>
-Subject: [PATCH 6.12.y] inet: frags: prevent acceptance of partially
- authenticated reassembly
-To: stable@vger.kernel.org
-Cc: netdev@vger.kernel.org, ipsec@lists.linux.dev, 
-	steffen.klassert@secunet.com, herbert@gondor.apana.org.au, 
-	Jeremy.Jean@oss.cyber.gouv.fr, edumazet@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-From: J=C3=A9r=C3=A9my Jean <Jeremy.Jean@oss.cyber.gouv.fr>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-[ Upstream commit 6fb4e32f2ce3234ae0c416872e911706a3484430 ]
+Critical: 0 (1) · High: 1 (1) · Medium: 1 · Low: 0
 
-A reassembled skb retains the secpath from its first fragment, which
-makes it possible for the final policy check to accept bytes that were
-not covered by the transform recorded on the skb. This can affect IPsec
-tunnel traffic, including AH and ESP, and allow a packet to be accepted
-even though only part of its payload was authenticated.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Reject a fragment when its secpath differs from the fragments already
-in the queue, and keep overlap statistics limited to actual overlaps.
+- [High] The fix closes only one of two return-value collisions on the
+  line it modifies.
+- [Medium] The commit message justifies the fix with an ownership claim
+  that the code contradicts.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: J=C3=A9r=C3=A9my Jean <Jeremy.Jean@oss.cyber.gouv.fr>
-Reviewed-by: Eric Dumazet <edumazet@kernel.org>
-Signed-off-by: Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>
-[ jiawen: Adapt the inet fragment API and IPv6 statistics for 6.12. ]
-Assisted-by: Codex:GPT-6
-Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
----
-Backport validation: A 6.12.123 QEMU queue probe accepted mixed secpaths
-before the fix and rejected them after it. No end-to-end IPsec policy
-bypass was tested.
+Pre-existing issues:
+- [Critical] This problem wasn't introduced by this patch, but the IPv6
+  counterpart has a similar return-value collision on !CONFIG_NETFILTER…
+- [High] This problem wasn't introduced by this patch, but handle_esp()
+  in net/xfrm/espintcp.c:52-55 discards the return values of…
 
- include/net/inet_frag.h  |  1 +
- include/net/xfrm.h       | 17 +++++++++++++++++
- net/ipv4/inet_fragment.c |  5 +++++
- net/ipv4/ip_fragment.c   |  3 ++-
- net/ipv6/reassembly.c    |  5 +++--
- 5 files changed, 28 insertions(+), 3 deletions(-)
+--
 
-diff --git a/include/net/inet_frag.h b/include/net/inet_frag.h
-index 6aea2d1ac376..c1fb419a9cf0 100644
---- a/include/net/inet_frag.h
-+++ b/include/net/inet_frag.h
-@@ -173,6 +173,7 @@ extern const u8 ip_frag_ecn_table[16];
- #define IPFRAG_OK	0
- #define IPFRAG_DUP	1
- #define IPFRAG_OVERLAP	2
-+#define IPFRAG_MIXED_SECPATH	3
- #define IPFRAG_TOOBIG	4
+xfrm: do not let xfrm4_transport_finish() return -EINVAL
 
- /* Max sum of the truesize of fragments in a queue. This keeps the sums
-diff --git a/include/net/xfrm.h b/include/net/xfrm.h
-index 1c5bef6de4c7..1329c3148063 100644
---- a/include/net/xfrm.h
-+++ b/include/net/xfrm.h
-@@ -1129,6 +1129,23 @@ secpath_reset(struct sk_buff *skb)
- #endif
- }
+On !CONFIG_NETFILTER builds, xfrm4_transport_finish() returns -iph->protocol
+to request a resubmit, and inner protocol 22 collides with the -EINVAL value
+that the IPsec protocol multiplexers read as a decline. The patch skips the
+shortcut for that protocol number, so the packet is delivered through
+xfrm4_rcv_encap_finish() instead.
 
-+static inline bool
-+secpath_equal(const struct sk_buff *skb1, const struct sk_buff *skb2)
-+{
-+	const struct sec_path *sp1 =3D skb_sec_path(skb1);
-+	const struct sec_path *sp2 =3D skb_sec_path(skb2);
-+	int i;
-+
-+	if (!sp1 || !sp2)
-+		return sp1 =3D=3D sp2;
-+	if (sp1->len !=3D sp2->len)
-+		return false;
-+	for (i =3D 0; i < sp1->len; i++)
-+		if (sp1->xvec[i] !=3D sp2->xvec[i])
-+			return false;
-+	return true;
-+}
-+
- static inline int
- xfrm_addr_any(const xfrm_address_t *addr, unsigned short family)
- {
-diff --git a/net/ipv4/inet_fragment.c b/net/ipv4/inet_fragment.c
-index 8ecd70b4f20f..bce0b95befcd 100644
---- a/net/ipv4/inet_fragment.c
-+++ b/net/ipv4/inet_fragment.c
-@@ -24,6 +24,7 @@
- #include <net/inet_ecn.h>
- #include <net/ip.h>
- #include <net/ipv6.h>
-+#include <net/xfrm.h>
+> The loop then passes an skb
+> that xfrm_input() has already consumed to the next handler, which reads a
+> stale XFRM_SPI_SKB_CB() and dereferences an attacker-controlled offset in
+> xfrm_input_state_lookup().
+>
+> xfrm_input() always consumes the skb, so it must never return a value that
+> means "declined".
 
- #include "../core/sock_destructor.h"
+[Severity: Medium]
+Is the statement that xfrm_input() always consumes the skb accurate?
 
-@@ -443,6 +444,10 @@ int inet_frag_queue_insert(struct inet_frag_queue
-*q, struct sk_buff *skb,
- {
- 	struct sk_buff *last =3D q->fragments_tail;
+On the path being fixed, xfrm4_transport_finish() in net/ipv4/xfrm4_input.c
+returns before anything queues or frees the skb:
 
-+	/* The reassembled skb keeps the first fragment's secpath. */
-+	if (last && !secpath_equal(last, skb))
-+		return IPFRAG_MIXED_SECPATH;
-+
- 	if (skb->truesize > INET_FRAG_MAX_TRUESIZE - q->truesize)
- 		return IPFRAG_TOOBIG;
+	if (!async && -iph->protocol != -EINVAL)
+		return -iph->protocol;
 
-diff --git a/net/ipv4/ip_fragment.c b/net/ipv4/ip_fragment.c
-index 62c8bcbce628..eb592c055434 100644
---- a/net/ipv4/ip_fragment.c
-+++ b/net/ipv4/ip_fragment.c
-@@ -381,8 +381,9 @@ static int ip_frag_queue(struct ipq *qp, struct
-sk_buff *skb, int *refs)
- 		err =3D -EINVAL;
- 		goto err;
- 	}
-+	if (err =3D=3D IPFRAG_OVERLAP)
-+		__IP_INC_STATS(net, IPSTATS_MIB_REASM_OVERLAPS);
- 	err =3D -EINVAL;
--	__IP_INC_STATS(net, IPSTATS_MIB_REASM_OVERLAPS);
- discard_qp:
- 	inet_frag_kill(&qp->q, refs);
- 	__IP_INC_STATS(net, IPSTATS_MIB_REASMFAILS);
-diff --git a/net/ipv6/reassembly.c b/net/ipv6/reassembly.c
-index 34031424c978..8206be907f17 100644
---- a/net/ipv6/reassembly.c
-+++ b/net/ipv6/reassembly.c
-@@ -236,9 +236,10 @@ static int ip6_frag_queue(struct net *net,
- 		err =3D -EINVAL;
- 		goto err;
- 	}
-+	if (err =3D=3D IPFRAG_OVERLAP)
-+		__IP6_INC_STATS(net, ip6_dst_idev(skb_dst(skb)),
-+				IPSTATS_MIB_REASM_OVERLAPS);
- 	err =3D -EINVAL;
--	__IP6_INC_STATS(net, ip6_dst_idev(skb_dst(skb)),
--			IPSTATS_MIB_REASM_OVERLAPS);
- discard_fq:
- 	inet_frag_kill(&fq->q, refs);
- 	__IP6_INC_STATS(net, ip6_dst_idev(skb_dst(skb)),
+xfrm_input() passes that value up unchanged, and ip_protocol_deliver_rcu() in
+net/ipv4/ip_input.c keeps using the same skb:
+
+	protocol = -ret;
+	goto resubmit;
+
+That looks like ownership being handed back to the caller, which is also what
+the first sentence of the commit message describes.
+
+Would it be more precise to say that an skb which has already been
+decapsulated, with its control block overwritten, is offered to another
+handler as if it were untouched?
+
+The crash also seems to need a second handler registered after the one that
+returned -EINVAL, for example the xfrm interface handler ahead of esp4. With
+only esp4 registered, xfrm4_rcv_encap() in net/ipv4/xfrm4_protocol.c leaves
+the loop, sends an ICMP port unreachable and frees the skb.
+
+Could the commit message mention that precondition, so that backporters can
+judge exposure?
+
+> diff --git a/net/ipv4/xfrm4_input.c b/net/ipv4/xfrm4_input.c
+> index f6f2a8ef3f884..eea188b74e18b 100644
+> --- a/net/ipv4/xfrm4_input.c
+> +++ b/net/ipv4/xfrm4_input.c
+> @@ -55,7 +55,7 @@ int xfrm4_transport_finish(struct sk_buff *skb, int async)
+>  	iph->protocol = XFRM_MODE_SKB_CB(skb)->protocol;
+>  
+>  #ifndef CONFIG_NETFILTER
+> -	if (!async)
+> +	if (!async && -iph->protocol != -EINVAL)
+>  		return -iph->protocol;
+
+[Severity: High]
+Can this still leak the skb when the inner protocol is 0?
+
+For inner protocol 0 with async == 0, the new condition in
+xfrm4_transport_finish() is true and the function returns -0, which is 0.
+Callers read 0 as "skb consumed", but at this point the skb has been neither
+freed nor queued.
+
+A next header of 0 appears to get this far. esp_input_done2() in
+net/ipv4/esp4.c only filters IPPROTO_NONE:
+
+	if (err == IPPROTO_NONE)
+		err = -EINVAL;
+
+and xfrm_input() in net/xfrm/xfrm_input.c only rejects negative values:
+
+	if (nexthdr < 0) {
+
+The 0 is then returned through:
+
+xfrm4_transport_finish()
+  -> xfrm_input()
+    -> xfrm4_rcv_encap()
+
+ip_protocol_deliver_rcu() resubmits only for ret < 0, and on the ESP-in-UDP
+path udp_queue_rcv_one_skb() in net/ipv4/udp.c treats ret <= 0 as handled. It
+looks like nothing frees the skb in either case, so the skb, its secpath with
+the xfrm_state references, and its dst reference are all lost.
+
+A peer with a transport-mode ESP SA, or a local user able to configure SAs in
+a user/net namespace, could repeat this until memory is exhausted. The early
+return of 0 predates this patch, but it is the same kind of return value
+collision on the line being changed.
+
+Should protocol 0 be excluded here as well, for example:
+
+	if (!async && iph->protocol && iph->protocol != EINVAL)
+		return -iph->protocol;
+
+or could the shortcut be removed, so that these packets go through the
+NF_HOOK()/xfrm_trans_queue() path, which takes ownership of the skb?
+
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch, but does
+handle_esp() in net/xfrm/espintcp.c leak the skb when this shortcut is taken?
+
+It discards both return values:
+
+	if (skb->protocol == htons(ETH_P_IPV6))
+		xfrm6_rcv_encap(skb, IPPROTO_ESP, 0, TCP_ENCAP_ESPINTCP);
+	else
+#endif
+		xfrm4_rcv_encap(skb, IPPROTO_ESP, 0, TCP_ENCAP_ESPINTCP);
+
+With CONFIG_NETFILTER=n, a synchronously decrypted transport-mode ESP-in-TCP
+packet makes xfrm4_transport_finish() return -iph->protocol and leave the skb
+for the caller to resubmit. handle_esp() neither resubmits nor frees it.
+
+Each such packet would then be lost, along with its skb, secpath/xfrm_state
+references and dst reference. After this patch, only inner protocol 22 avoids
+this on IPv4.
+
+The IPv6 call looks affected in the same way, since xfrm6_transport_finish()
+in net/ipv6/xfrm6_input.c returns 1 with the skb still live.
+
+Removing the synchronous shortcut would cover the IPv4 case. Alternatively,
+could handle_esp() honour the resubmit request? This comes from reading the
+code and was not reproduced.
+
+[Severity: Critical]
+This isn't a bug introduced by this patch, but can the IPv6 counterpart hit a
+similar return value collision and end up in a BUG_ON()?
+
+On !CONFIG_NETFILTER builds, xfrm6_transport_finish() in
+net/ipv6/xfrm6_input.c requests a resubmit with a positive value:
+
+	if (!async)
+		return 1;
+
+For ESP-in-UDP over IPv6, xfrm6_udp_encap_rcv() forwards that 1 unchanged,
+although its own comment says:
+
+ * Returns >0 if skb should be passed to UDP.
+ * Returns <0 if skb should be resubmitted (-ret is protocol)
+
+udpv6_queue_rcv_one_skb() in net/ipv6/udp.c only returns early for
+ret <= 0, so the decapsulated skb falls through to normal UDP processing:
+
+udpv6_queue_rcv_one_skb()
+  -> udp_csum_pull_header()
+    -> skb_pull_rcsum(skb, 8)
+         BUG_ON(len > skb->len);
+
+By then skb->len is the inner payload length chosen by the sender, and there
+does not seem to be a length check on the way. A synchronously decrypted
+transport-mode packet with an inner payload of 1 to 7 bytes would then trigger
+the BUG_ON() in softirq context.
+
+With a longer payload, the first 8 bytes are stripped and the rest of the
+decrypted data is queued to the encapsulation (IKE) socket instead of going to
+the inner protocol.
+
+Should xfrm6_udp_encap_rcv() translate the resubmit request into the form its
+UDP caller expects, or should the IPv6 shortcut be dropped too? This also
+comes from reading the code and was not reproduced.
+
+>  #endif
+>
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224194259.3815118-1-xmei5%40asu.edu
