@@ -1,106 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798469869;
-	b=2PGP5787cb/y8In+UsgShRic4bqSkburOK+LxRNFTJo5tJtClNvkYDyQntD1FmjoZR7D
-	 6kohCrYoLp+m/P9ySMCu5t5yh7y5DjnUVZvnM5PrItanWct9/NDX1QjJnTMIjUXDoZ3MZ
-	 bqWOdoqaWWBTqkgvWXZt3C17fNRyaOzmEntVnvh4CY8MkaBUXG2fR8VQno4vNCMPfuPTw
-	 YcQ0GXmaaE0HwPwzgqRGuSg+q7ou7m8gPz5osc4HCGIxWuHJzlgcVGJZ0VxqYQdBXSV7K
-	 GBC+v7/q8ui4gX+SEJFT+5xR2yTO0ArDXliy0OddLkK39b70f65pRcAtpfiIFBD2/Ng==
+	t=1798470038;
+	b=kJ6PYpDPyf1Sr+dYYXALkzLJ/6BQ/YrihMrdld7Ui2f9+MZAjlPBybeqrbTybudZ3irJ
+	 RM0Qcmo+Adf5DvNNZdEUVIWtkzRYZ/L1G+ml8eAGRF7fnp7+NIxHkWa1AdQrEfZDACUvq
+	 JQUW9Q8+1ybvbA4Hb6slSg331AzKOHRG/RP2OWzEWuOeD8vTm+QFi8829G8z4x9dPNzp4
+	 z8+YorV82UTfZUWUJTr70N4/BZL+9LAE+c43FKsgAE1Zyr2WotbA4bR5lCxLkH6eDy0A+
+	 qPzFlgXPxe9ubzGHTJyMxc0RYmPLHUcHlwY45g1GKsvDuc4uDQvzb5ujScPIRUTey0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798469869;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Bo1+f2LpWwlCMh2QoSVxsr8jjS11VQfyKrs2hmBxbEk=;
-	b=2sfDiO2LsU4OYZMRr7nQnuDgQormnVpV8w0xFqg2WKhcE2Ao8u1g1ASqCq6Wypxmy1qO
-	 JaCx52CVOOdP4qvaEPAlW1tkpeoPJ0WqoRNM5J/9AHAZYubIPQTf6N3sDRysMuhqQYTel
-	 GcWcBhBc94Kxb5vhDpPNphxLn8JQBcFOjY4HDhqlpXuLMTsbIWFTwRZzcOxZoQle9T9QA
-	 /m3/+hAjkEZq2cgLaL/mw05I71oYod6hD6VDmuhXNHekdGCddq7xQlFCfbp3ArOvzZrbz
-	 Xy0xip516N8iIQUpZYuzZnNM1/Qe4W0CJFvB5XtlwCreRlvymwCccBBuuq77Z9Sw7+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798470038;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	b=ZWLFuu4aZLP6c++ZWiyso0iNzrVN4f3ZYjFKoUD9NWSBJ8vuXhtD0LEzH7PznYJI3z3/
+	 ikroYqLzOOUKdBk60ptTYhXVwGDPFoknq5kMUkty87g2tHO/uqlD7Pwm/ziMlbSR5bsut
+	 yC2d0mP79Kzi4dKBkxs1Th6LLPNxvxesYvFACw3tVKHzD9d80chTspo20FM2vbacTLK45
+	 37nVL7N7CnDWtm+Ft0w/YS5DEoID1BGfMVJcP71y6/De0xQQOWmb3gS+5PBUoh4caY8Td
+	 T2yU3h2+zdNERa3rk3AXw/7YaEQYQiz5/IttRk5bRhGZEM9+BHvpndkf8NEFwo0d30w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YiJ98Oqa;
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DpBUIEun;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23C50606A69E
-	for <ipsec@lists.linux.dev>; Mon, 28 Dec 2026 14:57:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23C50606A69E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EACB6606A685;
+	Mon, 28 Dec 2026 15:00:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YiJ98Oqa
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f71bcc2762so29034735ad.3
-        for <ipsec@lists.linux.dev>; Mon, 28 Dec 2026 06:57:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798469867; x=1799074667; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Bo1+f2LpWwlCMh2QoSVxsr8jjS11VQfyKrs2hmBxbEk=;
-        b=YiJ98OqamNiT4Mk31eOznaAugIUJtCunawZchgt8IrgHVEGW1guVdeHlFQZSaLIIfL
-         082kFK5iuTwqXeK3Rj1YkfsIG770tsA6BGF6H0J2VykylooTEuV/X9GK1i9amouAoLzX
-         2TXkzfZTa0Xk7oSaFjAzN02sThbyy/yz0ZaRqBzdC5lXa3jr/yqkf6mpFTeEzu11InTI
-         rdSTQz7D7Eqwl5Bu06yZLhrlcH3RwcHnLe+edreuT0kUvBQEntFHJMzP9UR3Oy82uo72
-         y9CX6HhwC4N3PoixmAc6WwkuNKEaBgMP5sY/3U2qXzAT/EVA1nppxCyPfMrGIeZV5jYE
-         zLWw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798469867; x=1799074667;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Bo1+f2LpWwlCMh2QoSVxsr8jjS11VQfyKrs2hmBxbEk=;
-        b=hYTLVny/KqUxx5zVGHozO//+Ed32TrjBN+bfmLd8kGnNp3DMp63lmR5lQGts88xvq1
-         v0EjJoABQ0H5RZ1aksEZmg7GUI3Zf/pMozdow2kN7/Lo8F5KvhXQNrvFghHhRuI9Ubpr
-         RqiUM0edcraozJ8pwUYGGCPoRfHZfQn1ezWPSKjv7XnpvF1UX2t62LLmSMEdxM27Ps8I
-         uYxvzBRdf0Or7M/b7sS3nyqJ6X1cbPcsRxsTSuA6eaB+cHiETf4KNG6mShz0GjSug+Wa
-         K5fUtUYkQoXQVqfmpm8dgsajgjiT0/GF4XL/FGCo0xIY5Pot+svwfjD4azTtIliM4nWm
-         9rNw==
-X-Forwarded-Encrypted: i=1; AL+hErELtMm3fO2sFr/7n2xmZeXXUxHjeJM13ZTIlnH/q/c0oYbNK8aoyMOKKA24Xtrg0W00tUklzw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEzxjx93FC5FLBjlnxrNydYlAGTFneQPoHcnuzv10heQD11Maab
-	J3ozLAyrJp77ZrxypMMm+NaWvls113KQv5dPMkYXQ3qNL8d6e/S+cPcy
-X-Gm-Gg: AZFdTZfcQmi8p9RIBXEm6qLzz+nN4gOWA0GQtSNVXMfrZyxzbIOtzGx2xI2QbiU2Joe
-	o+NIqPKpMFozGLwyGvOXhQLbNpV74NjovrphWmUYQ9dhAyGgjfZSmKA06c34QglIHmeeJU7vEUs
-	n3yIiQwfUMYWUeqXlFXbjKT5tVujzED7ea+AvP0tTkR5n52a7kQ4Y0C3AhqoWgEHv7ysVAW6vdT
-	TCDs0ziAkY6VDbTbvmHlLFYUYAoE5gTEvNR8Hql/NUd5ovKjb77zOpHgag5pZsryWmVs8zKMLVR
-	g/nQAbme0uiecpyJj6Ai3vdNm/DqU2bs7R2KhMTL6Sxj61xnoT3GB/BdfZb98B+GCI4lvq5E7r4
-	/BZZwEzBcWCPtOr32wmCBBfX13o3u9cbqqzWdMfiBkWSMr31h3Pg974i2i+x0uzZZuW8tfeEbAS
-	UdqrNiLsk3EIa3WiMsJwYrI/JksPkP7lKkM/lpFeJQXhN1twH6sQvJA4j00DR9s7m7RHLQafVpY
-	qXjNsbDaGcMO3W8VTEqQIeIVN6mQaIdg/prI0oVSgcVOr5384lQF/XwGq3oPrAWfgRmaDdkXwUu
-	gkxQRIfxH3AR9LATYqMU1QZofMuafnJksZcF9X7G707R3Mue1hO+c9jSSyHon6uMRX9IPaCkANo
-	bKtYLBSbuLFEK8QBngW0arQcmRNV2WxQOOpx2UcWVevgwimvAgqIbEmPOq1q3IpIPMFXbhS57BF
-	W86T/CLmfSo4lSz1IrwwUDHXD8QPqCflFRC1/zOyUd0Os5gHM3nZCja6VcGwFOYMn9S7NktOh9L
-	eRQcuokQygBFLBzN8ZKUCmjvR9lqN2FY+C8IW/lfx2hV6UJUrhGMOTl0GMu6twgpPCnUh26itUj
-	MsTzoClJSHEvAaqL4qEYUrWL0A==
-X-Received: by 2002:a17:902:ec8a:b0:2f0:4200:7bae with SMTP id d9443c01a7336-2f77210e768mr188862955ad.7.1798469867511;
-        Mon, 28 Dec 2026 06:57:47 -0800 (PST)
-Received: from tokyo ([2001:569:7cd6:8100:ae4d:655:60c0:d094])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f73c617507sm156708485ad.76.2026.12.28.06.57.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 06:57:47 -0800 (PST)
-From: Atharva Vartak <atharva.a.vartak@gmail.com>
-To: Steffen Klassert <steffen.klassert@secunet.com>
-Cc: Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Atharva Vartak <atharva.a.vartak@gmail.com>
-Subject: [PATCH ipsec v2 2/2] net: migrate xfrm_backlog when a CPU goes offline
-Date: Mon, 28 Dec 2026 09:57:37 -0500
-Message-ID: <20261228145737.204161-3-atharva.a.vartak@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DpBUIEun
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 345831F000DA;
+	Mon, 28 Dec 2026 15:00:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798470037;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=DpBUIEunk4FVh1nyq3x11o9QQbESlQ2Y/K/JO4fPz2ojDEqX/6jpwJCFJ5oC3zYw1
+	 eRSYH5pD3x8v6tCHwfWCM/iMyZ3av3saLjrcKZcTedo/lcU/BO7qCsEuc6OvocZr94
+	 QP29IveWlSp6RIs+HObAMxuXqUca4D9p0BfOwmSRg43bZJemPygnQomVYQ2RW262jx
+	 iH8CqazKy5oEvpsgwjv36DvFQ+xvpLmg5ZAVqqKyyHE5C9bWHJK8vsfWK9yyW4m8bo
+	 jCVd+C3lkum/hUES5jQfF3T7WWtvlOuoI7Ni0fNgpXs+MgXZkjHLy+jHa5DTkRngSR
+	 lFlCtl+qiV3dg==
+From: netdev-bot+sinfo@kernel.org
+To: Atharva Vartak <atharva.a.vartak@gmail.com>
+Cc: Steffen Klassert <steffen.klassert@secunet.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>,
+ "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
+ ipsec@lists.linux.dev, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH ipsec v2 0/2] xfrm: fix UAF in xfrm_dev_resume() during
+ async ESP crypto
+Date: Mon, 28 Dec 2026 15:00:36 +0000
+Message-ID: <179847003672.3287.17123904439544338194@kernel.org>
 In-Reply-To: <20261228145737.204161-1-atharva.a.vartak@gmail.com>
 References: <20261228145737.204161-1-atharva.a.vartak@gmail.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -110,51 +66,22 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-xfrm_dev_resume() parks skbs on the per-CPU softnet_data.xfrm_backlog
-when the TX queue is busy, and xfrm_dev_backlog() retries them from
-the NET_TX softirq of that CPU.
+Hi!
 
-dev_cpu_dead() migrates the completion queue, the output queue, the
-NAPI poll list and the input queues of the dead CPU, but not
-xfrm_backlog.  Skbs left there are never retried and never freed.
-Now that each of them also holds a reference on its net_device, they
-would additionally block unregistration of that device in
-netdev_wait_allrefs_any().
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-Splice the dead CPU's xfrm_backlog onto the current CPU's list.
-dev_cpu_dead() already raises NET_TX_SOFTIRQ, which runs
-xfrm_dev_backlog().
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-Fixes: f53c723902d1 ("net: Add asynchronous callbacks for xfrm on layer 2.")
-Signed-off-by: Atharva Vartak <atharva.a.vartak@gmail.com>
----
-Changes in v2:
-- New patch.
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
- net/core/dev.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/net/core/dev.c b/net/core/dev.c
-index d11296224dce..fd4910ed6b54 100644
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -13195,6 +13195,14 @@ static int dev_cpu_dead(unsigned int oldcpu)
- 		oldsd->output_queue = NULL;
- 		oldsd->output_queue_tailp = &oldsd->output_queue;
- 	}
-+#ifdef CONFIG_XFRM_OFFLOAD
-+	/* Append xfrm backlog from offline CPU, xfrm_dev_backlog() will
-+	 * retry these from the NET_TX softirq raised below.
-+	 */
-+	spin_lock(&sd->xfrm_backlog.lock);
-+	skb_queue_splice_tail_init(&oldsd->xfrm_backlog, &sd->xfrm_backlog);
-+	spin_unlock(&sd->xfrm_backlog.lock);
-+#endif
- 	/* Append NAPI poll list from offline CPU, with one exception :
- 	 * process_backlog() must be called by cpu owning percpu backlog.
- 	 * We properly handle process_queue & input_pkt_queue later.
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-2.56.1
-
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
