@@ -1,100 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798458495;
-	b=ffVb6ynvIvOSBJ3iPi64iGmscOm3KDeMKYe0hHco5Jy1qS+6WMpYTpIdaTz4n0csUm4g
-	 6oNrNwXQfdJlfh1bZyfYhlogtuVm9PP/dZBov1smHgkGyzLfyB2smgZrfzGAqx0JFnCIC
-	 jxfyBXkZBERyL4zX/yQqMXMv+IT6082M+TpPDzRRrVEs/lu8PerZLH/I83gcb2QkOTQbJ
-	 0mXOPo1aLZD2NA7HOOWd6HlkFMuSuIo5HQ6IKcl3kxMZF3AEV5MWaCseap3QFB88gFC4Y
-	 +Y201PjyfS0gt6SSDuGovg84s9iRpTBd4EzVVuAN1V5C92thuwDy5chUn3Y3ixaHTFA==
+	t=1798461131;
+	b=tE3agE3L6B5/zfGXX0qoJpJYQY2m4+we3tMZzoRElDF3iamaFLA0XMBbax5Lj939R/Sp
+	 MMm93Rk5unrSt/kTuLettpqXQjppLyjQWc78Aw4xzuEhYcnTqnl/jTaFLcwnlzBr6kCFy
+	 yRt97a08tqCn+5Z+9hxvutjoDFaXbh8xRrY+Xe0TTJeRzZ8b07sS/+kB0mpGrKukH/Wl4
+	 4RqEEguRzyAsIlXYZ4toMrE3t4A9iKD1hFk68qjQ+ku9mn4ycU6fwEKclzHW4QLhQFkUB
+	 uVqJg8VMkWpMmNrGr8WKXSzguB6jJIpXUwOmVUR5EKglL7gQ0jwaek6E+3mc/Bb8Mtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798458495;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=556s7BFxN9ypOIhl+M28k+TlBiHXVyjbQtucNSJ4JtY=;
-	b=mjbhAxz6GR21nQ6jlqhJqCXvsL95RfQq0FiPuj30chbnbmeyODOtaTE39RjJXX9ioL8t
-	 tpLhZw0XeLhzFhnXLhL9GOWjTnTp3oFIakMJzDrs4F8PpUwst1ZjLbXRvHcPZI6dZ1eSd
-	 /iMWZigzLHPEWmfV8fXV3dTze1XCQWOw0SOY3PUcUhuewBKlDIiotokJA8B7d52cAofC5
-	 qnBSKWVA+RVLcEAQ4UBgKab/SAOZfZDJ2KXvPfBAB91LVizQBKeM1umi9UzhKK5P2Sj7H
-	 8EbQPUXa01HpZ4umFIP2CZqu48x3Se0v34GIWlIN2kAXnosbdMq7X0ErMs0cwXR0Rww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798461131;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=kdmquPEPiDrrCcvbTifsVq0kNeHCz1evKooiwrvvCmc=;
+	b=eTn3AYEV+OJP7qf8ukT8M/ve02UJ6pD8/vR2ZpMAj2mcLMAnwSptKs05HpAwY+uoV1WW
+	 W0VY5IEsf4jJRrK77ulnR74S//kGwInj3IChFZRKq2RXcwjMyjJynN7QlIkeR65ncCh4U
+	 WFmCatPHJZxBd1AkM2/rEXjYKzJPkqzm9NyvEmbaGFl1vd7a81ZiR9XEd1xGH6oOuIgyL
+	 vvnZ2rjGTiMuh5HPxpvK+Qb5VKA9V3mhCGisb+mcNU2kiAgGPztzT4eSGY/4FivRmsU4V
+	 lI/ar3DV3tFgfEyOW4ddj9UFvW0hxwkQ1rMRKfYo+/Wxt7niLQOsOMw2Gw0rylRbJhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ikvcbz/M";
-	arc=none smtp.remote-ip=209.85.210.179
-Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z4VvcVV3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16B13606A682
-	for <ipsec@lists.linux.dev>; Mon, 28 Dec 2026 11:48:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16B13606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F40A606A31F;
+	Mon, 28 Dec 2026 12:32:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ikvcbz/M
-Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8c4cc85a315so3433486b3a.0
-        for <ipsec@lists.linux.dev>; Mon, 28 Dec 2026 03:48:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798458494; x=1799063294; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=556s7BFxN9ypOIhl+M28k+TlBiHXVyjbQtucNSJ4JtY=;
-        b=ikvcbz/M6gK20L0SyDQFa+M2OpdCpCNahafYX3HODixXR5TnpkHMGydL9IMy1Dfs2q
-         ws1s0SWgtz6MuEcaBNLvyl8kCIpZ4d8sy34/RcdeX4aEvQnUZf7n4cx4G0eICkEx6S03
-         Wnz3WV5A3NnoPxz8NC+k9SeeA0ml9BEhwCHZoozxLrT/dCjzW2YsvVYqYF2UlisHdAiL
-         ByJsZGpqz8vllU8Rrdhvb2pdJKmxYGJWrJjhtmv/kY6gRrq6QQgyC7x7bZeXYYi2+mDe
-         OADYpGyeAVRSYEYYZpsGbUwIGq/TnwbEaHQpdBnQi579JKbXsKfFvModzVIFi4471cGC
-         4a9Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798458494; x=1799063294;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=556s7BFxN9ypOIhl+M28k+TlBiHXVyjbQtucNSJ4JtY=;
-        b=sprYky+2D+dAXA1UR2juazqKtJ3N4jzxxcPsBncvnYNnlmcIefv+mPAK0/x/Dwekwn
-         XHq5TKbROjvWMvesUyomwLWyuvE5O0TiAnMLd5VGxMMjg2mn6vvlflJcpqnDmA5ekWB2
-         PRWAK/p0oULT/K450uoVBPRj9ZSTpkedziyQE8hnjnJ//v/f+Nh+QHU/88gQTDc8nrwu
-         Of507zCO2dVQfIpxnNMn5oSlKQbxGhKYnxbuY5wEOlsPKBC04/woTFe7DaJ2DH8OLL8X
-         ybjdMrDAk94i3C13V+nCQGtxx75BwiNpaTpfQr2DMAJiAdGgqkMll8LMcoVqhj4fItaD
-         h+dw==
-X-Forwarded-Encrypted: i=1; AL+hErFRnKLY7mdBFeG8cZ/x0UPIZEYdcQrPTIRk37HH4H4vnNJ3zLVYvwXZxxziWiuzZkL5e5n9Hw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGT/MBYSkzt7o1qQLbpbARU8DBLYwkXui1RG+qYZfnsq4GbZsvs
-	iWI8T3XiNQDrLklfGlU1GU7SPa8aprw2zCa6RqZy6XjVKzxbL1gBaNdf
-X-Gm-Gg: AZFdTZdIlsnzCsnVe0sF0+HkqRGQXDT+1SfZruQgK0p0M6yk3eGJIr5cUIB+irJlF2Z
-	SkSvw2XsKIbNtPxrttB2Ttw2uNpkXPOlrXZwuvLggwQA5Q7ti/gYK9Fxmdg0VF+o4p007dMpoK+
-	nputIhAEExfLy6uYqd0nXksRWZB5wK/LNPJGXsYL4pbafZ1K9hayXHOrHHHQNPWYGbSVFA43/g1
-	cMYyQEwBgEDcpLBQUXmjpyABIxFMkBjDoR5cMBVfw2a0K+W897kICmMQXxQJQ25zcHqUAnq6iD2
-	bVxp+R33f8BL2+zV8k9VDQtQq53leL3zUoYi/+OIxlIWGEOKXutacslnSVgGYpwKpcXlvOHCrqt
-	Of/GPx+aVv6sZyc/eTsT9LyBtoZ3YUB5/CPi69pln68pwiMvISfW5cuZdOVrZghwav1VQBozPAG
-	K7g8JM7g+W2KcW6SAEROIDPEcGNeJZE0JQLROge2QEMjZulAl/NQal9+i92mp3Ea4IbJJfCeLVz
-	uZ8bXI2vdyt6mCV2/KciSoFT1t3GjMRgvCgn5W6GjWav7OLVwc9BCphFs29ZkvFHl7yTRs33b69
-	dU/4lWFkIa2n+NVds5VQiYbxnmlC9Z3mUTvokQvZMmah6gO7WDx0NBLi4dB95QVj
-X-Received: by 2002:a17:90b:58e3:b0:3bc:283f:f619 with SMTP id 98e67ed59e1d1-3bc283ff795mr8608024a91.19.1798458494304;
-        Mon, 28 Dec 2026 03:48:14 -0800 (PST)
-Received: from WIN-3OK2JT0I48R ([124.56.48.153])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb79f00fd9sm42301096a91.14.2026.12.28.03.48.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 03:48:14 -0800 (PST)
-From: Minjun Choi <sbfmt06@gmail.com>
-To: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S . Miller" <davem@davemloft.net>
-Cc: Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Christian Hopps <chopps@labn.net>,
-	netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	Minjun Choi <sbfmt06@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH ipsec] xfrm: iptfs: don't edit shared skb data when aggregating
-Date: Mon, 28 Dec 2026 20:47:11 +0900
-Message-ID: <20261228114711.779-1-sbfmt06@gmail.com>
-X-Mailer: git-send-email 2.56.1.windows.2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z4VvcVV3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C9531F000D9;
+	Mon, 28 Dec 2026 12:32:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798461130;
+	bh=kdmquPEPiDrrCcvbTifsVq0kNeHCz1evKooiwrvvCmc=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Z4VvcVV3LjfB2pjFhUak1Vb+067wX8jsS206vXyHhqbqI7IEm0b6NBrw6n8/jN7gc
+	 UOe86tT9VwSG8iwv5yiafqqQryiIZ4z/MdUWiw5tYA6nCldKZn/OczIDzVAC4k3bJa
+	 zkKk+bpqkWLFxWeSMbwIXM46P5Z5mJtPGT6CJ03txiNZpSCqpppggGtb7knKNICioA
+	 dhBlj3UdwbCtDXVldiWUmP7l2Bu7/Ya54wIhZeqr1/6vVlqAORHaCd8UUYNxcpSSIM
+	 gEztrm745aLxTCctpc0yIFhc0UPpOAaY/l4ArKhtNhxUSWIW5d++xDbKoMeDA3oyE7
+	 4UiWuzDHLQA3g==
+Subject: Re: [PATCH net 1/3] esp6: fix uninitialized esp header pointer in
+ crypto offload
+From: netdev-bot+sashiko@kernel.org
+To: yuehaibing@huawei.com
+Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, sd@queasysnail.net, yumike@google.com,
+ netdev@vger.kernel.org, ipsec@lists.linux.dev
+Date: Mon, 28 Dec 2026 12:32:09 +0000
+Message-ID: <179846112964.179043.6787146969632257615@kernel.org>
+In-Reply-To: <20261224123757.3782888-2-yuehaibing@huawei.com>
+References: <20261224123757.3782888-2-yuehaibing@huawei.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -104,146 +64,289 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-iptfs_output_queued() aggregates the queued inner packets by moving page
-frags into the first packet, or by splicing frag lists together. Both can
-edit data that other skbs still use:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
- - iptfs_consume_frags() moves the frags without new references and sets
-   nr_frags to 0, even if the skb is cloned. The clones then have a wrong
-   length. If two SAs process two clones at the same time on two CPUs, both
-   can take the frags, and the pages are freed twice.
+Critical: 0 (1) · High: 2 (3) · Medium: 0 (1) · Low: 0
 
- - The first packet's frag list is extended through ->next of its last
-   member. After a clone was unshared, as in ipmr_queue_xmit(), the members
-   are shared with the other skb. When a second SA walks that list, it
-   finds the packet that the first SA added and already freed, and links
-   its own packet to it. A cloned first packet has the same problem, as
-   the frag list pointer itself is shared.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-KASAN reports for the two cases:
+- [High] At this commit, esp6_xmit() reaches esp6_output_udp_encap() with
+  a valid pointer.
+- [High] At this commit, esp6_xmit() writes only esph->spi through the
+  advanced ESP header pointer.
 
-  BUG: KASAN: use-after-free in skb_release_data
-   sk_skb_reason_drop
-   xfrm_output_resume
-   iptfs_output_queued
-   iptfs_delay_timer
+Pre-existing issues:
+- [Critical] This problem wasn't introduced by this patch, but
+  esp6_xmit() derives the IV from the wrong sequence number for…
+- [High] This problem wasn't introduced by this patch, but esp6_xmit()
+  skips esp6_output_head() when hw_offload is true and the skb is GSO,…
+- [High] This problem wasn't introduced by this patch, but IPv6 ESP-in-
+  UDP packets sent through crypto offload carry a zero UDP checksum.
+- [High] This problem wasn't introduced by this patch, but an IPv6
+  ESPINTCP SA with crypto offload that falls back to software in…
+- [Medium] This problem wasn't introduced by this patch, but
+  esp6_output_head() calls esp6_output_encap() before checking…
 
-  BUG: KASAN: slab-use-after-free in iptfs_output_queued
-   iptfs_delay_timer
-   __hrtimer_run_queues
+--
 
-An unprivileged user can set up both in a user and network namespace.
+esp6: fix uninitialized esp header pointer in crypto offload
 
-Take ownership of the first packet, and of later packets with a frag list,
-before editing them. Do not take the page frags of other cloned packets,
-but append these to the frag list, which leaves their shared info alone.
+This commit initializes esp.esph in esp6_xmit() before calling
+esp6_output_head(), so the encapsulation helpers no longer write through an
+uninitialized pointer. It also keeps the pointer advanced by
+esp6_output_head() instead of overwriting it with ip_esp_hdr(skb).
 
-The bug was found, and this fix and changelog were written, with the help
-of an AI assistant (Claude). It was tested in QEMU on x86-64 with KASAN and
-lockdep, on mainline and 6.18.71.
+> diff --git a/net/ipv6/esp6_offload.c b/net/ipv6/esp6_offload.c
+> index ca947cb94fb78..d70895aea4cee 100644
+> --- a/net/ipv6/esp6_offload.c
+> +++ b/net/ipv6/esp6_offload.c
 
-Fixes: 0e4fbf013fa5 ("xfrm: iptfs: add user packet (tunnel ingress) handling")
-Fixes: b96ba312e21c ("xfrm: iptfs: share page fragments of inner packets")
-Cc: stable@vger.kernel.org
-Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
----
-The reproducer is not posted here, I send it to the maintainers separately.
+[ ... ]
 
-Traffic between two IPTFS peers was compared with and without the patch for
-small packets, packets with page frags and packets with frag lists: no
-damaged packets, and about the same number arrives. Some aggregated packets
-are lost on the receiving side in both cases (XfrmInBufferError), which
-looks like a separate problem.
+> @@ -340,6 +341,8 @@ static int esp6_xmit(struct xfrm_state *x, struct sk_buff *skb,  netdev_features
+>  	esp.plen = esp.clen - skb->len - esp.tfclen;
+>  	esp.tailen = esp.tfclen + esp.plen + alen;
+>  
+> +	esp.esph = ip_esp_hdr(skb);
+> +
 
- net/xfrm/xfrm_iptfs.c | 44 ++++++++++++++++++++++++++++++++++++++++---
- 1 file changed, 41 insertions(+), 3 deletions(-)
+[Severity: Medium]
+This is a pre-existing issue, but can the encapsulation header be written
+into header bytes that are still shared with a clone?
 
-diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
-index 76272b0a182..5ded12e2ebd 100644
---- a/net/xfrm/xfrm_iptfs.c
-+++ b/net/xfrm/xfrm_iptfs.c
-@@ -2099,6 +2099,31 @@ static int iptfs_copy_create_frags(struct sk_buff **skbp, struct xfrm_iptfs_data
- 	return err;
- }
- 
-+/**
-+ * iptfs_skb_unshare() - take ownership of the skb parts that aggregation edits
-+ * @skb: the packet
-+ *
-+ * Aggregation adds to the shared info of the first packet, and splices frag
-+ * lists together through skb->next. No other skb may depend on either of them.
-+ * Even if @skb is not cloned, the members of its frag list can be shared.
-+ *
-+ * Return: 0 on success or a negative error code on failure
-+ */
-+static int iptfs_skb_unshare(struct sk_buff *skb)
-+{
-+	struct sk_buff *iter;
-+
-+	if (skb_unclone(skb, GFP_ATOMIC))
-+		return -ENOMEM;
-+
-+	skb_walk_frags(skb, iter) {
-+		if (skb_shared(iter) || skb_has_frag_list(iter))
-+			return __skb_linearize(skb);
-+	}
-+
-+	return 0;
-+}
-+
- /**
-  * iptfs_first_skb() - handle the first dequeued inner packet for output
-  * @skbp: the source packet skb (IN), skb holding the last fragment in
-@@ -2147,6 +2172,12 @@ static int iptfs_first_skb(struct sk_buff **skbp, struct xfrm_iptfs_data *xtfs,
- 	 * including the basic IPTFS header.
- 	 */
- 	if (skb->len <= mtu) {
-+		err = iptfs_skb_unshare(skb);
-+		if (err) {
-+			XFRM_INC_STATS(xs_net(xtfs->x), LINUX_MIB_XFRMOUTERROR);
-+			kfree_skb(skb);
-+			return err;
-+		}
- 		iptfs_output_prepare_skb(skb, 0);
- 		return 0;
- 	}
-@@ -2274,7 +2305,7 @@ static void iptfs_output_queued(struct xfrm_state *x, struct sk_buff_head *list)
- 				nextp = &(*nextp)->next;
- 		}
- 
--		if (shi->frag_list || skb_cloned(skb) || skb_shared(skb))
-+		if (shi->frag_list || skb_shared(skb))
- 			share_ok = false;
- 
- 		/* See if we have enough space to simply append.
-@@ -2304,16 +2335,23 @@ static void iptfs_output_queued(struct xfrm_state *x, struct sk_buff_head *list)
- 				}
- 			}
- 
-+			if (skb_has_frag_list(skb2) && iptfs_skb_unshare(skb2)) {
-+				XFRM_INC_STATS(xs_net(x), LINUX_MIB_XFRMOUTERROR);
-+				kfree_skb(skb2);
-+				continue;
-+			}
-+
- 			/* skb->pp_recycle is passed to __skb_flag_unref for all
- 			 * frag pages so we can only share pages with skb's who
--			 * match ourselves.
-+			 * match ourselves. The frags of a cloned skb also belong
-+			 * to its clones, so we can't take them away.
- 			 */
- 			shi2 = skb_shinfo(skb2);
- 			if (share_ok &&
- 			    (shi2->frag_list ||
- 			     (!skb2->head_frag && skb_headlen(skb)) ||
- 			     skb->pp_recycle != skb2->pp_recycle ||
--			     skb_zcopy(skb2) ||
-+			     skb_zcopy(skb2) || skb_cloned(skb2) ||
- 			     (shi->nr_frags + shi2->nr_frags + 1 > MAX_SKB_FRAGS)))
- 				share_ok = false;
- 
+esp.esph points at the real packet header here, and esp6_output_head() in
+net/ipv6/esp6.c calls esp6_output_encap() before it looks at skb_cloned() or
+reaches skb_cow_data():
+
+	if (x->encap) {
+		int err = esp6_output_encap(x, skb, esp);
+		...
+	}
+	...
+	if (!skb_cloned(skb)) {
+
+If the egress skb was cloned earlier, for example by a tc mirred mirror
+action in tcf_mirred_to_dev(), the UDP or ESPINTCP header written by
+esp6_output_udp_encap() or esp6_output_tcp_encap() would also show up in the
+clone.
+
+The ordering dates from commit 0146dca70b87 ("xfrm: add support for UDPv6
+encapsulation of ESP"), and is shared with the regular esp6_output() path and
+with IPv4 esp_output_head().
+
+>  	if (!hw_offload || !skb_is_gso(skb)) {
+
+[Severity: High]
+This isn't a bug introduced by this patch, but what builds the UDP header in
+esp6_xmit() when hw_offload is true, the skb is GSO and x->encap is set?
+
+This condition is false in that case, so esp6_output_head() is skipped. The
+ESP header is then written into the space esp6_init_state() reserved for the
+UDP header, and no UDP header is sent.
+
+This can be reached on a device advertising both NETIF_F_HW_ESP and
+NETIF_F_GSO_ESP, such as netdevsim, when a TCP GSO skb matches the SA.
+
+IPv4 esp_xmit() has an extra test for this:
+
+	if (!hw_offload || !skb_is_gso(skb) || (hw_offload && encap_type == UDP_ENCAP_ESPINUDP)) {
+
+For UDP encapsulation this is resolved later in the series by "esp6: fix IPv6
+ESP UDP encapsulation crypto offload".
+
+>  		esp.nfrags = esp6_output_head(x, skb, &esp);
+
+[Severity: High]
+Now that esp.esph is valid, does this call corrupt the destination MAC
+address for an SA with encap espinudp and crypto offload?
+
+esp6_output_udp_encap() in net/ipv6/esp6.c ends with an unconditional write:
+
+	*skb_mac_header(skb) = IPPROTO_UDP;
+
+On this path __dev_queue_xmit() has already called skb_reset_mac_header(), so
+mac_header points at the Ethernet header:
+
+__dev_queue_xmit()
+  skb_reset_mac_header(skb)
+  validate_xmit_xfrm()
+    esp6_xmit()
+      esp6_output_head()
+        esp6_output_encap()
+          esp6_output_udp_encap()
+
+The first byte of the destination MAC would become 0x11, while
+ipv6_hdr(skb)->nexthdr stays IPPROTO_ESP as set by esp6_gso_encap(). The
+reproducer in the commit message appears to hit this.
+
+IPv4 guards the write in esp_output_udp_encap():
+
+	if (!xo || encap_type != UDP_ENCAP_ESPINUDP)
+		*skb_mac_header(skb) = IPPROTO_UDP;
+
+and sets ip_hdr(skb)->protocol in esp_xmit() instead.
+
+This is resolved later in the series by "esp6: fix IPv6 ESP UDP encapsulation
+crypto offload". Could the two changes be combined or reordered so that this
+commit is correct on its own?
+
+[Severity: High]
+This is a pre-existing issue, but where does the outer UDP checksum get
+filled in for IPv6 ESP-in-UDP packets sent through crypto offload?
+
+esp6_output_udp_encap() sets uh->check = 0 and relies on
+esp_output_encap_csum() to compute it after encryption. That helper is only
+called from esp6_output_tail() and esp_output_done().
+
+With hw_offload set, esp6_xmit() returns before esp6_output_tail():
+
+	if (hw_offload) {
+		...
+		xo->flags |= XFRM_XMIT;
+		return 0;
+	}
+
+Nothing asks the device to generate the checksum either. For example,
+ixgbe_ipsec_tx() passes no information about an outer UDP header.
+
+By default, Linux receivers drop these packets in __udp6_lib_rcv():
+
+	if (!uh->check && !udp_get_no_check6_rx(sk))
+		goto report_csum_error;
+
+The problem is still present at the end of the series, where it also extends
+to the software fallback. "esp6: fix IPv6 ESP UDP encapsulation crypto
+offload" stops writing IPPROTO_UDP through skb_mac_header() on this path, but
+esp_output_encap_csum() still tests that byte:
+
+	if (*skb_mac_header(skb) == IPPROTO_UDP) {
+
+Should such SAs be refused unless the driver can generate the checksum, and
+should esp_output_encap_csum() use a different test for UDP encapsulation?
+
+>  		if (esp.nfrags < 0)
+> @@ -348,13 +351,13 @@ static int esp6_xmit(struct xfrm_state *x, struct sk_buff *skb,  netdev_features
+>  
+>  	seq = xo->seq.low;
+>  
+> -	esp.esph = ip_esp_hdr(skb);
+> -	esp.esph->spi = x->id.spi;
+> +	esph = esp.esph;
+> +	esph->spi = x->id.spi;
+>  
+>  	skb_push(skb, -skb_network_offset(skb));
+>  
+>  	if (xo->flags & XFRM_GSO_SEGMENT) {
+> -		esp.esph->seq_no = htonl(seq);
+> +		esph->seq_no = htonl(seq);
+
+[Severity: High]
+Is esph->seq_no left uninitialized in esp6_xmit() for a non-GSO packet on an
+SA with x->encap set?
+
+esph now points past the encapsulation header. The spi field is written
+through it unconditionally, but seq_no is only written when XFRM_GSO_SEGMENT
+is set.
+
+The earlier store in esp6_gso_encap() went to the un-advanced position:
+
+	esph->seq_no = htonl(XFRM_SKB_CB(skb)->seq.output.low);
+
+With UDP encapsulation, those bytes have since been overwritten by the UDP
+header. The relocated seq_no would then hold stale skb contents, which are
+sent on the wire or authenticated by the software fallback.
+
+The regular esp6_output() path writes seq_no unconditionally after
+esp6_output_head(), and IPv4 esp_xmit() has an extra store for offloaded UDP
+encapsulation.
+
+For UDP encapsulation this is resolved later in the series by "esp6: fix IPv6
+ESP UDP encapsulation crypto offload".
+
+>  
+>  		if (!skb_is_gso(skb))
+>  			xo->seq.low++;
+
+[Severity: Critical]
+This isn't a bug introduced by this patch, but can esp6_xmit() reuse an IV
+for software-encrypted GSO segments?
+
+xo->seq.low is incremented here, and esp.seqno is then built from the
+incremented value rather than from the saved seq:
+
+	esp.seqno = cpu_to_be64(xo->seq.low + ((u64)xo->seq.hi << 32));
+
+A segment whose ESP header carries sequence number N is encrypted with the IV
+for N+1. If the last segment of a GSO train has sequence number e:
+
+last GSO segment:
+  esph->seq_no = e
+  xo->seq.low++
+  esp.seqno = e + 1
+
+next non-GSO packet on the same SA:
+  xo->seq.low = e + 1, from xfrm_replay_overflow_offload()
+  XFRM_GSO_SEGMENT is clear, so there is no increment
+  esp.seqno = e + 1
+
+esp6_output_tail() copies esp->seqno into the IV, and seqiv_aead_encrypt()
+only XORs it with a fixed per-key salt. For AES-GCM and other counter-mode
+AEADs, this looks like nonce reuse under the same key.
+
+This doesn't need UDP encapsulation or an offload device, since
+xfrm_dev_offload_ok() also accepts plain software SAs. The hardware path
+returns before esp.seqno is used.
+
+IPv4 esp_xmit() uses the saved value:
+
+	esp.seqno = cpu_to_be64(seq + ((u64)xo->seq.hi << 32));
+
+Should IPv6 do the same, while making sure seq.hi is right when the low word
+wraps? The code is unchanged at the end of the series.
+
+[Severity: High]
+This is a pre-existing issue, but can the software fallback at the end of
+esp6_xmit() lead to a NULL pointer dereference for an ESPINTCP SA configured
+with crypto offload?
+
+The fallback is taken when the device lacks NETIF_F_HW_ESP, for example after
+esp-hw-offload is turned off with ethtool, or when x->xso.dev != skb->dev. If
+encryption then completes synchronously:
+
+esp6_xmit()
+  esp6_output_tail()
+    esp_output_tail_tcp()
+      xfrm_trans_queue_net(..., esp_output_tcp_encap_cb)
+
+The queued callback in net/ipv6/esp6.c does:
+
+	struct dst_entry *dst = skb_dst(skb);
+	struct xfrm_state *x = dst->xfrm;
+
+xfrm_output_one() has already popped the xfrm dst by this point, and
+__dev_queue_xmit() drops the dst entirely on devices with
+IFF_XMIT_DST_RELEASE, so dst can be NULL.
+
+If the dst was kept, dst->xfrm is NULL and esp6_find_tcp_sk() would fault
+reading x->encap.
+
+Before this patch the uninitialized esp.esph would normally fault first, and
+execution can now reach the callback.
+
+The hardware path also looks wrong for ESPINTCP. esp6_xmit() returns 0 and
+the frame goes straight to the netdev instead of through the TCP socket, with
+esph->seq_no unwritten for non-GSO packets.
+
+This is still present at the end of the series, which only handles
+UDP_ENCAP_ESPINUDP. Would it make sense to reject ESPINTCP with crypto
+offload when the state is added, or to pass the xfrm_state to the callback
+without relying on skb_dst()?
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224123757.3782888-1-yuehaibing%40huawei.com
