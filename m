@@ -1,64 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.75.44.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798452196;
-	b=jfnZ5Ul69hEW5u5pITc0RGCgQS7ZkvFO2APTVEVolDKikZoDRvoW59cqbKnP98HxM29E
-	 8L4lc1OSd9S0FVCdRzHTHeAalvmlQqX+FX/zJVhNcLshfzHnuVUlumoYvOneBISGafikr
-	 SClr2VuLxsz4texmJazxVbuKrE5RjziLFYIyRkV/LueCJ242IwjQvRACqgCQMBhWRLRx3
-	 BRJithBZPOfYZ4rnYPr2Vq3HSzDE2mjHx333vQbvdNLhNNmz+jWl5SM+RseI+DNleEVcV
-	 1gbdqmikwvQ7da6iCyjyxUh5FFcGN2IvIiJ3FH0BYpmJ/yhuERR+C5A2DgYFVSuuY/Q==
+	t=1798452375;
+	b=qAAM9TsjWMlEqAPxz9vX8hcV0bBjvTkDo2N4sydkxX2C/xa+MjXkhy31OVlieRMgzGbZ
+	 SgWQIApqmNU63gQqzM5MImxPy2hnp+wL58nZ0RXwyu7jCdwiqHKRfbXoZvbtTFUdP/PdZ
+	 sJ8EcSWkl1c4tESFiBbGr+cFUsfUSGiRnm/TTrP+cYxxMDq+G6zpAryheRZ36truM3f0c
+	 y39NNLgoMxdVLa1VfBAWsbunwJuvW+VoWUU3kVxz59GMzva5knWRbc/QNI4fb32jeqPUh
+	 s4BRttaqyz1SD3lcN5mitdveJH1XkC/m5ExDYYIxfEpfoCMfdFEfv7futq/INK6Mbtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798452196;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=dWyOcmxLwAxA1lygbLmw9ZfFAHmxbLZdreRBKvNl1Os=;
-	b=1dzef/t8/CtSW85h9MPjIDv+/Kam8fcu2ub0c0RutjPFDsrbmHHDD2enpPlkIkDpkKUF
-	 I/KYilbr2CM274b+1oJ+GjIS0ZUk/kuJmAi3eZbxIGKdNCOLRPWhcFyc5v/U2clOcy/F2
-	 dC7+rktrt7LLF9s1pLuPh5LVg+M7WVCxbCb02kyU38irzMGUS+Z4sczLS5sZNdOcA7PmW
-	 zfq12xIINaHkEV76qDvloXI855oB9Phn1VUp2ovmof3b1oPylter20tr+rf3HdZe6xD43
-	 Y6BoNe/0TZ1w6z0NIWQL4ZULt82+rqfgYzS1rV/3uHBqY9qdC7fcXM6l4QZ5Zk9Vu4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798452375;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	b=fjqcIPH89VmtgUNSp+lD0Lx3LREQWi0gdXUEWXhn3ZRW4SMLzgPyG71R8oVnmFgtng60
+	 HVatd9eYkraU5eWqBvOd5YJ/pkO2nmh7hyKLlzZeSOgclH0ikNRUaqaQvJukG5FPMRUvc
+	 qdemgaUBPcOLwmYa0GxeucJnTYgDE98r1EX1l/JWPa7rAOQEFiOOMVZ/hpUWyRZpgsrgY
+	 yWtmJ58e8o36jXtJ+ZV1CN+kmRXyzAPXnYi4rCJxEcwZGLWBFo0geD3PiEJp5n01azVDN
+	 d4bCbcR+zIegiOwjNlIvWIIaG697hxXz97K+xnX49WjN5UHlCnbYhKPPiqYgpuK15xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mails.tsinghua.edu.cn;
-	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Fidugxkk;
-	arc=none smtp.remote-ip=13.75.44.102
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.75.44.102])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2836C606A31F
-	for <ipsec@lists.linux.dev>; Mon, 28 Dec 2026 10:03:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2836C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EHxhHxXM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A354606A682;
+	Mon, 28 Dec 2026 10:06:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Fidugxkk
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Date:Message-ID:MIME-Version:Content-Transfer-Encoding; bh=dWyOc
-	mxLwAxA1lygbLmw9ZfFAHmxbLZdreRBKvNl1Os=; b=FidugxkkRw2c5U90o7MhV
-	Hfgj66cLlDS5L3VBkzDr8qmXdBC6Gxu0WPdkCAwNI6ixMxu1RInXpDIWusTXKU66
-	Cnv5NajL0CcaPM3TOP6BpEsDsfsi4C+Wa4YnWu3WQ/qAY1uVhiHjk4cDaVzrh22f
-	O4WmwC7lphwamPQoFQtlQc=
-Received: from Mac-mini.lan (unknown [166.111.237.36])
-	by web4 (Coremail) with UTF8SMTPA id ywQGZQAX6DvOMzJrGyFCAA--.29806S2;
-	Mon, 28 Dec 2026 18:02:55 +0800 (CST)
-From: Yizhou Zhao <zhaoyz24@mails.tsinghua.edu.cn>
-To: David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>
-Cc: Yizhou Zhao <zhaoyz24@mails.tsinghua.edu.cn>,
-	Simon Horman <horms@kernel.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Steffen Klassert <steffen.klassert@secunet.com>,
-	netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: [PATCH net] xfrm: limit the ICMP policy exception to ICMP error messages
-Date: Mon, 28 Dec 2026 02:02:50 -0800
-Message-ID: <20261228100252.78969-1-zhaoyz24@mails.tsinghua.edu.cn>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EHxhHxXM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D58F1F000D9;
+	Mon, 28 Dec 2026 10:06:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798452375;
+	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=EHxhHxXMe3dV5qM9kIoJOQvFpApBfP5diPcD5Ottqp2APhcbalRSm+ZBX9z16FT9G
+	 gnizHmGOv16SNhAxGVnpkpRckk8f1sLdUk9w2YWlPo8BIGr2Y3TbXzzPVXy8ycppoJ
+	 sr9kauddtjcKXNecCCJ4WrWgv8WTL0cl5JCGU2cA0NzbXzDwyTwO+2SmFXn5RxEIeM
+	 iXJ4RQm1s3bVm9tutaumo9vYIFJeZG+kKqb+t0CHUTwYNJWMspJPotxmIn/r67xunZ
+	 BmqIcWZDF/eqGovuoMEONmgmc1sntW0l9nr+EYJE/nm0YtB66aSlQcMaK+n3AerU+7
+	 CCGbzif5Jtxyg==
+From: netdev-bot+sinfo@kernel.org
+To: Yizhou Zhao <zhaoyz24@mails.tsinghua.edu.cn>
+Cc: David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
+ Herbert Xu <herbert@gondor.apana.org.au>,
+ Steffen Klassert <steffen.klassert@secunet.com>, netdev@vger.kernel.org,
+ ipsec@lists.linux.dev, stable@vger.kernel.org
+Subject: 
+ Re: [PATCH net] xfrm: limit the ICMP policy exception to ICMP error messages
+Date: Mon, 28 Dec 2026 10:06:13 +0000
+Message-ID: <179845237397.3287.16489965260983803594@kernel.org>
+In-Reply-To: <20261228100252.78969-1-zhaoyz24@mails.tsinghua.edu.cn>
+References: <20261228100252.78969-1-zhaoyz24@mails.tsinghua.edu.cn>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -68,113 +67,22 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:ywQGZQAX6DvOMzJrGyFCAA--.29806S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxZF43ur13Zr17WF4rtrWDJwb_yoWrGr1kpa
-	y3Kan3KFn8ur1Yyrn2gF10v34F9r4kGF43WFW0934Yk3Z8WFyrAFyFq34Y9FyUKrWIyayr
-	Jr15XrWUJF1DXrJanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUPj14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26F1j6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j
-	6r4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oV
-	Cq3wAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC
-	0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUGVWUXwAv7VC2z280aVAFwI0_Gr0_Cr
-	1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2IE
-	rcIFxwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14
-	v_Gw1l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AK
-	xVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrx
-	kI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v2
-	6r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJw
-	CI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjfUOrcfUUUU
-	U
-X-CM-SenderInfo: 52kd05r2suqzpdlo2hxwvl0wxkxdhvlgxou0/1tbiAQUPAWsxjX-LnAAAs1
 
-When a message fails the inbound policy check in icmp_rcv() or
-icmpv6_rcv() and arrived on an SA with the "icmp" flag, the kernel moves
-the network header past the 8-octet ICMP header and repeats the check,
-reversed, on the packet quoted there. RFC 4301 section 6 describes this
-handling for ICMP error messages only.
+Hi!
 
-The message type is not looked at. An Echo Request or another
-informational message quotes no packet: what follows the 8 octets is
-message data (Echo payload, Neighbor Discovery fields and options). It
-is read as an IP header, and the message is accepted if the reverse of
-that flow passes the check. A message that the SA selectors or the
-inbound policies reject can therefore be processed.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-The peer of such an SA can use this to get informational ICMP and ICMPv6
-messages accepted by the host from any inner source address. It is
-enough to put suitable addresses where the kernel reads the quoted ones:
-octets 20 to 27 of an ICMP message (with an IHL of at least 5 in octet
-8), or octets 16 to 47 of an ICMPv6 message. In an Echo Request (ICMP or
-ICMPv6) these are payload; the Echo is answered, and the reply can go
-into another peer's tunnel. A Router Advertisement can carry them too,
-and then installs a default route on an interface that accepts it.
-Neighbor Solicitation, Neighbor Advertisement and Redirect have fixed
-fields in these octets, which makes them harder to build; they were not
-tested.
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-Use the exception only for error messages: those icmp_is_err() names for
-ICMP, and types with the high-order bit clear for ICMPv6 (RFC 4443
-section 2.1). Error messages are handled as before, including ICMPv6
-error messages of unknown type.
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-This was confirmed on mainline of 2026-12-24, without kernel
-modifications or error injection, with tunnel-mode ESP between network
-namespaces: an informational message from outside the inbound policy was
-processed. A reproducer exists. With this patch such a message is
-dropped (XFRM_POLICY). An echo inside the policy, and Packet Too Big and
-Fragmentation Needed from outside it that quote an allowed flow, are
-handled as before. The xfrm_state.sh and xfrm_policy.sh selftests pass
-before and after (xfrm_state.sh with a wrapper for the test host's old
-iproute2).
-
-Fixes: 8b7817f3a959 ("[IPSEC]: Add ICMP host relookup support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yizhou Zhao <zhaoyz24@mails.tsinghua.edu.cn>
----
-This patch was assisted by Claude Code: Claude Sonnet 5.6.
-
- net/ipv4/icmp.c | 6 ++++++
- net/ipv6/icmp.c | 6 ++++++
- 2 files changed, 12 insertions(+)
-
-diff --git a/net/ipv4/icmp.c b/net/ipv4/icmp.c
-index 02cf9d9c11e2..ba795727ccbc 100644
---- a/net/ipv4/icmp.c
-+++ b/net/ipv4/icmp.c
-@@ -1482,6 +1482,12 @@ int icmp_rcv(struct sk_buff *skb)
- 		if (!pskb_may_pull(skb, sizeof(*icmph) + sizeof(struct iphdr)))
- 			goto drop;
- 
-+		/* Only an error message quotes a packet after its header. */
-+		if (!icmp_is_err(icmp_hdr(skb)->type)) {
-+			reason = SKB_DROP_REASON_XFRM_POLICY;
-+			goto drop;
-+		}
-+
- 		nh = skb_network_offset(skb);
- 		skb_set_network_header(skb, sizeof(*icmph));
- 
-diff --git a/net/ipv6/icmp.c b/net/ipv6/icmp.c
-index 7bba9d393295..8e8acbb75f5b 100644
---- a/net/ipv6/icmp.c
-+++ b/net/ipv6/icmp.c
-@@ -1151,6 +1151,12 @@ static int icmpv6_rcv(struct sk_buff *skb)
- 		if (!pskb_may_pull(skb, sizeof(*hdr) + sizeof(struct ipv6hdr)))
- 			goto drop_no_count;
- 
-+		/* Only an error message quotes a packet after its header. */
-+		if (icmp6_hdr(skb)->icmp6_type & ICMPV6_INFOMSG_MASK) {
-+			reason = SKB_DROP_REASON_XFRM_POLICY;
-+			goto drop_no_count;
-+		}
-+
- 		nh = skb_network_offset(skb);
- 		skb_set_network_header(skb, sizeof(*hdr));
- 
-
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-2.34.1
-
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
