@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798528836;
-	b=JEORbhGgsoLeHGsMt0ci5qOIxBUoUQiHyEVp33VkI0/Vc1xnRtvN+y0uhY8TQA5Z8tNE
-	 HW5Kaz6AJIH50GMSwejNDc8aykJwdAn7PfPyuE7BicfRrf54XAVXZFK9eeXgXhAaDGEAr
-	 1Ptmc8yhCuiT48i761SUQKZ/r0K6qwa8UDo3lOCye/HU9aqsSlHIM1oO0W9dGCieINe7S
-	 lD/dYrFIFl2BEWM51H9bPe6WYzs9JTGbi8LUZ9o52eGnOdjUH2BILr8g0R+SSn4nWGEFm
-	 pZWu6rgaJQkcNtjF/G4Ca7A+Scf7tsYD0GvrMGaNctWsSkLr7LkvXw5lNXRm7PIMNdg==
+	t=1798528839;
+	b=gexC6b0beJmqYv/f8tlxh6nl+Pm+KBBIzEG0aqbCawMV6+Kw0zd5NMBlDAgP4F/4hVog
+	 3YPxlFGxoZy23uvz2jDDduGS7ZXd0uTBiCMMW8qppgPoWUUSFRq58HI0rQAwaomh8GATX
+	 bljBN52epJvmXDZEOXPBZeJM82AwfgJ9P9v8Jjxwi6ZrfuwLSiby+DH3/qDum1DAZVAsC
+	 AY+hvhfRTlw9vL805Y3hmxD5tDJBhxZOJdLsOQIhHl1Gy0P5zzcz/c9tcfEWmXkNOXDNv
+	 ESxixv8F/86LFri3fBIbEZ4/67DrVEmAdak5afnmS8oEs0hrlz5v3kvZyt/7julD67w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798528836;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798528839;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=V4uDrOjduv4v9efBMplDImn5KHAnNPHaj8MAqDXXS8g=;
-	b=ME7wuWYtSk+CMqIZtRvm77gKVAI8JEQm7qRU3NqTC4MkacDLh4pJf2wHLkT28ApygPkS
-	 H7yBpflWCHjOBOUTpmZyNJp6g/RfsFHdk032PdQ3I/UR49w1OCtXC/CAT0AAW+JCXmicQ
-	 M/hLdTCiWU0D7rXuGxFKrlN7XNIlMdVF8dmnub9GWGcEpvkDeBto+jd2czc7QBwCAHCJz
-	 oTHA1/L2Ni311Msoy7Ddu3dBFu7nuIzDcQSvqzS0A7HlZuJXWPGZgOFrw+N0xvNtZyGfC
-	 b6RqSQjx7X2l8rUwSw0YNkFVwB8N2bqwsZyYy0nbFKebXFXZ4rv4fSMypUnFjZqzZJA==
+	bh=5fWrBHAs3iFrxfmmvu7Hgrg6ed43hP2yxpxrlrxSy4Q=;
+	b=mXJWTsYk8ntYErWq+5/f70h0MGKYv8IYfFm0MPVizkKRsoZrjTBw8mJmfR1Qy6lY5P+N
+	 FSUfIEgcgvuLPf0zF/xIHObBinLoLz+NDtYU6IKTtOevSa/onooK5/MkwcM3Tg1l45uQG
+	 5VWl+Tz0ptkS4wovwXfOuTHr3SmQNESJMDro2LUmg7Lo9Di3vned2MVQ7xW6y2oZv93qM
+	 //OKCV+VhqEEQ96UMUOogpbvzKnLtsxZcLSz4DmIRohfWVFZ86Vq8sJZTQWkL9h+/FJXN
+	 I5HMYZtFxOfmrPMZbDn6btiDYDArOFMjEytzscYEiVFXC0zZF//LVr8WdcPDxyOA0Sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P713Vk1W;
-	arc=none smtp.remote-ip=209.85.215.175
-Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TKS4xjdi;
+	arc=none smtp.remote-ip=209.85.215.180
+Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94D89606A31F
-	for <ipsec@lists.linux.dev>; Tue, 29 Dec 2026 07:20:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94D89606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0F1A606A31F
+	for <ipsec@lists.linux.dev>; Tue, 29 Dec 2026 07:20:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0F1A606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P713Vk1W
-Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-ce1bf5f41deso1828869a12.3
-        for <ipsec@lists.linux.dev>; Mon, 28 Dec 2026 23:20:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TKS4xjdi
+Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-cd6028ff33fso3155327a12.0
+        for <ipsec@lists.linux.dev>; Mon, 28 Dec 2026 23:20:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798528835; x=1799133635; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1798528838; x=1799133638; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=V4uDrOjduv4v9efBMplDImn5KHAnNPHaj8MAqDXXS8g=;
-        b=P713Vk1W9ge5H/RAUQxhKXpLz+t3Vu6D/9glOqVEmtfcNo0V/OhbLAsHN/IUHTWqMu
-         SggA0Ltgayeb3FlOo+ceHp9TZVpF89llL/ZG8myZWGE5UNnSPuntP7XB77mrofi8Wrr+
-         rVm1a7ZTErE7pyIRgGnMV6uXnW/zdJbgBXdjUx12fCqcQkAzeYOtCwfFdB+zPND/TSbw
-         ikbOTwN/SCXtX2R4lkku8jzYj5rRIRAWAnXK2VMDd8N3iHj8YVcLErPm7432A2Jspv8v
-         Hr3HfUX5F3LwLAhibaFUyflvrTRyDiMjHLxX5HXoPxJFBLL09nX2IsDvjmIfWWgbjZdy
-         G13w==
+        bh=5fWrBHAs3iFrxfmmvu7Hgrg6ed43hP2yxpxrlrxSy4Q=;
+        b=TKS4xjdibQ9/XSqVoV/GUznyFH8oprHyf1nKxN3M0DPVE736QSgS1z4FLTk3VARjxz
+         Nb003KehSZjzo0muQvRgBjyR8f9O+MtZEiM+S4P68J6ZeC4zFn9/2x2R+ZvMX35i8bbe
+         Cuqa4BgGwl8OS8g1/mf6B1cqLlmvGz7xM/s3rpE4fkj1vhWAUqbN9bpved0FhdlTiryt
+         KYIakgCCyWxy8yj6KgCkiEQRXh9bC4+irfIgTNg+jrR7UpvyO1/Im+DWULzqUJxehJ2c
+         AA38RL0/v1parcv6Rqd3Vegk9IisxddYuA1OGjktzEM9r6l6W18NkIsiOlls3WJgbjWO
+         9/2w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798528835; x=1799133635;
+        d=1e100.net; s=20260707; t=1798528838; x=1799133638;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=V4uDrOjduv4v9efBMplDImn5KHAnNPHaj8MAqDXXS8g=;
-        b=vWFoYT84KDs52cZRhbciPXSdN3ktM2LwPfzv/+h0CwcD1d4ViZ+zMuMFsPmnG0r75b
-         TP/FrF6IwLNE1Q/LMKqq8A7e/oolIauL2EGJX540plFlP6B+DgQsAeta0usSWr+44Lqt
-         eM3MCc4IkZAiO75Z5WNzvBKSEvZuIDtJJIBu5dgMlS9qd6HjR+3EwcX3raHVr9p+UwGU
-         uZ9l3FDYPecPKzG+fKOTOEjwFZzuawbmWM7WUFZB1GxX6AtNh6PJXdacaEE6bt+sqdrZ
-         lajjpb2ef3gwHZ3CwcTMCVqYp+z5B9XCFFWIwjGYujGXx+OWeelmCgV/dxbMU6EHcEUl
-         cRoQ==
-X-Forwarded-Encrypted: i=1; AL+hErH0gi4E5Wa7zcsSKd52iF+fwEiLsdWZANt1S7BAxxvm2IZTmL1lHV4TP25C6BIg53ive7htkQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFP9kADWmAdLFVJeh7M265f6pLlG1oHan+uQd0kK7iKMhmax/QO
-	Whgjhz9VWBheKxCYlrwdJFUxLrKDTKNpZhBpaUrC1oVRmuPt8IlcNVrp
-X-Gm-Gg: AZFdTZctvhIZOIMmtXiMT/0zFc83d/0Mt0/BNE66D4JUF9sA9Tg7bhD2tKLC+J3UarG
-	J6km1FS7r1eVc+asWbwpjjDf65b4md5tF0+s39B+XJirDmK982e+htK1880qJFgUIr9230/5kdW
-	S8Vb/rtk8FvSuLuiySZZh78Nu8UbPUmZrHxzb2ZcfG0miEcO6mF9Zd7ZjeVpSFeSF1j/sE+xfHp
-	+wgooMoEOKoD6mpxMI7mZe75MfD2jlXMH8+p1Q83Rg/9uQJ6rVOBnysx/d7/2lTYel0lt8VRIAW
-	bopgdzd45HUabzn9YYofUvxR9VaXasyK6l5BBceLuAtUEJKs4N/tI8O1hmmYafl70dv7aH4AnDA
-	zhazSpnD+gtoCs8h7jC80jv2RRWfWeik9SjU4HG1HsAVMxTLwCfFXJV27UXE5RkWSqUvJfDug/O
-	CHle0S1ySTy+mNngAETLF2WF7vnibYVlQSbpvue7W3DLE2EnFpVEeA9k77+mieGRFDujy2C6Yp/
-	jQRH9XocBTOzvnEcD8DjIHaz89PuapaV0j0vAV1ZrD7WWuC5H6feyxddNxdjsPDNFZSXcYWF+SC
-	1/rw3ponsqMIujIqc+xfmodHLGFgiR0W08fZzXuFmgSbNhV5mosBWe2U1IhB9z0yzQ==
-X-Received: by 2002:a17:90b:3811:b0:3b3:fe22:273d with SMTP id 98e67ed59e1d1-3bbbb7d25aemr18621442a91.41.1798528834727;
-        Mon, 28 Dec 2026 23:20:34 -0800 (PST)
+        bh=5fWrBHAs3iFrxfmmvu7Hgrg6ed43hP2yxpxrlrxSy4Q=;
+        b=mgd3Nxx/7cKdNXP1pmkCVWSvkBMa+6I6ffTOvKlP8tj7IIMIl/7Yic3zlnUtz68msn
+         Vd14QiVko0Wbt6Yn9LMX4dIoAYSr/EhAy7vcNTmBxPaW9tpKIEbyUvL+ZXPKE/bUlAtf
+         T/Y/akQTI9Tjx4YaUmF8wc/ZZdYjrFTYU80RH5w47bK+aJ0NvdelzckedxmvQzlLtsqo
+         ctJlKv8s3rDxhdXX8iP15V2h85lP6XGrCwBa1Nj6IasIVOSlVPitn3ZWLqFE0b89/emt
+         AqR2xbK5Wb4rtZyWZIcy/zWsKqU3GmwZ9ipKfB1loIB+ORIRfjTmvPvSonMlNVkIcgKf
+         1klw==
+X-Forwarded-Encrypted: i=1; AL+hErHSGUZgTuZ4UwW/IH0tughT+SevVhc5FaXZqgMyQ9pUG8jnfHj7a2ylTPBCrCaAK0L6QI95+g==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHbAOLyiWgXhWYdsXxejHPBR3GAAe0EwuQ2zVX8G01/4cuMTfx8
+	bLqNcvVi6DD4SqH5JN0Yrn61G9X9qGuka1d0YvBY9IlNgV4ohLEojDYT
+X-Gm-Gg: AZFdTZfvlw8xTnsaFizIV0VSKM8jyXOiDI/IUXn/vjaaB2WkMFOriu9YafmU9fIzVff
+	8yGSnw6TBK2hoxg3kWBE3i+t20AlhKZtYtguRmJk4mpaw7uBGEyeLB2iXBdrA+03/dm0dRh+Tf2
+	N1YawfW6rctM6+fI6OtDhMVPcOtPfGHwjdHWNmTJZ8hZY8PbU75hB1gImAxS3YKYXQ2bUtmCe/o
+	9i5j8PMsT3AJ7IP23uvjQf0RatklJNZXGq2s8Gks6vtVqAIGGvOJdZ/mauDnvNT4w1QSNumckTX
+	WF1VHLPQr06Mf8MiUpsTXf/U3Q7qdN8l5in9m6EBeImEvH6xg+vIbrc4TOBqwVPy3Fq/d6iunVr
+	HLYcQbaUyPYaZWCiboTkB1LiXiQPBdWT2pZj26mejosMVj5VIqPHvaB1c4McXcYcV6YVFc1aw80
+	XdLqb7SmksE2DEYvvD26vN8lMxdfmBZXC4MyzVW0e5XTBnx+fWqCUCrQkaOvsLzD6sSrL4I3BK5
+	JbPAnZE7iIcaxST6Rn+REIn7XXunVIXpMraGTT1ZHMYkmlB6mEfNkOT8bc8WLQEL3WNuXMQgAak
+	lT8guU8TLzusa8qwWX534T5Z1oTeSE3ExAtYZ+P5psYkQatSPhYAl3sbBe/jKv//Hg==
+X-Received: by 2002:a17:90b:3ecd:b0:3bb:82b8:4225 with SMTP id 98e67ed59e1d1-3bbbb7e09f2mr16541794a91.50.1798528838270;
+        Mon, 28 Dec 2026 23:20:38 -0800 (PST)
 Received: from WIN-3OK2JT0I48R ([124.56.48.153])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcb190f8c1sm3614866a91.1.2026.12.28.23.20.31
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcb190f8c1sm3614866a91.1.2026.12.28.23.20.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 23:20:34 -0800 (PST)
+        Mon, 28 Dec 2026 23:20:37 -0800 (PST)
 From: Minjun Choi <sbfmt06@gmail.com>
 To: Steffen Klassert <steffen.klassert@secunet.com>,
 	Herbert Xu <herbert@gondor.apana.org.au>,
@@ -91,10 +91,11 @@ Cc: Eric Dumazet <edumazet@kernel.org>,
 	ipsec@lists.linux.dev,
 	netdev@vger.kernel.org,
 	Minjun Choi <sbfmt06@gmail.com>,
+	Zhenghang Xiao <kipreyyy@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH ipsec 4/5] xfrm: hold the netns and the input device during async crypto on output
-Date: Tue, 29 Dec 2026 16:20:12 +0900
-Message-ID: <20261229072014.142-5-sbfmt06@gmail.com>
+Subject: [PATCH ipsec 5/5] xfrm: hold the VTI device during async crypto on input
+Date: Tue, 29 Dec 2026 16:20:13 +0900
+Message-ID: <20261229072014.142-6-sbfmt06@gmail.com>
 X-Mailer: git-send-email 2.56.1.windows.2
 In-Reply-To: <20261229072014.142-1-sbfmt06@gmail.com>
 References: <20261229072014.142-1-sbfmt06@gmail.com>
@@ -109,387 +110,172 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When the crypto layer completes an output packet asynchronously,
-xfrm_output_resume() goes on with the netns of the state and with skb->dev,
-the device that the packet came from. Nothing holds them in the meantime
-for a packet without a socket, for example a forwarded one.
+VTI input stores a plain pointer to its tunnel in skb->cb. If the crypto
+layer completes the packet asynchronously, the VTI device can be deleted
+before xfrm_input_resume() calls vti_rcv_cb(), which then uses the freed
+tunnel. The packets do not have to be valid, because the callback also
+counts errors on the device:
 
-If the netns exits before the crypto is done, already the release of the
-dst uses the freed netns, because the dst_ops of xfrm are part of it. ESP
-and AH, IPv4 and IPv6 are all affected:
-
-  BUG: KASAN: slab-use-after-free in percpu_counter_add_batch+0x148/0x1a0
-  Read of size 8 at addr ff11000006b0dee0 by task kworker/0:1/11
-   percpu_counter_add_batch+0x148/0x1a0
-   dst_release+0x113/0x190
-   skb_dst_pop+0x146/0x1f0
-   xfrm_output_resume+0xf7/0x5b40
+  BUG: KASAN: slab-use-after-free in vti_rcv_cb+0x5f2/0x6a0
+  Read of size 8 at addr ff11000006f249d8 by task kworker/2:1/45
+   vti_rcv_cb+0x5f2/0x6a0
+   xfrm4_rcv_cb+0x8c/0xd0
+   xfrm_rcv_cb+0xa4/0x100
+   xfrm_input+0x50f/0x6950
    cryptd_aead_crypt+0x326/0x6c0
    cryptd_queue_worker+0x109/0x1b0
 
-If only the device is deleted, ip_output() passes the freed net_device to
-the POSTROUTING hooks as the input device.
+Zhenghang Xiao reported this in May, with a patch that takes a reference in
+vti_input() and puts it in vti_rcv_cb(). The review found that this can
+leak the reference or put it twice, because xfrm_input() may drop a packet
+without calling vti_rcv_cb(), and may call it a second time if it fails.
 
-Take references to both before the request is submitted, and put them at
-the end of the completion callback. Do this only if the algorithm is
-asynchronous, so that nothing changes for synchronous crypto. If the netns
-is already going away, drop the packet.
+Take and put the reference in xfrm_input() instead, in the same places as
+the one to skb->dev. In the drop path, put both only after the callback.
 
-The input side got the same treatment in commit 8045c0df98d4 ("xfrm: Fix
-dev use-after-free in xfrm async resumption") and commit c16f74dc1d75
-("xfrm: input: hold netns during deferred transport reinjection").
+The fix and changelog were written, and the bug was reproduced, with the
+help of an AI assistant (Claude). It was tested in QEMU on x86-64, on
+mainline and 6.18.71. For IPv6, only traffic was tested.
 
-The bug was found, and this fix and changelog were written, with the help
-of an AI assistant (Claude). It was tested in QEMU on x86-64, on mainline
-and 6.18.71. The IPComp part was only compiled.
-
-Fixes: d7c7544c3d5f ("netns xfrm: deal with dst entries in netns")
-Fixes: 28f8bfd1ac94 ("netfilter: Support iif matches in POSTROUTING")
+Reported-by: Zhenghang Xiao <kipreyyy@gmail.com>
+Closes: https://ratatoskr.run/netdev/2026/05/17030428/t
+Fixes: df3893c176e9 ("vti: Update the ipv4 side to use it's own receive hook.")
 Cc: stable@vger.kernel.org
 Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
 ---
- include/net/xfrm.h     | 23 +++++++++++++++++++++++
- net/ipv4/ah4.c         | 25 ++++++++++++++++++++++++-
- net/ipv4/esp4.c        | 34 +++++++++++++++++++++++++++++++++-
- net/ipv6/ah6.c         | 25 ++++++++++++++++++++++++-
- net/ipv6/esp6.c        | 34 +++++++++++++++++++++++++++++++++-
- net/xfrm/xfrm_ipcomp.c | 16 ++++++++++++++++
- 6 files changed, 153 insertions(+), 4 deletions(-)
+ net/xfrm/xfrm_input.c | 49 ++++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 42 insertions(+), 7 deletions(-)
 
-diff --git a/include/net/xfrm.h b/include/net/xfrm.h
-index 571907e7d51..b24d2922273 100644
---- a/include/net/xfrm.h
-+++ b/include/net/xfrm.h
-@@ -1838,6 +1838,29 @@ int xfrm_trans_queue(struct sk_buff *skb,
- 		     int (*finish)(struct net *, struct sock *,
- 				   struct sk_buff *));
- int xfrm_output_resume(struct sock *sk, struct sk_buff *skb, int err);
-+
-+/* xfrm_output_resume() uses the netns and the device that the packet came from.
-+ * Nothing else keeps them while async crypto has the packet: hold them before
-+ * the request is submitted, and put them when the completion callback is done
-+ * or if the request does not return -EINPROGRESS.
-+ */
-+static inline bool xfrm_output_crypto_hold(struct net *net,
-+					   struct net_device *dev)
+diff --git a/net/xfrm/xfrm_input.c b/net/xfrm/xfrm_input.c
+index 5ed87d51392..6021a518c47 100644
+--- a/net/xfrm/xfrm_input.c
++++ b/net/xfrm/xfrm_input.c
+@@ -459,6 +459,23 @@ static int xfrm_inner_mode_input(struct xfrm_state *x,
+ 	return -EOPNOTSUPP;
+ }
+ 
++/* The VTI device that the packet belongs to, skb->cb points to its tunnel */
++static struct net_device *xfrm_input_tunnel_dev(const struct sk_buff *skb,
++						unsigned int family)
 +{
-+	if (!maybe_get_net(net))
-+		return false;
-+
-+	dev_hold(dev);
-+	return true;
-+}
-+
-+static inline void xfrm_output_crypto_put(struct net *net,
-+					  struct net_device *dev)
-+{
-+	dev_put(dev);
-+	put_net(net);
-+}
-+
- int xfrm_output(struct sock *sk, struct sk_buff *skb);
- int xfrm4_tunnel_check_size(struct sk_buff *skb);
- #if IS_ENABLED(CONFIG_IPV6)
-diff --git a/net/ipv4/ah4.c b/net/ipv4/ah4.c
-index 6fd642d2278..35431be512c 100644
---- a/net/ipv4/ah4.c
-+++ b/net/ipv4/ah4.c
-@@ -120,6 +120,8 @@ static void ah_output_done(void *data, int err)
- 	struct iphdr *iph;
- 	struct sk_buff *skb = data;
- 	struct xfrm_state *x = skb_dst(skb)->xfrm;
-+	struct net_device *dev = skb->dev;
-+	struct net *net = xs_net(x);
- 	struct ah_data *ahp = x->data;
- 	struct iphdr *top_iph = ip_hdr(skb);
- 	struct ip_auth_hdr *ah = ip_auth_hdr(skb);
-@@ -144,6 +146,27 @@ static void ah_output_done(void *data, int err)
- 
- 	kfree(AH_SKB_CB(skb)->tmp);
- 	xfrm_output_resume(skb_to_full_sk(skb), skb, err);
-+	xfrm_output_crypto_put(net, dev);
-+}
-+
-+static int ah_output_digest(struct xfrm_state *x, struct sk_buff *skb,
-+			    struct ahash_request *req)
-+{
-+	struct net_device *dev = skb->dev;
-+	struct net *net = xs_net(x);
-+	int err;
-+
-+	if (!ahash_is_async(crypto_ahash_reqtfm(req)))
-+		return crypto_ahash_digest(req);
-+
-+	if (!xfrm_output_crypto_hold(net, dev))
-+		return -ENETDOWN;
-+
-+	err = crypto_ahash_digest(req);
-+	if (err != -EINPROGRESS)
-+		xfrm_output_crypto_put(net, dev);
-+
-+	return err;
- }
- 
- static int ah_output(struct xfrm_state *x, struct sk_buff *skb)
-@@ -238,7 +261,7 @@ static int ah_output(struct xfrm_state *x, struct sk_buff *skb)
- 
- 	AH_SKB_CB(skb)->tmp = iph;
- 
--	err = crypto_ahash_digest(req);
-+	err = ah_output_digest(x, skb, req);
- 	if (err) {
- 		if (err == -EINPROGRESS)
- 			goto out;
-diff --git a/net/ipv4/esp4.c b/net/ipv4/esp4.c
-index 111bea0bd26..1263b81d210 100644
---- a/net/ipv4/esp4.c
-+++ b/net/ipv4/esp4.c
-@@ -211,8 +211,10 @@ static void esp_output_done(void *data, int err)
- {
- 	struct sk_buff *skb = data;
- 	struct xfrm_offload *xo = xfrm_offload(skb);
-+	struct net_device *dev = skb->dev;
- 	void *tmp;
- 	struct xfrm_state *x;
-+	struct net *net;
- 
- 	if (xo && (xo->flags & XFRM_DEV_RESUME)) {
- 		struct sec_path *sp = skb_sec_path(skb);
-@@ -237,6 +239,8 @@ static void esp_output_done(void *data, int err)
- 		secpath_reset(skb);
- 		xfrm_dev_resume(skb);
- 	} else {
-+		net = xs_net(x);
-+
- 		if (!err &&
- 		    x->encap && x->encap->encap_type == TCP_ENCAP_ESPINTCP) {
- 			err = esp_output_tail_tcp(x, skb);
-@@ -245,6 +249,8 @@ static void esp_output_done(void *data, int err)
- 		} else {
- 			xfrm_output_resume(skb_to_full_sk(skb), skb, err);
- 		}
-+
-+		xfrm_output_crypto_put(net, dev);
- 	}
- }
- 
-@@ -501,6 +507,32 @@ int esp_output_head(struct xfrm_state *x, struct sk_buff *skb, struct esp_info *
- }
- EXPORT_SYMBOL_GPL(esp_output_head);
- 
-+static int esp_output_encrypt(struct xfrm_state *x, struct sk_buff *skb,
-+			      struct aead_request *req)
-+{
-+	struct crypto_aead *aead = crypto_aead_reqtfm(req);
-+	struct xfrm_offload *xo = xfrm_offload(skb);
-+	struct net_device *dev = skb->dev;
-+	struct net *net = xs_net(x);
-+	int err;
-+
-+	/* esp_output_done() passes these packets to xfrm_dev_resume() */
-+	if (xo && (xo->flags & XFRM_DEV_RESUME))
-+		return crypto_aead_encrypt(req);
-+
-+	if (!crypto_tfm_is_async(crypto_aead_tfm(aead)))
-+		return crypto_aead_encrypt(req);
-+
-+	if (!xfrm_output_crypto_hold(net, dev))
-+		return -ENETDOWN;
-+
-+	err = crypto_aead_encrypt(req);
-+	if (err != -EINPROGRESS)
-+		xfrm_output_crypto_put(net, dev);
-+
-+	return err;
-+}
-+
- int esp_output_tail(struct xfrm_state *x, struct sk_buff *skb, struct esp_info *esp)
- {
- 	u8 *iv;
-@@ -597,7 +629,7 @@ int esp_output_tail(struct xfrm_state *x, struct sk_buff *skb, struct esp_info *
- 	       min(ivlen, 8));
- 
- 	ESP_SKB_CB(skb)->tmp = tmp;
--	err = crypto_aead_encrypt(req);
-+	err = esp_output_encrypt(x, skb, req);
- 
- 	switch (err) {
- 	case -EINPROGRESS:
-diff --git a/net/ipv6/ah6.c b/net/ipv6/ah6.c
-index ec9aba2bc6e..c32aa08bcab 100644
---- a/net/ipv6/ah6.c
-+++ b/net/ipv6/ah6.c
-@@ -320,6 +320,8 @@ static void ah6_output_done(void *data, int err)
- 	u8 *icv;
- 	struct sk_buff *skb = data;
- 	struct xfrm_state *x = skb_dst(skb)->xfrm;
-+	struct net_device *dev = skb->dev;
-+	struct net *net = xs_net(x);
- 	struct ah_data *ahp = x->data;
- 	struct ipv6hdr *top_iph = ipv6_hdr(skb);
- 	struct ip_auth_hdr *ah = ip_auth_hdr(skb);
-@@ -345,6 +347,27 @@ static void ah6_output_done(void *data, int err)
- 
- 	kfree(AH_SKB_CB(skb)->tmp);
- 	xfrm_output_resume(skb_to_full_sk(skb), skb, err);
-+	xfrm_output_crypto_put(net, dev);
-+}
-+
-+static int ah6_output_digest(struct xfrm_state *x, struct sk_buff *skb,
-+			     struct ahash_request *req)
-+{
-+	struct net_device *dev = skb->dev;
-+	struct net *net = xs_net(x);
-+	int err;
-+
-+	if (!ahash_is_async(crypto_ahash_reqtfm(req)))
-+		return crypto_ahash_digest(req);
-+
-+	if (!xfrm_output_crypto_hold(net, dev))
-+		return -ENETDOWN;
-+
-+	err = crypto_ahash_digest(req);
-+	if (err != -EINPROGRESS)
-+		xfrm_output_crypto_put(net, dev);
-+
-+	return err;
- }
- 
- static int ah6_output(struct xfrm_state *x, struct sk_buff *skb)
-@@ -451,7 +474,7 @@ static int ah6_output(struct xfrm_state *x, struct sk_buff *skb)
- 
- 	AH_SKB_CB(skb)->tmp = iph_base;
- 
--	err = crypto_ahash_digest(req);
-+	err = ah6_output_digest(x, skb, req);
- 	if (err) {
- 		if (err == -EINPROGRESS)
- 			goto out;
-diff --git a/net/ipv6/esp6.c b/net/ipv6/esp6.c
-index b287c807b01..64f14f011be 100644
---- a/net/ipv6/esp6.c
-+++ b/net/ipv6/esp6.c
-@@ -246,8 +246,10 @@ static void esp_output_done(void *data, int err)
- {
- 	struct sk_buff *skb = data;
- 	struct xfrm_offload *xo = xfrm_offload(skb);
-+	struct net_device *dev = skb->dev;
- 	void *tmp;
- 	struct xfrm_state *x;
-+	struct net *net;
- 
- 	if (xo && (xo->flags & XFRM_DEV_RESUME)) {
- 		struct sec_path *sp = skb_sec_path(skb);
-@@ -274,6 +276,8 @@ static void esp_output_done(void *data, int err)
- 		secpath_reset(skb);
- 		xfrm_dev_resume(skb);
- 	} else {
-+		net = xs_net(x);
-+
- 		if (!err &&
- 		    x->encap && x->encap->encap_type == TCP_ENCAP_ESPINTCP) {
- 			err = esp_output_tail_tcp(x, skb);
-@@ -282,6 +286,8 @@ static void esp_output_done(void *data, int err)
- 		} else {
- 			xfrm_output_resume(skb_to_full_sk(skb), skb, err);
- 		}
-+
-+		xfrm_output_crypto_put(net, dev);
- 	}
- }
- 
-@@ -533,6 +539,32 @@ int esp6_output_head(struct xfrm_state *x, struct sk_buff *skb, struct esp_info
- }
- EXPORT_SYMBOL_GPL(esp6_output_head);
- 
-+static int esp_output_encrypt(struct xfrm_state *x, struct sk_buff *skb,
-+			      struct aead_request *req)
-+{
-+	struct crypto_aead *aead = crypto_aead_reqtfm(req);
-+	struct xfrm_offload *xo = xfrm_offload(skb);
-+	struct net_device *dev = skb->dev;
-+	struct net *net = xs_net(x);
-+	int err;
-+
-+	/* esp_output_done() passes these packets to xfrm_dev_resume() */
-+	if (xo && (xo->flags & XFRM_DEV_RESUME))
-+		return crypto_aead_encrypt(req);
-+
-+	if (!crypto_tfm_is_async(crypto_aead_tfm(aead)))
-+		return crypto_aead_encrypt(req);
-+
-+	if (!xfrm_output_crypto_hold(net, dev))
-+		return -ENETDOWN;
-+
-+	err = crypto_aead_encrypt(req);
-+	if (err != -EINPROGRESS)
-+		xfrm_output_crypto_put(net, dev);
-+
-+	return err;
-+}
-+
- int esp6_output_tail(struct xfrm_state *x, struct sk_buff *skb, struct esp_info *esp)
- {
- 	u8 *iv;
-@@ -629,7 +661,7 @@ int esp6_output_tail(struct xfrm_state *x, struct sk_buff *skb, struct esp_info
- 	       min(ivlen, 8));
- 
- 	ESP_SKB_CB(skb)->tmp = tmp;
--	err = crypto_aead_encrypt(req);
-+	err = esp_output_encrypt(x, skb, req);
- 
- 	switch (err) {
- 	case -EINPROGRESS:
-diff --git a/net/xfrm/xfrm_ipcomp.c b/net/xfrm/xfrm_ipcomp.c
-index c2cc88c8c36..c84d71a86f0 100644
---- a/net/xfrm/xfrm_ipcomp.c
-+++ b/net/xfrm/xfrm_ipcomp.c
-@@ -264,19 +264,26 @@ static void ipcomp_output_done(void *data, int err)
- {
- 	struct ipcomp_req_extra *extra;
- 	struct sk_buff *skb = data;
-+	struct net_device *dev = skb->dev;
- 	struct acomp_req *req;
-+	struct net *net;
- 
- 	req = ipcomp_cb(skb)->req;
- 	extra = acomp_request_extra(req);
-+	net = xs_net(extra->x);
- 
- 	xfrm_output_resume(skb_to_full_sk(skb), skb,
- 			   ipcomp_output_done2(extra->x, skb, err));
-+	xfrm_output_crypto_put(net, dev);
- }
- 
- static int ipcomp_compress(struct xfrm_state *x, struct sk_buff *skb)
- {
- 	struct ip_comp_hdr *ipch __maybe_unused;
-+	struct net_device *dev = skb->dev;
-+	struct net *net = xs_net(x);
- 	struct acomp_req *req;
-+	bool async;
- 	int err;
- 
- 	req = ipcomp_setup_req(x, skb, sizeof(*ipch),
-@@ -286,9 +293,18 @@ static int ipcomp_compress(struct xfrm_state *x, struct sk_buff *skb)
- 		goto out;
- 
- 	acomp_request_set_callback(req, 0, ipcomp_output_done, skb);
-+
-+	async = acomp_is_async(crypto_acomp_reqtfm(req));
-+	if (async && !xfrm_output_crypto_hold(net, dev)) {
-+		err = -ENETDOWN;
-+		goto out;
++	switch (family) {
++	case AF_INET:
++		if (XFRM_TUNNEL_SKB_CB(skb)->tunnel.ip4)
++			return XFRM_TUNNEL_SKB_CB(skb)->tunnel.ip4->dev;
++		break;
++	case AF_INET6:
++		if (XFRM_TUNNEL_SKB_CB(skb)->tunnel.ip6)
++			return XFRM_TUNNEL_SKB_CB(skb)->tunnel.ip6->dev;
++		break;
 +	}
++	return NULL;
++}
 +
- 	err = crypto_acomp_compress(req);
- 	if (err == -EINPROGRESS)
- 		return err;
-+	if (async)
-+		xfrm_output_crypto_put(net, dev);
+ /* NOTE: encap_type - In addition to the normal (non-negative) values for
+  * encap_type, a negative value of -1 or -2 can be used to resume/restart this
+  * function after a previous invocation early terminated for async operation.
+@@ -468,6 +485,7 @@ int xfrm_input(struct sk_buff *skb, int nexthdr, __be32 spi, int encap_type)
+ 	const struct xfrm_state_afinfo *afinfo;
+ 	struct net *net = dev_net(skb->dev);
+ 	struct net_device *dev = skb->dev;
++	struct net_device *tdev = NULL;
+ 	int err;
+ 	__be32 seq;
+ 	__be32 seq_hi;
+@@ -487,6 +505,8 @@ int xfrm_input(struct sk_buff *skb, int nexthdr, __be32 spi, int encap_type)
+ 				      encap_type == UDP_ENCAP_ESPINUDP))) {
+ 		x = xfrm_input_state(skb);
+ 		xfrm_proto = x->type ? x->type->proto : nexthdr;
++		if (encap_type == -1)
++			tdev = xfrm_input_tunnel_dev(skb, x->props.family);
  
- out:
- 	return ipcomp_output_done2(x, skb, err);
+ 		if (unlikely(x->km.state != XFRM_STATE_VALID)) {
+ 			if (x->km.state == XFRM_STATE_ACQ)
+@@ -495,8 +515,10 @@ int xfrm_input(struct sk_buff *skb, int nexthdr, __be32 spi, int encap_type)
+ 				XFRM_INC_STATS(net,
+ 					       LINUX_MIB_XFRMINSTATEINVALID);
+ 
+-			if (encap_type == -1)
++			if (encap_type == -1) {
++				dev_put(tdev);
+ 				dev_put(dev);
++			}
+ 			goto drop;
+ 		}
+ 
+@@ -661,15 +683,20 @@ int xfrm_input(struct sk_buff *skb, int nexthdr, __be32 spi, int encap_type)
+ 
+ 		if (!crypto_done) {
+ 			spin_unlock(&x->lock);
++			tdev = xfrm_input_tunnel_dev(skb, family);
+ 			dev_hold(dev);
++			dev_hold(tdev);
+ 
+ 			nexthdr = x->type->input(x, skb);
+ 			if (nexthdr == -EINPROGRESS) {
+-				if (async)
++				if (async) {
++					dev_put(tdev);
+ 					dev_put(dev);
++				}
+ 				return 0;
+ 			}
+ 
++			dev_put(tdev);
+ 			dev_put(dev);
+ 			spin_lock(&x->lock);
+ 		}
+@@ -704,8 +731,10 @@ int xfrm_input(struct sk_buff *skb, int nexthdr, __be32 spi, int encap_type)
+ 
+ 		err = xfrm_inner_mode_input(x, skb);
+ 		if (err == -EINPROGRESS) {
+-			if (async)
++			if (async) {
++				dev_put(tdev);
+ 				dev_put(dev);
++			}
+ 			return 0;
+ 		} else if (err) {
+ 			XFRM_INC_STATS(net, LINUX_MIB_XFRMINSTATEMODEERROR);
+@@ -747,8 +776,10 @@ int xfrm_input(struct sk_buff *skb, int nexthdr, __be32 spi, int encap_type)
+ 			sp->olen = 0;
+ 		if (skb_valid_dst(skb))
+ 			skb_dst_drop(skb);
+-		if (async)
++		if (async) {
++			dev_put(tdev);
+ 			dev_put(dev);
++		}
+ 		gro_cells_receive(&gro_cells, skb);
+ 		rcu_read_unlock();
+ 		return 0;
+@@ -770,8 +801,10 @@ int xfrm_input(struct sk_buff *skb, int nexthdr, __be32 spi, int encap_type)
+ 			gro_cells_receive(&gro_cells, skb);
+ 		}
+ 
+-		if (async)
++		if (async) {
++			dev_put(tdev);
+ 			dev_put(dev);
++		}
+ 		rcu_read_unlock();
+ 		return err;
+ 	}
+@@ -779,10 +812,12 @@ int xfrm_input(struct sk_buff *skb, int nexthdr, __be32 spi, int encap_type)
+ drop_unlock:
+ 	spin_unlock(&x->lock);
+ drop:
+-	if (async)
+-		dev_put(dev);
+ 	xfrm_rcv_cb(skb, family, xfrm_proto, -1);
+ 	kfree_skb(skb);
++	if (async) {
++		dev_put(tdev);
++		dev_put(dev);
++	}
+ 	return 0;
+ }
+ EXPORT_SYMBOL(xfrm_input);
 -- 
 2.43.0
 
