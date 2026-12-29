@@ -1,49 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798577409;
-	b=pEIDa3mMVAXIZTKjV8frg+wfh3+DX6PsU7fAD+yz4Y1ZRYOf4lY/u6j0ZYOkPQVmv5/p
-	 TDwMmG78332OHzo2Xu64iVttx76Iu2Idli3iH6Z9btcR50ngB/7SkRLa9Xdlg6sd8JPSW
-	 zglGVZJb7b8O0AoNJk5/P+Jx6ZwKTkFzNJVWDeEEKV2VMxO8O2wJigJRCQwwaZEESQSfA
-	 EPfa1TnJZJPZi8lnM5oPxTas6kilARXCSacYvvgwFpOQlZ+Eh3cKFiSrdpg8px9YlgxNl
-	 j8SLW/hSrm1lCfT4S2EBvrGN+zTk/DvCVIrVhdJl15Of5OGmBnJq/3WaFhLT/0XubAQ==
+	t=1798582800;
+	b=4iRY68ZR67TZ/QLYFRTzvwUKvYWydd8cl7EJKLde0BXl6T894/YRExWGIFKcE7jGXRPk
+	 vKIb/ezJViOjkMEQ/6zK1ixXDs8UQYwu++DWNnrYcPg2+TgAVbZov/BsHYcipE9cqvMbH
+	 W4SptUX30Ite1zeQJxFhvU+Cik9IXxSo9uz1fxzwpsO+Vo7jmfRYCnMJxS/ttDlKsgkfJ
+	 HeR3sa34LCEmcWMs1/+j7F7eYQkFRlgN4j20fZI2MsN1EkS7+8rWcHP/mx6nEGiMqrEKE
+	 u5sZVmhh+OIDvngPrIhx9R38agayUdhhQ7rxgNVYjMsT7DJs/tXmeLmQhKUVBk0owCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798577409;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=iSre+4ahdNA5DP3ZooITJPNVeT2y3gtwu3O4vNVsUls=;
-	b=E1Poa1X6ACCPjwN6tZiOEsTupahAxgvuevgDwqyc0RoS6bQUj8rDL20MZcHHU4t+FTKJ
-	 eFvgjSEow0maICv0w6aWmvulhm9hyP+0gW7SXcjcb8ZswRdH9iuPcAmKWPLjBVr2sRjCo
-	 4qaQOB0WlR8vmGQcKII8nw7bI5XNG1X2xTBZA5KF302yi7UTXZu970OWEq3tn9Maxm9rq
-	 lDsjtUtqZe2orqEy+iMjOpL46Z3FXQwWRUZzCEPufiAVDbT/QRNOL3ybbfvbZLoDOHq/O
-	 Fh07EuTCDWHbnOgxYr6thLbBQqJjKNj2Ln+1CBxweXJM66xGEDiUxdjldWJNI0eB/qw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798582800;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=rw55/0/tzUA2p89U051mVTPSTPrxZ0jUrADac+2w2Zk=;
+	b=4n15OvTdzlOYTg9yb2EM605Pfv2koLTw2BkrQZscMwcGcB3Gez5pGnvZ02qS47NtNtfQ
+	 jR0SUBIDJPIdQ7FDF85Y1ghNX41tb8VoSWiQjtwuEEn/0zRkcBoU9zBzSQ32ig4iK5bIo
+	 dnTX29ZgC8MbDMiMfCtxmmntAHebQ7uIyByopski5hhmK+LO38Q2SncfbNTXP+w++sCq9
+	 bKdDR3edMDpf56Hjn0iVP0wvWbZncXgj5JrR2RMFSFvVwgsLc1phjhXXnLnlswpfXU19e
+	 V1fn/YynBcV93w40MToLVWKzYG+6vP93JViHPFnjH2/zYAU6eQ740ClPk76PmEavdXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RBEjcy22;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aml47Qd0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0128B606A31F;
-	Tue, 29 Dec 2026 20:50:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2557C606A31F;
+	Tue, 29 Dec 2026 22:20:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RBEjcy22
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C50D41F000DA;
-	Tue, 29 Dec 2026 20:50:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aml47Qd0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87C131F000D9;
+	Tue, 29 Dec 2026 22:19:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798577408;
-	bh=iSre+4ahdNA5DP3ZooITJPNVeT2y3gtwu3O4vNVsUls=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=RBEjcy22jnJIriyPn9ejuuUpgcou4yj2yXjwIGhiwwB0ClE+J2e497g3HNunpY4uU
-	 QsY/icdh+sl2WxkLZidgmDcq2q15fQzK9phXGIwKUg2Fjzf9IcTD2WcKtLUI2VCXAJ
-	 irKQLOTARY3V10zBiDbSsAf/2bpVXSml6Sm4dd0i3D8pEpw5dTrdpkzHh0nVZUBBPH
-	 A4/K+M05KNwL48ibXsAz20hXbSDtmFpz65qlrZvm79Y4/tkWdE7QtqtLp1A03Ipktg
-	 1vAzGcj4Y2c+ecggUEM2bX+jMseEL2rIhOLSGcX4A/GrJM4o17DNuriT58T46JSJNe
-	 k/5c0N6EQCngQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id B6D60380820F;
-	Tue, 29 Dec 2026 20:50:08 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1798582799;
+	bh=rw55/0/tzUA2p89U051mVTPSTPrxZ0jUrADac+2w2Zk=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=aml47Qd03EAe4R0bVhfBVIqKRP89eeTkIckLhJ7nyK+8RNw9t5UfMjZY2iAGG11Wx
+	 ruNuK/FAyitbc3cTnua88QOvuStcFd+d4gKaGFfQWrfKk2l5BoqNxV04l9Nb0q+kCj
+	 JO1xa21Hru3yKUyOFMRUO2970ZN8H7U1F2usUPJimjgPlz3M1GmyQu3Irj902E6iFt
+	 jdVb1tD5coTUAPEaWbI4pkFwvDel3qaauzUYp7dO71wJTgOsRnDwV3fU4IuMGxqjVO
+	 +nLCqQjPVzyuiscBZRqv0kxC0WsS+FvQwRBmaVImblX+DMVRjXNseSiC6v9jZA+gP0
+	 MNobMnzNDgs7Q==
+Date: Tue, 29 Dec 2026 14:19:58 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: David CARLIER <devnexen@gmail.com>
+Cc: Willem de Bruijn <willemb@google.com>, steffen.klassert@secunet.com,
+ netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ pabeni@redhat.com, horms@kernel.org, herbert@gondor.apana.org.au,
+ ipsec@lists.linux.dev, stable@vger.kernel.org
+Subject: Re: [PATCH net] net: dst: release the child of an xfrm queueing
+ bundle
+Message-ID: <20261229141958.474bfe65@kernel.org>
+In-Reply-To: <CA+XhMqzp-XkyNiWBbD3TbvbC7j=4J5KJ5ZmCRMLuc2FG2+c8vg@mail.gmail.com>
+References: <20261218072605.64955-1-devnexen@gmail.com>
+	<179770319285.3147.13571522478618520266@kernel.org>
+	<willemb.26ccdb186d41b@google.com>
+	<CA+XhMqzp-XkyNiWBbD3TbvbC7j=4J5KJ5ZmCRMLuc2FG2+c8vg@mail.gmail.com>
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -53,61 +64,24 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v8 0/3] net: keep the TCP fixed-ID flags on the
- header they describe
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179857740754.3055600.1532059384588519377.git-patchwork-notify@kernel.org>
-Date: Tue, 29 Dec 2026 20:50:07 +0000
-References: <20261218102241.3268842-1-julius@bairaktaris.de>
-In-Reply-To: <20261218102241.3268842-1-julius@bairaktaris.de>
-To: Julius Bairaktaris <julius@bairaktaris.de>
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- andrew+netdev@lunn.ch, dsahern@kernel.org, idosch@nvidia.com,
- ncardwell@google.com, kuniyu@google.com, steffen.klassert@secunet.com,
- herbert@gondor.apana.org.au, ecree.xilinx@gmail.com, andy.moreton@amd.com,
- alex.austin@amd.com, linux-net-drivers@amd.com, saeedm@nvidia.com,
- tariqt@nvidia.com, mbloch@nvidia.com, leon@kernel.org,
- linux-rdma@vger.kernel.org, alexei.starovoitov@gmail.com, ast@kernel.org,
- daniel@iogearbox.net, andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com,
- martin.lau@linux.dev, song@kernel.org, yonghong.song@linux.dev,
- jolsa@kernel.org, emil@etsalapatis.com, ihor.solodrai@linux.dev,
- john.fastabend@gmail.com, sdf@fomichev.me, nhudson@akamai.com,
- mboone@akamai.com, ameryhung@gmail.com, izaiahsun@gmail.com,
- zirajs7@gmail.com, corbet@lwn.net, skhan@linuxfoundation.org,
- rdunlap@infradead.org, shuah@kernel.org, bpf@vger.kernel.org,
- ipsec@lists.linux.dev, linux-doc@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hello:
-
-This series was applied to netdev/net.git (main)
-by Willem de Bruijn <willemb@google.com>:
-
-On Fri, 18 Dec 2026 11:22:38 +0100 you wrote:
-> GRO sets SKB_GSO_TCP_FIXEDID for a TCP packet whose IPv4 IDs do not
-> change. Since commit 3271f19bf7b9 ("net: gso: restore ids of outer ip
-> headers correctly") the flag describes the outermost header and
-> SKB_GSO_TCP_FIXEDID_INNER the inner one, so every path that adds or
-> removes a header would have to move the flags. None does, and a TCP
-> stream that GRO merged and that crosses a tunnel boundary is segmented
-> with the fixed-ID state of the wrong header.
+On Tue, 29 Dec 2026 20:32:29 +0000 David CARLIER wrote:
+> Thanks for looking. I had a closer look and I think the bot is wrong
+> here: it missed that unregistering loopback already does an
+> rcu_barrier() in netdev_run_todo(), after the hold queue is purged and
+> before ip6_route_net_exit(). So the bundles are long gone when the
+> counter is freed.
 > 
-> [...]
+> I also tried it in a KASAN VM, tearing down 40 netns with IPv6 packets
+> still queued. No splat, and every bundle was destroyed before the
+> counter. Without the patch, all those routes leak.
+> 
+> Happy to send a v2 with this in the commit message if you prefer.
 
-Here is the summary with links:
-  - [net-next,v8,1/3] xfrm: make the head private before the output path writes to it
-    https://git.kernel.org/netdev/net/c/edcc88a1805b
-  - [net-next,v8,2/3] net: keep the TCP fixed-ID flags on the header they describe
-    https://git.kernel.org/netdev/net/c/2ae9a9d8d17b
-  - [net-next,v8,3/3] selftests: net: check TCP IP IDs across tunnels after GRO and GSO
-    https://git.kernel.org/netdev/net/c/ca21d9d56d6a
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+If you don't mind can you resubmit as is?
+The bot is now supposed to pay attention to the list to some extent,
+looks like your email has convinced it that the bug is not real.
+Let's use this as an opportunity to test carrying such judgment
+forward to the next revision.
