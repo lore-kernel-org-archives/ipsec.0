@@ -1,61 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798487733;
-	b=swgOHRPaPJ4LbbYDdkSiEhn6zAwdr3jEJurKl1TjFybCgT+jzcdzeprhjGHenJd+F5x6
-	 IqEI8pAzUhRXGtSusH+WUmnmk64sqvcnD6wJme4VLgKoL/ccVv6Mq7d5Y+wBAaL1VeeEU
-	 V/KaL9k0XcOTAJYK+Rf1aNzCiDbVGZ1HS0ykiLODgCZwBoGr0I8p/udC1RGeW2dUfpghe
-	 vyGqHlcHVvn86W8DpBIzw6yIgw3A4Z0BNtnnO5LVSo8vJkvMNzGEU1qc5RyOrYUt8knsf
-	 HUAM7kP6AwOk4s6cGQu2PInv6JvDLUVqKPYMA+usIiYmW2hoZFXiOKkc9cEOhsxAb9g==
+	t=1798509082;
+	b=YR3+dE0R9IRhDP2e89npYm1MCqebsJjvkNfUGDDOtNnJnbgUwJEfklY6Z1nNGxYfNqW6
+	 6Li7kmJyfmV/j48FU/tEF1NcQIFUcbDsNa+TPYTPYft1fU/NqF29B/4IdERPPf5tDZjD3
+	 pqtodKejDL7eP5lk6pTrEGsOlOpaV0KPpCdyNMGGpBTAjxJl94wQf7fHaPIHP1nZK4uoq
+	 mXYRiu96rIMqlSPj1FWhUkqXYQW9UxlvSLC/NX8raF7JQpWYXKLbmWr/GRN7TxPhSF596
+	 CZ0007vr+bjMS5NcGnnpG4DPOp7bgVAGlcxmPP9mjosJFoN2ypmuY1/G5UQHGqrdeVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798487733;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=4K5fY/0/NzbGm/Qp3JKyGZmUANeBQfNwbc4oyL+dCA4=;
-	b=nGfWgpKdwE2b/StypzcFOcq4EocYpjgBFGxjktrldkoE164CNR62LOxEKh3lIiPZDcGg
-	 kVVGuv5lmKWWyJGZ10p49GuK4zZkAAYFPRCOVm+ymO04sJLpCWyL76+7PUu5QGqS0kt61
-	 KmF5uhG/dp+gw8TXmVAnene0sq8yTjJ5r2uunjl4mRPPxPaeODryiIurdp7KVMY5lhGTV
-	 uXWXAm1q8Nk2bl41Uql5tOdzch+LwiYNU9wwztU/poV4IZnspgZdAY7tWGkpp6nRIgEkQ
-	 GzsIzw6Dzpn+mLvUuG/1eugMEvkpjt2gNi1j806RJM/RadBXtyBKCE8yBmKGJM6zLXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798509082;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=THDCbdLYQCbF+6gTSKFga+OTld6CydU16f5VPjGbXsw=;
+	b=jicgW5fumfkq7HOCysZjhWXfA5XnI0ZhDQFFiYgeOv8rOCBWYzdT/XO+8Y/ZnuFzLKDK
+	 wIV41y6vIunJ9bFVRuCMla0QVslXeK3fvHzdi/GtbEkMR7qOp1MbUsgjGs4O3piy2ouY4
+	 8mkAXcVbR4JaX0xWNxRI/fKiZqzASW/tXUT3QTa4pZcX1Le+/mKdpEJgU/8E/sFNx+oem
+	 9zQQoQ8Zxi2hErfHYSHdh4VsPPNGtoFCc5J6xh1XH9GJBZDpo5nFCRtYn+9QdO6KhvFs7
+	 UUL6zQE/RCrMEQY4SaSObwZMRoe7nrjvyS7/CNmkSCELE3prOu+/Nb9Ls6EBIcjCjYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VggOpTb1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zv0qnl9E;
+	arc=none smtp.remote-ip=209.85.214.180
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9FB9606A31F;
-	Mon, 28 Dec 2026 19:55:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 750BB606A330
+	for <ipsec@lists.linux.dev>; Tue, 29 Dec 2026 01:51:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 750BB606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VggOpTb1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2B131F000DA;
-	Mon, 28 Dec 2026 19:55:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798487733;
-	bh=4K5fY/0/NzbGm/Qp3JKyGZmUANeBQfNwbc4oyL+dCA4=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=VggOpTb1c1nZq3+E4ychIDgmWEihOhWN0mEhtTE93G0DMgn30ShoimWfIRj+tGI+a
-	 CJgpRKTSH8D0T9a6DfhOOQL+85f7Q97Fcts0u3zIz2phebVEHCC3CU2RszTMmkI+Bq
-	 Rzo6IF3xHuH+0K/G3COrZ97j8pD4/M5/rJj1iKmdD6nQESOJmRN1BvrrwWhMyW7DuZ
-	 2l4clKht9pY8gyuoIxekSHLceGzKqvGPgG1MUVwdERjulLS9cZBS/b8RIVEIqFsr48
-	 pCqyg+xE00l1M0wgHQ2zSlxkxiSyK/HaNtkaAtIyckj7QXY8wqmXa3Md+Pw12S5dhY
-	 3dWeRHpYHdrNA==
-Subject:
- Re: [PATCH net] xfrm: do not let xfrm4_transport_finish() return -EINVAL
-From: netdev-bot+sashiko@kernel.org
-To: xmei5@asu.edu
-Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, netdev@vger.kernel.org,
- ipsec@lists.linux.dev, linux-kernel@vger.kernel.org,
- co+300a988eece0cda0@bugs.sh, stable@vger.kernel.org
-Date: Mon, 28 Dec 2026 19:55:32 +0000
-Message-ID: <179848773252.179043.4790999061703153174@kernel.org>
-In-Reply-To: <20261224194259.3815118-1-xmei5@asu.edu>
-References: <20261224194259.3815118-1-xmei5@asu.edu>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zv0qnl9E
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f76f7542edso40959185ad.1
+        for <ipsec@lists.linux.dev>; Mon, 28 Dec 2026 17:51:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798509082; x=1799113882; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=THDCbdLYQCbF+6gTSKFga+OTld6CydU16f5VPjGbXsw=;
+        b=zv0qnl9EEOKDrhHiG/Wc83kH2O4fCwI64Icpq8xGuiLknp4X3U2aM/S4An7nOv07hx
+         ZPnzLorqhcCvF/ZP51K7FT+jKrBtOPvFuL7HakZjf+l0q9ibQzRXzv1lGkg8UdmLvqtG
+         saIdzDmTu8MlezpIH/j71L41hcy3zUoRI69jCP8s38FdBfJsIMUUL/mfXY1ndFVULU3D
+         meOrKakDKWHtLVfVpMKf7cbbPl/TFCUszpnc2FXIWJyur9MGR+fpaeiQte0XL2HrWYd+
+         jFcajHnZg7W3tJdo4E5I1A31cJu0+lW8gEaD/jC8iPw9VIUoFIxPLcsTgckpQFi5DFSO
+         ag7g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798509082; x=1799113882;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=THDCbdLYQCbF+6gTSKFga+OTld6CydU16f5VPjGbXsw=;
+        b=Kt/Xr5pOm+mlArbzemBt2AbNh9ueT7ckIuTMCA3dYwFxQJFID3XHeD8+x5z9w6nBse
+         u9zFfeIclPVztBvKWyydLcvAFSKCGb2YCxVSsYBucIwv6dzH5f8L7/C7E0f71uCML75U
+         r3u1Eul9CQuj3vNkGw83zTy1F5yuYG1i2Ibr/DtzW7KmggFOVMUvbD3XjUjkahAihcaP
+         eCnMG6m/b4vadkUoegLMw/V4cjQu9bM4CUTTSjeHRvYc2wPlUk9p+h+eGDhnvFt7Acqz
+         W9Qnqxa6R64+6Rx8auonwgn+Xp2c534/rtwV45wwIuQ5wtoRB6xtv7C4ODUpc+JetgPz
+         RSnQ==
+X-Forwarded-Encrypted: i=1; AL+hErG2nHovllIuBtZmw2LUYdL1pHmx6rYI6TdxcGuqebLdobwNTnwn9vo/pFoIgaZJRNDc7BuGsw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uH8iLyFgfAD1X2yniUL6YFw5nOh5Qzek/FYdynkLSo/GEDhvYBH
+	LFlcncn830nf3TMQrMyGt6WZJBdUicQW3snQ2KvPYgaSNpE9B9wo+UBIky9ZKA==
+X-Gm-Gg: AZFdTZdZPTbWWEosIgmXbEvLlSx6LVo5ANyjNTZCgX+kD3oIdkHBNFyY11Tuwvp5T1H
+	3CD6Fgl+Lz0/6yPUNcVap9P+HZuUvNih+VUtV20kQLFRVE7C7Vcx8M1DgqXYTj0dsRE87dd23vX
+	zZyusDvsolHiyurwJRUrpiCUUMpu5GTr0/dvJ/W9RGdJuqo5Wj9jYtTYDN0TRhLrBJIG7zIgVuJ
+	bazOzdtEsVg7CeFt5Ym0yBBuuY8JrlYGswn3TU9SdGggyJk2Yn1Sz0CKBYVThOl1SZN0dWB3c/h
+	7CMmFkrhXoWhnqG3BPWobPodvSXBXiGUtVBjCwxNiXm0ZXkzV0HEV8HC/aH+B3bKo/fxifsyzrR
+	eG6WgPF19ZlGqr2qGLMNc3CCitITL/Sgjq/cdjNjWbMAjxP8ehdgmv+pz1SHO4aQdigKFD9uAOW
+	CAtM9oKgr/jtt10FHzOGJyAl21lyjeYt3n0RVeljJGXwgshGCcPRwlfsysbe5xdfU2s266jHBYd
+	iVXpn+JJzH6qBI1nZADRc1ZXuO/vq4HpdCr2xiIo+Wp3xxWwIkFAA4a7R11jTAGJCQE/pn55/LR
+	rLsa7bilGunLOMVAAoNJ11PEEsVeiR16g/tbY4AwGWT9Ngo/osT9ySXyHQxgYO0OAA==
+X-Received: by 2002:a17:903:3d07:b0:2f5:2098:999c with SMTP id d9443c01a7336-2f7722f8b43mr177993235ad.10.1798509081741;
+        Mon, 28 Dec 2026 17:51:21 -0800 (PST)
+Received: from WIN-3OK2JT0I48R ([124.56.48.153])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7779d1692sm136934285ad.24.2026.12.28.17.51.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 17:51:21 -0800 (PST)
+From: Minjun Choi <sbfmt06@gmail.com>
+To: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>
+Cc: "David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Sabrina Dubroca <sd@queasysnail.net>,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	Minjun Choi <sbfmt06@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH ipsec] xfrm: espintcp: fix use-after-free of pages in espintcp_sendmsg()
+Date: Tue, 29 Dec 2026 10:51:14 +0900
+Message-ID: <20261229015114.84-1-sbfmt06@gmail.com>
+X-Mailer: git-send-email 2.56.1.windows.2
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -65,197 +104,96 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+espintcp_sendmsg() builds the message in ctx->partial. If sk_msg_alloc()
+fails, it waits in sk_stream_wait_memory(), which drops the socket lock.
+emsg->len is still 0 at that point, so another sendmsg() on the same
+socket does not see that ctx->partial is in use. It builds and sends its
+own message there.
 
-Critical: 0 (1) · High: 1 (1) · Medium: 1 · Low: 0
+If the first sendmsg() then fails, its error path frees the pages of the
+second message. The second one can still be in tcp_sendmsg_locked(), which
+also drops the lock while it waits, and continues with the freed pages:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+  WARNING: net/core/skbuff.c:8123 at skb_splice_from_iter+0x38a/0x7c0
+  CPU: 0 UID: 1000 PID: 65 Comm: espintcp-uaf Not tainted 7.4.0+
+  Call Trace:
+   tcp_sendmsg_locked+0x1af9/0x3830
+   espintcp_sendskmsg_locked+0x1ef/0x2c0
+   espintcp_push_msgs+0x242/0x330
+   espintcp_sendmsg+0x4f4/0x610
+   __sys_sendto+0x23c/0x3c0
 
-- [High] The fix closes only one of two return-value collisions on the
-  line it modifies.
-- [Medium] The commit message justifies the fix with an ownership claim
-  that the code contradicts.
+The two senders can also mix up their data. By reading, a packet from
+espintcp_push_skb() can get into the same conflict.
 
-Pre-existing issues:
-- [Critical] This problem wasn't introduced by this patch, but the IPv6
-  counterpart has a similar return-value collision on !CONFIG_NETFILTER…
-- [High] This problem wasn't introduced by this patch, but handle_esp()
-  in net/xfrm/espintcp.c:52-55 discards the return values of…
+An unprivileged user can reach this without a namespace.
 
---
+Set ctx->tx_running while the message is built, and check it in
+espintcp_sendmsg() and espintcp_push_skb(). A second sender then gets
+-ENOBUFS, as it already does when a message is partially sent.
 
-xfrm: do not let xfrm4_transport_finish() return -EINVAL
+The bug was found, and this fix and changelog were written, with the help
+of an AI assistant (Claude). It was tested in QEMU on x86-64, on mainline
+and 6.18.71.
 
-On !CONFIG_NETFILTER builds, xfrm4_transport_finish() returns -iph->protocol
-to request a resubmit, and inner protocol 22 collides with the -EINVAL value
-that the IPsec protocol multiplexers read as a decline. The patch skips the
-shortcut for that protocol number, so the packet is delivered through
-xfrm4_rcv_encap_finish() instead.
+Fixes: e27cca96cd68 ("xfrm: add espintcp (RFC 8229)")
+Cc: stable@vger.kernel.org
+Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
+---
+The reproducer is not posted here, I send it to the maintainers separately.
 
-> The loop then passes an skb
-> that xfrm_input() has already consumed to the next handler, which reads a
-> stale XFRM_SPI_SKB_CB() and dereferences an attacker-controlled offset in
-> xfrm_input_state_lookup().
->
-> xfrm_input() always consumes the skb, so it must never return a value that
-> means "declined".
+ net/xfrm/espintcp.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-[Severity: Medium]
-Is the statement that xfrm_input() always consumes the skb accurate?
-
-On the path being fixed, xfrm4_transport_finish() in net/ipv4/xfrm4_input.c
-returns before anything queues or frees the skb:
-
-	if (!async && -iph->protocol != -EINVAL)
-		return -iph->protocol;
-
-xfrm_input() passes that value up unchanged, and ip_protocol_deliver_rcu() in
-net/ipv4/ip_input.c keeps using the same skb:
-
-	protocol = -ret;
-	goto resubmit;
-
-That looks like ownership being handed back to the caller, which is also what
-the first sentence of the commit message describes.
-
-Would it be more precise to say that an skb which has already been
-decapsulated, with its control block overwritten, is offered to another
-handler as if it were untouched?
-
-The crash also seems to need a second handler registered after the one that
-returned -EINVAL, for example the xfrm interface handler ahead of esp4. With
-only esp4 registered, xfrm4_rcv_encap() in net/ipv4/xfrm4_protocol.c leaves
-the loop, sends an ICMP port unreachable and frees the skb.
-
-Could the commit message mention that precondition, so that backporters can
-judge exposure?
-
-> diff --git a/net/ipv4/xfrm4_input.c b/net/ipv4/xfrm4_input.c
-> index f6f2a8ef3f884..eea188b74e18b 100644
-> --- a/net/ipv4/xfrm4_input.c
-> +++ b/net/ipv4/xfrm4_input.c
-> @@ -55,7 +55,7 @@ int xfrm4_transport_finish(struct sk_buff *skb, int async)
->  	iph->protocol = XFRM_MODE_SKB_CB(skb)->protocol;
->  
->  #ifndef CONFIG_NETFILTER
-> -	if (!async)
-> +	if (!async && -iph->protocol != -EINVAL)
->  		return -iph->protocol;
-
-[Severity: High]
-Can this still leak the skb when the inner protocol is 0?
-
-For inner protocol 0 with async == 0, the new condition in
-xfrm4_transport_finish() is true and the function returns -0, which is 0.
-Callers read 0 as "skb consumed", but at this point the skb has been neither
-freed nor queued.
-
-A next header of 0 appears to get this far. esp_input_done2() in
-net/ipv4/esp4.c only filters IPPROTO_NONE:
-
-	if (err == IPPROTO_NONE)
-		err = -EINVAL;
-
-and xfrm_input() in net/xfrm/xfrm_input.c only rejects negative values:
-
-	if (nexthdr < 0) {
-
-The 0 is then returned through:
-
-xfrm4_transport_finish()
-  -> xfrm_input()
-    -> xfrm4_rcv_encap()
-
-ip_protocol_deliver_rcu() resubmits only for ret < 0, and on the ESP-in-UDP
-path udp_queue_rcv_one_skb() in net/ipv4/udp.c treats ret <= 0 as handled. It
-looks like nothing frees the skb in either case, so the skb, its secpath with
-the xfrm_state references, and its dst reference are all lost.
-
-A peer with a transport-mode ESP SA, or a local user able to configure SAs in
-a user/net namespace, could repeat this until memory is exhausted. The early
-return of 0 predates this patch, but it is the same kind of return value
-collision on the line being changed.
-
-Should protocol 0 be excluded here as well, for example:
-
-	if (!async && iph->protocol && iph->protocol != EINVAL)
-		return -iph->protocol;
-
-or could the shortcut be removed, so that these packets go through the
-NF_HOOK()/xfrm_trans_queue() path, which takes ownership of the skb?
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but does
-handle_esp() in net/xfrm/espintcp.c leak the skb when this shortcut is taken?
-
-It discards both return values:
-
-	if (skb->protocol == htons(ETH_P_IPV6))
-		xfrm6_rcv_encap(skb, IPPROTO_ESP, 0, TCP_ENCAP_ESPINTCP);
-	else
-#endif
-		xfrm4_rcv_encap(skb, IPPROTO_ESP, 0, TCP_ENCAP_ESPINTCP);
-
-With CONFIG_NETFILTER=n, a synchronously decrypted transport-mode ESP-in-TCP
-packet makes xfrm4_transport_finish() return -iph->protocol and leave the skb
-for the caller to resubmit. handle_esp() neither resubmits nor frees it.
-
-Each such packet would then be lost, along with its skb, secpath/xfrm_state
-references and dst reference. After this patch, only inner protocol 22 avoids
-this on IPv4.
-
-The IPv6 call looks affected in the same way, since xfrm6_transport_finish()
-in net/ipv6/xfrm6_input.c returns 1 with the skb still live.
-
-Removing the synchronous shortcut would cover the IPv4 case. Alternatively,
-could handle_esp() honour the resubmit request? This comes from reading the
-code and was not reproduced.
-
-[Severity: Critical]
-This isn't a bug introduced by this patch, but can the IPv6 counterpart hit a
-similar return value collision and end up in a BUG_ON()?
-
-On !CONFIG_NETFILTER builds, xfrm6_transport_finish() in
-net/ipv6/xfrm6_input.c requests a resubmit with a positive value:
-
-	if (!async)
-		return 1;
-
-For ESP-in-UDP over IPv6, xfrm6_udp_encap_rcv() forwards that 1 unchanged,
-although its own comment says:
-
- * Returns >0 if skb should be passed to UDP.
- * Returns <0 if skb should be resubmitted (-ret is protocol)
-
-udpv6_queue_rcv_one_skb() in net/ipv6/udp.c only returns early for
-ret <= 0, so the decapsulated skb falls through to normal UDP processing:
-
-udpv6_queue_rcv_one_skb()
-  -> udp_csum_pull_header()
-    -> skb_pull_rcsum(skb, 8)
-         BUG_ON(len > skb->len);
-
-By then skb->len is the inner payload length chosen by the sender, and there
-does not seem to be a length check on the way. A synchronously decrypted
-transport-mode packet with an inner payload of 1 to 7 bytes would then trigger
-the BUG_ON() in softirq context.
-
-With a longer payload, the first 8 bytes are stripped and the rest of the
-decrypted data is queued to the encapsulation (IKE) socket instead of going to
-the inner protocol.
-
-Should xfrm6_udp_encap_rcv() translate the resubmit request into the form its
-UDP caller expects, or should the IPv6 shortcut be dropped too? This also
-comes from reading the code and was not reproduced.
-
->  #endif
->
-
+diff --git a/net/xfrm/espintcp.c b/net/xfrm/espintcp.c
+index 8412dc8eeed..85c4e7f908a 100644
+--- a/net/xfrm/espintcp.c
++++ b/net/xfrm/espintcp.c
+@@ -294,7 +294,7 @@ int espintcp_push_skb(struct sock *sk, struct sk_buff *skb)
+ 
+ 	espintcp_push_msgs(sk, 0);
+ 
+-	if (emsg->len) {
++	if (emsg->len || ctx->tx_running) {
+ 		kfree_skb(skb);
+ 		return -ENOBUFS;
+ 	}
+@@ -339,11 +339,16 @@ static int espintcp_sendmsg(struct sock *sk, struct msghdr *msg, size_t size)
+ 			err = -ENOBUFS;
+ 		goto unlock;
+ 	}
+-	if (emsg->len) {
++	if (emsg->len || ctx->tx_running) {
+ 		err = -ENOBUFS;
+ 		goto unlock;
+ 	}
+ 
++	/* sk_stream_wait_memory() drops the socket lock, and emsg->len is not
++	 * set yet: keep other senders away from ctx->partial.
++	 */
++	ctx->tx_running = 1;
++
+ 	sk_msg_init(&emsg->skmsg);
+ 	while (1) {
+ 		/* only -ENOMEM is possible since we don't coalesce */
+@@ -377,6 +382,7 @@ static int espintcp_sendmsg(struct sock *sk, struct msghdr *msg, size_t size)
+ 
+ 	tcp_rate_check_app_limited(sk);
+ 
++	ctx->tx_running = 0;
+ 	err = espintcp_push_msgs(sk, msg->msg_flags & MSG_DONTWAIT);
+ 	/* this message could be partially sent, keep it */
+ 
+@@ -387,6 +393,7 @@ static int espintcp_sendmsg(struct sock *sk, struct msghdr *msg, size_t size)
+ fail:
+ 	sk_msg_free(sk, &emsg->skmsg);
+ 	memset(emsg, 0, sizeof(*emsg));
++	ctx->tx_running = 0;
+ unlock:
+ 	release_sock(sk);
+ 	return err;
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224194259.3815118-1-xmei5%40asu.edu
+2.43.0
+
