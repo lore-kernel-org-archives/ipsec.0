@@ -1,104 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798528839;
-	b=gexC6b0beJmqYv/f8tlxh6nl+Pm+KBBIzEG0aqbCawMV6+Kw0zd5NMBlDAgP4F/4hVog
-	 3YPxlFGxoZy23uvz2jDDduGS7ZXd0uTBiCMMW8qppgPoWUUSFRq58HI0rQAwaomh8GATX
-	 bljBN52epJvmXDZEOXPBZeJM82AwfgJ9P9v8Jjxwi6ZrfuwLSiby+DH3/qDum1DAZVAsC
-	 AY+hvhfRTlw9vL805Y3hmxD5tDJBhxZOJdLsOQIhHl1Gy0P5zzcz/c9tcfEWmXkNOXDNv
-	 ESxixv8F/86LFri3fBIbEZ4/67DrVEmAdak5afnmS8oEs0hrlz5v3kvZyt/7julD67w==
+	t=1798532120;
+	b=2s+J1bmlVGZF2irvUKahl3CnwaH53155jWFl6TPnPYaYY9YUW3tpJKmQGcws+xrh1JmW
+	 AlgD6AzhN9n0fi2WVHCXUwztMCS98cr8xlui2zhIT8et0YXTQB4T3kdPiyiHrunxgktfs
+	 X72ZDBCTlkZEPT1BgiM059thtmU3/C2kZrN7PBqycd3t7RnwWDynDxV5JwEcWIqmjN5Mz
+	 XQCpOogqkYGnF/mykkdBXN1gZYPNABCKAMjzyKZZCBizjBIEXj0sFvSr5mFP3+lCafAcR
+	 YEKvZMf+v21ccej97BytZ2AKug7hbq8kn5EJWfICebdnkuzZP22H3yJuN3ywL5CeWJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798528839;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=5fWrBHAs3iFrxfmmvu7Hgrg6ed43hP2yxpxrlrxSy4Q=;
-	b=mXJWTsYk8ntYErWq+5/f70h0MGKYv8IYfFm0MPVizkKRsoZrjTBw8mJmfR1Qy6lY5P+N
-	 FSUfIEgcgvuLPf0zF/xIHObBinLoLz+NDtYU6IKTtOevSa/onooK5/MkwcM3Tg1l45uQG
-	 5VWl+Tz0ptkS4wovwXfOuTHr3SmQNESJMDro2LUmg7Lo9Di3vned2MVQ7xW6y2oZv93qM
-	 //OKCV+VhqEEQ96UMUOogpbvzKnLtsxZcLSz4DmIRohfWVFZ86Vq8sJZTQWkL9h+/FJXN
-	 I5HMYZtFxOfmrPMZbDn6btiDYDArOFMjEytzscYEiVFXC0zZF//LVr8WdcPDxyOA0Sw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798532120;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=SkruLO5rdEqBM73q0QEO/X0eVCSvfmk/WGtpBKsmpYU=;
+	b=eoL+zOg8jXw+6/fSLJMkRCoHkXWvGPrr/no6OoI65agoen68iJaHKSz6yMWb4tAscQYz
+	 7evFrO3N2Fd91SmManOzfrpOqW8KEV0gG60BIdZ/zJqE6TRmsoKY/eXSxN7yNWfxFdWWb
+	 YwuOQwwPAG+fKT9vY8/Zr4lQbEZLMNRXkj2tEi7pg1Q6V3Fi+dck3nf6JkeYe2MhPsYKj
+	 JboaL8IDkpH/0nCe8RQ0WOS46Y7FHz0+zv+uEjoQom6AL/3XrTm6CMQAOW4WNCQCXBlOf
+	 BwO6ClHpZumoSB1xRB2dSbsk1IcdobegfjA+4994D1vgwN1WZdFqUXXHizbzotpg6Xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TKS4xjdi;
-	arc=none smtp.remote-ip=209.85.215.180
-Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6GaMSdv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0F1A606A31F
-	for <ipsec@lists.linux.dev>; Tue, 29 Dec 2026 07:20:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0F1A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E4B2606A330;
+	Tue, 29 Dec 2026 08:15:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TKS4xjdi
-Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-cd6028ff33fso3155327a12.0
-        for <ipsec@lists.linux.dev>; Mon, 28 Dec 2026 23:20:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798528838; x=1799133638; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5fWrBHAs3iFrxfmmvu7Hgrg6ed43hP2yxpxrlrxSy4Q=;
-        b=TKS4xjdibQ9/XSqVoV/GUznyFH8oprHyf1nKxN3M0DPVE736QSgS1z4FLTk3VARjxz
-         Nb003KehSZjzo0muQvRgBjyR8f9O+MtZEiM+S4P68J6ZeC4zFn9/2x2R+ZvMX35i8bbe
-         Cuqa4BgGwl8OS8g1/mf6B1cqLlmvGz7xM/s3rpE4fkj1vhWAUqbN9bpved0FhdlTiryt
-         KYIakgCCyWxy8yj6KgCkiEQRXh9bC4+irfIgTNg+jrR7UpvyO1/Im+DWULzqUJxehJ2c
-         AA38RL0/v1parcv6Rqd3Vegk9IisxddYuA1OGjktzEM9r6l6W18NkIsiOlls3WJgbjWO
-         9/2w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798528838; x=1799133638;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5fWrBHAs3iFrxfmmvu7Hgrg6ed43hP2yxpxrlrxSy4Q=;
-        b=mgd3Nxx/7cKdNXP1pmkCVWSvkBMa+6I6ffTOvKlP8tj7IIMIl/7Yic3zlnUtz68msn
-         Vd14QiVko0Wbt6Yn9LMX4dIoAYSr/EhAy7vcNTmBxPaW9tpKIEbyUvL+ZXPKE/bUlAtf
-         T/Y/akQTI9Tjx4YaUmF8wc/ZZdYjrFTYU80RH5w47bK+aJ0NvdelzckedxmvQzlLtsqo
-         ctJlKv8s3rDxhdXX8iP15V2h85lP6XGrCwBa1Nj6IasIVOSlVPitn3ZWLqFE0b89/emt
-         AqR2xbK5Wb4rtZyWZIcy/zWsKqU3GmwZ9ipKfB1loIB+ORIRfjTmvPvSonMlNVkIcgKf
-         1klw==
-X-Forwarded-Encrypted: i=1; AL+hErHSGUZgTuZ4UwW/IH0tughT+SevVhc5FaXZqgMyQ9pUG8jnfHj7a2ylTPBCrCaAK0L6QI95+g==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHbAOLyiWgXhWYdsXxejHPBR3GAAe0EwuQ2zVX8G01/4cuMTfx8
-	bLqNcvVi6DD4SqH5JN0Yrn61G9X9qGuka1d0YvBY9IlNgV4ohLEojDYT
-X-Gm-Gg: AZFdTZfvlw8xTnsaFizIV0VSKM8jyXOiDI/IUXn/vjaaB2WkMFOriu9YafmU9fIzVff
-	8yGSnw6TBK2hoxg3kWBE3i+t20AlhKZtYtguRmJk4mpaw7uBGEyeLB2iXBdrA+03/dm0dRh+Tf2
-	N1YawfW6rctM6+fI6OtDhMVPcOtPfGHwjdHWNmTJZ8hZY8PbU75hB1gImAxS3YKYXQ2bUtmCe/o
-	9i5j8PMsT3AJ7IP23uvjQf0RatklJNZXGq2s8Gks6vtVqAIGGvOJdZ/mauDnvNT4w1QSNumckTX
-	WF1VHLPQr06Mf8MiUpsTXf/U3Q7qdN8l5in9m6EBeImEvH6xg+vIbrc4TOBqwVPy3Fq/d6iunVr
-	HLYcQbaUyPYaZWCiboTkB1LiXiQPBdWT2pZj26mejosMVj5VIqPHvaB1c4McXcYcV6YVFc1aw80
-	XdLqb7SmksE2DEYvvD26vN8lMxdfmBZXC4MyzVW0e5XTBnx+fWqCUCrQkaOvsLzD6sSrL4I3BK5
-	JbPAnZE7iIcaxST6Rn+REIn7XXunVIXpMraGTT1ZHMYkmlB6mEfNkOT8bc8WLQEL3WNuXMQgAak
-	lT8guU8TLzusa8qwWX534T5Z1oTeSE3ExAtYZ+P5psYkQatSPhYAl3sbBe/jKv//Hg==
-X-Received: by 2002:a17:90b:3ecd:b0:3bb:82b8:4225 with SMTP id 98e67ed59e1d1-3bbbb7e09f2mr16541794a91.50.1798528838270;
-        Mon, 28 Dec 2026 23:20:38 -0800 (PST)
-Received: from WIN-3OK2JT0I48R ([124.56.48.153])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcb190f8c1sm3614866a91.1.2026.12.28.23.20.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 23:20:37 -0800 (PST)
-From: Minjun Choi <sbfmt06@gmail.com>
-To: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S . Miller" <davem@davemloft.net>
-Cc: Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Christian Hopps <chopps@labn.net>,
-	ipsec@lists.linux.dev,
-	netdev@vger.kernel.org,
-	Minjun Choi <sbfmt06@gmail.com>,
-	Zhenghang Xiao <kipreyyy@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH ipsec 5/5] xfrm: hold the VTI device during async crypto on input
-Date: Tue, 29 Dec 2026 16:20:13 +0900
-Message-ID: <20261229072014.142-6-sbfmt06@gmail.com>
-X-Mailer: git-send-email 2.56.1.windows.2
-In-Reply-To: <20261229072014.142-1-sbfmt06@gmail.com>
-References: <20261229072014.142-1-sbfmt06@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6GaMSdv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 259D21F000DD;
+	Tue, 29 Dec 2026 08:15:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798532119;
+	bh=SkruLO5rdEqBM73q0QEO/X0eVCSvfmk/WGtpBKsmpYU=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=P6GaMSdvB/em93Ub9k+FQrMqHvnMd2hJ2rk60kS8e47lc6Z/lX53erVACPporowXp
+	 e+HvBrbh/l95PI/qV498EGYzkJdO6UZCKtOtlcATxX62fw3iw2ZqXsFIJlvBlJh/U7
+	 IjEMTObrDPnrPRNj214jF2XxqztiGq32Ehre4gmJj6+WpLmaVUl6WpNwD3qCQLnPBz
+	 4cs8V28xqigtCh/0ewUokUWfUPpI247G6rdEr3Dv5egSoEksWgZcDWNoZzf1oPuliK
+	 CcVA4qnA6iDXV3Lbewh7Zf7CsY5RFJcR/ftmq9jCQvRUiq+G0NWzYRNF47PX3XWtnE
+	 LxiOKglji9sCQ==
+Subject: Re: [PATCH ipsec] xfrm: limit recursion in esp4_gso_segment() and
+ esp6_gso_segment()
+From: netdev-bot+sashiko@kernel.org
+To: malhyuk97@gmail.com
+Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, netdev@vger.kernel.org,
+ ipsec@lists.linux.dev
+Date: Tue, 29 Dec 2026 08:15:18 +0000
+Message-ID: <179853211868.2435140.3532076876822866228@kernel.org>
+In-Reply-To: <20261225080419.201388-1-malhyuk97@gmail.com>
+References: <20261225080419.201388-1-malhyuk97@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -108,174 +64,212 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-VTI input stores a plain pointer to its tunnel in skb->cb. If the crypto
-layer completes the packet asynchronously, the VTI device can be deleted
-before xfrm_input_resume() calls vti_rcv_cb(), which then uses the freed
-tunnel. The packets do not have to be valid, because the callback also
-counts errors on the device:
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-  BUG: KASAN: slab-use-after-free in vti_rcv_cb+0x5f2/0x6a0
-  Read of size 8 at addr ff11000006f249d8 by task kworker/2:1/45
-   vti_rcv_cb+0x5f2/0x6a0
-   xfrm4_rcv_cb+0x8c/0xd0
-   xfrm_rcv_cb+0xa4/0x100
-   xfrm_input+0x50f/0x6950
-   cryptd_aead_crypt+0x326/0x6c0
-   cryptd_queue_worker+0x109/0x1b0
+Critical: 0 · High: 1 (1) · Medium: 0 · Low: 2 (1)
 
-Zhenghang Xiao reported this in May, with a patch that takes a reference in
-vti_input() and puts it in vti_rcv_cb(). The review found that this can
-leak the reference or put it twice, because xfrm_input() may drop a packet
-without calling vti_rcv_cb(), and may call it a second time if it fails.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Take and put the reference in xfrm_input() instead, in the same places as
-the one to skb->dev. In the drop path, put both only after the callback.
+- [High] The depth limit still lets esp4_gso_segment()/esp6_gso_segment()
+  process nested ESP headers, and one nested header is enough to crash…
+- [Low] The comment on `recursion_counter` in `struct skb_gso_cb`
+  (include/net/gso.h:23) reads "Number of IPv4/IPv6/NSH GSO handler…
+- [Low] The changelog does not say that the ESP check consumes the budget
+  of 5 shared with the IPv4, IPv6 and NSH GSO handlers.
 
-The fix and changelog were written, and the bug was reproduced, with the
-help of an AI assistant (Claude). It was tested in QEMU on x86-64, on
-mainline and 6.18.71. For IPv6, only traffic was tested.
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but
+  xfrm4_beet_gso_segment() and xfrm6_beet_gso_segment() pull past…
+- [Low] This problem wasn't introduced by this patch, but
+  esp4_gso_segment() and esp6_gso_segment() compare `esph->spi` with…
 
-Reported-by: Zhenghang Xiao <kipreyyy@gmail.com>
-Closes: https://ratatoskr.run/netdev/2026/05/17030428/t
-Fixes: df3893c176e9 ("vti: Update the ipv4 side to use it's own receive hook.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
----
- net/xfrm/xfrm_input.c | 49 ++++++++++++++++++++++++++++++++++++-------
- 1 file changed, 42 insertions(+), 7 deletions(-)
+--
 
-diff --git a/net/xfrm/xfrm_input.c b/net/xfrm/xfrm_input.c
-index 5ed87d51392..6021a518c47 100644
---- a/net/xfrm/xfrm_input.c
-+++ b/net/xfrm/xfrm_input.c
-@@ -459,6 +459,23 @@ static int xfrm_inner_mode_input(struct xfrm_state *x,
- 	return -EOPNOTSUPP;
- }
- 
-+/* The VTI device that the packet belongs to, skb->cb points to its tunnel */
-+static struct net_device *xfrm_input_tunnel_dev(const struct sk_buff *skb,
-+						unsigned int family)
-+{
-+	switch (family) {
-+	case AF_INET:
-+		if (XFRM_TUNNEL_SKB_CB(skb)->tunnel.ip4)
-+			return XFRM_TUNNEL_SKB_CB(skb)->tunnel.ip4->dev;
-+		break;
-+	case AF_INET6:
-+		if (XFRM_TUNNEL_SKB_CB(skb)->tunnel.ip6)
-+			return XFRM_TUNNEL_SKB_CB(skb)->tunnel.ip6->dev;
-+		break;
-+	}
-+	return NULL;
-+}
-+
- /* NOTE: encap_type - In addition to the normal (non-negative) values for
-  * encap_type, a negative value of -1 or -2 can be used to resume/restart this
-  * function after a previous invocation early terminated for async operation.
-@@ -468,6 +485,7 @@ int xfrm_input(struct sk_buff *skb, int nexthdr, __be32 spi, int encap_type)
- 	const struct xfrm_state_afinfo *afinfo;
- 	struct net *net = dev_net(skb->dev);
- 	struct net_device *dev = skb->dev;
-+	struct net_device *tdev = NULL;
- 	int err;
- 	__be32 seq;
- 	__be32 seq_hi;
-@@ -487,6 +505,8 @@ int xfrm_input(struct sk_buff *skb, int nexthdr, __be32 spi, int encap_type)
- 				      encap_type == UDP_ENCAP_ESPINUDP))) {
- 		x = xfrm_input_state(skb);
- 		xfrm_proto = x->type ? x->type->proto : nexthdr;
-+		if (encap_type == -1)
-+			tdev = xfrm_input_tunnel_dev(skb, x->props.family);
- 
- 		if (unlikely(x->km.state != XFRM_STATE_VALID)) {
- 			if (x->km.state == XFRM_STATE_ACQ)
-@@ -495,8 +515,10 @@ int xfrm_input(struct sk_buff *skb, int nexthdr, __be32 spi, int encap_type)
- 				XFRM_INC_STATS(net,
- 					       LINUX_MIB_XFRMINSTATEINVALID);
- 
--			if (encap_type == -1)
-+			if (encap_type == -1) {
-+				dev_put(tdev);
- 				dev_put(dev);
-+			}
- 			goto drop;
- 		}
- 
-@@ -661,15 +683,20 @@ int xfrm_input(struct sk_buff *skb, int nexthdr, __be32 spi, int encap_type)
- 
- 		if (!crypto_done) {
- 			spin_unlock(&x->lock);
-+			tdev = xfrm_input_tunnel_dev(skb, family);
- 			dev_hold(dev);
-+			dev_hold(tdev);
- 
- 			nexthdr = x->type->input(x, skb);
- 			if (nexthdr == -EINPROGRESS) {
--				if (async)
-+				if (async) {
-+					dev_put(tdev);
- 					dev_put(dev);
-+				}
- 				return 0;
- 			}
- 
-+			dev_put(tdev);
- 			dev_put(dev);
- 			spin_lock(&x->lock);
- 		}
-@@ -704,8 +731,10 @@ int xfrm_input(struct sk_buff *skb, int nexthdr, __be32 spi, int encap_type)
- 
- 		err = xfrm_inner_mode_input(x, skb);
- 		if (err == -EINPROGRESS) {
--			if (async)
-+			if (async) {
-+				dev_put(tdev);
- 				dev_put(dev);
-+			}
- 			return 0;
- 		} else if (err) {
- 			XFRM_INC_STATS(net, LINUX_MIB_XFRMINSTATEMODEERROR);
-@@ -747,8 +776,10 @@ int xfrm_input(struct sk_buff *skb, int nexthdr, __be32 spi, int encap_type)
- 			sp->olen = 0;
- 		if (skb_valid_dst(skb))
- 			skb_dst_drop(skb);
--		if (async)
-+		if (async) {
-+			dev_put(tdev);
- 			dev_put(dev);
-+		}
- 		gro_cells_receive(&gro_cells, skb);
- 		rcu_read_unlock();
- 		return 0;
-@@ -770,8 +801,10 @@ int xfrm_input(struct sk_buff *skb, int nexthdr, __be32 spi, int encap_type)
- 			gro_cells_receive(&gro_cells, skb);
- 		}
- 
--		if (async)
-+		if (async) {
-+			dev_put(tdev);
- 			dev_put(dev);
-+		}
- 		rcu_read_unlock();
- 		return err;
- 	}
-@@ -779,10 +812,12 @@ int xfrm_input(struct sk_buff *skb, int nexthdr, __be32 spi, int encap_type)
- drop_unlock:
- 	spin_unlock(&x->lock);
- drop:
--	if (async)
--		dev_put(dev);
- 	xfrm_rcv_cb(skb, family, xfrm_proto, -1);
- 	kfree_skb(skb);
-+	if (async) {
-+		dev_put(tdev);
-+		dev_put(dev);
-+	}
- 	return 0;
- }
- EXPORT_SYMBOL(xfrm_input);
+xfrm: limit recursion in esp4_gso_segment() and esp6_gso_segment()
+
+This commit makes esp4_gso_segment() and esp6_gso_segment() call
+gso_recursion_inc_test() with IP_TUNNEL_RECURSION_LIMIT, so that a GSO packet
+with many nested ESP headers is dropped instead of overflowing the stack. The
+counter is the one already used by the IPv4, IPv6 and NSH GSO handlers.
+
+> On commit 19ccdec18fd3 my reproducer panics the kernel in 2 of 2 runs. With
+> this patch the packets are dropped and packets without nested ESP headers
+> are still segmented. I only tested the IPv4 side, esp6 has the same code.
+
+[Severity: Low]
+Does "packets without nested ESP headers are still segmented" hold for every
+such packet?
+
+recursion_counter is shared with the IPv4, IPv6 and NSH handlers, so one
+ordinary ESP header now uses one of the five entries. Take a GSO packet with
+an outer IPv4 header, one transport mode ESP header and four further nested
+IPv4 headers:
+
+  inet_gso_segment()       recursion_counter = 1
+  esp4_gso_segment()       recursion_counter = 2  (new with this patch)
+  inet_gso_segment()       recursion_counter = 3
+  inet_gso_segment()       recursion_counter = 4
+  inet_gso_segment()       recursion_counter = 5
+  inet_gso_segment()       recursion_counter = 6, returns -EINVAL
+
+Before this patch the total was 5 and the packet was segmented. The check in
+esp6_gso_segment() uses up an entry in the same way.
+
+Could the changelog say that the counter is shared, and what that means for
+ESP combined with stacked IP tunnels?
+
+> diff --git a/net/ipv4/esp4_offload.c b/net/ipv4/esp4_offload.c
+> index 2309468cfc3d4..261c599ec50cc 100644
+> --- a/net/ipv4/esp4_offload.c
+> +++ b/net/ipv4/esp4_offload.c
+
+[ ... ]
+
+> @@ -220,6 +221,10 @@ static struct sk_buff *esp4_gso_segment(struct sk_buff *skb,
+>  	if (!(skb_shinfo(skb)->gso_type & SKB_GSO_ESP))
+>  		return ERR_PTR(-EINVAL);
+>  
+> +	/* The inner protocol can be ESP again. */
+> +	if (unlikely(gso_recursion_inc_test(skb, IP_TUNNEL_RECURSION_LIMIT)))
+> +		return ERR_PTR(-EINVAL);
+> +
+
+[Severity: High]
+Can a single nested ESP header still crash the kernel with this check in
+place?
+
+The limit allows re-entry until recursion_counter exceeds 5, but nested
+entries reuse the outer packet's only xfrm_offload and xfrm_state.
+
+Consider a BEET mode SA with a non-IPv6 selector, and an inner IPv4 packet
+that has IP options and protocol ESP. xo->proto is then IPPROTO_BEETPH, which
+describes only the header built by xfrm4_beet_encap_add():
+
+  inet_gso_segment()             recursion_counter = 1
+  esp4_gso_segment()             recursion_counter = 2
+    xfrm4_beet_gso_segment()     reads the real ip_beet_phdr, proto = ESP
+      esp4_gso_segment()         recursion_counter = 3, check passes
+        xfrm4_beet_gso_segment() xo->proto is still IPPROTO_BEETPH
+
+On the second pass, skb->data points at sender-controlled payload, which is
+again read as a struct ip_beet_phdr:
+
+net/ipv4/esp4_offload.c:xfrm4_beet_gso_segment() {
+	...
+		if (proto == IPPROTO_BEETPH) {
+			struct ip_beet_phdr *ph =
+				(struct ip_beet_phdr *)skb->data;
+
+			skb->transport_header += ph->hdrlen * 8;
+			proto = ph->nexthdr;
+	...
+	__skb_pull(skb, skb_transport_offset(skb));
+	...
+}
+
+ph->hdrlen can move transport_header by up to 2040 bytes, and __skb_pull()
+then pulls up to 2048 bytes with no pskb_may_pull().
+
+If the linear area is shorter than the pull and the skb has page frags, does
+this hit the BUG() in __skb_pull()?
+
+If the skb is fully linear and shorter than the pull, does skb->len wrap, so
+that the handler selected by ph->nexthdr runs on memory past the packet?
+
+esp6_gso_segment() and xfrm6_beet_gso_segment() in net/ipv6/esp6_offload.c
+follow the same pattern. This comes from code inspection and has not been
+reproduced.
+
+Since a nested ESP header can't be segmented correctly with one xo and one
+state, would it be better to reject any re-entry into the ESP handler rather
+than allow it up to a depth? Should the BEET handlers also validate the length
+before reading ph and before the final pull?
+
+[Severity: Low]
+This isn't a functional problem, but should the comment on recursion_counter
+in struct skb_gso_cb be updated as well? esp4_gso_segment() and
+esp6_gso_segment() now increment this counter, while include/net/gso.h still
+says:
+
+	/* Number of IPv4/IPv6/NSH GSO handler entries for this packet. */
+	u8	recursion_counter;
+
+Could ESP be added there, or the wording changed so that it doesn't list
+protocols?
+
+>  	sp = skb_sec_path(skb);
+>  	x = sp->xvec[sp->len - 1];
+>  	aead = x->data;
+
+[Severity: Low]
+This isn't a bug introduced by this patch, but can the SPI comparison just
+below this hunk in esp4_gso_segment() read past the linear data?
+
+	esph = ip_esp_hdr(skb);
+
+	if (esph->spi != x->id.spi)
+		return ERR_PTR(-EINVAL);
+
+	if (!pskb_may_pull(skb, sizeof(*esph) + crypto_aead_ivsize(aead)))
+		return ERR_PTR(-EINVAL);
+
+On the first entry the ESP header was pushed by the xfrm output path and is
+linear. On a nested entry it comes from packet payload, and the previous level
+only guaranteed its own ESP header plus IV.
+
+If the linear area ends there, esph->spi reads 4 stale or uninitialized bytes
+past skb->tail. esp6_gso_segment() in net/ipv6/esp6_offload.c uses the same
+order.
+
+Would it make sense to move the pskb_may_pull() check above the comparison and
+load esph after it? Rejecting nested ESP would also avoid this.
+
+[Severity: High]
+This is a pre-existing issue, but can xfrm4_beet_gso_segment() pull past
+unvalidated IPv6 extension headers? It is reached from esp4_gso_segment(), and
+for a BEET SA with an IPv6 selector it does:
+
+net/ipv4/esp4_offload.c:xfrm4_beet_gso_segment() {
+	...
+		skb->transport_header +=
+			ipv6_skip_exthdr(skb, 0, &proto, &frag);
+	...
+	__skb_pull(skb, skb_transport_offset(skb));
+	...
+}
+
+ipv6_skip_exthdr() only checks that each 2-byte option header is readable. It
+then adds the packet-supplied length without comparing the result to skb->len:
+
+net/ipv6/exthdrs_core.c:ipv6_skip_exthdr() {
+	...
+			hdrlen = ipv6_optlen(hp);
+
+		nexthdr = hp->nexthdr;
+		start += hdrlen;
+	...
+}
+
+With an inner IPv6 GSO packet carrying, for example, a destination options
+header with hdrlen 255, does __skb_pull() hit BUG() when the linear area is
+shorter than the pull and page frags exist?
+
+If the skb is fully linear and shorter than the pull, skb->len would wrap and
+the next GSO handler would run on memory past the packet.
+
+This happens at the first ESP level, so the new recursion check does not
+affect it. xfrm6_beet_gso_segment() in net/ipv6/esp6_offload.c has the same
+unchecked pull. This also comes from code inspection and has not been
+reproduced.
+
+Could both BEET handlers call pskb_may_pull() for the computed offset before
+the __skb_pull()?
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261225080419.201388-1-malhyuk97%40gmail.com
