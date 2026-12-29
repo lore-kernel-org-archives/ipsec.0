@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798528829;
-	b=eZJgGK3h1ExJJwOqHoxPiHRfAFKmmjMOFV4/EUSvG7RAFqdyxdoULe5SO/zhBmKp0fIo
-	 A6WwbwIyWsEC6greyB/yKJ8+ynTQ7VYyXUlQaA2sNxn4vCC4R8GoL8QUv0Du0lJCU5JKv
-	 dxSlcUiqtQ6m62td0HIy1xyen4hNtFpemWE4W6nav9yZfGddhIv3ly8JtW1AqOZZNWHLD
-	 A849nQ18243uqLbP1JWCLUvocGP+uKNiTGIi3bAQZDRMAiMDHPHC5bnamhrNXAaJcIb02
-	 gjPKejPTs71svj5DkdRcRcJ5U6A4kCbJEP6IMszCezcLRWihbiDKO2vuLrMJryOt1LQ==
+	t=1798528832;
+	b=l0LNxIDOo4FIqrZyQbZDcF5E2xIvjVx8PL49X/YmBN+qaCHf0UfSyZhl0urIcYsnZeAL
+	 noulD0K0Uh2feNGz5UiL+2stJ9SulY6NbJhhoChITdQ1o8UkfEYUnKS/jRTsSbmq74Bsy
+	 8pX5b8T506LbcR6pr1KLcZrvCz2gQ43qmdFodW3e5ya6k/NmXkUHjpjzUV6bKl0EM3Pat
+	 8B9B/8miTlXiEuIMBDkdau3/HJBu8/+K8HdMaSJ//TADXEbQk4tTQ35ab1bevUICDWuj+
+	 XGSSLORV2DDdGxzfu8+3jl45UvANjpvrVLwWIfL70aTKxsDi83RHZtz5oylPkyCKkmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798528829;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798528832;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Iu69/SX6HMRnWPoXtR5wgJR9JPMHB/89ZZA4xXztb94=;
-	b=0hc+XVmWNSvAghowmaLb5jVI9druIFYkwzqUwrhcpOgeP1xiGKXdRAKb6aNmF+08hLn8
-	 P7d4o77AsVoxz0NzyvxG/1sTjYd0QNJk8k1XfjyH05xTk/oaALJZ4NcuYB5342wcRe3N1
-	 38kZ/GWKbe4/BwnDHD4akPkRd3008BtHIXipdDBPrfWqyyTt6xocJedeVrf+QN8AxCEYK
-	 dWfGLbAXIeHzFFnKOU9NO+5+LFgQHUjbT4+COqobK2znjhGh+XpkThBKKiA62dD9tdOzI
-	 lPH2Z/5RUF6W1ombYI2bEZBWr/6hAUaRle3k/8WZf3c5EOzH8VCW4rEZwz+lX80aOhg==
+	bh=ZlT2fwn4dWhSEJgd7T2WVxcpsrAoXXf8HrjC1BxiR4E=;
+	b=q5UGFIuqwYnGsLJAxqe60AqlSrZuIVj3AQBIJsxL5nI4LVos+XguPxDXO8f91dB8iYbK
+	 ALM4uknsFZf2CT7p+oojdCbiNQVkSaeide4iEr26m6i6880IOTh6WWmOS+9vRo2XGPsTX
+	 IrIaL4GiDmxGyZiPG4Om23WKZZQ9Gi8kvmHl4ziezfPfjBhBzR8nQFNzJVsC6CXIEKxPp
+	 jID5Tlrc8fJ3795BFjEQJL0lbq9Gyx+lUiqyeI0yu/2V6yl+/AslQAHVEX78bHYA+P7io
+	 HAQ3PJaDGuX6cblaJoRdszazQFr0cZVuQ6Dl5wSLtxrBgRWDWJommhueuTG41aBM1mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GM+UUauc;
-	arc=none smtp.remote-ip=209.85.216.45
-Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="MbdtRiC/";
+	arc=none smtp.remote-ip=209.85.215.177
+Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C618F606A330
-	for <ipsec@lists.linux.dev>; Tue, 29 Dec 2026 07:20:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C618F606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17285606A684
+	for <ipsec@lists.linux.dev>; Tue, 29 Dec 2026 07:20:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17285606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GM+UUauc
-Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3bb81a06d39so2815278a91.2
-        for <ipsec@lists.linux.dev>; Mon, 28 Dec 2026 23:20:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MbdtRiC/
+Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-ce1d6df6071so2722889a12.3
+        for <ipsec@lists.linux.dev>; Mon, 28 Dec 2026 23:20:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798528828; x=1799133628; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1798528831; x=1799133631; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Iu69/SX6HMRnWPoXtR5wgJR9JPMHB/89ZZA4xXztb94=;
-        b=GM+UUaucGXMazur+nofmChUQE8ZSdvtv2CLLoxkevzlHSW9HUq04GyuqwdhDj2ygmc
-         kfLbL10icOGbjImb6qjkm1ZfYLwN/0DOzwCvLFL2zyE6QKVQTWJppnS7dfNiSorCBxms
-         VGc6mduyEw1xqG6Ch2vm6cMM2LDZEllrI+bhB/GHR70E8fPZOfci6kELz4pq1K8a7kE7
-         RPtow/p93WnMzVABaK4bIBV5KTLTf+PA+LaTDyBeXup+Bm4oHMBf52ly/aPMZkcuKD2d
-         fYBe1Chivrl6UPfXr+XXKLk8JauKOP/2SNgiNwZeL+tCY9M++wjN+J9zJ73hFSANIBSy
-         3ttA==
+        bh=ZlT2fwn4dWhSEJgd7T2WVxcpsrAoXXf8HrjC1BxiR4E=;
+        b=MbdtRiC/kk/Y/h5A/5VRedsWD3GsgD2tHyZV7ZDQp6nq2yY+vrRc75LgAoJhAd3A2S
+         aw6RdUWHDeZKSZKxdGEAhWoCbF7o/10KgKpbGGSk3NSFw/YeHU072aOs+32J2aqV2KdT
+         9uURvV0RPIHgkx5H51Bdp9VptN9SWPpPZccISyRyhdW3Em/bhrAnnuwE9T7L3XIJ7uwk
+         z3PZbzaWvJuS/pmEfQY2Ng9cdsHHPKe0JBQ5lBMhJM2XXg5pAQGGZP8KQlxyuJTu0r5e
+         atiWPXHOtsUGn7GuJDHaMrOwyThoFXuFUNWMgvqyZ0xVZ9gOGRiZ+3835Vsa+hqTuQqj
+         /TgA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798528828; x=1799133628;
+        d=1e100.net; s=20260707; t=1798528831; x=1799133631;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Iu69/SX6HMRnWPoXtR5wgJR9JPMHB/89ZZA4xXztb94=;
-        b=fGz6l39EyAl1o23/LCTOb0cLQTFbSkRe64QG2k9s1C0aAJzYhodb0BXs/tZIXFUbPs
-         /fggfIByCUuNJQhVYw/C/LrDiL3rulJ/sPpJiwNRgNeS0E8g0V7RZw7owbvy/OpIx4mD
-         7OUbZVstiZRDtXaWYb5AUhIOteAd/uEIGrekOZ6R60/6BdemG2uPIRwx2xODPJEso9x2
-         eOeHnXaqs2RYtWpB6kpYTWFTwrdRjP00Lg+1RqNT509KV0fCQxd1+aJkPcHtRw32HE9g
-         4otfL/gwoYfMn7fxJQFJyJ4swPRA34Eh2lhJc2pY0Cb85DzjryDNfnns4jGWIV18iErz
-         8IqA==
-X-Forwarded-Encrypted: i=1; AL+hErHZ80nOknm8Zzl7vmzPdmIuOo42gNE27uN1DohwWa1H5vZhkYqf297CjhufXXm3hvpZMA9l3A==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGBYSqciENDFYcVJQul3nFAbJB4zi4yk6CvRfk3+TS+eM1HW6z3
-	Y/5x8wCILd/lFVBYQ8kqf5S8Ft5yJ5gg5ni2wa3nvePfiWvTd29fqSD0
-X-Gm-Gg: AZFdTZc3m1TJ/6JnwiO0aa/33/BKf3h4obthxvRZlQ+sUVLZK5u0Up6Z7MIL5Qp8x44
-	pktvuUkAis7HclUTeZjcRe9/qRbnXNe839P8kaQcrjMNskTY55zgxh8JdcjzNZxgR5zNoteIlM5
-	7D1iQ6gRvNZs5+v9nbu/S6oi0vAWl1rDSDplvxYOwE4MehU3B8AlVhpBJ1jL2q41UzBnUOiqElu
-	Sz6YygOwd0lsPK+WKflry00gJiz9tsEbPSYwnkRhTsrEKulztCVBl1UidmRVeQP78vpnkjjH6di
-	o6pog3emSE2ZAvzKV/qPj24j0lv/1m7lljvBwdRF/U5XrZcRYjr7EkJt18QmRjQM91CDNhofJPm
-	oUG0jK+1FSI41Qy98DA7f8zqqVkeZNJzM5LKcAffngH+zzwHe9aCmEoaScPYE8VObFcZ+EDGDnN
-	gvqaB9F7JOf7wN001jHFwdNzB/qA/4ObyOqeC40k7pnxqTDuw/7uqiWVKJNZyklpKKSu2xgK+D5
-	e8g4PylFZ2rWxEOmweFlu4M1E9ppIvSZhi+iRmOJ4RroJ+MHfbzfiApQxQc6QZwMcUolxbfYq2a
-	CG3Y26EDffvuesa3K83jOxbRgRn38ZcFqM8xQzS4w8BbbGTT5bk+QVhJ5zLg/rg3Vg==
-X-Received: by 2002:a17:90b:2d81:b0:3bb:af15:1bcd with SMTP id 98e67ed59e1d1-3bbbb7bffaamr17189291a91.34.1798528828039;
-        Mon, 28 Dec 2026 23:20:28 -0800 (PST)
+        bh=ZlT2fwn4dWhSEJgd7T2WVxcpsrAoXXf8HrjC1BxiR4E=;
+        b=IEuVG5ccJbZcjEOAwEUttvhBqqfKw3ft0YMGuYnJE1DQV20fHU6Fe6/1duB+LLByJc
+         62W3PZL/i7NWht5hKhf1fAPJWRu+h2SX/TigdEeqMdQyCPxEm03B79tu9tiGRzK3dj8E
+         YHq4gVwZNzezvod5jzFmwZuFaRMNLQtyf98U6tfEOUPASM/pkJRi7iOVYQJIgaf1+KGq
+         OzLBxNQX7qfGXDGKPorSERA/g2Pvx6yAH8y/RkXkCZH8cQ2AohDk7kSKc/n2Oq132h/h
+         vUOH0Z3j8/dGfXYTaqXaRB5+oTy1IX1rsLAytf2syv4qfeIsGQYILKquj+806Hsx+o6I
+         DGzQ==
+X-Forwarded-Encrypted: i=1; AL+hErF5GBC1XVR1pKHviexQ/0kFiNU9YnrbRLh6awiIW5r31X6btulKJyPJntQrx57bmEMn+pOqzg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHsboB6t6sTM7tYdVDzYaGUoGfhHxwZL60cPY91E4YC9XAWXm3u
+	qAL5WKdJvF8hggx2DSzbklIPdkk9Jx0MnvzFWdtyfg++pkOvU0dy9c09
+X-Gm-Gg: AZFdTZd1Tpx9D24knuBhkJToQ+dmes1xxTaSzrFD/WFEV+9a+XgiEXhNGdwfQant0OF
+	km1IbvUKKFZToa1vS7RG5tscLAfrfaCZygvCqYA3w++acnNYvsoQzWNSpVhuXQyT4dQ4Szoaz9X
+	0FWRvVHsSuDRMwhEfb0p48hNzAE+rGkMRVWoSacambKecS+U5qEfDS/UpbcgN1V/ZC7ESn9otln
+	voALuPWr3KpgQ8k4+GuxzQsnBCs+Yds+WN9y47eKBGlwf6xmvg9CL7snQhUnWuQgJtlt+1xaJ7r
+	zu0Sr8K7C4LAWG4H+UkvxxdDYx6H5S54KHpo0RmZK8W5u7mClIa2soTPUof8/PgANGnC40UUN0F
+	dVkcwp1fR/DiIwf52uExeav2aMMBB9Bsfi91WyqFYUCfiLObZYfG2SW7CaRbzVwmHOCsjGRXM6h
+	agZ4DNWUoqHwBJXL3qV5IgSxViT4X4hqEYC6MyFpejsyMIEeRWw2NUQX1Fbb4K3msXag3Q96wsf
+	NZSNYnHEkZOwiaFcdxcBsU4ZDs/wnhiGFfKOrajClw2YP3ggOtr2CAapMJ+fdUj4/Qo6lPA0YIA
+	NLTqQkWyxxXNP2X4kNNUIRpHeNU3Q1KA6wSEjUrXgfDssqtc/pQ5ttgGl1Yw9W3aUA==
+X-Received: by 2002:a17:90b:2644:b0:3bb:72f7:ed4a with SMTP id 98e67ed59e1d1-3bbbaed24e9mr14297678a91.6.1798528831385;
+        Mon, 28 Dec 2026 23:20:31 -0800 (PST)
 Received: from WIN-3OK2JT0I48R ([124.56.48.153])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcb190f8c1sm3614866a91.1.2026.12.28.23.20.24
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcb190f8c1sm3614866a91.1.2026.12.28.23.20.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 23:20:27 -0800 (PST)
+        Mon, 28 Dec 2026 23:20:31 -0800 (PST)
 From: Minjun Choi <sbfmt06@gmail.com>
 To: Steffen Klassert <steffen.klassert@secunet.com>,
 	Herbert Xu <herbert@gondor.apana.org.au>,
@@ -91,11 +91,10 @@ Cc: Eric Dumazet <edumazet@kernel.org>,
 	ipsec@lists.linux.dev,
 	netdev@vger.kernel.org,
 	Minjun Choi <sbfmt06@gmail.com>,
-	Piyus Kedia <piyus@iiitd.ac.in>,
 	stable@vger.kernel.org
-Subject: [PATCH ipsec 2/5] xfrm: iptfs: don't keep the device of a partly received packet
-Date: Tue, 29 Dec 2026 16:20:10 +0900
-Message-ID: <20261229072014.142-3-sbfmt06@gmail.com>
+Subject: [PATCH ipsec 3/5] xfrm: don't receive IPTFS packets through a VTI tunnel
+Date: Tue, 29 Dec 2026 16:20:11 +0900
+Message-ID: <20261229072014.142-4-sbfmt06@gmail.com>
 X-Mailer: git-send-email 2.56.1.windows.2
 In-Reply-To: <20261229072014.142-1-sbfmt06@gmail.com>
 References: <20261229072014.142-1-sbfmt06@gmail.com>
@@ -110,78 +109,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-If an inner packet does not end in the IPTFS packet that it begins in, it
-waits in xtfs->ra_newskb for the rest. Its skb->dev is the device that the
-first piece was received on, and nothing holds it. If the device is deleted
-before the rest arrives on another one, xfrm_input() receives the finished
-packet on the freed net_device:
+VTI input stores a plain pointer to its tunnel in skb->cb and calls
+xfrm_input(), which gives the packet back to vti_rcv_cb(). This is only
+safe if the packet does not wait in between. IPTFS keeps packets in its
+reorder window until the missing ones arrive or the drop timer fires. If
+the VTI device is deleted meanwhile, vti_rcv_cb() uses the freed tunnel:
 
-  BUG: KASAN: use-after-free in xfrm_input+0x4b40/0x6950
-  Read of size 8 at addr ff110000078d4108 by task iptfs-reasm-dev/73
-   xfrm_input+0x4b40/0x6950
+  BUG: KASAN: slab-use-after-free in vti_rcv_cb+0x5f2/0x6a0
+  Read of size 8 at addr ff110000079b49d8 by task vti-stale/82
+   vti_rcv_cb+0x5f2/0x6a0
+   xfrm4_rcv_cb+0x8c/0xd0
+   xfrm_rcv_cb+0xa4/0x100
+   xfrm_input+0x121c/0x6950
    __input_process_payload+0xb06/0x23b0
    iptfs_input_ordered+0x352/0x5d0
    iptfs_input+0x377/0xe20
-   xfrm_input+0x251c/0x6950
-   xfrm4_esp_rcv+0x73/0xd0
 
-gro_cells_receive() then reads dev->flags from the freed memory and either
-counts a drop through dev->core_stats, or queues the packet, which goes on
-to __netif_receive_skb_core() with this device. An unprivileged user can do
-this in a user and network namespace. The time to wait for the rest is
-configurable, so there is no race to win.
+An unprivileged user can do this in a user and network namespace. It takes
+three packets, and the timer is configurable, so there is no race to win.
 
-Clear skb->dev while the packet waits, and use the device that the last
-piece was received on.
+VTI does not support IPTFS: vti_xmit() only accepts states in tunnel mode,
+and inner packets that IPTFS copies to a new skb never reach the VTI device
+on input. So reject IPTFS states on input as well.
 
-Piyus Kedia mentioned this place in a patch for the same problem in the
-reorder window [1], which leaves it alone. That patch is still needed.
+The bug was found, and this fix and changelog were written, with the help
+of an AI assistant (Claude). It was tested in QEMU on x86-64, on mainline
+and 6.18.71. IPv6 was not tested.
 
-The fix and changelog were written, and the bug was reproduced, with the
-help of an AI assistant (Claude). It was tested in QEMU on x86-64, on
-mainline and 6.18.71.
-
-Link: https://ratatoskr.run/netdev/2026/12/18182382 [1]
-Fixes: 075694765446 ("xfrm: iptfs: handle received fragmented inner packets")
-Cc: Piyus Kedia <piyus@iiitd.ac.in>
+Fixes: 6be02e3e4f37 ("xfrm: iptfs: handle reordering of received packets")
 Cc: stable@vger.kernel.org
 Signed-off-by: Minjun Choi <sbfmt06@gmail.com>
 ---
- net/xfrm/xfrm_iptfs.c | 7 ++++++-
+ include/net/xfrm.h | 7 ++++++-
  1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
-index 58bcab8104a..0c228faaf67 100644
---- a/net/xfrm/xfrm_iptfs.c
-+++ b/net/xfrm/xfrm_iptfs.c
-@@ -843,6 +843,7 @@ static u32 iptfs_reassem_cont(struct xfrm_iptfs_data *xtfs, u64 seq,
- 			XFRM_INC_STATS(xs_net(xtfs->x), LINUX_MIB_XFRMINERROR);
- 			goto abandon;
- 		}
-+		newskb->dev = NULL;
- 		xtfs->ra_newskb = newskb;
- 
- 		/* Copy the runt data into the buffer, but leave data
-@@ -937,6 +938,7 @@ static u32 iptfs_reassem_cont(struct xfrm_iptfs_data *xtfs, u64 seq,
- 	} else {
- 		/* We are done with packet reassembly! */
- 		iptfs_reassem_done(xtfs);
-+		newskb->dev = skb->dev;
- 		iptfs_complete_inner_skb(xtfs->x, newskb);
- 		list_add_tail(&newskb->list, list);
+diff --git a/include/net/xfrm.h b/include/net/xfrm.h
+index 47aae21ea1c..571907e7d51 100644
+--- a/include/net/xfrm.h
++++ b/include/net/xfrm.h
+@@ -2322,7 +2322,12 @@ static inline int xfrm_tunnel_check(struct sk_buff *skb, struct xfrm_state *x,
+ 			tunnel = true;
+ 		break;
  	}
-@@ -1164,7 +1166,10 @@ static bool __input_process_payload(struct xfrm_state *x, u32 data,
- 		data += capturelen;
+-	if (tunnel && !(x->outer_mode.flags & XFRM_MODE_FLAG_TUNNEL))
++	if (!tunnel)
++		return 0;
++	if (!(x->outer_mode.flags & XFRM_MODE_FLAG_TUNNEL))
++		return -EINVAL;
++	/* IPTFS queues packets, the tunnel may be gone afterwards */
++	if (x->props.mode == XFRM_MODE_IPTFS)
+ 		return -EINVAL;
  
- 		if (skb->len < iplen) {
--			/* Start reassembly */
-+			/* Start reassembly. The device may go away before the
-+			 * rest arrives, use the one that the rest arrives on.
-+			 */
-+			skb->dev = NULL;
- 			spin_lock(&xtfs->drop_lock);
- 
- 			xtfs->ra_newskb = skb;
+ 	return 0;
 -- 
 2.43.0
 
