@@ -1,58 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.219
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798722097;
-	b=eDzcIzMcyfPrZxQwQlRIKVDaFdCg2uHJJG7OoxBmMnCR5HE4aH8ePKg0cKAthC4/Lwch
-	 2Wvudvj+nIHx36NEk8WNUFwcXjLD0ewCjR6R1llkzCdoBnTMMS/2dS4tB9Z2CkGNw3ZwO
-	 rscrnc6m0QwptrYckJROaENjr0kjqDLkxRQcHzl3IJeGti7ID1Rjq+S9MwJUtn0F5EobZ
-	 GLhlSTn3cTcy/VnR+UVI9r8VjC4A9xChaROZ2ic1OQPHJ5oMaAmXB8aryFlSmONXqvSS7
-	 M/VYYRcgmjswxNckouzkCeoFByq2J8rgpjw3RE7RCSbBcMJ6lSuF5UBDO/biIDUqUIg==
+	t=1798731414;
+	b=dqRw/jzLBy2iIqTsgprZX3mgRvlv4aW5qxagURAo8rGaqN6tCpmGvZplDkhGeB/eUwSQ
+	 R9D7OmpnSepypjOartL+aLm30Zyux/mBOkzL0XXtCW2d35MNhxGGrDnDBWMySYsV9UtJA
+	 lqx1fvnaNtJgX15q/PiFTDl5H44Q6zFLgAieEfe3emQp9400M/BPrReE/lZ6bn27n80qn
+	 avxmd/qiPiVgQZOAlvGrEVDKRwYryMDLJMw9tlus70bo4GNl92DyKoXblnMHPXjDzd9ej
+	 OCJI0kMvNCjgoCUFWJj3fuK1KaQSurrxPRpVEClcT0Y5NvJGZOSM7CUDmi4rEfYNuRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798722097;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:CC:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy;
-	bh=2mib80lPg0oL89RXY9f6TR6kVoiQLpns6CC/ZRobwrI=;
-	b=OUljoXGix/wOwJE16OZ2Ny2wwHBLsJjkIofVpBIknwq0B/kxlyoDSTqsPnln6iWuY/IK
-	 +38N34MUE2p2N0/Pd51Hpcg8Ma7Qa7xc2F9hB87mMiD7rMD02EFi5ANt2aacR8mw6CIRc
-	 quy9B9+AtzKRvhhMzPnuiW0YbR9HvK5dMsJ3jiMHRVQUeWbMOfz1HbLeIVpYig/Bpkeu0
-	 Y/DcJqtrT8ICw8dHwUh/RvQhEHKroyKntnkZgc5Xr0h5roFVR6jGJpl9a+DF9fk3DZS76
-	 AC5UC4XbrZssnNwLozVNDACpYTtzKMPCiby0U39FU3PWD1dkDYgI2gxV1WpyPv5k0pA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798731414;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=iUi8k1sRaeCFstTzBP78BcKbSIXRpxOGRTaUnAAVkOw=;
+	b=B/BFWGRqP6T1KX8wPVMXFAbEwIFzYVv6koLCi4AMyxYASenjEgx1Ub+AAxwWfFK8QQkA
+	 HMefuv1MjHneNKxriSGwulAqJ/M9gwhRICNvY1CTtJ/v5Jhp9DM/4pVRF8sWSkeB9fE1u
+	 Zf68kD/QBax41ESsmao2AyKLyVAKRy1ZtqBDbn8vop7BNUrsy4gGv27/W8yE5C2Uv3h1a
+	 YDuAAc/yboPe4xKHJzu8g1+gZkPNEbvReCiFBNCQqQCTWfWVR7KsWOrtNY4MUmOQeL01A
+	 XotpsxTVwX4XL+YRdZ1pllebQmfUflzhXZSAV7V2dnQdYxbI5OXG12oAR7a/Sri1THw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b="3E/c7sLR";
-	arc=none smtp.remote-ip=113.46.200.219
-Received: from canpmsgout04.his.huawei.com (canpmsgout04.his.huawei.com [113.46.200.219])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MyhPxNv7;
+	arc=none smtp.remote-ip=209.85.219.54
+Received: from mail-qv1-f54.google.com (mail-qv1-f54.google.com [209.85.219.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46A09606A685
-	for <ipsec@lists.linux.dev>; Thu, 31 Dec 2026 13:01:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46A09606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CD83606A683
+	for <ipsec@lists.linux.dev>; Thu, 31 Dec 2026 15:36:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CD83606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=3E/c7sLR
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=2mib80lPg0oL89RXY9f6TR6kVoiQLpns6CC/ZRobwrI=;
-	b=3E/c7sLRTvgaERTx0o2YhSncqgidC0WTV0HO9gtQNN27tLOHyDUfpeS4Fz7bB+L583p6lGTXB
-	uaj2/n7UTn3e92NpKlosKKlgT55NRNEjwgU8g6hP8a9yVJeGOV/nUCsKEyqFmgtP83RY+DprCrF
-	UCb+J7wSDmzwQDA/cYIJhB4=
-Received: from mail.maildlp.com (unknown [172.19.162.144])
-	by canpmsgout04.his.huawei.com (SkyGuard) with ESMTPS id 4k0RqV5XtQz1prPx;
-	Thu, 31 Dec 2026 20:59:50 +0800 (CST)
-Received: from kwepemk100014.china.huawei.com (unknown [7.202.194.62])
-	by mail.maildlp.com (Postfix) with ESMTPS id 0F01440602;
-	Thu, 31 Dec 2026 21:01:32 +0800 (CST)
-Received: from [10.174.176.236] (10.174.176.236) by
- kwepemk100014.china.huawei.com (7.202.194.62) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Thu, 31 Dec 2026 21:01:31 +0800
-Message-ID: <2ec336be-ce86-40d6-82ce-0f38ef5952b4@huawei.com>
-Date: Thu, 31 Dec 2026 21:01:30 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MyhPxNv7
+Received: by mail-qv1-f54.google.com with SMTP id 6a1803df08f44-926854129c9so29180656d6.0
+        for <ipsec@lists.linux.dev>; Thu, 31 Dec 2026 07:36:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798731412; x=1799336212; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=iUi8k1sRaeCFstTzBP78BcKbSIXRpxOGRTaUnAAVkOw=;
+        b=MyhPxNv74ImpUgnE8PUsyTT83qR1vRRuX+vFQhLBbKJwgzAPZUs9N9R0a3M7cVXq7w
+         dquF+X7V89cvWTCYLYtbEW/njeQ1cQfDOadm5OS+BXu8Q4ieRZOndYEqpacQN7tK/WD6
+         QaBKeScqIcJvOMGYWTDhwPvQGSplGlnXl2mt1h5MdZoWtCzct5ai3Vg71Mgz8YRUOU8A
+         OtzCD6t3SBAMwMPFaa6cnavR8s7BwZm14/vkGAlnZDTU7gUDpQrlWZw9zK2SXaAAFX04
+         z0F6KShMOqTv4DMagu9/cUeuGczPXDVTD354yuyimBvzxC9BcXVR7NYX618NVk2BE9nI
+         zCxw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798731412; x=1799336212;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=iUi8k1sRaeCFstTzBP78BcKbSIXRpxOGRTaUnAAVkOw=;
+        b=AFcQnIFUBRYQ78SJsQ+TNgFpWQRFvv/imIKSYIVI5zIGMIm1UgCmFR+8/U0k4YZG4L
+         x1aFwievFRKavWqZfvyYz+p9Y69niL5ART7Kw3Jd0hFhVTbAKt5JzF24+RQxla3Ua/2g
+         Tsi2yG6TEDlX77kKgh1SF6fO/W9TEozIXtRyqkI6EZvVaoxXsqZc5+3VArSc+QNunx5y
+         DEfO5DQbkAsGltwlMOGGEHNtph5msmWKMujU3Q1ylzvxNO8uuNAMAOQyum1JOOzpbbbR
+         2fb8gRJSWHChRRdAy+Awl9Nyswsfj3mvY4FqyvOB7+/DRdjPxI+eQejb9v3SJ9meDaHb
+         moEw==
+X-Forwarded-Encrypted: i=1; AL+hErHKspUpNBXH29vm8vf3f9XWWLHP9UFzZXY1jilNNPKBS3y3lSlJiyQ//6mLS7T8WFCPRGNVXw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGZ2Y/5XaZoGuZlypdwDmzNJXNDSFE9iL4z3oiK989O6CbbI73J
+	vD4DW8M9n3Rnc1M/US0Rxqa/SF1jyAm0E7rjSrsQodlg/pe9Mb6nCtI5
+X-Gm-Gg: AZFdTZdE9zaWyQUHW8o7gSNuOFvyLoWXOUTEY7X1UHxKGC56M4LomQqQDJxxAD0vLX5
+	0OyXxgQ8tEXxve9NOYFnOXWgD0xbBJDQMUX5vPMCM8RquJKq1MCqeUhON1RL1WEDiFnYpPSSfbA
+	youdbK7SrasJCsrMKb1pxxwkQflde9SGJ2EEbNQGKaplSZ8vMiBYwwvTYZJlLw3LwRj7jblo12D
+	lfDBu3VBx9qS5HatEM5MU/Ad2yQwC7HAU/7J9RSp0/mqyDo4+6qLbFhsFyXRpCIEr8q1WhrKfP/
+	+thrEfSgKTIsSENKdHOiIFEz4Z0i6YM6EhmLSoWnhlzKSHFnTtbzBjbX599FvW2DUuPLVmdHxWB
+	8PADIhs7s6U7niKwHHnSpPCdNLDFiACJpcb/w1CxbR3Za0X/qi19145mCCGaXvZHhy2W1xqD/7T
+	XgKsaGRTjrfcpKw1MX/ftAJ10S5LD6ViiS0/x1wNTsJ6C7soVmc9U42a/qWmC0dqg9kBGLd12+E
+	mPew/KojVAo84dcS1iKKHffI1xH1tOonDjZPg0VjInielLeY/l/Y2uVuGi1uH/05OS38DGgQEAz
+	nTr9l4IUKcpioZtymIfIoZy0P7hXfUHGFY5GBURQLtHtkxXrzyIQlg==
+X-Received: by 2002:a05:6214:19cb:b0:924:954b:a0a8 with SMTP id 6a1803df08f44-9249fd058f8mr556094886d6.47.1798731412071;
+        Thu, 31 Dec 2026 07:36:52 -0800 (PST)
+Received: from mac.lan ([154.22.168.166])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9264c9049a1sm234758486d6.31.2026.12.31.07.36.50
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 31 Dec 2026 07:36:51 -0800 (PST)
+From: Isaac Gounton <igounton@gmail.com>
+To: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev
+Subject: [PATCH ipsec] xfrm: keep only per cpu states in the input state cache
+Date: Thu, 31 Dec 2026 10:36:27 -0500
+Message-ID: <20261231153627.53601-1-igounton@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -62,91 +101,73 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net 3/3] selftests: net: test IPv6 ESP UDP encapsulation
- offload
-To: <netdev-bot+sashiko@kernel.org>
-CC: <steffen.klassert@secunet.com>, <herbert@gondor.apana.org.au>,
-	<davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
-	<pabeni@redhat.com>, <willemb@google.com>, <horms@kernel.org>,
-	<sd@queasysnail.net>, <yumike@google.com>, <netdev@vger.kernel.org>,
-	<ipsec@lists.linux.dev>
-References: <20261224123757.3782888-4-yuehaibing@huawei.com>
- <179846113219.179043.3822112810162242202@kernel.org>
-Content-Language: en-US
-From: Yue Haibing <yuehaibing@huawei.com>
-In-Reply-To: <179846113219.179043.3822112810162242202@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
- kwepemk100014.china.huawei.com (7.202.194.62)
 
-On 2026/12/28 20:32, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 13 potential
-> issue(s) to consider.
-> 
-> Critical: 0 (1) · High: 1 · Medium: 6 · Low: 6
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [High] The commit message says the packet checks are repeated after
->   disabling esp-hw-offload "to cover the CRYPTO_FALLBACK path", but…
-> - [Medium] kci_test_ipsec_offload_udp6() needs CONFIG_INET6_ESP and
->   CONFIG_INET6_ESP_OFFLOAD, but tools/testing/selftests/net/config only…
-> - [Medium] kci_test_ipsec_offload_udp6() ignores the result of `echo "0"
->   > /sys/bus/netdevsim/new_device` and then spins in `while [ !
-> - [Medium] In kci_test_ipsec_offload_udp6(), the check after `run_cmd
->   ethtool -K "$dev" esp-hw-offload off` tests `$ret`, which is the…
-> - [Medium] kci_test_ipsec_offload_udp6() has six `return 1` paths after
->   netdevsim0 is created, and none of them performs any teardown.
-> - [Medium] kci_ipsec_offload_udp6_capture() runs tcpdump with `-c 1` and
->   the filter `ip6 proto 17 or ip6 proto 50`, which matches any IPv6 UDP…
-> - [Medium] kci_ipsec_offload_udp6_capture() creates the capture file as
->   root with mktemp (mode 0600) and passes it to `tcpdump -w` without `-Z…
-> - [Low] kci_test_ipsec_offload_udp6() runs in the caller's network
->   namespace and issues unrestricted `ip -6 x s flush` and `ip -6 x p…
-> - [Low] The fallback phase of kci_test_ipsec_offload_udp6() does not
->   verify that the packet took the CRYPTO_FALLBACK path.
-> - [Low] kci_test_ipsec_offload_udp6() turns off only `esp-hw-offload`
->   before the fallback phase.
-> - [Low] kci_test_ipsec_offload_udp6() does not check `ip -6 addr add`,
->   `ip link set up` or `ip -6 neigh add`, and…
-> - [Low] kci_test_ipsec_offload_udp6() runs `rmmod esp6_offload` right
->   after flushing the XFRM state and policy.
-> - [Low] kci_ipsec_offload_udp6_capture() waits up to 5 seconds for
->   tcpdump to print "listening on", but it sends its single ping even if…
-> 
-> Pre-existing issues:
-> - [Critical] This problem wasn't introduced by this patch, but
->   esp6_xmit() reuses AEAD nonces on the software crypto fallback path.
+xfrm_input_state_lookup() walks a per cpu list of cached states before
+it looks into the hash table. The list was added for per cpu SAs, but
+every state that receives a packet is put on it and stays there until
+it is deleted. With many SAs in use, each received packet walks a list
+of all the states that its cpu has seen.
 
-The pre-existing AEAD nonce reuse issue will be fixed in a separate two-patch series.
+A Wi-Fi calling gateway (ePDG) under a load test with 9000 simulated
+phones, six SAs each, and 3000 calls lost 3.5% of the voice packets on
+7.4.0-rc4, before they reached the stack. Two of 16 cpus were at 100%
+in softirq, the others were not. On a 7.0 distribution kernel, which
+fails the same way, perf shows about 90% of the time of these two in
+xfrm_input_state_lookup(). The same load on 6.1 lost nothing.
 
-Given that the hardware outer UDP checksum policy for IPv6 ESP-in-UDP crypto
-offload is not settled yet, the kselftest patch has been dropped from this
-series and will be reposted separately after the checksum policy is settled.
+To reproduce, add N transport mode SAs from 127.0.0.1 to 127.0.0.1 and
+time a raw socket that sends one ESP packet to each SPI in turn. The
+packets fail the ICV check, after the lookup. Time for each packet on
+7.4.0-rc4, x86, median of 3 to 5 runs:
 
-All High/Medium issues raised here are valid and will be addressed when the
-selftest is reposted:
-- [High] commit message / CRYPTO_FALLBACK coverage: agreed.
-- [Medium] missing CONFIG_INET6_ESP / CONFIG_INET6_ESP_OFFLOAD: agreed.
-- [Medium] unchecked new_device write and unbounded wait: agreed.
-- [Medium] checking accumulated $ret after ethtool: agreed.
-- [Medium] missing teardown on return paths: agreed.
-- [Medium] tcpdump filter too broad: agreed.
-- [Medium] tcpdump without -Z root: agreed.
+      SAs      before       after
+        1     1465 ns     1469 ns
+      100     1545 ns     1549 ns
+     1000     4017 ns     2152 ns
+    10000   173229 ns     1645 ns
+    50000   912791 ns     1875 ns
 
-> --
-> 
-> selftests: net: test IPv6 ESP UDP encapsulation offload
-> 
-> This commit adds a rtnetlink selftest for IPv6 ESP crypto offload with UDP
-> encapsulation on a netdevsim device. It sends an ICMPv6 echo request and
-> checks the outer UDP next-header, the ports, and the ESP SPI and sequence
-> number. The same packet checks are repeated with esp-hw-offload disabled.
-> 
-...
+Only cache states that are bound to a cpu. All others go straight to
+the hash table, as they did before the cache was added, and no longer
+take xfrm_state_lock when their packets move to another cpu. A host
+with many per cpu SAs still walks a long list.
+
+Found in a load test and confirmed with the test above, both on an
+unmodified kernel. With this patch the load test loses nothing, in 18000
+call records, and iperf3 over a single SA is
+unchanged, at 4.2 to 4.4 Gbit/s. A single SA with pcpu-num set still
+works. selftests/net/xfrm_policy.sh passes.
+
+An AI assistant (Claude) analysed the problem, wrote the patch and this
+text, and ran the tests.
+
+Fixes: 81a331a0e72d ("xfrm: Add an inbound percpu state cache.")
+Cc: stable@vger.kernel.org
+Signed-off-by: Isaac Gounton <igounton@gmail.com>
+---
+ net/xfrm/xfrm_state.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
+index d7b00be32..7b271aebd 100644
+--- a/net/xfrm/xfrm_state.c
++++ b/net/xfrm/xfrm_state.c
+@@ -1274,7 +1274,11 @@ struct xfrm_state *xfrm_input_state_lookup(struct net *net, u32 mark,
+ 	xfrm_hash_ptrs_get(net, &state_ptrs);
+ 
+ 	x = __xfrm_state_lookup(&state_ptrs, mark, 0, false, daddr, spi, proto, family);
+-	if (x) {
++	/*
++	 * The cache is a plain list: keep it to per cpu states. All others
++	 * are found faster in the hash table once there are many.
++	 */
++	if (x && x->pcpu_num != UINT_MAX) {
+ 		spin_lock(&net->xfrm.xfrm_state_lock);
+ 		if (x->km.state != XFRM_STATE_VALID) {
+ 			/*
+
+base-commit: 40f7f119586979589eaa2d7943ada386cee8f16e
+-- 
+2.43.0
+
