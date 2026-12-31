@@ -1,62 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798711859;
-	b=WhuNE2AdQu+iustLHubhQSDn5a/5k16LT5d9eo7HbYh95P1yjcFy8O27GZZByRpxHv1Z
-	 A1FR9xCXzBZ2BG4wMmk3PMu1b8Z9K2gkgwL0Q83PnkRNN7qO286XM0qd8oYzyYuMtylQr
-	 mpEUG9BUD1LEzfnAKGWT71uzhJZ+CezRXNmJnt/AqNnV1VC+wk//gg9Cufi1676pY7AtE
-	 ZlFJ5lHYckOkhTHKO1PAWLNaVr58wlaC0AOarahzZAzSgYBW24UwMykMt21O4hXWy5gam
-	 g3uKDU5TdsHTSr8NB+S/QYlRpjg6i5btttHlDKmICh4oImqXCaGWssfHT13O5j+aQew==
+	t=1798717489;
+	b=i1ScpL0V41auV0DnmgHxRCUsGzq59yzhkGX+jVOUsRE7/8M+HLig1U76idIr8G8JYURt
+	 XnuNoCp9Zq7qibDXsdFvC8cZOyv9jUQirmuyAT7pzE3sS8xwDTnh7M7PcvlduKJXWJZ2R
+	 8Dh/j+rNu+w15rJtNVwJHdSWPm7F6VlrzF3pUah+lFoq1yAi13cboA1RcKSACHsyBkv0H
+	 JBo9YUv5K9IVG22U80/HakHzXI+iuaF4aSkOIHc3ZFglfFp4Q4LmVENIInmRBGGIonM1F
+	 Qqd4c8Uimq73MvI7fulktdx0C4+LTBvxLLkiDUsyA4ugodWk07r9JyGGQ7RPNcGK35g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798711859;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=C2ngWYDLgH15bjHnD+mJlNogOY6XsFRG2CHYklSmS0k=;
-	b=3y2fD3/x3oxkL212PDJNyLUu7qRDhp/4PdBE5kDBnc9afHmg8YwGtC5GG+ra+k9PXVg+
-	 mS8Eu+0eIPla8qnjamWCY5G0yL6JybGVhkmnEC1Z0rYloER8jdgVW7zru1iDqn6UgOwXT
-	 vNUhJAQItJCcF31HfD5l/2Gg3KlE2sVBIZcAoeVIkiVgNbsAXz0a7k3l4+AJu8b+9NUA4
-	 ycRzPVrhIVbSbKDihBlLYCcvrCldixSTDe2uNH4xZv2lH8UC9iaa5cxhBkZVsZKAaAefU
-	 ZN1c73DdSCbuR77esuzIrfdfjnI6SBvyCK8FIm6NBNaCYf0iUjKH+3o1pCbPE+90kgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798717489;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=aIGi2FmDC5STb6akwZ2400zot7V5jI2t9/qfwoONURE=;
+	b=IbGkMQ6c9YhhtvoIHrDspep91ZtYdemzpOYLa3gBFhXiXNnqzyTjlNCfLgjbt1Vd/wop
+	 rad7GeD57aKX3dpqz5t0JCK3pialxw134Xyo6GNqhze+vg4llXYkNeJZGwH9kgE+SRayF
+	 qDWrSroaMn8YGJww6NUO3EttGLUxz60u7jKz+sLYxI5dQNxm9FdlvDlwOvAiJYXLZT/sG
+	 0GJ+0OMod5YO1KZjf6Rc0uPCldhn2Z3CohSqYHW0J1LMm7EZVISMQ5VyfOW6Ti15O2TSh
+	 n92rkeKFSeZLWKufRW8k9Hang+u3XrBIY1ltRGFwv1u2UoTTY3I/H4Ru6ZiModdpBpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NoivxUTF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=edictum.ai;
+	spf=pass smtp.mailfrom=edictum.ai;
+	dkim=pass header.d=edictum.ai header.i=@edictum.ai header.a=rsa-sha256 header.s=google header.b=ZYOonliY;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13D47606A31F;
-	Thu, 31 Dec 2026 10:10:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 014BD606A31F
+	for <ipsec@lists.linux.dev>; Thu, 31 Dec 2026 11:44:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 014BD606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=edictum.ai
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=edictum.ai
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NoivxUTF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA68F1F000DA;
-	Thu, 31 Dec 2026 10:10:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798711858;
-	bh=C2ngWYDLgH15bjHnD+mJlNogOY6XsFRG2CHYklSmS0k=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=NoivxUTFErzMqZghVYNhCAb2pHoupOsC+iGKiDcl3eRWBaJQSwSGYBvYILVNNQiRA
-	 Ya5Ny5dTC6VMBKBeEwNBw8kzkpKRWrBZEmEcNhUQ7omTSi/mAZcZAWnGCkv+FHyT7y
-	 hs2N8n1jY/h5lTrwsObHefv5VTAIrvcmRQFNVHon4tpB+rS6rDLehfXhL9h/dWnWqO
-	 Pr5+YZm5YA+dW9L9B8Hwk4QkrywcDcFgcQ8yDd3FoFVOxkrTzzjmQ2uLVoi9yoGI7f
-	 gVV31VQ3paDFiSFuUBJsWLyg+IZkDFJ8dPBRo7Ko1cHAnsJoP2KPeButSiWZw1yQXe
-	 FAev2T+RtvHUQ==
-Subject: Re: [PATCH ipsec] xfrm: drop a crypto offload packet on a device
- without its SA
-From: netdev-bot+sashiko@kernel.org
-To: acassen@corp.free.fr
-Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, jv@jvosburgh.net, andrew+netdev@lunn.ch,
- jarod@redhat.com, cratiu@nvidia.com, jianbol@nvidia.com, leon@kernel.org,
- tariqt@nvidia.com, sashal@kernel.org, netdev@vger.kernel.org,
- ipsec@lists.linux.dev
-Date: Thu, 31 Dec 2026 10:10:57 +0000
-Message-ID: <179871185724.2435140.7114818920365967681@kernel.org>
-In-Reply-To: <20261229181011.3611142-1-acassen@corp.free.fr>
-References: <20261229181011.3611142-1-acassen@corp.free.fr>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=edictum.ai header.i=@edictum.ai header.a=rsa-sha256 header.s=google header.b=ZYOonliY
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4eff4679153so6859490f8f.2
+        for <ipsec@lists.linux.dev>; Thu, 31 Dec 2026 03:44:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=edictum.ai; s=google; t=1798717487; x=1799322287; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aIGi2FmDC5STb6akwZ2400zot7V5jI2t9/qfwoONURE=;
+        b=ZYOonliYy0Q7ePAt7KP2Xj/ILwvSG3cM1IEGahf5JzF+5V1UsdOQRw30Q50MTYQuyJ
+         zFmVy4Dk7P27kfXicYibZ/DcAXbta31LZ9TJgW+TZbvkT0YGJ4/1xGq3RM5+3zKUGiMJ
+         AD0mpxH5eWvMCR/fcB2LB88nqyX9NATrnIMQxSjRyTw3NmTe+Qovx0DgNSx8vp71+ut8
+         p3V54ZxY1qDorVlUFybFXlIWL2U9n98rSK70sOBdsMxvuh+YhEyI8ekfKfSPVKtk3bvk
+         vTis5Mx2wZYicTjLUC10zIxtIOiHb91Ehh7p6+yhzNpF6/Q31SKATUcktW/GkWD27xEV
+         j6Ng==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798717487; x=1799322287;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=aIGi2FmDC5STb6akwZ2400zot7V5jI2t9/qfwoONURE=;
+        b=rTl798JXNiIntuUltyaep9ZehnVPkcBC2Z9a/eNk9JeF/mz4diiI3H1dB84Fddl0nq
+         Tq9EPfEaoVdnYWrhWDLxs1xujSOqCq6ep5PsKsznHCOk6KbaNLT8kkG28cqoopzzdqoC
+         Vud2cVax+TXwpgucYz/5IPeg/BDF/T/Y1xp8IqApXynZsp4zpzUwxqf61y3rfy1c9vaG
+         d2nVU0w02Plxl1gen+D3DOIKmiek5BXIVFgThnSqB5snM/rUiCQkeTTkLOw8NZ4V2sRQ
+         cSJbGCune1Jpjl3nD48AiW9HY2adhkyxUyzzr78DasJUveUnQyHZ5BcKUNUMfRjN0ZsW
+         vNpg==
+X-Forwarded-Encrypted: i=1; AL+hErFyJ8E5VxN8s805B/qf1fTh8N5X+ui81RRd5vMvlOnylacZurbPgK5K9a2hZvB+7ZR+jajmiw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uEWz2VE9XcDStZDE/854ERBUpK9FIOo+C1xeWVZ7KBcHcAtXhil
+	FrxQLO/TPEGZF9XZ8zYAErHoAB03c9+f8dI02hr0UozOrJkWOY9qtpedIC1nFfH4KZGA
+X-Gm-Gg: AZFdTZcH+iN6dHApTypNixFs0EATN3fs6f7odd6DBUA/XZVC6cJFEs99lNe9HmB9jry
+	nv1HKAKNYvbpwZFsG6utNlCkubPef6xtHXmqA2Qw3T0dZ98PzVkzaImG3jV7fhYTEgqs7QOpTDp
+	kt3WoCITgB4Lj5RxfUe+LGRKW1qE9O4Dv7G97nfTtzTsruXm1jRaRk2pdW60Thmr0S2xmh1hOzC
+	CEU8HrRhhGA2YUZAj5/5TO2yBnQOL/0TgtHRGGbfiVMfozNZZYEH6OHXI60DvKFhXxgxjDcjqVx
+	wceQ6QbIA1tVTpWuh+EG4pTQVAOnQ2kfwxLN52hKThMJGCclaeccX/C54irg/0mxHzsXQQ37kk7
+	tOlhr7d71t9aCd6A6dHi6UXm70H8qh0C6SuNRZYeH+ZuF0/eDIOexOn6HxJUqJWze/EC4atYBrv
+	hx2IKJ59vlFlc/iZS8qCJIYTRQfOBHY+9ahJxmxRoR+1ufG6XQawydk9pFoIanvErnX8WMfRfOp
+	cwe/JyrWV6xoYOwuX/1oddU9d2TfiLG03J1gRHW2tR4FQBdyDf1F3kpHjPIWqjuwpUUM5k94Rhk
+	t+2obiRzpeX5LeTwbrf5i8hjrcuS9vmwO9PiyxwSs0CY3TYloTGlNtwVBm3flmeWiX0ViOEP2/h
+	SdImA
+X-Received: by 2002:a05:6000:41d1:b0:492:9630:6a7f with SMTP id ffacd0b85a97d-4f00e1d850fmr44238402f8f.55.1798717487454;
+        Thu, 31 Dec 2026 03:44:47 -0800 (PST)
+Received: from localhost.localdomain ([2a02:8308:7183:4d00:b590:9d56:fa51:7361])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0bcc1ee7bsm59301330f8f.8.2026.12.31.03.44.46
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 31 Dec 2026 03:44:47 -0800 (PST)
+From: Arnold Cartagena <arnold@edictum.ai>
+To: steffen.klassert@secunet.com,
+	herbert@gondor.apana.org.au,
+	davem@davemloft.net
+Cc: edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev
+Subject: [PATCH ipsec] xfrm: espintcp: release non-full sockets with sock_gen_put()
+Date: Thu, 31 Dec 2026 12:44:44 +0100
+Message-ID: <20261231114444.2825-1-arnold@edictum.ai>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -66,325 +102,95 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-
-Thank you for your contribution! Sashiko AI review found 5 potential
-issue(s) to consider.
-
-Critical: 0 · High: 3 (3) · Medium: 1 · Low: 1
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] The new XFRM_XMIT branch in validate_xmit_xfrm() drops packets
-  on pass-through devices such as ifb, which hold the skb briefly and…
-- [High] The new check works only while the skb still carries its
-  sec_path, and a TC redirect from the slave's egress hook to another…
-- [High] The device check in validate_xmit_xfrm() is a one-time lockless
-  test, and nothing keeps the SA bound to that device until the driver…
-- [Medium] xmit_xfrm_dev_ok() makes the xfrm core a lockless reader of
-  x->xso.real_dev on the TX fast path.
-- [Low] The comment above xmit_xfrm_dev_ok() says 'Only xso.dev and the
-  bonding slave that holds the SA encrypt the packet'.
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but packet offload
-  SAs have the same exposure and the existing check meant to stop it…
-- [High] This problem wasn't introduced by this patch, but
-  validate_xmit_xfrm() can hand back an unencrypted ESP skb that the…
-- [High] This problem wasn't introduced by this patch, but
-  xfrm_dev_state_flush() has its grace period on the wrong side of the…
-
---
-
-xfrm: drop a crypto offload packet on a device without its SA
-
-This commit makes validate_xmit_xfrm() check the device for packets that
-already carry XFRM_XMIT. Such a packet is now dropped unless skb->dev is
-xso.dev or xso.real_dev, so a TC redirect, a queue_id override or a bonding
-failover cannot hand it to a device that does not hold the SA.
-
-Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217212006.1833772-1-acassen%40corp.free.fr [1]
-
-> diff --git a/net/xfrm/xfrm_device.c b/net/xfrm/xfrm_device.c
-> index 3bbb970cd337f..b2358fb8c6fc1 100644
-> --- a/net/xfrm/xfrm_device.c
-> +++ b/net/xfrm/xfrm_device.c
-> @@ -112,6 +112,14 @@ static inline bool xmit_xfrm_check_overflow(struct sk_buff *skb)
->  	return false;
->  }
->  
-> +/* Only xso.dev and the bonding slave that holds the SA encrypt the packet */
-
-[Severity: Low]
-This isn't a runtime bug, but is the comment above xmit_xfrm_dev_ok()
-accurate for a bonded SA?
-
-In that case xso.dev is the bond master, which does not encrypt anything.
-bond_ipsec_add_sa() installs the SA on the slave:
-
-	err = real_dev->xfrmdev_ops->xdo_dev_state_add(real_dev, xs, extack);
-
-and bond_dev_queue_xmit() only sets skb->dev = slave_dev and forwards the
-packet.
-
-Could the comment separate the logical offload device, which may carry the
-packet, from the physical device that encrypts it?
-
-> +static bool xmit_xfrm_dev_ok(const struct xfrm_state *x,
-> +			     const struct net_device *dev)
-> +{
-> +	return dev == READ_ONCE(x->xso.dev) ||
-> +	       dev == READ_ONCE(x->xso.real_dev);
-> +}
-
-[Severity: Medium]
-Should the locking description and the writers of xso.real_dev be updated
-along with this new lockless reader in xmit_xfrm_dev_ok()?
-
-The comment on the field in struct xfrm_dev_offload (include/net/xfrm.h)
-still says:
-
-	/* This is a private pointer used by the bonding driver (and eventually
-	 * should be moved there). Device drivers should not use it.
-	 * Protected by xfrm_state.lock AND bond.ipsec_lock in most cases,
-
-The transmit path takes neither lock. The stores in
-drivers/net/bonding/bond_main.c are all plain assignments, so nothing pairs
-with the READ_ONCE() here:
-
-	bond_ipsec_add_sa():      xs->xso.real_dev = real_dev;
-	bond_ipsec_add_sa_all():  ipsec->xs->xso.real_dev = real_dev;
-	bond_ipsec_del_sa_all():  ipsec->xs->xso.real_dev = NULL;
-	bond_ipsec_free_sa():     xs->xso.real_dev = NULL;
-
-A real_dev match is now also taken to mean that xso.offload_handle is valid
-for that device. In bond_ipsec_add_sa_all() the driver callback writes
-offload_handle, and real_dev is stored afterwards without release semantics.
-
-On a weakly ordered CPU, can the transmit path see the new real_dev and then
-load a stale offload_handle?
-
-> +
->  struct sk_buff *validate_xmit_xfrm(struct sk_buff *skb, netdev_features_t features, bool *again)
->  {
->  	int err;
-> @@ -124,14 +132,23 @@ struct sk_buff *validate_xmit_xfrm(struct sk_buff *skb, netdev_features_t featur
->  	struct net_device *dev = skb->dev;
->  	struct sec_path *sp;
->  
-> -	if (!xo || (xo->flags & XFRM_XMIT))
-> +	if (!xo)
->  		return skb;
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but do
-packet offload SAs have the same exposure at this early return in
-validate_xmit_xfrm()?
-
-For XFRM_DEV_OFFLOAD_PACKET, xfrm_output() returns before it reaches
-secpath_set():
-
-net/xfrm/xfrm_output.c:xfrm_output() {
-	...
-	if (x->xso.type == XFRM_DEV_OFFLOAD_PACKET) {
-		...
-		return xfrm_output_resume(sk, skb, 0);
-	}
-	...
-		sp = secpath_set(skb);
-	...
-}
-
-The skb then has no xfrm_offload metadata, so xo is NULL here and the
-existing wrong-device drop further down is never reached:
-
-	if (x->xso.type == XFRM_DEV_OFFLOAD_PACKET && x->xso.dev != dev) {
-		kfree_skb(skb);
-
-If a TC egress rule on the offload device redirects such a packet to another
-device, does that device send the original packet in cleartext, without even
-an ESP header?
-
-[Severity: High]
-Can a TC redirect to ingress get past the new check by removing the
-sec_path?
-
-The commit message lists "a TC redirect" as a covered case. The check in
-validate_xmit_xfrm() only works while the skb still carries its sec_path.
-
-With a clsact or tcx BPF program on the slave's egress hook that calls
-bpf_redirect() or bpf_clone_redirect() with BPF_F_INGRESS, the path is:
-
-	sch_handle_egress() on the slave, before its validate_xmit_skb()
-	  __bpf_redirect()
-	    __bpf_rx_skb() or __bpf_rx_skb_no_mac()
-	      ____dev_forward_skb()
-	        skb_scrub_packet()      <- drops the sec_path
-
-If the target device then bridges or forwards the packet,
-validate_xmit_xfrm() on the outgoing device sees xo == NULL and returns
-here. The packet has an ESP header, but its payload is still plaintext.
-
-Would that packet then leave on a device without the SA?
-
-The mirred egress to ingress variant is narrower. tcf_mirred_forward() calls
-netif_rx() with the sec_path intact, so a later forward is still caught, but
-a receiver that consumes the packet on the receive path gets the plaintext
-payload without any check.
-
->  
-> +	sp = skb_sec_path(skb);
-> +	x = sp->xvec[sp->len - 1];
-> +	if (xo->flags & XFRM_XMIT) {
-> +		if (likely(xmit_xfrm_dev_ok(x, dev)))
-> +			return skb;
-
-[Severity: High]
-What keeps the SA bound to this device between the check in
-validate_xmit_xfrm() and the driver's use of x->xso.offload_handle?
-
-The commit message lists "a failover" as a covered case, but this looks like
-a one-time lockless test that only narrows the window. With mlx5 slaves and
-an active slave change under traffic:
-
-CPU A (transmit on the old slave)
-sch_direct_xmit()
-  validate_xmit_skb_list()
-    validate_xmit_xfrm()
-      xmit_xfrm_dev_ok()                 true, dev == real_dev
-
-CPU B (failover)
-bond_change_active_slave()
-  bond_ipsec_del_sa_all()
-    ipsec->xs->xso.real_dev = NULL;
-    xdo_dev_state_delete()
-    xdo_dev_state_free()
-      mlx5e_xfrm_free_state()
-        kfree(sa_entry);                 offload_handle left dangling
-
-CPU A
-mlx5e_ipsec_handle_tx_skb()
-  sa_entry = (struct mlx5e_ipsec_sa_entry *)x->xso.offload_handle;
-  sa_entry->set_iv_op(skb, x, xo);
-
-Can CPU A call set_iv_op() through the freed sa_entry here? If
-bond_ipsec_add_sa_all() has already run, can it use the new slave's entry on
-the old slave instead?
-
-The skb's reference on the xfrm_state does not appear to help, because
-failover frees the driver state while the xfrm_state is still referenced.
-
-Would bonding need a grace period between clearing real_dev and freeing or
-replacing the driver state?
-
-Descriptors already posted to the old slave may need to complete first as
-well. In the mlx5 eswitch transmit path, tx_create() sets the SA table miss
-rule to forward to MLX5_VPORT_UPLINK. Could a descriptor processed after its
-encrypt rule is removed leave unencrypted? That part depends on hardware
-timing that was not confirmed.
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but can
-the check in validate_xmit_xfrm() also pass while xfrm_dev_state_flush() is
-freeing the SA?
-
-The grace period there comes before the device pointers are cleared:
-
-xfrm_dev_state_flush()
-  synchronize_rcu();
-  xfrm_dev_state_free()
-    WRITE_ONCE(xso->dev, NULL);
-    bond_ipsec_free_sa()
-      xs->xso.real_dev = NULL;
-      real_dev->xfrmdev_ops->xdo_dev_state_free(real_dev, xs);
-
-When the bond goes down or is unregistered, XFRM_XMIT skbs can still be
-queued on the slave's qdisc, since the slave is a separate device.
-
-If one is dequeued after synchronize_rcu() returns but before real_dev is
-cleared, does it pass xmit_xfrm_dev_ok() and reach the slave driver while or
-after its SA entry is freed?
-
-> +
-> +		kfree_skb_list(skb);
-> +		dev_core_stats_tx_dropped_inc(dev);
-> +		return NULL;
-> +	}
-
-[Severity: High]
-Does this drop in validate_xmit_xfrm() cause a regression for egress shaping
-through ifb?
-
-Take a crypto offload SA on an active-backup bond, with this kind of rule on
-the active slave:
-
-	tc filter ... egress ... action mirred egress redirect dev ifb0
-
-tcf_mirred_to_dev() records the slave in skb_iif and moves the skb to ifb0:
-
-	skb_to_send->skb_iif = skb->dev->ifindex;
-	skb_to_send->dev = dev;
-
-Before this patch, a non-GSO ESP packet with XFRM_XMIT passed ifb0
-untouched. ifb_ri_tasklet() then gave it back to the slave, which holds the
-SA, and the NIC encrypted it:
-
-	skb->dev = dev_get_by_index_rcu(dev_net(txp->dev), skb->skb_iif);
-	...
-	dev_queue_xmit(skb);
-
-Now validate_xmit_xfrm() runs with dev == ifb0, which is neither xso.dev nor
-xso.real_dev, so all of these packets are freed before they return to the
-slave. The only visible sign is the tx_dropped counter on ifb0.
-
-The commit message says a device without the SA "sends it without encryption
-or its driver oops on the SA handle", but neither happens with ifb.
-
-Could devices that hand the skb back to the SA owner be allowed through, or
-could the commit message mention that this configuration stops working?
-
-> +
->  	if (!(features & NETIF_F_HW_ESP))
->  		esp_features = features & ~(NETIF_F_SG | NETIF_F_CSUM_MASK);
->  
-> -	sp = skb_sec_path(skb);
-> -	x = sp->xvec[sp->len - 1];
->  	if (xo->flags & XFRM_GRO || x->xso.dir == XFRM_DEV_OFFLOAD_IN)
->  		return skb;
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but can
-the backlog test a little further down in validate_xmit_xfrm() let an
-unencrypted ESP packet out on a noqueue device?
-
-When this CPU's xfrm_backlog is not empty, the skb is returned without
-calling type_offload->xmit():
-
-	if (err) {
-		*again = true;
-		return skb;
-	}
-
-sch_direct_xmit() handles this by requeueing. The noqueue path in
-__dev_queue_xmit() passes &again but never tests it:
-
-net/core/dev.c:__dev_queue_xmit() {
-	...
-	skb = validate_xmit_skb(skb, dev, &again);
-	...
-	skb = dev_hard_start_xmit(skb, dev, txq, &rc);
-	...
-}
-
-The backlog can be non-empty when an async crypto completion calls
-xfrm_dev_resume() while the target transmit queue is stopped or busy.
-
-If another ESP packet is sent on the same CPU through a noqueue device such
-as veth in that window, does it go out with a plaintext payload? The new
-device check would not catch it, because XFRM_XMIT was never set.
-
+Content-Transfer-Encoding: 8bit
+
+esp_find_tcp_sk() and esp6_find_tcp_sk() look up the TCP socket of an
+espintcp state in the established hash table. That table also holds
+TIME_WAIT and request sockets, which are smaller than struct sock.
+
+These do not use the espintcp proto, so they take the error path, which
+releases the lookup reference with sock_put(). For a TIME_WAIT socket,
+the timewait timer can drop the other references in the meantime and
+leave this as the last one. sock_put() then calls sk_free(), which
+updates sk_wmem_alloc, a struct sock field that lies outside the
+smaller TIME_WAIT object.
+
+With KASAN and a delay added after the lookup to widen the race:
+
+  BUG: KASAN: slab-use-after-free in sk_free+0x22/0x60
+  Write of size 4
+   sk_free
+   esp_find_tcp_sk
+   esp_output_head
+   esp_output
+   xfrm_output_resume
+
+The IPv6 test reported slab-use-after-free and slab-out-of-bounds in
+sk_free(). With sock_gen_put() selected in the same instrumented kernel
+and the same delay, neither test reported KASAN errors, although the
+instrumentation saw a TIME_WAIT reference count of one just before the
+release 37 times on IPv4 and 31 times on IPv6.
+
+With the delay off and the instrumentation kept, the IPv4 and IPv6 tests
+each completed 3056 connections without a KASAN report. A reference
+count of one was seen once, on IPv6. Request sockets were not tested.
+
+Use sock_gen_put(), which handles all three kinds of socket. Commit
+f920436a4429 ("net: use sock_gen_put() when sk_state is TCP_TIME_WAIT")
+fixed the same mistake in the TCP GRO code.
+
+The bug was pointed out by the Sashiko AI review of another patch. An
+AI assistant was used to check it, to write and run the test, and to
+draft the change and this description.
+
+Fixes: e27cca96cd68 ("xfrm: add espintcp (RFC 8229)")
+Fixes: 26333c37fc28 ("xfrm: add IPv6 support for espintcp")
+Link: https://lore.kernel.org/r/179369310134.488856.11660609562678130680@kernel.org
+Cc: stable@vger.kernel.org
+Signed-off-by: Arnold Cartagena <arnold@edictum.ai>
+---
+Testing:
+- The results in the changelog are from net.git commit a522a9955927 with
+  a test-only delay and switch added.
+- This exact patch, on net.git commit 32e1a480465c with KASAN: ESP in TCP
+  traffic over IPv4 and IPv6 passed with no loss and no kernel warnings.
+- Selftests on the same kernel: net/xfrm_state.sh, net/xfrm_policy.sh,
+  net/xfrm_policy_add_speed.sh and net/vrf-xfrm-tests.sh pass.
+- allmodconfig and allyesconfig build with W=1 and add no warnings in
+  esp4.c or esp6.c. CONFIG_WERROR was off, because W=1 warnings in
+  samples/trace_events stop the build otherwise.
+A reproducer is available privately to maintainers.
+
+ net/ipv4/esp4.c | 2 +-
+ net/ipv6/esp6.c | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/net/ipv4/esp4.c b/net/ipv4/esp4.c
+index 111bea0bd..0ae261217 100644
+--- a/net/ipv4/esp4.c
++++ b/net/ipv4/esp4.c
+@@ -141,7 +141,7 @@ static struct sock *esp_find_tcp_sk(struct xfrm_state *x)
+ 		return ERR_PTR(-ENOENT);
+ 
+ 	if (!tcp_is_ulp_esp(sk)) {
+-		sock_put(sk);
++		sock_gen_put(sk);
+ 		return ERR_PTR(-EINVAL);
+ 	}
+ 
+diff --git a/net/ipv6/esp6.c b/net/ipv6/esp6.c
+index b287c807b..5fa35cebb 100644
+--- a/net/ipv6/esp6.c
++++ b/net/ipv6/esp6.c
+@@ -158,7 +158,7 @@ static struct sock *esp6_find_tcp_sk(struct xfrm_state *x)
+ 		return ERR_PTR(-ENOENT);
+ 
+ 	if (!tcp_is_ulp_esp(sk)) {
+-		sock_put(sk);
++		sock_gen_put(sk);
+ 		return ERR_PTR(-EINVAL);
+ 	}
+ 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229181011.3611142-1-acassen%40corp.free.fr
+2.53.0
+
