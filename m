@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798705613;
-	b=p1uKzkZhGllwBf4gC0SQvJFENE4pD9m20ueFr3A0YgbvGoRqD1MOg9N4snHGa0sbeHA0
-	 /mocXm4EgscVKeBts+AbDj+J2aXCoIxHAmlX1rZbJwIEGa/galzmyWSZug7uorFujRDEq
-	 +sgRB1vLbWx02NZFuKgHP7LgjiEdnKudOzj7uiGCl1nyPZMbQmEAhZxUOTmKtlKvE7IP6
-	 9+B8IoJtHEgjVD4BEZjxmw30Mz8fDyn42HvXion6Z3N5qNuuBrJl6vhIgYzetibOYH3cZ
-	 dxisInRpnx+j/9c8lKYoHq1C20iKqQmd+sVPj/u4D17qd3Yo0S7vxN+izx1ZMWIoItw==
+	t=1798711859;
+	b=WhuNE2AdQu+iustLHubhQSDn5a/5k16LT5d9eo7HbYh95P1yjcFy8O27GZZByRpxHv1Z
+	 A1FR9xCXzBZ2BG4wMmk3PMu1b8Z9K2gkgwL0Q83PnkRNN7qO286XM0qd8oYzyYuMtylQr
+	 mpEUG9BUD1LEzfnAKGWT71uzhJZ+CezRXNmJnt/AqNnV1VC+wk//gg9Cufi1676pY7AtE
+	 ZlFJ5lHYckOkhTHKO1PAWLNaVr58wlaC0AOarahzZAzSgYBW24UwMykMt21O4hXWy5gam
+	 g3uKDU5TdsHTSr8NB+S/QYlRpjg6i5btttHlDKmICh4oImqXCaGWssfHT13O5j+aQew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798705613;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798711859;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=K4EqWXPikk3Fx7Fp55CxxRVDYW13hnT0Jj1OAzjDzgI=;
-	b=u0Ce2TMPQxBdaKS1Y91i7zYo07dvj4T12YghXD5hWcT5i8Xif1bbujKlRXU2Rm7K0dDT
-	 pSlaOuWleLlZ2M5CCTKuBB5fad5+oRalkXwhqyIHBTvT8nleZzmXYGdW3OQl3wFrZFk8Q
-	 UcAeDbqGS8srfqS5NMAt5NF3Cp94wJMneM/3avOHb2AjoclYLz46tGOMZmx1hDMlgcAp9
-	 3jn3ebLwVfMNYah596RTsY/XRYh3SYRiUFznAhemRdyYXk+Ph/yPCF7FkKMkNOmn6YQge
-	 /JE8mxwCm1GfJuDbtQ1vttf2k6JbJ1tlYYCORgRTVlL45oVZkCwVI+lIBfR3dlNFGng==
+	bh=C2ngWYDLgH15bjHnD+mJlNogOY6XsFRG2CHYklSmS0k=;
+	b=3y2fD3/x3oxkL212PDJNyLUu7qRDhp/4PdBE5kDBnc9afHmg8YwGtC5GG+ra+k9PXVg+
+	 mS8Eu+0eIPla8qnjamWCY5G0yL6JybGVhkmnEC1Z0rYloER8jdgVW7zru1iDqn6UgOwXT
+	 vNUhJAQItJCcF31HfD5l/2Gg3KlE2sVBIZcAoeVIkiVgNbsAXz0a7k3l4+AJu8b+9NUA4
+	 ycRzPVrhIVbSbKDihBlLYCcvrCldixSTDe2uNH4xZv2lH8UC9iaa5cxhBkZVsZKAaAefU
+	 ZN1c73DdSCbuR77esuzIrfdfjnI6SBvyCK8FIm6NBNaCYf0iUjKH+3o1pCbPE+90kgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=atL0bYjf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NoivxUTF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88CEC606A683;
-	Thu, 31 Dec 2026 08:26:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13D47606A31F;
+	Thu, 31 Dec 2026 10:10:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=atL0bYjf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 229811F000E7;
-	Thu, 31 Dec 2026 08:26:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NoivxUTF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA68F1F000DA;
+	Thu, 31 Dec 2026 10:10:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798705613;
-	bh=K4EqWXPikk3Fx7Fp55CxxRVDYW13hnT0Jj1OAzjDzgI=;
+	s=k20260515; t=1798711858;
+	bh=C2ngWYDLgH15bjHnD+mJlNogOY6XsFRG2CHYklSmS0k=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=atL0bYjf7eaZhwZaQWMpf853vYmBw1lkUw362XMZwDOfYUhta1lSEpAHi0+Nh2YWk
-	 Y8V6Yqob4sb+VlgCn5sNDuT+yReAz6zw+iCn4Xf74zTYouGFyQ5DSVIoPjbFoAYwQ9
-	 GOXcP/8vhOO4p+qB5iLVtH3rCloP4y1FDkZVEXu1htgIkAcTGzGBWqxT1DcDNpO+fe
-	 1ok5p72Bzvie+NiNgvB/6+WVF1AjbaSc8EXLRQXimqZC5vhE5e+F8/WTpziqcbWRgd
-	 sbkhFo1wjEvvsyjn1BBmC5a+1T482zeOqm4mmEjy/0lgbZXvUUXPHajnD3aXhKnVn5
-	 BLyCbAgcM5O/A==
-Subject: Re: [PATCH ipsec-next v4 3/3] selftests: net: xfrm_state: test TCP
- GSO forwarded into an SA
+	b=NoivxUTFErzMqZghVYNhCAb2pHoupOsC+iGKiDcl3eRWBaJQSwSGYBvYILVNNQiRA
+	 Ya5Ny5dTC6VMBKBeEwNBw8kzkpKRWrBZEmEcNhUQ7omTSi/mAZcZAWnGCkv+FHyT7y
+	 hs2N8n1jY/h5lTrwsObHefv5VTAIrvcmRQFNVHon4tpB+rS6rDLehfXhL9h/dWnWqO
+	 Pr5+YZm5YA+dW9L9B8Hwk4QkrywcDcFgcQ8yDd3FoFVOxkrTzzjmQ2uLVoi9yoGI7f
+	 gVV31VQ3paDFiSFuUBJsWLyg+IZkDFJ8dPBRo7Ko1cHAnsJoP2KPeButSiWZw1yQXe
+	 FAev2T+RtvHUQ==
+Subject: Re: [PATCH ipsec] xfrm: drop a crypto offload packet on a device
+ without its SA
 From: netdev-bot+sashiko@kernel.org
-To: julius@bairaktaris.de
+To: acassen@corp.free.fr
 Cc: steffen.klassert@secunet.com, herbert@gondor.apana.org.au,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- horms@kernel.org, willemb@google.com, shuah@kernel.org, cratiu@nvidia.com,
- z2ad0nam@gmail.com, antony@phenome.org, lucien.xin@gmail.com,
- netdev@vger.kernel.org, ipsec@lists.linux.dev,
- linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 31 Dec 2026 08:26:51 +0000
-Message-ID: <179870561167.2435140.11844356761581139984@kernel.org>
-In-Reply-To: <348d1a6354f018c95a31aacdacc6fdf89dcc3e6f.1798466595.git.julius@bairaktaris.de>
-References: <348d1a6354f018c95a31aacdacc6fdf89dcc3e6f.1798466595.git.julius@bairaktaris.de>
-X-sashiko-severity: Medium
+ willemb@google.com, horms@kernel.org, jv@jvosburgh.net, andrew+netdev@lunn.ch,
+ jarod@redhat.com, cratiu@nvidia.com, jianbol@nvidia.com, leon@kernel.org,
+ tariqt@nvidia.com, sashal@kernel.org, netdev@vger.kernel.org,
+ ipsec@lists.linux.dev
+Date: Thu, 31 Dec 2026 10:10:57 +0000
+Message-ID: <179871185724.2435140.7114818920365967681@kernel.org>
+In-Reply-To: <20261229181011.3611142-1-acassen@corp.free.fr>
+References: <20261229181011.3611142-1-acassen@corp.free.fr>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: ipsec@lists.linux.dev
@@ -67,10 +67,10 @@ List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 1 (1)
+Critical: 0 · High: 3 (3) · Medium: 1 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -78,310 +78,313 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-New issues:
-- [Medium] In tools/testing/selftests/net/xfrm_state.sh, vxlan_gso_ipv4
-  and vxlan_gso_ipv6 can report PASS when no VXLAN tunnel exists.
-- [Medium] esp_gso() in tools/testing/selftests/net/xfrm_state.sh
-  requires tx_dropped on s1's eth0 to be exactly 0.
-- [Low] selftests: net: esp_gso_check() skips built-in ESP offload
-  without modprobe
+- [High] The new XFRM_XMIT branch in validate_xmit_xfrm() drops packets
+  on pass-through devices such as ifb, which hold the skb briefly and…
+- [High] The new check works only while the skb still carries its
+  sec_path, and a TC redirect from the slave's egress hook to another…
+- [High] The device check in validate_xmit_xfrm() is a one-time lockless
+  test, and nothing keeps the SA bound to that device until the driver…
+- [Medium] xmit_xfrm_dev_ok() makes the xfrm core a lockless reader of
+  x->xso.real_dev on the TX fast path.
+- [Low] The comment above xmit_xfrm_dev_ok() says 'Only xso.dev and the
+  bonding slave that holds the SA encrypt the packet'.
 
 Pre-existing issues:
-- [Low] This problem wasn't introduced by this patch, but it affects the
-  new cases.
+- [High] This problem wasn't introduced by this patch, but packet offload
+  SAs have the same exposure and the existing check meant to stop it…
+- [High] This problem wasn't introduced by this patch, but
+  validate_xmit_xfrm() can hand back an unencrypted ESP skb that the…
+- [High] This problem wasn't introduced by this patch, but
+  xfrm_dev_state_flush() has its grace period on the wrong side of the…
 
 --
 
-selftests: net: xfrm_state: test TCP GSO forwarded into an SA
+xfrm: drop a crypto offload packet on a device without its SA
 
-This commit adds four cases to xfrm_state.sh in which gateway s1 forwards a
-TCP GSO stream into a BEET SA or, after VXLAN decapsulation, into a tunnel
-mode SA. A case passes when b receives all data, s1 eth0 reports no tx drops
-and the average packet counted by the SA is larger than the MTU. It also
-enables CONFIG_INET6_ESP and CONFIG_INET6_ESP_OFFLOAD for the IPv6 cases.
+This commit makes validate_xmit_xfrm() check the device for packets that
+already carry XFRM_XMIT. Such a packet is now dropped unless skb->dev is
+xso.dev or xso.real_dev, so a TC redirect, a queue_id override or a bonding
+failover cannot hand it to a device that does not hold the SA.
 
-> diff --git a/tools/testing/selftests/net/xfrm_state.sh b/tools/testing/selftests/net/xfrm_state.sh
-> index f6c54a6496d71..3b1b51669ec6d 100755
-> --- a/tools/testing/selftests/net/xfrm_state.sh
-> +++ b/tools/testing/selftests/net/xfrm_state.sh
+Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217212006.1833772-1-acassen%40corp.free.fr [1]
 
-[ ... ]
-
-> @@ -390,6 +399,40 @@ setup_xfrm_mode() {
->  		sel src "${s1_src_net}" dst "${s1_dst_net}" dir in
+> diff --git a/net/xfrm/xfrm_device.c b/net/xfrm/xfrm_device.c
+> index 3bbb970cd337f..b2358fb8c6fc1 100644
+> --- a/net/xfrm/xfrm_device.c
+> +++ b/net/xfrm/xfrm_device.c
+> @@ -112,6 +112,14 @@ static inline bool xmit_xfrm_check_overflow(struct sk_buff *skb)
+>  	return false;
 >  }
 >  
+> +/* Only xso.dev and the bonding slave that holds the SA encrypt the packet */
 
-[ ... ]
+[Severity: Low]
+This isn't a runtime bug, but is the comment above xmit_xfrm_dev_ok()
+accurate for a bonded SA?
 
-> +vxlan_add() {
-> +	local ns=$1
-> +	local laddr=$2
-> +	local raddr=$3
-> +	local addr=$4
-> +
-> +	run_cmd ip -n "${ns}" link add vxlan0 type vxlan id 1 dstport 4789 \
-> +		local "${laddr}" remote "${raddr}"
-> +	addr_add "${ns}" "${addr}/${prefix_len}" vxlan0
-> +}
-> +
-> +# a reaches b through a VXLAN tunnel to s1, b answers past it.
-> +setup_vxlan() {
-> +	local a="${prefix}${s}1${S}1"
-> +	local s1="${prefix}${s}2${S}2"
-> +	local net="${prefix}${s}10${S}"
-> +
-> +	vxlan_add "${NS_A}" "${a}" "${s1}" "${net}1"
-> +	vxlan_add "${NS_S1}" "${s1}" "${a}" "${net}2"
-> +	run_cmd "${ns_a[@]}" ip route replace "${dst_net}" via "${net}2" src "${a}"
+In that case xso.dev is the bond master, which does not encrypt anything.
+bond_ipsec_add_sa() installs the SA on the slave:
+
+	err = real_dev->xfrmdev_ops->xdo_dev_state_add(real_dev, xs, extack);
+
+and bond_dev_queue_xmit() only sets skb->dev = slave_dev and forwards the
+packet.
+
+Could the comment separate the logical offload device, which may carry the
+packet, from the physical device that encrypts it?
+
+> +static bool xmit_xfrm_dev_ok(const struct xfrm_state *x,
+> +			     const struct net_device *dev)
+> +{
+> +	return dev == READ_ONCE(x->xso.dev) ||
+> +	       dev == READ_ONCE(x->xso.real_dev);
 > +}
 
 [Severity: Medium]
-Can vxlan_gso_ipv4 and vxlan_gso_ipv6 pass when no VXLAN tunnel exists?
+Should the locking description and the writers of xso.real_dev be updated
+along with this new lockless reader in xmit_xfrm_dev_ok()?
 
-The device, its addresses and the replacement route are all set up without a
-check that they succeeded. The two run_cmd() calls here cannot report a
-failure, because run_cmd_err() always returns success:
+The comment on the field in struct xfrm_dev_offload (include/net/xfrm.h)
+still says:
 
-tools/testing/selftests/net/xfrm_state.sh:run_cmd_err() {
-	...
-	out="$($cmd 2>&1)" && rc=0 || rc=$?
-	...
-	return 0
-}
+	/* This is a private pointer used by the bonding driver (and eventually
+	 * should be moved there). Device drivers should not use it.
+	 * Protected by xfrm_state.lock AND bond.ipsec_lock in most cases,
 
-run_cmd() {
-	run_cmd_err "$@" || exit 1
-}
+The transmit path takes neither lock. The stores in
+drivers/net/bonding/bond_main.c are all plain assignments, so nothing pairs
+with the READ_ONCE() here:
 
-If the ip link add for vxlan0 fails, for example because the CONFIG_VXLAN=m
-module is not installed, the route replace via ${net}2 should fail as well.
-setup() still returns 0, so the skip in test_vxlan_gso_ipv4() and
-test_vxlan_gso_ipv6() is not taken.
+	bond_ipsec_add_sa():      xs->xso.real_dev = real_dev;
+	bond_ipsec_add_sa_all():  ipsec->xs->xso.real_dev = real_dev;
+	bond_ipsec_del_sa_all():  ipsec->xs->xso.real_dev = NULL;
+	bond_ipsec_free_sa():     xs->xso.real_dev = NULL;
 
-The route to b that setup_network() installed then stays in place, and the
-stream is forwarded natively into the tunnel mode SA. Plain forwarded GSO
-traffic can meet all the conditions checked at the end of esp_gso():
+A real_dev match is now also taken to mean that xso.offload_handle is valid
+for that device. In bond_ipsec_add_sa_all() the driver callback writes
+offload_handle, and real_dev is stored afterwards without release semantics.
 
-	[ "${rc}" -eq 0 ] && [ "${recv}" -eq "${len}" ] && \
-		[ "${dropped}" -eq 0 ] && \
-		[ "${sa:-0}" -gt $((${pkts:-0} * 1500)) ]
+On a weakly ordered CPU, can the transmit path see the new real_dev and then
+load a stale offload_handle?
 
-Such packets were never encapsulated, so they would not exercise the stale
-inner_protocol handling in xfrm_output():
-
-	/* A removed tunnel leaves inner_protocol set. */
-	if (!skb->encapsulation)
-		skb->inner_protocol = 0;
-
-Could setup_vxlan() return an error when vxlan0 or the route cannot be
-created, or could the case check the vxlan0 rx counters on s1?
-
-[ ... ]
-
-> @@ -478,6 +524,86 @@ test_unreachable_gw_ipv4() {
->  	return "${rc}"
->  }
+> +
+>  struct sk_buff *validate_xmit_xfrm(struct sk_buff *skb, netdev_features_t features, bool *again)
+>  {
+>  	int err;
+> @@ -124,14 +132,23 @@ struct sk_buff *validate_xmit_xfrm(struct sk_buff *skb, netdev_features_t featur
+>  	struct net_device *dev = skb->dev;
+>  	struct sec_path *sp;
 >  
+> -	if (!xo || (xo->flags & XFRM_XMIT))
+> +	if (!xo)
+>  		return skb;
 
-[ ... ]
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch, but do
+packet offload SAs have the same exposure at this early return in
+validate_xmit_xfrm()?
 
-> +esp_gso() {
+For XFRM_DEV_OFFLOAD_PACKET, xfrm_output() returns before it reaches
+secpath_set():
 
-[ ... ]
-
-> +	dropped=$(ip netns exec "${NS_S1}" \
-> +		cat /sys/class/net/eth0/statistics/tx_dropped)
-> +
-> +	out="${out:+${out}; }socat exit ${rc}, b got ${recv} of ${len} bytes,"
-> +	out="${out} SA on s1 ${sa:-0} bytes in ${pkts:-0} packets,"
-> +	out="${out} s1 eth0 tx_dropped ${dropped}"
-
-[Severity: Low]
-This is a pre-existing issue and was not introduced by this patch, but is
-this summary lost when a GSO case fails with -v or -vv?
-
-log_test_error() calls show_icmp_filter() before it prints cmd and out:
-
-	if [ "$VERBOSE" -gt 0 ]; then
-		show_icmp_filter
-	fi
-	printf "TEST: %-60s [ FAIL ]  %s\n" "${desc}" "${name}"
-	[ -n "${cmd}" ] && printf '%s\n\n' "${cmd}"
-	[ -n "${out}" ] && printf '%s\n\n' "${out}"
-
-show_icmp_filter() runs nft list ruleset through run_cmd(), which overwrites
-both globals. The socat exit code, received size, SA counters and tx_dropped
-value collected here would then only be shown when the test runs without -v.
-
-Would it make sense for log_test_error() to save or print cmd and out before
-it calls show_icmp_filter()?
-
-> +	[ "${rc}" -eq 0 ] && [ "${recv}" -eq "${len}" ] && \
-> +		[ "${dropped}" -eq 0 ] && \
-> +		[ "${sa:-0}" -gt $((${pkts:-0} * 1500)) ]
-> +}
-
-[Severity: Medium]
-Could requiring tx_dropped to be exactly 0 in esp_gso() make these cases fail
-intermittently, even when the ESP GSO code is correct?
-
-eth0 on s1 is a veth device, and veth_xmit() also counts a drop when the
-receive path of the peer returns NET_RX_DROP:
-
-drivers/net/veth.c:veth_xmit() {
+net/xfrm/xfrm_output.c:xfrm_output() {
 	...
-	case NET_RX_DROP: /* same as NET_XMIT_DROP */
-drop:
-		atomic64_inc(&priv->dropped);
+	if (x->xso.type == XFRM_DEV_OFFLOAD_PACKET) {
+		...
+		return xfrm_output_resume(sk, skb, 0);
+	}
+	...
+		sp = secpath_set(skb);
 	...
 }
 
-enqueue_to_backlog() returns NET_RX_DROP when the per-CPU backlog is full:
+The skb then has no xfrm_offload metadata, so xo is NULL here and the
+existing wrong-device drop further down is never reached:
 
-net/core/dev.c:enqueue_to_backlog() {
-	...
-	if (unlikely(qlen > max_backlog) ||
-	    skb_flow_limit(skb, qlen, max_backlog))
-		goto cpu_backlog_drop;
-	...
-}
+	if (x->xso.type == XFRM_DEV_OFFLOAD_PACKET && x->xso.dev != dev) {
+		kfree_skb(skb);
 
-Each forwarded GSO packet becomes up to about 45 ESP packets on s1 egress,
-and each of those is queued separately. With the default max_backlog of 1000,
-about 23 full-size GSO packets segmented before the backlog drains would be
-enough to exceed the limit.
+If a TC egress rule on the offload device redirects such a packet to another
+device, does that device send the original packet in cleartext, without even
+an ESP header?
 
-TCP would recover and b would receive all 4000000 bytes, but the case would
-still fail on the tx_dropped check.
+[Severity: High]
+Can a TC redirect to ingress get past the new check by removing the
+sec_path?
 
-This comes from reading the code and was not reproduced. Congestion control
-may keep the number of segments in flight well below that limit.
+The commit message lists "a TC redirect" as a covered case. The check in
+validate_xmit_xfrm() only works while the skb still carries its sec_path.
 
-Would a small tolerance, or a comparison with the number of GSO packets the
-SA counted, still catch the BEET bug without depending on queue drops?
+With a clsact or tcx BPF program on the slave's egress hook that calls
+bpf_redirect() or bpf_clone_redirect() with BPF_F_INGRESS, the path is:
 
-[ ... ]
+	sch_handle_egress() on the slave, before its validate_xmit_skb()
+	  __bpf_redirect()
+	    __bpf_rx_skb() or __bpf_rx_skb_no_mac()
+	      ____dev_forward_skb()
+	        skb_scrub_packet()      <- drops the sec_path
 
-> @@ -478,6 +524,86 @@ test_unreachable_gw_ipv4() {
->  	return "${rc}"
->  }
+If the target device then bridges or forwards the packet,
+validate_xmit_xfrm() on the outgoing device sees xo == NULL and returns
+here. The packet has an ESP header, but its payload is still plaintext.
+
+Would that packet then leave on a device without the SA?
+
+The mirred egress to ingress variant is narrower. tcf_mirred_forward() calls
+netif_rx() with the sec_path intact, so a later forward is still caught, but
+a receiver that consumes the packet on the receive path gets the plaintext
+payload without any check.
+
 >  
-> +# An SA takes the ESP offload type of its family when it is added, without
-> +# loading the module, so the type must be registered before the SAs are.
-> +esp_gso_check() {
-> +	local mod=$1
-> +
-> +	if ! command -v socat > /dev/null; then
-> +		echo "  socat not found"
-> +		return "$ksft_skip"
-> +	fi
-> +	if ! modprobe -q "${mod}"; then
-> +		echo "  ${mod} not available"
-> +		return "$ksft_skip"
-> +	fi
-> +}
-> +
-> +# a sends TCP as GSO packets and veth passes them on whole, so s1 forwards
-> +# GSO packets into the SA. With the ESP offload type registered, they take
-> +# the ESP GSO path in software, without an offload device. All data must
-> +# reach b through the SA, s1 must not drop packets on its egress, and the SA
-> +# must count GSO packets, which are larger than the MTU of 1500 on average.
-> +esp_gso() {
-> +	local listen=$1
-> +	local connect=$2
-> +	local len=4000000
-> +	local dropped
-> +	local pkts
-> +	local recv
-> +	local pid
-> +	local sa
-> +
-> +	gso_tmp=$(mktemp)
-> +	ip netns exec "${NS_B}" timeout 60 socat -u "${listen}:8000,reuseaddr" \
-> +		"OPEN:${gso_tmp},creat,trunc" &
-> +	pid=$!
-> +	wait_local_port_listen "${NS_B}" 8000 tcp
-> +
-> +	run_cmd_err "${ns_a[@]}" timeout 30 socat -u \
-> +		"OPEN:/dev/zero,readbytes=${len}" "${connect}:8000"
-> +	[ "${rc}" -ne 0 ] && kill "${pid}" 2> /dev/null
-> +	wait "${pid}"
-> +	recv=$(stat -c %s "${gso_tmp}")
-> +	rm -f "${gso_tmp}"
-> +	read -r sa pkts <<< "$(ip netns exec "${NS_S1}" \
-> +		ip -s xfrm state list spi 1 | \
-> +		sed -n 's/^[[:space:]]*\([0-9]*\)(bytes), \([0-9]*\)(packets).*/\1 \2/p')"
-> +	dropped=$(ip netns exec "${NS_S1}" \
-> +		cat /sys/class/net/eth0/statistics/tx_dropped)
-> +
-> +	out="${out:+${out}; }socat exit ${rc}, b got ${recv} of ${len} bytes,"
-> +	out="${out} SA on s1 ${sa:-0} bytes in ${pkts:-0} packets,"
-> +	out="${out} s1 eth0 tx_dropped ${dropped}"
-> +	[ "${rc}" -eq 0 ] && [ "${recv}" -eq "${len}" ] && \
-> +		[ "${dropped}" -eq 0 ] && \
-> +		[ "${sa:-0}" -gt $((${pkts:-0} * 1500)) ]
-> +}
-> +
-> +test_beet_gso_ipv4() {
-> +	esp_gso_check esp4_offload || return "$ksft_skip"
-> +	setup ns_set_v4 namespaces network xfrm_beet || return "$ksft_skip"
-> +	esp_gso TCP4-LISTEN TCP4:10.1.6.2
-> +}
-> +
-> +test_beet_gso_ipv6() {
-> +	esp_gso_check esp6_offload || return "$ksft_skip"
-> +	setup ns_set_v6 namespaces network xfrm_beet || return "$ksft_skip"
-> +	esp_gso TCP6-LISTEN "TCP6:[fc00:6::2]"
-> +}
-> +
-> +test_vxlan_gso_ipv4() {
-> +	esp_gso_check esp4_offload || return "$ksft_skip"
-> +	setup ns_set_v4 namespaces network xfrm vxlan || return "$ksft_skip"
-> +	esp_gso TCP4-LISTEN TCP4:10.1.6.2
-> +}
-> +
-> +test_vxlan_gso_ipv6() {
-> +	esp_gso_check esp6_offload || return "$ksft_skip"
-> +	setup ns_set_v6 namespaces network xfrm vxlan || return "$ksft_skip"
-> +	esp_gso TCP6-LISTEN "TCP6:[fc00:6::2]"
-> +}
-> +
->  test_mtu_ipv4_r2() {
->  	setup ns_set_v4 namespaces network icmp_filter xfrm || return "$ksft_skip"
->  	run_cmd "${ns_a[@]}" ping -W 5 -w 4 -c 1 10.1.6.2
+> +	sp = skb_sec_path(skb);
+> +	x = sp->xvec[sp->len - 1];
+> +	if (xo->flags & XFRM_XMIT) {
+> +		if (likely(xmit_xfrm_dev_ok(x, dev)))
+> +			return skb;
 
-[Severity: Low]
-Can this skip all four new cases on a kernel where the ESP offload type
-is in fact available?
+[Severity: High]
+What keeps the SA bound to this device between the check in
+validate_xmit_xfrm() and the driver's use of x->xso.offload_handle?
 
-esp_gso_check() treats a failing modprobe -q as proof that the offload
-type is missing. However, tools/testing/selftests/net/config builds both
-implementations in:
+The commit message lists "a failover" as a covered case, but this looks like
+a one-time lockless test that only narrows the window. With mlx5 slaves and
+an active slave change under traffic:
 
-CONFIG_INET6_ESP_OFFLOAD=y
-CONFIG_INET_ESP_OFFLOAD=y
+CPU A (transmit on the old slave)
+sch_direct_xmit()
+  validate_xmit_skb_list()
+    validate_xmit_xfrm()
+      xmit_xfrm_dev_ok()                 true, dev == real_dev
 
-In that case esp4_offload_init() and esp6_offload_init() register the
-offload types at boot and there is no module to load. modprobe only
-reports success for a built-in module when it can find it in
-/lib/modules/$(uname -r)/modules.builtin.
+CPU B (failover)
+bond_change_active_slave()
+  bond_ipsec_del_sa_all()
+    ipsec->xs->xso.real_dev = NULL;
+    xdo_dev_state_delete()
+    xdo_dev_state_free()
+      mlx5e_xfrm_free_state()
+        kfree(sa_entry);                 offload_handle left dangling
 
-If that file is not there, for example with CONFIG_MODULES=n or in a VM
-booted from a bare kernel image without the modules directory installed,
-modprobe fails. The same can happen with a modprobe implementation that
-does not look at modules.builtin, such as the one in BusyBox.
+CPU A
+mlx5e_ipsec_handle_tx_skb()
+  sa_entry = (struct mlx5e_ipsec_sa_entry *)x->xso.offload_handle;
+  sa_entry->set_iv_op(skb, x, xo);
 
-beet_gso_ipv4, beet_gso_ipv6, vxlan_gso_ipv4 and vxlan_gso_ipv6 then
-report "not available" and return $ksft_skip, although the software ESP
-GSO path could have been tested. This does not hide a failure as a pass,
-but the coverage is lost on such setups.
+Can CPU A call set_iv_op() through the freed sa_entry here? If
+bond_ipsec_add_sa_all() has already run, can it use the new slave's entry on
+the old slave instead?
 
-Could esp_gso_check() use a second check before it skips when modprobe
-fails? Looking for esp4_offload_init or another symbol of the module in
-/proc/kallsyms might be one way, but init symbols may be gone after
-boot, so is there a more reliable way to detect that the offload type is
-registered?
+The skb's reference on the xfrm_state does not appear to help, because
+failover frees the driver state while the xfrm_state is still referenced.
+
+Would bonding need a grace period between clearing real_dev and freeing or
+replacing the driver state?
+
+Descriptors already posted to the old slave may need to complete first as
+well. In the mlx5 eswitch transmit path, tx_create() sets the SA table miss
+rule to forward to MLX5_VPORT_UPLINK. Could a descriptor processed after its
+encrypt rule is removed leave unencrypted? That part depends on hardware
+timing that was not confirmed.
+
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch, but can
+the check in validate_xmit_xfrm() also pass while xfrm_dev_state_flush() is
+freeing the SA?
+
+The grace period there comes before the device pointers are cleared:
+
+xfrm_dev_state_flush()
+  synchronize_rcu();
+  xfrm_dev_state_free()
+    WRITE_ONCE(xso->dev, NULL);
+    bond_ipsec_free_sa()
+      xs->xso.real_dev = NULL;
+      real_dev->xfrmdev_ops->xdo_dev_state_free(real_dev, xs);
+
+When the bond goes down or is unregistered, XFRM_XMIT skbs can still be
+queued on the slave's qdisc, since the slave is a separate device.
+
+If one is dequeued after synchronize_rcu() returns but before real_dev is
+cleared, does it pass xmit_xfrm_dev_ok() and reach the slave driver while or
+after its SA entry is freed?
+
+> +
+> +		kfree_skb_list(skb);
+> +		dev_core_stats_tx_dropped_inc(dev);
+> +		return NULL;
+> +	}
+
+[Severity: High]
+Does this drop in validate_xmit_xfrm() cause a regression for egress shaping
+through ifb?
+
+Take a crypto offload SA on an active-backup bond, with this kind of rule on
+the active slave:
+
+	tc filter ... egress ... action mirred egress redirect dev ifb0
+
+tcf_mirred_to_dev() records the slave in skb_iif and moves the skb to ifb0:
+
+	skb_to_send->skb_iif = skb->dev->ifindex;
+	skb_to_send->dev = dev;
+
+Before this patch, a non-GSO ESP packet with XFRM_XMIT passed ifb0
+untouched. ifb_ri_tasklet() then gave it back to the slave, which holds the
+SA, and the NIC encrypted it:
+
+	skb->dev = dev_get_by_index_rcu(dev_net(txp->dev), skb->skb_iif);
+	...
+	dev_queue_xmit(skb);
+
+Now validate_xmit_xfrm() runs with dev == ifb0, which is neither xso.dev nor
+xso.real_dev, so all of these packets are freed before they return to the
+slave. The only visible sign is the tx_dropped counter on ifb0.
+
+The commit message says a device without the SA "sends it without encryption
+or its driver oops on the SA handle", but neither happens with ifb.
+
+Could devices that hand the skb back to the SA owner be allowed through, or
+could the commit message mention that this configuration stops working?
+
+> +
+>  	if (!(features & NETIF_F_HW_ESP))
+>  		esp_features = features & ~(NETIF_F_SG | NETIF_F_CSUM_MASK);
+>  
+> -	sp = skb_sec_path(skb);
+> -	x = sp->xvec[sp->len - 1];
+>  	if (xo->flags & XFRM_GRO || x->xso.dir == XFRM_DEV_OFFLOAD_IN)
+>  		return skb;
+
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch, but can
+the backlog test a little further down in validate_xmit_xfrm() let an
+unencrypted ESP packet out on a noqueue device?
+
+When this CPU's xfrm_backlog is not empty, the skb is returned without
+calling type_offload->xmit():
+
+	if (err) {
+		*again = true;
+		return skb;
+	}
+
+sch_direct_xmit() handles this by requeueing. The noqueue path in
+__dev_queue_xmit() passes &again but never tests it:
+
+net/core/dev.c:__dev_queue_xmit() {
+	...
+	skb = validate_xmit_skb(skb, dev, &again);
+	...
+	skb = dev_hard_start_xmit(skb, dev, txq, &rc);
+	...
+}
+
+The backlog can be non-empty when an async crypto completion calls
+xfrm_dev_resume() while the target transmit queue is stopped or busy.
+
+If another ESP packet is sent on the same CPU through a noqueue device such
+as veth in that window, does it go out with a plaintext payload? The new
+device check would not catch it, because XFRM_XMIT was never set.
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1798466594.git.julius%40bairaktaris.de
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229181011.3611142-1-acassen%40corp.free.fr
