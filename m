@@ -1,60 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798663513;
-	b=40qjAc9S4IMTCk+yXzD1/3S+AX+sJaX0/hHAsqTKHtlRqDYjJzJlYm4vwjPbKu2qBYix
-	 rJNINyCuGAP+ghKHXn+M153HlV37cE3u+TWVFTQPlOCOgQZpOKpw7OS+WIdWuvWp8njBw
-	 WfaDHu3fl7fJbKtWPbXYm0kJDMb5FKAgXR9OcOMuSrhecgbmh1nLrnqu+/XCHT1o/1tiN
-	 BazW+9hX1BbkN193J19O3gbEHs2Rr91d/5IqzdOuUbWsF1E3h4FQfZPPkVSCn6C6inHzI
-	 NkoRuI/1ZTysELx9wk1+5yYeRVi6LNKIdc7IhrV4FWS8gieTgyQHNObgv5pLe5VFdSw==
+	t=1798703250;
+	b=R21w8qOQKrfKw6dhyDSnVindKmzNlLrdTXOEAxc/g7ihxkKZf9SBPm2QnjyfSy4Dtkhy
+	 UVixUSVPN8Jju9tgdxAyTz5vI3a/eI/y5MkHJS2MT2WvtD4PMZd/I3s1ZmNVmU0TRBlmt
+	 1W0N6O0tL8PgzeoFshv5kBiTPHliRbwlc9sRjW2Kvs+8QZAB/gYSFc+KMisKCYLur8Rzr
+	 MpIgo7lxAcUDL+KGJSB5QKiLKNWKoRJe91yngMzV1OqCYxQomqpEhghJVIoa0T2sdSijg
+	 TOPKzwBp1+bHMppFQbDz8kdoJ09acd5TWtadflmGhbYvpWZ2lV3qxVMkNgyjqZSkPJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798663513;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=6F1rbHpMTC8FRw5zAuODD1/LsN0UWbcqudNff50kKaA=;
-	b=5HrD0mkT2MdMEd0mAG9GCVne7NGrUh4o+oKYgf2icqD2H+rSLCK5OI/CNcryh/rEkBAV
-	 OeDmTsQ8/xftusxXffGEyUtTIu3tQF9GAVWGFBypDybgiBvcq4e8Tzd1q3d+h9/XHiKHb
-	 lo/X9Gm52pUzXJg88KmgHF2K7iZWT6hz4Z0B0gvz1/r/mJ04rCL47uafVHrMrFrHW1WR/
-	 w6nCRyWygCLQpuZ/XzRtFCKH0mEifpbPhtaaMpvvjR2j2MSMHRlBpI3mw+n+ppCsMky18
-	 t/YvTTqa/OC9RYKIMh1HzQ3dsVAdOkpCHcyK6TusX1W7s5CkTIspn2+2nMBVYr5wIHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798703250;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=+S5Re7WKG5mAWcvY6Xgs1lfctOIPbuPol7WZUuPz4rw=;
+	b=5p8fOC/fABpbO6ZvI33TB0X4M0vQa62z5L827XCihMFaXRYszN7GcXlbuvo29WBLXWvZ
+	 oBJOZpIpqBvo3ZRF+4KuFa4f6arye/ur5oaCg3Ooh87vC7yN2sjXYSyqADsibhOGnClPf
+	 mjpwrgrA/MvptNxeMUrmTdb9RVyPekhUipEHdkQ4vLiQTW1YOeF0kFd4E8/3f7RnORJ5/
+	 X5c4lPnp+7VjRVF/3/rhbkhTAAAyME0PEH2sFOzU6IIoPrJb+DEmpU+oZIhqbkwmGTxGY
+	 zTEKER5Jvi+rqsp1VoCwlyP5j7AK4tQNWZS1/WB0OMx7X6DSNcfLMBONd3jnj7QRTrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m2J2Rt2W;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GAKSumw0;
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0778606A683;
-	Wed, 30 Dec 2026 20:45:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10999606A68A
+	for <ipsec@lists.linux.dev>; Thu, 31 Dec 2026 07:47:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10999606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m2J2Rt2W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E6001F000DB;
-	Wed, 30 Dec 2026 20:45:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798663512;
-	bh=6F1rbHpMTC8FRw5zAuODD1/LsN0UWbcqudNff50kKaA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=m2J2Rt2WDM2vO2gdUgYOA9iO2UElZmchstqlqlEwfr+F3/gOem6JuqYCpc3K9IeCA
-	 pwBb4ElKPyVEhPeIp7EUqMD4HRzvbpa97c/8S+AaDIDDT2n9cqbY0E3ERdGVKbZANU
-	 E4E1EQZFnvEuC5ZE3odySfZGaOsCBEMYC87sWymdi6L0Akw9c51HrV1zJlp1ItkNkJ
-	 MrPo+OvU2m0+olJ0T62/B6hgxzvJSuMK6Dw4FFqOy8xwGVNwJCelF3TYrq7IAtjB6j
-	 D/neGM9WjSpvLWNLrEnlZRLlrO7ZO870MLeTgr0SjU5xf/AnOUl9Uxam4S+vYHHZVV
-	 Xk14SU6Jfd61w==
-From: Sasha Levin <sashal@kernel.org>
-To: liu1298662399@gmail.com,
-	stable@vger.kernel.org
-Cc: Sasha Levin <sashal@kernel.org>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GAKSumw0
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b5ffcf1681so10556351c88.1
+        for <ipsec@lists.linux.dev>; Wed, 30 Dec 2026 23:47:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798703249; x=1799308049; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+S5Re7WKG5mAWcvY6Xgs1lfctOIPbuPol7WZUuPz4rw=;
+        b=GAKSumw0/f+27QgbDPSFwMDS48PtOjXBxCvPPZ6OUDM/evub+KYHVgk8inxDZxzh4s
+         9lpvGPQ3OMrQUTw/WRH/7owwe4SukloP7bISt5TteI/K0g+gZk3J+0slZtVueU5JWLX5
+         rKS98CKy030WdJz7yq+NGNc/TZWWWRjGQwOHlLmVsu8NTUr4ciUojmdoTCk/Rc0JWBUh
+         pUb1Kj2+mZUgX9XATKm0c+h+dIlDQlG3uQHKdAFQ4wO4MKxDp16KqTVwoYeZtKXJwv1D
+         PNX3Xi2gmg2fRND/bBJS7EKjAGokANfZRGDAzWj+UBpRSemZjrTHaKqmDDG2VgPGdtkO
+         RtHQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798703249; x=1799308049;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+S5Re7WKG5mAWcvY6Xgs1lfctOIPbuPol7WZUuPz4rw=;
+        b=oVWk6zSUBxvAX9HNOlilAyF4vDsEito26Gfroq8iBFDYjjhx7a5wXabNEK5f8v5mAm
+         iGcqy6ajXBq1R9g3aTK1ItLhCRtwKjph6j6698Mv4vGX5cc2cn5cy7K2tCUUpgmOR212
+         dFlcmQwBHgdjw1A8lDrKwdc+UHsdJs7kEFFAwYGnCe6LkKuIPuKAS+3E6AnEH3WDslr7
+         JtVXc+tGlFGYRZcosixv9A5XIIuESJXipageJavcOn7fqNqBinwoRe/uVPM5BvVR7iC2
+         GohFXj4uN2UGHJr3FnYiCb4aW0kzsXWZwQMWtcz2vBzWYL5RDbs8PvVdeq3zYSzR8ATe
+         4m/Q==
+X-Forwarded-Encrypted: i=1; AL+hErFYzfwpxdkglBSvVUDJ5JrQMQva5VVeCacvqqyGUp0wy4V29GlkoqWfIIECaWgMtNSsB/4E6Q==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHJdz02mvbWowrNzrJKdXG6E4EgU7aRbgn/HqNvgaI19dW74Oni
+	SsGn4w3iZXauEAVeEN86nj8/J8Gg+gRSstQu86oQhOvJRTIYM3PTneA=
+X-Gm-Gg: AZFdTZdm2aIzG7XdeF1+ZKqnd1x6BUkDKUitbL2km+EmS4P7zy3BfiDXhcD22dXOgRI
+	nVM9A4pghRYjgM7Cg+BMJdRaSMkcz87in8qXOy7p7p1A/5cSz2tJL5JSP5EiM/ZhiU1oTxZSfPb
+	MWllZ7faWvkNsG+SjWHUHGdNotw+1W9lKO6nkpLnKPC01sJrhx9eZYDkaii6n6ig6cN+dyOQzJm
+	usTcY+p15M23ZXdbdTAylgXqAsfW0SrTZZCdoAim4dzU2mMMVJvQDhiEZeqK4EbQiEQlkyOshu/
+	oaL8M7UhGeYEGQibuT94fS3RsdFqcVvGLhyklFi6dnU6nfnLCz3SztMy9WRq8KRmQ1Q+/NJ26o6
+	HbvFNxKy2zmpjMPD+0i1KanIVzKzPidic/LL4s8m0O+pWeAGJEkEDtWXxyDfAHXag9Rwp8d847O
+	KeGT15ZcRRbTM8LggnunDtAfOoJWqLhwOQqS6fcdG7MIgDZ0GyPvBXSX4fSC54HYfudgDbmJ8kl
+	w0X2HRCPoIgj5hGqE6q55FaGD/P9lHASpslT4Pkc7bxvlWqmor0uwMGGFqb2JSb5HPXPiMEyxAS
+	qaLNwRgql5ihKXJGtyk2icsgiiJbFcAcmpSiuAGsvCKCZRef7R3+uMT4qrIVEaMeyp/0/lSWdNK
+	qX6g19IE/14dD
+X-Received: by 2002:a05:7022:b151:20b0:1c3:439b:ba4d with SMTP id a92af1059eb24-1c9ba353ee7mr27079456c88.30.1798703249021;
+        Wed, 30 Dec 2026 23:47:29 -0800 (PST)
+Received: from MalHyuk.localdomain ([211.201.32.99])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c158ade5bfsm105249297c88.1.2026.12.30.23.47.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 23:47:28 -0800 (PST)
+From: "JongHyuk Kim(MalHyuk)" <malhyuk97@gmail.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
 	netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	steffen.klassert@secunet.com,
-	herbert@gondor.apana.org.au,
-	Jeremy.Jean@oss.cyber.gouv.fr,
-	edumazet@kernel.org
-Subject: Re: [PATCH 6.12.y] inet: frags: prevent acceptance of partially authenticated reassembly
-Date: Wed, 30 Dec 2026 15:44:40 -0500
-Message-ID: <2026-12-30-1-daily-reply-0008@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <nh-3778980e-62d7-4314-a63d-0b428c3f234c@google.com>
-References: <nh-3778980e-62d7-4314-a63d-0b428c3f234c@google.com>
+	ipsec@lists.linux.dev
+Subject: Re: [PATCH ipsec] xfrm: limit recursion in esp4_gso_segment() and esp6_gso_segment()
+Date: Thu, 31 Dec 2026 16:47:21 +0900
+Message-ID: <20261231074722.2740603-1-malhyuk97@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <179853211868.2435140.3532076876822866228@kernel.org>
+References: <179853211868.2435140.3532076876822866228@kernel.org>
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -66,19 +108,16 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 28, 2026 at 12:00:41PM -0500, Jiawen Liu wrote:
-> @@ -443,6 +444,10 @@ int inet_frag_queue_insert(struct inet_frag_queue
-> *q, struct sk_buff *skb,
-[...]
-> @@ -381,8 +381,9 @@ static int ip_frag_queue(struct ipq *qp, struct
-> sk_buff *skb, int *refs)
+> Can a single nested ESP header still crash the kernel with this check in
+> place?
 
-Your mailer wrapped these two hunk headers, so git rejects the patch as
-corrupt.
+Yes. I built it and one nested header still hits the BUG() in __skb_pull()
+with this patch applied. The IPv6 extension header case from the end of the
+review crashes as well, without any nested ESP header.
 
-The change itself is right for 6.12. Could you resend it with git
-send-email, unwrapped?
+v2 rejects any second ESP header instead of limiting the depth, so ESP no
+longer uses the shared recursion counter, and the SPI is only compared for
+the header added by the xfrm output path. A second patch adds the length
+check before the pull in both BEET handlers.
 
--- 
-Thanks,
-Sasha
+pw-bot: cr
