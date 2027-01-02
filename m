@@ -1,60 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.134
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798821521;
-	b=YbfB46eHixCcODA0LZcN8Vqb/MjITI2o6FtqgHgIHDJ5MewC/lZxjC0lddG5MbX2E4by
-	 226+c/9Ke5+2ej5S103tU7h9zr8cD+pL/Bv7JYVvl0lrxAfHj/7yKrNSrpVC6p28TEqRb
-	 C7re/PX7JBAJRgrUcAOfh8zoaHipNPEs/T/vzNTGEeEjRoe50cKnSTbMuKUK1nUSKEk2W
-	 6sdj0Rv3KE071p0UQAXe+6RXwBQOMtqpmomV7VBHZwyuFsL/SJ5jtmJBktK0IMJ7gI8Pn
-	 5Oc1K7/hisGd+LOm/P6XKRJTamdRN2avKj/Wm42lDrLoYABgVu397dDhlMBX3+T1zhw==
+	t=1798899267;
+	b=ZT2q4++RCrJRY56YoZtmJT+drZKUUDskL3UUxTKnV4s+Ywx7t9pCR5n+QxKEOSvadTc1
+	 VuixGD6BL63eeyYW7h3UJ0UGmSjcn/na9NOB8x/iTkBM+WqsbK/gaYFv0TX7ONG1R7d4p
+	 Ev7696nmlz87nS8NUKEop+n9OFwBf5eUQ8mGiOyMWd0JS112YeuFTNgY3xRVGQAPknTu5
+	 UvP5GgkOTpbNjtKP3PbqelCDZ70FFpPE/QaEdM0iVyMgyVWP7UwEQ4ExLMf60BrUNJ1MQ
+	 7p529T/gOoLnFJiKi0ZK4Q1Z9k2PHgU4+UhA94+K+JH8MxgllTyM9HgGUxA2Jk6WCfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798821521;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=nWhvFf3Gi7rUk01P+6tsrmt7EVCosyVzQkDH2Hwm8d4=;
-	b=on/th9Rhjb0FIwwKWozqu+A3j3I7y2dfoDSYZmJcra2XeoZX9k/lkge+6IsigtZBEv7k
-	 KLVEeYC4royAXs+x4qbDsx8r0l2sbDAi5MJLreAg5HaDFyW35JiSrv3QWcDPnJzql7GD4
-	 XkjTy+fWl9m6tcyVnN2IyQLR+Kqscf6WELHDtekGrn1ipyeUkFgDDN1aJC7l6Ejq3ZJnC
-	 WelU5YI2dL76nYutFdc/S40fpoLryyjALkVKn5CalWeHwmtxz80Qs5UxOhs0OR7+p+kbD
-	 33kUZWdOoNJrIDsNLlbdeyVRrDV9PGNbIjWBCZrLpy2ZT9479s2W3IA24JKSQXpLrLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798899267;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=vSgNMsrXoyPzq/1oNncAcdh2YwMH3HTrEK/iQvVCF7o=;
+	b=MSTBr0mmjfppD6zH7KRjbWNqu7zvit3njG2T8AbW4veZV1Ft3KpYLJKM+/sM8DPP2XVk
+	 Z6gIyiCJkCtqJbtz+m/emLa+v5pw19H/D4uQutMsQFdhooePbzuWlyoaNCbZXmUByfowI
+	 mOW9fb0IIHQT7vvty56ZX3mpV7pejKSRt6mbd84w/98Gw6HW3EsEH+t8BnwTbT7ZdxJ1l
+	 eQeCQuH/b1fRVSvweb3PIh2tg1y2xWIPhTbRP2eegz2U+71tzr7ZPvilHF0sfkUoiu4/H
+	 5t//I0DI4Acv8MN6dqFRfZyuQUHDJ4JY7TPSBEppMhwKKdjeRAuhfB51ccPsbi8YsAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=qit3PYoR;
-	arc=none smtp.remote-ip=109.224.244.18
-Received: from mail-24418.protonmail.ch (mail-24418.protonmail.ch [109.224.244.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fxnx9HiZ;
+	arc=none smtp.remote-ip=74.125.227.134
+Received: from mail-pj2-f6.google.com (mail-pj2-f6.google.com [74.125.227.134])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F09D606A683
-	for <ipsec@lists.linux.dev>; Fri,  1 Jan 2027 16:38:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F09D606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D844606A31F
+	for <ipsec@lists.linux.dev>; Sat,  2 Jan 2027 14:14:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D844606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=qit3PYoR
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1798821519; x=1799080719;
-	bh=nWhvFf3Gi7rUk01P+6tsrmt7EVCosyVzQkDH2Hwm8d4=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=qit3PYoRp/tDmKRFrEvskpTP/MbWc564Btwu6QgsftjiYDHYzD+TzMgwbyzLK0YHI
-	 TfZ3Zfb7RIrvZ6e0I+Kh7RDlGFVgqPhbHz0sgYTAig1VfTqo9+m3aiyBvfcbzoUVHx
-	 N4eVP1AkDaVLoAJwxzRmYwcP+f1DSaG4lS5hllpjh58fqOU1GKpiEyxMkZc0A2d4Lh
-	 BFo/CtbkEyz11S4yBieLy++iyZpwbDheatGNI43/JgzuTDs2B7GNnjYQ5Eq6LYtNuw
-	 g2N/3dnmzjAZzR0X/AexbKIx6A91PUByO/Ubd2ABqGC/TekdFlUu74qXDzF36/f7p0
-	 Gp9G9KF4tt6KA==
-Date: Fri, 01 Jan 2027 16:38:32 +0000
-To: netdev-bot+sinfo@kernel.org
-From: Ryan Prinz <rc4d5a@protonmail.com>
-Cc: Ryan Prinz <rc4d5a@protonmail.com>, steffen.klassert@secunet.com, herbert@gondor.apana.org.au, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org, netdev@vger.kernel.org, ipsec@lists.linux.dev, stable@vger.kernel.org
-Subject: Re: [PATCH net] xfrm: state: fix packet offload fast path bypassing state checks
-Message-ID: <20270101163810.96273-1-rc4d5a@protonmail.com>
-In-Reply-To: <179882041574.3287.11463778217879068518@kernel.org>
-References: <20270101161631.92061-1-rc4d5a@protonmail.com> <179882041574.3287.11463778217879068518@kernel.org>
-Feedback-ID: 190731814:user:proton
-X-Pm-Message-ID: aa2c40e4389898b66927d2e0c1f4b8bb50b17707
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fxnx9HiZ
+Received: by mail-pj2-f6.google.com with SMTP id 98e67ed59e1d1-3bca6f0fc00so2087149a91.0
+        for <ipsec@lists.linux.dev>; Sat, 02 Jan 2027 06:14:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798899265; x=1799504065; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vSgNMsrXoyPzq/1oNncAcdh2YwMH3HTrEK/iQvVCF7o=;
+        b=fxnx9HiZcutF9fALXuOwwye6KIe3KgbVvBcOn/VJsdSbs7Op9DkcnSOh50LQP6b1ET
+         dLou2mIf4nWJXg1Mcm99cA5sr9fzdWhss4eqbNl+tNtEkc1RW5yHEh32jqguAjReMDi6
+         xLlb+LI8YcTrw7Y3VZ0Uhr3QTRP56XqLxfd/Mgz9qo2RH7OSDl5hEIgR2smTKbU/sc6F
+         NFtndsH/uZ916LyaymoOpN18OilJBV7ABkGFokO+PSUc9oB+VOPvGpHBypD33rTSa5qK
+         xQYGYFpcErrAdAfGsyfDQzQQD+8rDAy3Zy65GxAElPInhgG+ODZaFs6Y0VZ76s0KjoJf
+         dpHw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798899265; x=1799504065;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vSgNMsrXoyPzq/1oNncAcdh2YwMH3HTrEK/iQvVCF7o=;
+        b=ZvuQc2tBtBubOGQmhvVEJejMRBPpdZenfAU7D+vOZ+EwLtikVrtokIk4H8qtbiZOOQ
+         giz7uxWwXOh2Y0gzo3R4bJB4CrP9/R682iLUssGYgCDxCzPW1VHxsjQeqUsBLF6ic+vx
+         ZGTG/2o44nHuFbMlJmDS1xj1MYmg+ZfijupVOklXouXIcCJM9aj/VA+ZhWF+8bhClWTq
+         sllKSb4puAUhMsMwLUaerpid+6nEGzDXKyojyi0KTVki+pO6MurIuJJYm70H+/MK2y9n
+         bbFIv+mCgE9tWIZCVy3xY+4GMz+SGERZoJqmEBdWm6TT8tgkqfugKooaGsSGrQxv4JzD
+         YSjA==
+X-Forwarded-Encrypted: i=1; AL+hErEOoiN5/q4X10gDo9LxzlqLMMcIEFvToQdnPxL1p79dzsTLBj94itmyp4QXERYDIRXtlCzWbQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFI3CJTq2CNcrcIMdhCTbCGqu56eOU7lnCIWru+UINnlE0ng46w
+	KGWmuoIt2pZFup3+icp5TSuLqeoum0QjVcO9bZvl4KN0VetcdJPgFo6fQEONGARi1/s=
+X-Gm-Gg: AZFdTZcwGf7EGrzCfq5C32Jinf+r5W823Sq2H7bwrOHPPv1RxHqfyQeOg/yexNgA8Js
+	gdMqR/956yvyX8aPnPe2bATLt5ckVSWoHBNsAdoR3oaFDTCgKE3hhvyyj1SpxQnmcUh/AQFpc5l
+	/Xr5yVntA41Ia5ABJxbpJl2YC+XUs2H7E8TDUo8doU3vNhWwjx8Em3MONFbb5t3F/N2vtF849FT
+	mzBB5GDmIdJgqamkSelmmqqxMIvjmMmEOMuFlnpF6u6mx5TvLtC7XRMWSLL8VFoHArQf5Gl+U7k
+	54Gtv8x5RE++7zDhFEvnHbm3vX8ikxa1swOCmJyQgRNuI8aONiIuqClbns9wHukD96f86wMGAdG
+	e9TggB5uU1NVfXmSEEzDbe3oHp8b0TQTm/QAtk1Xg8DFcLvNKX+HYzifJAQZs1NkrI+OO3Y7D3c
+	85gpLa9MLNiEWlksQa5ePvz5OMD+VeX5npGPJBOdmhLIwmVxHiS0DKhAGhbM2bRZi1XedValGup
+	xbyFH557dELdZk0wE7gZNepBOAnKPWalZgdU8hb3Tm88VMFIVJ0NhleiIqhIUA/51I/6YqVi4d+
+	TgPQ9SQXiDOilw7YXxaEGbb7Uf1AaLjAI3tZ5ehggp/FqXS1PDvngrDk+TxGqdbnY+ydos8twQR
+	kCtlYMBhFacjuXGSYgcbFWcIG6xXPidU0612ALvqLaSLWLBcV29FOM+b/bgkMT5GtQi93hrWM/N
+	r7OqKfm58dIA/b/wvCpBwzyJC0Ym/MyMurTTeKr7R4ZfsK7aTkZ5uhwpl2n0NeF9vrTx4tN5cif
+	o9tosk8UVUe
+X-Received: by 2002:a17:90b:4b89:b0:3bb:aac9:f8ad with SMTP id 98e67ed59e1d1-3bbbaf8e6admr28075103a91.7.1798899265501;
+        Sat, 02 Jan 2027 06:14:25 -0800 (PST)
+Received: from localhost.localdomain (111-242-183-85.dynamic-ip.hinet.net. [111.242.183.85])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba839b713sm37211216a91.4.2027.01.02.06.14.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 02 Jan 2027 06:14:25 -0800 (PST)
+From: Hungyu Lin <dennylin0707@gmail.com>
+To: Steffen Klassert <steffen.klassert@secunet.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S . Miller" <davem@davemloft.net>
+Cc: Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Masahide NAKAMURA <nakam@linux-ipv6.org>,
+	Shinta Sugimoto <shinta.sugimoto@ericsson.com>,
+	YOSHIFUJI Hideaki <yoshfuji@linux-ipv6.org>,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	dennylin0707@gmail.com
+Subject: [PATCH ipsec] xfrm: reject migration of ipcomp fallback tunnels
+Date: Sat,  2 Jan 2027 14:13:02 +0000
+Message-ID: <20270102141302.325923-1-dennylin0707@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -64,21 +108,61 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi,
+The fallback tunnel of an IPcomp tunnel state belongs to the kernel, and
+x->tunnel_users counts the states that use it, starting from 1.
+XFRM_MSG_DELSA checks xfrm_state_kern() and refuses such a state, but the
+migrate code doesn't.
 
-The issue was found by manual code inspection of the xfrm resolver,
-assisted by an LLM-based audit tool, during a review of the packet
-offload fast path.  It was then verified with a QEMU reproducer using
-a mock xfrmdev device implementing packet offload: with a software
-state whose selector excludes the flow in the scanned bucket, the
-flow was encrypted under that state's SPI before the change, and was
-dropped with an acquire emitted to the key manager after the change.
+xfrm_state_clone_and_setup() doesn't carry tunnel_users over, so the new
+state starts at 0 instead of 1. When its only user goes away, the count
+drops to 0, and xfrm_state_delete_tunnel(), which deletes the fallback
+tunnel when the count drops to 1, leaves it behind. During netns exit,
+xfrm_state_flush() may already have skipped the state by that time, so it
+is still on the lists when xfrm_state_fini() checks them, and its replay
+timer can fire after the netns is freed:
 
-Reproducer sources are available on request.
+  BUG: KASAN: slab-use-after-free in xfrm_replay_timer_handler+0x274/0x278
+  Read of size 8 at addr ffff0000051ecde8 by task swapper/1/0
+  Call trace:
+   xfrm_replay_timer_handler+0x274/0x278
+   call_timer_fn.isra.0+0x50/0x14c
+   run_timer_softirq+0x604/0x8d0
+  Freed by task 49:
+   kmem_cache_free+0xc8/0x390
+   cleanup_net+0x384/0x6d4
 
-Thanks,
-Ryan
+Migrating an IPcomp state already attaches the new state to the right
+fallback tunnel, so there is no need to migrate the fallback tunnel
+itself. Reject it in xfrm_state_migrate_create(), which is common to
+XFRM_MSG_MIGRATE, XFRM_MSG_MIGRATE_STATE and SADB_X_MIGRATE.
+
+Fixes: 80c9abaabf42 ("[XFRM]: Extension for dynamic update of endpoint address(es)")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
+---
+ net/xfrm/xfrm_state.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
+index d7b00be32203..2a6d21e7c056 100644
+--- a/net/xfrm/xfrm_state.c
++++ b/net/xfrm/xfrm_state.c
+@@ -2194,6 +2194,11 @@ struct xfrm_state *xfrm_state_migrate_create(struct xfrm_state *x,
+ {
+ 	struct xfrm_state *xc;
+ 
++	if (xfrm_state_kern(x)) {
++		NL_SET_ERR_MSG(extack, "SA is in use by tunnels");
++		return NULL;
++	}
++
+ 	xc = xfrm_state_clone_and_setup(x, m);
+ 	if (!xc) {
+ 		NL_SET_ERR_MSG(extack, "Failed to clone and setup state");
+
+base-commit: 40f7f119586979589eaa2d7943ada386cee8f16e
+-- 
+2.43.0
 
