@@ -1,64 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798899573;
-	b=G/7xiNTGatVr2YvvqRIIeL454lP3AXOttLtigEBwffsr22A88UcWCZ7yt6KaU3DzkQAU
-	 noIjIMp5Ldy7i75ffvznv1YQ5vQ79hF4SJ1Yw9KLvc2Y5bONzJ9pE/sa/KONiHLLwvGjg
-	 +RG6vCH1wTonFPY140Bhp9K4Ur1oEdjTuoxgF8kdBfxWDolHALPN4fJakZu14X+2l8Pde
-	 UTqiePbEI10b8BDXrxNlpOdy7SARt2OXZygHwXIAKTxf3PkZGbxHoazicNBOVweZmKqby
-	 cIrgmzvLFiamO79FRXeahmddtkSjgRITx7m6JgspYhyJQvQgBVcKXveM09Jz0q/dZ0Q==
+	t=1798907424;
+	b=pI7+kpRTkO9CZoFwwQu/EztDVe7uXeM7soQUTRVn+xd33yEZZGzscmlcNtM8FyVYPfT9
+	 ErDSurDvEBUG1FDA0l5I6oObR0NWBSe/jgn+acC3/kV9NLCpPLsm/ClaB2YcQ3AAL6bAQ
+	 +KmKPYM1PJPEfo1pJ0DPev7GWMdUW3dvSGMpsphm3VDo0ONqo3Vk5x041DkxKVh/7nHTu
+	 EsUtE6iA10V5tsUUrsTtLlrrtiC0s16jVj6M8zNAsw/AXUs36Y1jwZTJamqgdMAgllibo
+	 toND9y8qcLqrpLsMi0l0uUaBDHn/pZblXesIHhZE++9zlbbhgjq26kz6iRo6is60Ofw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798899573;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	b=fqStRfpW/8JVuiWPP1aVaknvGOCAPt55YRjjs5973/9Qgbv16OLqV39zHNaMOnrj3okM
-	 anHYycRg2xMG9EaG7DhnRd24X+fiuS8Rus7spS3l7fuuz8q5Ka/wWH6gDEoXv73Oyqots
-	 tRVKVJK194CDzeotDUES7V1s4Y5Z9IGyEntPx4Y4ETlFBxEOwGgam7ad2cB7YG94xNZDn
-	 F9TTnPbGqyfd14XmwJqyP2qrLCpHix14E4CDAcYMW0jZ7h554EysmuNvluc7xr9ZE1Wav
-	 SgPK6lE9GPdotxAZviBn+b/1ex4XcE/hJYoEG+cqH+c+WK2LL05Y6SV9+CViXD3mswA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798907424;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=jgz1y97yPCFA2aVtO3cYo2kxeHUoFTf1tRIEkZjS7uw=;
+	b=YsvbRI24NCuLNMFKSH3gjsWkWxcEdkNIyu9tMUtZhGx0QcXSXgec7K61kJk9P/SEAIXE
+	 haS4jsO8+ywC4fKWhElezvEbKqlidgxpgexxMpCFnFa7UPN2OaLCxp5JA+wOilnS7XkqT
+	 7Tdt/k1sEOqLnJyyuyZLguXtG+MtkjmkQ/zvUOgxJXdnfIPWhvqgioTXjSoRgBT/Olosf
+	 uae5YMbQf/nDdcjY/uXBVwrGnUDMVZFrLM4dhBuR3/PgeGiIkN56C6UDWKmYjPwDIjFbx
+	 XbFZjPhej2x4enKrKGnRDpiFIYwEUlEd67jA8eU6qP/Wi3i2fyGDHydGZKLs1dQIh4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dpznklQV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T0Xd7rEJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A0E0606A31F;
-	Sat,  2 Jan 2027 14:19:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9574C606A31F;
+	Sat,  2 Jan 2027 16:30:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dpznklQV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74B761F000CA;
-	Sat,  2 Jan 2027 14:19:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T0Xd7rEJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D6541F000EC;
+	Sat,  2 Jan 2027 16:30:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798899573;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
+	s=k20260515; t=1798907424;
+	bh=jgz1y97yPCFA2aVtO3cYo2kxeHUoFTf1tRIEkZjS7uw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dpznklQVD9h2wrQe61O1DS70v8l/Ln4Tce+XsRkkiUd1iv5sRiK9RCOKTUCcIseis
-	 HTxjLbwYy6QLqhH0OUGVeEhU0MNZcJwssfIn5parxcftcKPikHkSDyYRtHEpEX11/k
-	 MOvp4Yzm/n51eSfIUZ2SZwE7v5ftc0iGzOE/SqEu2LYWvIsn9lC/1VUZt++C5xVhwE
-	 9dbmzPtkZJKMhVAmFyueab+w5DWs+f/YonXVwinQUQAuiBwcPHRtfiyjy1p6OUzJFZ
-	 FZW0D2pa42uln5N3IAnSuP7OVpkBEkZ/ks9pSErEKrFGdUxOjOINQqocE/7X5qtob6
-	 xQ8QbnTrc7VPA==
-From: netdev-bot+sinfo@kernel.org
-To: Hungyu Lin <dennylin0707@gmail.com>
-Cc: Steffen Klassert <steffen.klassert@secunet.com>,
- Herbert Xu <herbert@gondor.apana.org.au>,
- "David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>,
- Masahide NAKAMURA <nakam@linux-ipv6.org>,
- Shinta Sugimoto <shinta.sugimoto@ericsson.com>,
- YOSHIFUJI Hideaki <yoshfuji@linux-ipv6.org>, netdev@vger.kernel.org,
- ipsec@lists.linux.dev
-Subject: Re: [PATCH ipsec] xfrm: reject migration of ipcomp fallback tunnels
-Date: Sat, 02 Jan 2027 14:19:32 +0000
-Message-ID: <179889957203.3287.18092279171570758742@kernel.org>
-In-Reply-To: <20270102141302.325923-1-dennylin0707@gmail.com>
-References: <20270102141302.325923-1-dennylin0707@gmail.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	b=T0Xd7rEJc6ZHXPoTM/a2pMgsr2oZ+lxKcPcYI79lXvbLk2Fh6io72PqWykuuEvo8Y
+	 2amEf4Iv6I39bzK/fomPOXNQSon66WRraPw7qiMooq6y44KPB0okqHe9SHPxaoWYPv
+	 CoGyApmjEWfOoVrM1OXzg3YwWR0/eSSTNtnQFkcHV0DzYRBy4dnzYnmzYIlz4Jh4KY
+	 Ukn3K7f/XzpuirTvZdhBL0472pQKNF1LvkXbi14L8HJ/SoyiICpjOCY560VPLFkyYH
+	 NKbtQmMd3RDfkR8nPAZRijVMwYviWiXlettLqyBbOUUUbmngQBLWhT2pGwaYAMZkZO
+	 fS+DCFw67u4KA==
+From: Sasha Levin <sashal@kernel.org>
+To: Jiawen Liu <liu1298662399@gmail.com>,
+	stable@vger.kernel.org
+Cc: Sasha Levin <sashal@kernel.org>,
+	netdev@vger.kernel.org,
+	ipsec@lists.linux.dev,
+	steffen.klassert@secunet.com,
+	herbert@gondor.apana.org.au,
+	Jeremy.Jean@oss.cyber.gouv.fr,
+	edumazet@kernel.org
+Subject: Re: [PATCH 6.12.y v2] inet: frags: prevent acceptance of partially authenticated reassembly
+Date: Sat,  2 Jan 2027 11:30:02 -0500
+Message-ID: <2027-01-01-1-daily-reply-0011@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20270101074558.578-1-liu1298662399@gmail.com>
+References: <20270101074558.578-1-liu1298662399@gmail.com>
 X-Mailing-List: ipsec@lists.linux.dev
 List-Id: <ipsec.lists.linux.dev>
 List-Post: <mailto:ipsec@lists.linux.dev>
@@ -68,22 +64,13 @@ List-Unsubscribe: <mailto:ipsec+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:ipsec+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi!
+On Fri, Jan 01, 2027 at 11:45:58AM +0400, Jiawen Liu wrote:
+> [ Upstream commit 6fb4e32f2ce3234ae0c416872e911706a3484430 ]
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+Queued for 6.12, thanks.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
-
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
 -- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Thanks,
+Sasha
